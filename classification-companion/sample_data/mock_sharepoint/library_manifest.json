@@ -1,0 +1,320 @@
+{
+  "_comment": "FICTIONAL mock of a SharePoint document library as Microsoft Graph would describe it (driveItem + extractSensitivityLabels shapes). Read by MockGraphConnector. 'versions' lets the demo simulate an external edit without touching any source file.",
+  "site": {
+    "id": "mock.sharepoint.example,0000,0001",
+    "displayName": "Northwind Corporate (FICTIONAL)"
+  },
+  "drive": {
+    "id": "b!MOCK-DRIVE-0001",
+    "name": "Corporate Documents"
+  },
+  "tenantLabels": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Public",
+      "description": "Fictional tenant label"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "General",
+      "description": "Fictional tenant label (maps to Internal)"
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Confidential",
+      "description": "Fictional tenant label",
+      "hasProtection": true
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Board Only",
+      "description": "Fictional tenant label (maps to Board Restricted)",
+      "hasProtection": true
+    }
+  ],
+  "labelMapping": {
+    "a1000000-0000-4000-8000-000000000001": "public",
+    "a1000000-0000-4000-8000-000000000002": "internal",
+    "a1000000-0000-4000-8000-000000000003": "confidential",
+    "a1000000-0000-4000-8000-000000000004": "board_restricted"
+  },
+  "items": [
+    {
+      "id": "01MOCKITEM0001",
+      "name": "payroll_march_2026.docx",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0001},1\"",
+          "cTag": "\"c:{MOCK-0001},1\"",
+          "file": "payroll_march_2026.docx",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0002",
+      "name": "board_minutes_q3_2026.md",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0002},1\"",
+          "cTag": "\"c:{MOCK-0002},1\"",
+          "file": "board_minutes_q3_2026.md",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": [
+          {
+            "sensitivityLabelId": "a1000000-0000-4000-8000-000000000003",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "01MOCKITEM0003",
+      "name": "staff_newsletter_nov_2026.md",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0003},1\"",
+          "cTag": "\"c:{MOCK-0003},1\"",
+          "file": "staff_newsletter_nov_2026.md",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0004",
+      "name": "press_release_product_launch.txt",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0004},1\"",
+          "cTag": "\"c:{MOCK-0004},1\"",
+          "file": "press_release_product_launch.txt",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": [
+          {
+            "sensitivityLabelId": "a1000000-0000-4000-8000-000000000001",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "01MOCKITEM0005",
+      "name": "project_budget_2027.md",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0005},1\"",
+          "cTag": "\"c:{MOCK-0005},1\"",
+          "file": "project_budget_2027.md",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0006",
+      "name": "vendor_contract_draft.txt",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0006},1\"",
+          "cTag": "\"c:{MOCK-0006},1\"",
+          "file": "vendor_contract_draft.txt",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": [
+          {
+            "sensitivityLabelId": "a1000000-0000-4000-8000-000000000001",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "01MOCKITEM0007",
+      "name": "meeting_notes_misc.txt",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0007},1\"",
+          "cTag": "\"c:{MOCK-0007},1\"",
+          "file": "meeting_notes_misc.txt",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0008",
+      "name": "scanned_agreement.pdf",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0008},1\"",
+          "cTag": "\"c:{MOCK-0008},1\"",
+          "file": "scanned_agreement.pdf",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0009",
+      "name": "customer_list.txt",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0009},1\"",
+          "cTag": "\"c:{MOCK-0009},1\"",
+          "file": "customer_list_v1.txt",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        },
+        {
+          "eTag": "\"{MOCK-0009},2\"",
+          "cTag": "\"c:{MOCK-0009},2\"",
+          "file": "customer_list_v2.txt",
+          "lastModifiedDateTime": "2026-11-11T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0010",
+      "name": "محضر_اجتماع_مجلس_الإدارة.txt",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0010},1\"",
+          "cTag": "\"c:{MOCK-0010},1\"",
+          "file": "محضر_اجتماع_مجلس_الإدارة.txt",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0011",
+      "name": "بيانات_الموظفين.docx",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0011},1\"",
+          "cTag": "\"c:{MOCK-0011},1\"",
+          "file": "بيانات_الموظفين.docx",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    },
+    {
+      "id": "01MOCKITEM0012",
+      "name": "تعميم_سياسة_الإجازات.txt",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0012},1\"",
+          "cTag": "\"c:{MOCK-0012},1\"",
+          "file": "تعميم_سياسة_الإجازات.txt",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": [
+          {
+            "sensitivityLabelId": "a1000000-0000-4000-8000-000000000001",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ]
+      }
+    },
+    {
+      "id": "01MOCKITEM0013",
+      "name": "بيان_صحفي_افتتاح_الفرع.md",
+      "parentReference": {
+        "driveId": "b!MOCK-DRIVE-0001",
+        "path": "/drive/root:/Shared Documents"
+      },
+      "versions": [
+        {
+          "eTag": "\"{MOCK-0013},1\"",
+          "cTag": "\"c:{MOCK-0013},1\"",
+          "file": "بيان_صحفي_افتتاح_الفرع.md",
+          "lastModifiedDateTime": "2026-11-10T09:00:00Z"
+        }
+      ],
+      "sensitivityLabel": {
+        "labels": []
+      }
+    }
+  ]
+}
