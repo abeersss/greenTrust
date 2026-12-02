@@ -23,6 +23,19 @@ const copy = {
     ar: "تحديات تقنية على طراز Capture the Flag للتدريب العملي، منفصلة عن محاكاة معامل القرار.",
   },
   breadcrumb: { en: "CTF Challenges", ar: "تحديات CTF" },
+  seoTitle: { en: "Free Beginner CTF Challenges Online | CyberAbeer", ar: "تحديات CTF مجانية للمبتدئين | CyberAbeer" },
+  seoDescription: {
+    en: "Free capture-the-flag challenges in web exploitation, forensics and cryptography. Find flags, earn XP and work toward a CyberAbeer certificate.",
+    ar: "تحديات Capture the Flag مجانية في استغلال الويب والتحليل الجنائي الرقمي والتشفير. اعثر على الأعلام واكسب نقاط الخبرة وتقدّم نحو شهادة CyberAbeer.",
+  },
+  h1: {
+    en: "Free CTF Challenges: Web, Forensics and Cryptography",
+    ar: "تحديات CTF مجانية: الويب والتحليل الجنائي والتشفير",
+  },
+  linkDecisionLabs: {
+    en: "Prefer scenario-based practice? Try the Decision Labs →",
+    ar: "تفضّل التدريب القائم على السيناريوهات؟ جرّب معامل القرار ←",
+  },
   intro: {
     en: "CyberAbeer CTF is a set of standalone, technical capture-the-flag challenges: find the flag, prove the exploit, submit the answer. It sits alongside Decision Labs as a more hands-on, technical track for learners who want to go deeper into a specific technique.",
     ar: "تحديات CyberAbeer CTF هي مجموعة من التحديات التقنية المستقلة على طراز Capture the Flag: ابحث عن العلَم، أثبت الاستغلال، وقدّم الإجابة. تأتي هذه التحديات إلى جانب معامل القرار كمسار تقني أكثر عملية للمتعلمين الراغبين في التعمق في تقنية محددة.",
@@ -71,7 +84,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
-  return buildMetadata({ locale, path: "labs/ctf", title: copy.title[l], description: copy.description[l] });
+  return buildMetadata({ locale, path: "labs/ctf", title: copy.seoTitle[l], description: copy.seoDescription[l] });
 }
 
 function ChallengeCard({ challenge, locale }: { challenge: CtfChallenge; locale: AppLocale }) {
@@ -145,7 +158,7 @@ export default async function CtfPage({ params }: { params: Promise<{ locale: st
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10 text-accent">
           <Flag className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h1 className="font-display text-3xl font-bold text-text-primary tablet:text-4xl">{copy.title[l]}</h1>
+        <h1 className="font-display text-3xl font-bold text-text-primary tablet:text-4xl">{copy.h1[l]}</h1>
         <p className="mx-auto mt-4 text-lg text-text-secondary">{copy.intro[l]}</p>
       </section>
 
@@ -186,6 +199,12 @@ export default async function CtfPage({ params }: { params: Promise<{ locale: st
         </div>
 
         <p className="mt-12 text-center">
+          <Link href="/labs/decision-labs" className="text-sm font-medium text-primary hover:underline">
+            {copy.linkDecisionLabs[l]}
+          </Link>
+        </p>
+
+        <p className="mt-4 text-center">
           <a href={`/${l}/labs`} className="text-sm font-medium text-primary hover:underline">
             {copy.backToLabs[l]}
           </a>
