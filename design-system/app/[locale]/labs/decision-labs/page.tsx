@@ -18,6 +18,23 @@ const copy = {
     ar: "محاكاة قرارات الأمن السيبراني: افحص أدلة حقيقية، اتخذ قرارك، وشاهد نتيجته تتكشف أمامك.",
   },
   breadcrumb: { en: "Decision Labs", ar: "معامل القرار" },
+  seoTitle: {
+    en: "Free Cybersecurity Simulations & Decision Labs | CyberAbeer",
+    ar: "محاكاة الأمن السيبراني المجانية ومعامل القرار | CyberAbeer",
+  },
+  seoDescription: {
+    en: "Free interactive cybersecurity simulations: investigate phishing, SOC alerts, network design and AI agent incidents, decide, and see the outcome.",
+    ar: "محاكاة تفاعلية مجانية للأمن السيبراني: افحص التصيد وتنبيهات مركز العمليات وتصميم الشبكات وحوادث وكلاء الذكاء الاصطناعي، ثم قرر وشاهد النتيجة.",
+  },
+  h1: { en: "Cybersecurity Decision Labs", ar: "معامل قرار الأمن السيبراني" },
+  intro: {
+    en: "Free, browser-based simulations where you investigate real-looking evidence, make a security decision, and see the consequence play out. Each lab takes minutes, needs no signup, and covers phishing, network defense, SOC triage, data protection, governance, and AI agent security.",
+    ar: "محاكاة مجانية تعمل في المتصفح تفحص فيها أدلة واقعية وتتخذ قرارًا أمنيًا ثم تشاهد نتيجته. يستغرق كل معمل دقائق ولا يتطلب تسجيلًا، ويغطي التصيد الاحتيالي وحماية الشبكات وفرز تنبيهات مركز العمليات وحماية البيانات والحوكمة وأمن وكلاء الذكاء الاصطناعي.",
+  },
+  goDeeper: { en: "Go deeper", ar: "تعمّق أكثر" },
+  linkCtf: { en: "Hands-on CTF challenges", ar: "تحديات CTF العملية" },
+  linkPosture: { en: "Free Cybersecurity Posture Assessment", ar: "تقييم النضج الأمني السيبراني المجاني" },
+  linkQuickCheck: { en: "AI Governance Quick Check", ar: "الفحص السريع لحوكمة الذكاء الاصطناعي" },
   comingSoon: { en: "Coming soon", ar: "قريبًا" },
   tryNow: { en: "Start mission →", ar: "ابدأ المهمة ←" },
 } as const;
@@ -118,7 +135,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
-  return buildMetadata({ locale, path: "labs/decision-labs", title: copy.title[l], description: copy.description[l] });
+  return buildMetadata({ locale, path: "labs/decision-labs", title: copy.seoTitle[l], description: copy.seoDescription[l] });
 }
 
 /**
@@ -154,8 +171,8 @@ export default async function DecisionLabsPage({ params }: { params: Promise<{ l
       </div>
 
       <section className="mx-auto max-w-3xl px-4 py-12 text-center tablet:py-16">
-        <h1 className="font-display text-3xl font-bold text-text-primary tablet:text-5xl">{copy.title[l]}</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">{copy.description[l]}</p>
+        <h1 className="font-display text-3xl font-bold text-text-primary tablet:text-5xl">{copy.h1[l]}</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">{copy.intro[l]}</p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 tablet:px-6">
@@ -199,6 +216,27 @@ export default async function DecisionLabsPage({ params }: { params: Promise<{ l
             );
           })}
         </div>
+
+        <nav aria-label={copy.goDeeper[l]} className="mt-12 text-center">
+          <h2 className="font-display text-lg font-semibold text-text-primary">{copy.goDeeper[l]}</h2>
+          <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            <li>
+              <Link href="/labs/ctf" className="font-medium text-primary hover:underline">
+                {copy.linkCtf[l]}
+              </Link>
+            </li>
+            <li>
+              <Link href="/for-organizations/cybersecurity-posture-assessment" className="font-medium text-primary hover:underline">
+                {copy.linkPosture[l]}
+              </Link>
+            </li>
+            <li>
+              <Link href="/free-tools/ai-governance-quick-check" className="font-medium text-primary hover:underline">
+                {copy.linkQuickCheck[l]}
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </section>
     </div>
   );
