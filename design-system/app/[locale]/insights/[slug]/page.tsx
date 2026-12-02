@@ -7,7 +7,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { JsonLd } from "@/components/site/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, articleSchema } from "@/lib/seo/schema";
-import { getArticleBySlug, getArticleLocaleSlugs } from "@/lib/content/articles";
+import { getArticleBySlug, getArticleLocaleSlugs, getLatestIntelligenceArticles } from "@/lib/content/articles";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { SourcesList } from "@/components/content/sources-list";
 import { RelatedArticles } from "@/components/content/related-articles";
@@ -37,6 +37,19 @@ export async function generateMetadata({
     return buildMetadata({
       locale,
       path: `data-governance/${dgMeta.category}/${encodeURIComponent(dgMeta.slug)}`,
+      title: article.metaTitle ?? article.title,
+      description: article.metaDescription ?? article.excerpt ?? "",
+      noIndex: true,
+    });
+  }
+
+  // Cyber Intelligence items live at /intelligence/[slug]; the /insights address
+  // is a duplicate, so canonicalize to /intelligence and keep it out of the index.
+  const intelMeta = (await getLatestIntelligenceArticles(locale, 500)).find((a) => a.slug === slug);
+  if (intelMeta) {
+    return buildMetadata({
+      locale,
+      path: `intelligence/${intelMeta.slug}`,
       title: article.metaTitle ?? article.title,
       description: article.metaDescription ?? article.excerpt ?? "",
       noIndex: true,
@@ -79,6 +92,11 @@ export default async function ArticlePage({
   const dgMatch = (await getDgResources(l)).find((r) => r.slug === slug);
   if (dgMatch) {
     redirect(`/${l}/data-governance/${dgMatch.category}/${encodeURIComponent(dgMatch.slug)}`);
+  }
+
+  const intelMatch = (await getLatestIntelligenceArticles(l, 500)).find((a) => a.slug === slug);
+  if (intelMatch) {
+    redirect(`/${l}/intelligence/${encodeURIComponent(intelMatch.slug)}`);
   }
 
   const t = await getTranslations({ locale, namespace: "insights" });
