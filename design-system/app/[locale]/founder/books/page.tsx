@@ -5,6 +5,7 @@ import { requireFounder } from "@/lib/auth/founder";
 import { getBooksForFounder } from "@/lib/founder/books-admin";
 import { FounderBooksForm } from "@/components/founder/founder-books-form";
 import { FounderBookRowActions } from "@/components/founder/founder-book-row-actions";
+import { FounderBookEditor } from "@/components/founder/founder-book-editor";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -99,6 +100,20 @@ export default async function FounderBooksPage({
                 </div>
                 <FounderBookRowActions locale={l} bookId={book.id} isActive={book.isActive} />
               </div>
+              <FounderBookEditor
+                locale={l}
+                book={{
+                  id: book.id,
+                  titleEn: book.titleEn,
+                  titleAr: book.titleAr,
+                  descriptionEn: book.descriptionEn,
+                  descriptionAr: book.descriptionAr,
+                  amazonUrlEn: book.amazonUrlEn,
+                  amazonUrlAr: book.amazonUrlAr,
+                  imageUrlsEn: book.imageUrlsEn,
+                  imageUrlsAr: book.imageUrlsAr,
+                }}
+              />
             </CardContent>
           </Card>
         ))}
