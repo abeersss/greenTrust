@@ -41,6 +41,16 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
  * "Insights" flyout) was unreachable on phones/tablets. Added a
  * hamburger toggle + slide-down panel that flattens parent + child
  * items into a single tappable list.
+ *
+ * Mobile layout fix (2026-12-02): below the `desktop` breakpoint the
+ * logo, language switcher, theme toggle, account buttons and hamburger
+ * all shared one row. That row was wider than a phone screen, so the
+ * page scrolled sideways and the banner below it was clipped. The
+ * header now stacks on phones and tablets: the bold logo on its own
+ * line, and directly under it a second row with the labelled Menu
+ * button first, then the actions, wrapping onto another line if there
+ * is not enough room. From the `desktop` breakpoint up the layout is
+ * the original single row.
  */
 export function Navbar({
   logo,
@@ -97,14 +107,16 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-sticky border-b border-border bg-surface/95 backdrop-blur",
+        "sticky top-0 z-sticky max-w-full border-b border-border bg-surface/95 backdrop-blur",
         className
       )}
       {...props}
     >
-      <div className="flex h-16 items-center justify-between gap-4 px-4 tablet:px-6">
+      <div className="flex flex-col gap-1.5 px-4 py-2 tablet:px-6 desktop:h-16 desktop:flex-row desktop:items-center desktop:justify-between desktop:gap-4 desktop:py-0">
         <div className="flex items-center gap-8">
-          <div className="font-display text-lg font-semibold text-text-primary">{logo}</div>
+          <div className="font-display text-xl font-bold text-text-primary desktop:text-lg desktop:font-semibold">
+            {logo}
+          </div>
           <nav aria-label="Primary" className="hidden desktop:flex items-center gap-1">
             {items.map((item) =>
               renderLink ? (
@@ -125,26 +137,27 @@ export function Navbar({
             )}
           </nav>
         </div>
-        <div className="flex items-center gap-2">
-          {actions}
+        <div className="flex min-w-0 flex-wrap items-center gap-2 desktop:flex-nowrap desktop:justify-end [&>div]:flex-wrap desktop:[&>div]:flex-nowrap">
           <button
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-panel"
             aria-label={mobileMenuLabel}
             onClick={() => setMobileOpen((open) => !open)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary desktop:hidden"
+            className="order-first flex h-10 shrink-0 items-center gap-2 rounded-md border border-border px-3 text-sm font-medium text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary desktop:hidden"
           >
             {mobileOpen ? (
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             )}
+            <span>{mobileMenuLabel}</span>
           </button>
+          {actions}
         </div>
       </div>
 
