@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
-import { Mail, ShieldCheck, Siren, Database, Scale, Bot } from "lucide-react";
+import { Mail, ShieldCheck, Siren, Database, Scale, Bot, FileSearch } from "lucide-react";
 
 const copy = {
   title: { en: "Decision Labs", ar: "معامل القرار" },
@@ -107,6 +107,17 @@ const LABS: LabEntry[] = [
     },
     href: "/challenge/agent-zero",
     accent: "bg-danger-50 text-danger-600",
+  },
+  {
+    key: "ai-agent-incident",
+    icon: FileSearch,
+    title: { en: "AI Agent Incident Lab", ar: "مختبر حادثة وكيل الذكاء الاصطناعي" },
+    body: {
+      en: "A five-minute tabletop: an AI agent shared confidential prices. Contain it, preserve evidence, and separate confirmed facts from unknowns.",
+      ar: "تمرين طاولة مدته خمس دقائق: وكيل ذكاء اصطناعي شارك أسعارًا سرية. احتوِ الحادثة واحفظ الأدلة وافصل الحقائق المؤكدة عن المجهول.",
+    },
+    href: "/challenge/ai-agent-incident",
+    accent: "bg-primary-50 text-primary-700",
   },
 ];
 
