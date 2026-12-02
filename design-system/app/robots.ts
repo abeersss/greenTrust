@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
           "/ar/reset-password",
           "/en/account",
           "/ar/account",
+          "/en/founder",
+          "/ar/founder",
           "/api/",
         ],
       },
