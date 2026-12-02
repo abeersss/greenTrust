@@ -64,6 +64,9 @@ const staticPaths = [
   "data-governance/quality",
   "data-governance/mdm",
   "contact",
+  "books",
+  "labs/quick-checks",
+  "for-organizations/cybersecurity-posture-assessment",
   "challenge/first-defender",
   "challenge/network-guardian",
   "challenge/soc-night-shift",
@@ -123,7 +126,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const locale of locales) {
     const dgSlugs = new Set((await getDgResources(locale)).map((r) => r.slug));
-    const articles = (await getPublishedArticles(locale)).filter((a) => !dgSlugs.has(a.slug));
+    // Cyber Intelligence items live at /intelligence/[slug]; listing the same
+    // article under /insights as well would publish duplicate URLs.
+    const intelligenceArticles = await getLatestIntelligenceArticles(locale, 500);
+    const intelSlugs = new Set(intelligenceArticles.map((a) => a.slug));
+    const articles = (await getPublishedArticles(locale)).filter((a) => !dgSlugs.has(a.slug) && !intelSlugs.has(a.slug));
     for (const r of await getDgResources(locale)) entries.push({ url: siteUrl + "/" + locale + "/data-governance/" + r.category + "/" + encodeURIComponent(r.slug), lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
     for (const article of articles) {
       entries.push({
@@ -138,7 +145,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // (not /insights) and a slightly higher changeFrequency since
     // developing stories can update -- "monthly" would undersell how
     // often a DEVELOPING/UPDATED item's lastmod actually moves.
-    const intelligenceArticles = await getLatestIntelligenceArticles(locale, 500);
     for (const article of intelligenceArticles) {
       entries.push({
         url: `${siteUrl}/${locale}/intelligence/${article.slug}`,
