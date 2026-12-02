@@ -127,3 +127,94 @@ export async function deleteBook(locale: AppLocale, bookId: string): Promise<Act
   revalidateBooks(locale);
     return actionSuccess();
 }
+
+function parseKeptUrls(raw: FormDataEntryValue | null, allowed: string[]): string[] {
+    if (typeof raw !== "string") return [];
+    try {
+          const parsed: unknown = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          // Only keep URLs that already belong to this book, so a tampered
+          // request cannot attach arbitrary image links.
+          return parsed.filter((u): u is string => typeof u === "string" && allowed.includes(u));
+    } catch {
+          return [];
+    }
+}
+
+export async function updateBook(
+    locale: AppLocale,
+    bookId: string,
+    formData: FormData
+  ): Promise<ActionResult<void>> {
+    await requireFounder(locale);
+
+  const titleEn = String(formData.get("titleEn") ?? "").trim();
+    const titleAr = String(formData.get("titleAr") ?? "").trim();
+    const descriptionEn = String(formData.get("descriptionEn") ?? "").trim();
+    const descriptionAr = String(formData.get("descriptionAr") ?? "").trim();
+    const amazonUrlEn = String(formData.get("amazonUrlEn") ?? "").trim();
+    const amazonUrlAr = String(formData.get("amazonUrlAr") ?? "").trim();
+
+  if (!titleEn) return actionError("English title is required.");
+    if (!titleAr) return actionError("Arabic title is required.");
+    if (!descriptionEn) return actionError("English description is required.");
+    if (!descriptionAr) return actionError("Arabic description is required.");
+    if (!amazonUrlEn) return actionError("English Amazon link is required.");
+    if (!amazonUrlAr) return actionError("Arabic Amazon link is required.");
+    if (!isValidHttpUrl(amazonUrlEn)) return actionError("English Amazon link must be a valid URL.");
+    if (!isValidHttpUrl(amazonUrlAr)) return actionError("Arabic Amazon link must be a valid URL.");
+
+  const newEnFiles = formData.getAll("imagesEn").filter((f): f is File => f instanceof File && f.size > 0);
+    const newArFiles = formData.getAll("imagesAr").filter((f): f is File => f instanceof File && f.size > 0);
+
+  try {
+        const supabase = await createSupabaseServerClient();
+
+      const { data: existing, error: readError } = await supabase
+          .from("books")
+          .select("image_urls_en, image_urls_ar")
+          .eq("id", bookId)
+          .single();
+        if (readError || !existing) throw readError ?? new Error("Book not found");
+
+      const keptEn = parseKeptUrls(formData.get("keepImagesEn"), (existing.image_urls_en as string[] | null) ?? []);
+        const keptAr = parseKeptUrls(formData.get("keepImagesAr"), (existing.image_urls_ar as string[] | null) ?? []);
+
+      if (keptEn.length + newEnFiles.length > MAX_IMAGES) {
+              return actionError(`An edition can have at most ${MAX_IMAGES} images. Remove some current images first.`);
+      }
+        if (keptAr.length + newArFiles.length > MAX_IMAGES) {
+              return actionError(`An edition can have at most ${MAX_IMAGES} images. Remove some current images first.`);
+      }
+
+      const imageUrlsEn = [...keptEn];
+        for (const img of newEnFiles) {
+                imageUrlsEn.push(await uploadMediaFile(supabase, "books", img));
+        }
+        const imageUrlsAr = [...keptAr];
+        for (const img of newArFiles) {
+                imageUrlsAr.push(await uploadMediaFile(supabase, "books", img));
+        }
+
+      const { error } = await supabase
+          .from("books")
+          .update({
+                    title_en: titleEn,
+                    title_ar: titleAr,
+                    description_en: descriptionEn,
+                    description_ar: descriptionAr,
+                    amazon_url_en: amazonUrlEn,
+                    amazon_url_ar: amazonUrlAr,
+                    image_urls_en: imageUrlsEn,
+                    image_urls_ar: imageUrlsAr,
+          })
+          .eq("id", bookId);
+        if (error) throw error;
+  } catch (err) {
+        console.error("updateBook failed", err);
+        return actionError("Could not save the changes. Please try again.");
+  }
+
+  revalidateBooks(locale);
+    return actionSuccess();
+}
