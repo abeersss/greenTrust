@@ -1,8 +1,8 @@
 {
   "provenance": "simulated (tests/fake_graph.py on 127.0.0.1; not Microsoft Graph)",
   "grant_type": "site",
-  "checked_at": "2026-12-03T13:43:09+00:00",
-  "graph_base": "http://127.0.0.1:43253/v1.0",
+  "checked_at": "2026-12-03T15:12:18+00:00",
+  "graph_base": "http://127.0.0.1:46833/v1.0",
   "token_claims": {
     "tid": "00000000-0000-4000-8000-00000000c0de",
     "appid": "test-app",
@@ -23,7 +23,7 @@
         "id": "site-ok"
       },
       "request_ids": [
-        "add432f1-0218-4f77-915b-a4ea08454edf"
+        "2eda0f58-a4ec-4032-84b0-302194a1a7ab"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -39,7 +39,7 @@
         "error_code": "accessDenied"
       },
       "request_ids": [
-        "d7f0409b-8a0a-4b52-a11f-3fe19cf08223"
+        "38e20d73-77c3-4ecd-a4f4-364796bb2040"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -59,7 +59,7 @@
         ]
       },
       "request_ids": [
-        "260e90d3-eb9b-4c9a-b5ac-ead2b3e8a911"
+        "362837ca-a6a1-41c7-a033-2ee193ce2141"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -78,7 +78,7 @@
         ]
       },
       "request_ids": [
-        "7159981f-f138-4c8d-8f93-bd4e8ab44eeb"
+        "2daea0e8-cdc5-4666-9336-df6727ffd549"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -94,7 +94,7 @@
         "error_code": "accessDenied"
       },
       "request_ids": [
-        "a3f50eb7-bd85-4571-8d0e-eaacc4110766"
+        "c1f96869-fa70-45cb-b4d5-b10799be28c9"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -110,7 +110,7 @@
         "bytes": 1
       },
       "request_ids": [
-        "b141e841-eabf-4a62-b3fe-4179398b3c55"
+        "d6039bc6-4844-4000-808b-000b1fb81c4f"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -126,7 +126,7 @@
         "bytes": 1
       },
       "request_ids": [
-        "2bb43e33-c83b-4737-a47b-1b7ae6b8b08b"
+        "44db569e-1772-4ce2-9603-d673817b9937"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -154,7 +154,7 @@
         }
       },
       "request_ids": [
-        "1fd316ce-8b64-435a-905b-07efa91405fe"
+        "74b41161-be1a-4754-9b75-bd4dedd57b45"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -176,7 +176,7 @@
         }
       },
       "request_ids": [
-        "73ea09cc-d4d5-4ef3-81d7-481a9a11585f"
+        "47788fc0-22fe-41b0-bacc-505d0e8a8fc9"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -198,7 +198,35 @@
         }
       },
       "request_ids": [
-        "60c83590-3394-4521-a742-5bec0c4cfe64"
+        "2a108690-ea0d-44f3-982a-b7c89dfe5601"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "label_nested_labeled",
+      "kind": "label_retrieval",
+      "method": "POST",
+      "path": "/drives/drv-ok/items/it-nest/extractSensitivityLabels",
+      "expected_status": 200,
+      "status": 200,
+      "body": {
+        "labels": [
+          {
+            "sensitivityLabelId": "aaaaaaaa-0000-4000-8000-000000000003",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ],
+        "interpreted": {
+          "status": "labeled",
+          "label_id": "aaaaaaaa-0000-4000-8000-000000000003",
+          "assignment_method": "standard",
+          "code": null
+        }
+      },
+      "request_ids": [
+        "105e5552-7e78-493e-84ba-9ef48812b4b1"
       ],
       "attempts": 1,
       "outcome": "pass"
@@ -215,7 +243,7 @@
         "message": "extraction error"
       },
       "request_ids": [
-        "7ff6fcfe-3e5d-491f-8c23-75b95f3cf821"
+        "55f72d0e-ae23-4e08-8e88-51ebb0231393"
       ],
       "attempts": 1,
       "outcome": "pass"

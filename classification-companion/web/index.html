@@ -17,9 +17,9 @@
     </div>
     <div class="controls">
       <span id="modeBadge" class="badge mode"></span>
-      <label class="role"><span data-i18n="acting_as">Acting as</span>
+      <div id="who" class="role"><label><span data-i18n="acting_as">Acting as</span>
         <select id="userSelect" aria-label="Demo identity"></select>
-      </label>
+      </label></div>
       <button id="langToggle" class="btn ghost" type="button">العربية</button>
     </div>
   </header>
@@ -34,6 +34,7 @@
   <main id="main"></main>
   <footer class="foot" data-i18n="footer">Simulation mode. Identities are fictional and selected from a list; production would use Microsoft Entra ID sign-in and server-side authorization.</footer>
   <script src="i18n.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -23,6 +23,8 @@ def main(argv=None):
     sp.add_argument("--auth", choices=["demo", "entra"], default="demo")
     sp.add_argument("--tenant-id", help="entra mode: directory (tenant) id")
     sp.add_argument("--audience", action="append", help="entra mode: accepted aud values (API client id and/or App ID URI)")
+    sp.add_argument("--spa-client-id", help="entra mode: client id of the SPA app registration (enables browser sign-in)")
+    sp.add_argument("--api-scope", help="entra mode: delegated scope the browser requests, e.g. api://<api-app-id>/access_as_user")
     for p in (sp, sub.add_parser("demo", help="reset and run the scripted end-to-end walkthrough")):
         p.add_argument("--engine", choices=["rules", "local-model"], default="rules")
         p.add_argument("--model", default="qwen2.5:3b-instruct")
@@ -30,6 +32,9 @@ def main(argv=None):
     sub.add_parser("reset", help="delete local data and reseed the fictional demo")
     sub.add_parser("verify-offline", help="static + runtime checks that the app makes no outbound connections")
     sub.add_parser("check-audit", help="verify the audit hash chain")
+    lp = sub.add_parser("provision-user", help="entra mode: link a person row to a Microsoft Entra object id (oid)")
+    lp.add_argument("--person", required=True, help="person id, e.g. u-steward-sara")
+    lp.add_argument("--oid", required=True, help="the user's Entra object id (GUID)")
     gp = sub.add_parser("add-graph-collection", help="register ONE SharePoint library for read-only scanning (pilot)")
     gp.add_argument("--config", required=True, help="JSON: tenant_id, client_id, site_id, drive_id, credential{type,...}; no secrets")
     gp.add_argument("--name", required=True)
@@ -51,6 +56,11 @@ def main(argv=None):
     elif args.cmd == "check-audit":
         from .service import Service
         print(Service(args.db, seed.BASE_DIR).verify_audit_chain())
+    elif args.cmd == "provision-user":
+        from .service import Service
+        s = Service(args.db, seed.BASE_DIR)
+        p = s.link_entra_identity(s.person("u-admin"), args.person, args.oid)
+        print(f"Linked {p['id']} ({p['role']}, scopes {p['scopes']}) to Entra object id {p['entra_oid']}. The app role still comes from the token.")
     elif args.cmd == "add-graph-collection":
         import json
         from .service import Service
@@ -72,7 +82,11 @@ def main(argv=None):
             if not args.tenant_id or not args.audience:
                 ap.error("--auth entra needs --tenant-id and --audience")
             validator = EntraValidator(args.tenant_id, args.audience)
-        serve(args.db, getattr(args, "port", 8765), _engine(args), validator)
+        spa = None
+        if getattr(args, "spa_client_id", None):
+            from .auth import spa_config
+            spa = spa_config(args.tenant_id, args.spa_client_id, args.api_scope)
+        serve(args.db, getattr(args, "port", 8765), _engine(args), validator, spa)
 
 
 if __name__ == "__main__":

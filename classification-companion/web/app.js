@@ -11,13 +11,25 @@
   const t = (k) => (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
 
   async function api(method, path, body, asUser) {
-    const r = await fetch("/api/" + path, {
-      method, headers: { "Content-Type": "application/json", "X-Demo-User": asUser || S.user },
-      body: body ? JSON.stringify(body) : undefined,
-    });
+    const headers = { "Content-Type": "application/json" };
+    if (S.authMode === "entra") {
+      const tok = GTCCAuth.token();
+      if (!tok) { signInScreen("session_expired"); throw new Error("session_expired"); }
+      headers.Authorization = "Bearer " + tok;  // identity and role come only from the validated token
+    } else {
+      headers["X-Demo-User"] = asUser || S.user;
+    }
+    const r = await fetch("/api/" + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
     const data = await r.json();
     if (!r.ok) throw new Error(data.error || r.status);
     return data;
+  }
+  function signInScreen(err) {
+    document.body.classList.add("signed-out");
+    const msg = err ? `<div class="explain bad" id="signInError">${esc(t("auth_err_" + err) !== "auth_err_" + err ? t("auth_err_" + err) : err)}</div>` : "";
+    $("#main").innerHTML = `<section class="panel signin"><h2>${t("sign_in_title")}</h2><p>${t("sign_in_help")}</p>${msg}
+      <div class="row"><button class="btn" data-action="sign-in">${t("sign_in")}</button>
+      ${err ? `<button class="btn ghost" data-action="sign-out">${t("sign_out")}</button>` : ""}</div></section>`;
   }
   function toast(msg, err) {
     const d = document.createElement("div");
@@ -46,6 +58,8 @@
   const personName = (id) => { const p = S.people.find((x) => x.id === id); return p ? (S.lang === "ar" ? p.display_name_ar : p.display_name) : id || "system"; };
   const me = () => S.people.find((p) => p.id === S.user) || {};
   const flagChips = (flags) => (flags || []).map((f) => `<span class="badge ${["unreadable", "would_downgrade", "access_denied", "label_unavailable"].includes(f) ? "bad" : "flag"}">${esc(t("f_" + f))}</span>`).join("");
+  const labelStatusChip = (av) => av && av.label_status ? `<span class="badge ${["labeled", "unlabeled"].includes(av.label_status) ? "" : av.label_status === "unsupported" ? "" : "bad"}" title="${esc(av.label_guid || "")}">${esc(t("ls_" + av.label_status))}</span>` : "";
+  const pathLine = (a) => a.path && a.path !== "/" + a.name && a.path !== a.name ? `<div class="muted small mono">${esc(a.path)}</div>` : "";
   const statusChip = (s) => `<span class="badge ${s === "applied" ? "ok" : s === "stale" ? "bad" : s === "escalated" ? "flag" : ""}">${esc(t("st_" + s))}</span>`;
   function clauseHtml(sources) {
     return (sources || []).map((s) => `<div class="clause" dir="${s.lang === "ar" ? "rtl" : "ltr"}" lang="${esc(s.lang)}"><span class="badge src">${esc(s.clause_ref)}</span> ${esc(s.text)}</div>`).join("");
@@ -76,7 +90,14 @@
   }
   function renderShell() {
     applyLang();
-    $("#userSelect").innerHTML = S.people.map((p) => `<option value="${esc(p.id)}" ${p.id === S.user ? "selected" : ""}>${esc(S.lang === "ar" ? p.display_name_ar : p.display_name)} — ${esc(t("role_" + p.role))}${p.active ? "" : " (inactive)"}</option>`).join("");
+    if (S.authMode === "entra") {
+      const me = S.me || {};
+      $("#who").innerHTML = `<span id="signedInAs">${esc(S.lang === "ar" ? me.display_name_ar : me.display_name)} — ${esc(t("role_" + me.role))}</span>
+        <button class="btn ghost" data-action="sign-out">${t("sign_out")}</button>`;
+      document.querySelectorAll('[data-tab="walkthrough"]').forEach((b) => { b.hidden = true; });
+      $(".foot").textContent = t("footer_entra");
+    }
+    if ($("#userSelect")) $("#userSelect").innerHTML = S.people.map((p) => `<option value="${esc(p.id)}" ${p.id === S.user ? "selected" : ""}>${esc(S.lang === "ar" ? p.display_name_ar : p.display_name)} — ${esc(t("role_" + p.role))}${p.active ? "" : " (inactive)"}</option>`).join("");
     const sys = S.system;
     $("#modeBadge").textContent = sys ? `${t("engine")}: ${sys.engine.label}${sys.policy_version ? " · " + t("policy_v") + " v" + sys.policy_version : ""}` : "";
     document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === S.tab));
@@ -198,8 +219,8 @@
     const run = res.scan_run;
     h += `<section class="panel"><h2>${t("results_for")} #${run.id}</h2><p class="muted small">${esc(run.engine)} · ${t("policy_v")} ${esc(res.proposals[0] ? "v" + res.proposals[0].policy_version_no : "")} · ${esc(run.finished_at)} · ${Object.entries(run.summary).map(([k, v]) => esc(k) + ": " + v).join(" · ")}</p>
       <div class="table-wrap"><table><thead><tr><th>${t("file")}</th><th>${t("current_label")}</th><th>${t("proposed")}</th><th>${t("reason")}</th><th>${t("clause")}</th><th>${t("status")}</th></tr></thead><tbody>
-      ${res.proposals.map((p) => `<tr><td><b>${esc(p.asset.name)}</b><br><span class="badge">${esc(p.asset.language || "?")}</span><span class="muted small mono">${esc(p.asset_version.content_hash)}</span></td>
-        <td>${levelChip(p.asset_version.existing_label)}</td><td>${levelChip(p.proposed_level)}<br>${flagChips(p.flags)}</td>
+      ${res.proposals.map((p) => `<tr><td><b>${esc(p.asset.name)}</b>${pathLine(p.asset)}<span class="badge">${esc(p.asset.language || "?")}</span><span class="muted small mono">${esc(p.asset_version.content_hash)}</span></td>
+        <td>${levelChip(p.asset_version.existing_label)}<br>${labelStatusChip(p.asset_version)}</td><td>${levelChip(p.proposed_level)}<br>${flagChips(p.flags)}</td>
         <td class="small">${esc(reasonText(p))}<br><span class="muted">${t("method")}: ${esc(p.method)}</span></td>
         <td style="min-width:260px">${p.clauses.map((c) => clauseHtml(c.sources)).join("") || '<span class="muted">—</span>'}</td><td>${statusChip(p.status)}</td></tr>`).join("")}
       </tbody></table></div></section>`;
@@ -233,7 +254,8 @@
     const apps = p.applications.map((a) => `<li>${esc(a.created_at)} · ${esc(personName(a.actor_id))} · <span class="badge ${a.outcome === "blocked" ? "bad" : "ok"}">${esc(a.outcome)}</span> ${esc(a.block_reason || levelName(a.level_id))}</li>`).join("");
     return `<div class="card ${p.status === "stale" ? "stale" : flagged ? "flagged" : ""}" data-proposal="${p.id}">
       <div class="head"><span class="name">${esc(p.asset.name)} <span class="badge">${esc(p.asset.language || "?")}</span></span><span>${statusChip(p.status)} ${flagChips(p.flags)}</span></div>
-      <dl class="kv"><dt>${t("current_label")}</dt><dd>${levelChip(p.asset_version.existing_label)}</dd>
+      ${pathLine(p.asset)}
+      <dl class="kv"><dt>${t("current_label")}</dt><dd>${levelChip(p.asset_version.existing_label)} ${labelStatusChip(p.asset_version)}</dd>
         <dt>${t("proposed")}</dt><dd>${levelChip(p.proposed_level)}</dd>
         <dt>${t("reason")}</dt><dd>${esc(reasonText(p))}</dd>
         <dt>${t("file_version")}</dt><dd class="mono">${esc(p.asset_version.version)} · ${esc(p.asset_version.content_hash)} · ${t("policy_v")} v${esc(p.policy_version_no)}</dd>
@@ -336,6 +358,8 @@
     if (!b) return;
     const a = b.dataset.action;
     const card = b.closest("[data-proposal]");
+    if (a === "sign-in") return GTCCAuth.login();
+    if (a === "sign-out") return GTCCAuth.logout();
     if (a === "load-sample") {
       const s = await api("GET", "policy/sample");
       $("#pEn").value = s.en; $("#pAr").value = s.ar; $("#pTitle").value = "Northwind Example Co. — Information Classification Policy (FICTIONAL)";
@@ -393,5 +417,19 @@
     else if (el.dataset.filter) { S.filters[el.dataset.filter] = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value; render(); }
   });
   $("#langToggle").addEventListener("click", () => { S.lang = S.lang === "en" ? "ar" : "en"; try { localStorage.setItem("gtcc.lang", S.lang); } catch (e) {} render(); });
-  render().catch((e) => toast(e.message, true));
+  async function boot() {
+    const a = await GTCCAuth.init();
+    S.authMode = a.mode;
+    if (a.mode === "entra") {
+      $("#who").innerHTML = "";  // no demo identity picker when real sign-in is in force
+      document.querySelectorAll('[data-tab="walkthrough"]').forEach((el) => { el.hidden = true; });
+      if (S.tab === "walkthrough") S.tab = "queue";  // the scripted walkthrough impersonates demo users
+      if (!a.token) return signInScreen(a.error);
+      try { S.me = await api("GET", "me"); S.user = S.me.id; }
+      catch (e) { return signInScreen(e.message); }  // e.g. no_app_role, user_not_provisioned: refused by the server
+      document.body.classList.remove("signed-out");
+    }
+    await render();
+  }
+  boot().catch((e) => toast(e.message, true));
 })();

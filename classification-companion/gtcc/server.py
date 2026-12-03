@@ -6,6 +6,7 @@ SIMULATION of sign-in; production would validate Entra ID tokens instead (see RE
 import json
 import mimetypes
 import os
+import threading
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -19,11 +20,20 @@ CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; 
 
 
 class App:
-    def __init__(self, db_path, engine_config=None, validator=None):
+    def __init__(self, db_path, engine_config=None, validator=None, spa=None):
         self.db_path = db_path
         self.engine_config = engine_config
         self.validator = validator  # EntraValidator in entra mode; None = demo identities
+        self.spa = spa              # auth.spa_config(...) for browser sign-in; None = API-only entra mode
+        auth_origin = ""
+        if spa:
+            u = urlparse(spa["authority"])
+            auth_origin = f" {u.scheme}://{u.netloc}"  # token endpoint is called with fetch (SPA / CORS)
+        self.csp = CSP.replace("connect-src 'self'", "connect-src 'self'" + auth_origin)
         self.svc = Service(db_path, seed.BASE_DIR, engine_config)
+        # One SQLite connection is shared by the threaded HTTP server; API calls are serialized so that
+        # concurrent reads (e.g. the UI's parallel fetches, each validating its token) cannot interleave.
+        self.lock = threading.RLock()
 
     def reset(self):
         self.svc = seed.reset(self.db_path, self.engine_config)
@@ -45,7 +55,7 @@ def make_handler(app: App):
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
-            self.send_header("Content-Security-Policy", CSP)
+            self.send_header("Content-Security-Policy", app.csp)
             self.end_headers()
             self.wfile.write(data)
 
@@ -63,7 +73,7 @@ def make_handler(app: App):
                 raise AuthError("missing_bearer_token")
             claims = app.validator.validate(authz[7:])
             role = role_from_claims(claims)
-            row = app.svc.db.execute("SELECT id FROM person WHERE entra_oid=?", (claims.get("oid"),)).fetchone()
+            row = app.svc.db.execute("SELECT id FROM person WHERE entra_oid=?", ((claims.get("oid") or "").lower(),)).fetchone()
             if not row:
                 raise AuthError("user_not_provisioned", 403)
             person = dict(app.svc.person(row["id"]))
@@ -93,7 +103,9 @@ def make_handler(app: App):
                     origin = self.headers.get("Origin")
                     if origin and urlparse(origin).hostname not in ("127.0.0.1", "localhost"):
                         raise Forbidden("cross_origin")
-                return self._send(200, self._api(method, parts[1:], q))
+                with app.lock:
+                    result = self._api(method, parts[1:], q)
+                return self._send(200, result)
             except AuthError as e:
                 self._send(e.status, {"error": e.code})
             except Forbidden as e:
@@ -119,8 +131,13 @@ def make_handler(app: App):
             s = app.svc
             if m == "GET" and p == ["system"]:
                 return {**s.system_info(), "auth_mode": "entra" if app.validator else "demo"}
-            if app.validator is not None and not (m == "GET" and p == ["system"]):
+            if m == "GET" and p == ["auth-config"]:  # public: tells the browser how to sign in (no secrets)
+                return app.spa if app.validator else {"mode": "demo"}
+            if app.validator is not None:
                 self._actor()  # entra mode: every other API call requires a valid token
+            if m == "GET" and p == ["me"]:
+                me = self._actor()
+                return {k: me[k] for k in ("id", "display_name", "display_name_ar", "role", "scopes")}
             if m == "GET" and p == ["people"]:
                 return s.people()
             if m == "POST" and p[:1] == ["people"] and p[2:] == ["active"]:
@@ -192,13 +209,13 @@ def make_handler(app: App):
     return H
 
 
-def serve(db_path, port=8765, engine_config=None, validator=None):
-    app = App(db_path, engine_config, validator)
+def serve(db_path, port=8765, engine_config=None, validator=None, spa=None):
+    app = App(db_path, engine_config, validator, spa)
     httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
     print(f"GreenTrust Classification Companion — local simulation")
     print(f"  Open http://127.0.0.1:{port}  (bound to loopback only; no outbound connections)")
     print(f"  Inference: {app.svc.engine.describe()['label']}")
-    print(f"  Auth: {'Microsoft Entra ID bearer tokens (API only)' if validator else 'DEMO identities (not authentication)'}")
+    print(f"  Auth: {('Microsoft Entra ID sign-in (browser, PKCE) + bearer tokens' if spa else 'Microsoft Entra ID bearer tokens (API only)') if validator else 'DEMO identities (not authentication)'}")
     print(f"  Data: {db_path}    Stop with Ctrl+C")
     try:
         httpd.serve_forever()

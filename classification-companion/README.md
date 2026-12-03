@@ -137,29 +137,27 @@ The VM gives isolation only; nothing in the app needs it.
 
 ## 6. Test results (this build)
 
-**2026-12-03:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **64 tests, all passing**. The log is in `evidence/2026-12-03/unittest_run.txt`. **None of these tests talked to Microsoft.** Provenance per module:
+**2026-12-03, session 2:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **80 tests, all passing**. The log is in `evidence/2026-12-03/unittest_run_session2.txt`. **None of these tests talked to Microsoft 365. No tenant is configured.** Provenance per module:
 
 | Module | Tests | Provenance | Covers |
 |---|---|---|---|
 | `test_policy.py` | 14 | local | Policy extraction (EN/AR/merged), flags, custom levels, approval and versioning |
-| `test_workflow.py` | 25 | mock connector | Scan of all 18 mock files and the local folder; review/escalate/apply; staleness (content, label, policy, revoked reviewer); isolation; audit fields, sentinels, hash chain |
-| `test_server_engine.py` | 6 | local; model tests use a **stub** model server | HTTP API, CSP, loopback-only model guard, offline static/runtime checks |
-| `test_labels_graph.py` | 13 | mock + **simulated Graph** (`tests/fake_graph.py`, loopback) | Distinct label outcomes; mapping and human resolution; label-only change invalidates a decision; Graph paging, 403/423, 429 `Retry-After` without duplicates; `graph` collection with no secret stored |
-| `test_auth.py` | 3 | **simulated** Entra issuer (locally generated RSA key) | Bearer-token validation, app roles, backend enforcement |
-| `test_tenant_probe.py` | 3 | **simulated** | The boundary probe detects a sibling-library leak and refuses tenant-wide tokens |
+| `test_workflow.py` | 25 | mock connector | Scan of all 18 mock files and the local folder; review/escalate/apply; staleness; isolation; audit |
+| `test_server_engine.py` | 6 | local; model tests use a **stub** model server | HTTP API, CSP, loopback-only model guard, offline checks |
+| `test_labels_graph.py` | 16 | mock + **simulated Graph** | Distinct label outcomes; mapping; label-only change; paging, 403/423, 429; `graph` collection; **nested folders** (paging, depth limit, denied sub-folder) |
+| `test_pilot_scan.py` | 5 | **simulated Graph**, through the platform | Nested file, mapping, unlabeled vs. unextractable, downgrade needs a reason, label-only change invalidates the decision, audit trail, sibling library never called |
+| `test_auth.py` | 4 | **simulated** issuer | Bearer-token validation, app roles, backend enforcement, `provision-user` |
+| `test_entra_browser.py` | 6 | real browser (Chromium) + **simulated identity provider** | Sign-in with PKCE, roles enforced by the server, no-role / unprovisioned users refused, forged redirect rejected. Skipped if Node + Playwright are missing. |
+| `test_tenant_probe.py` | 3 | **simulated** | The probe detects a sibling-library leak and refuses tenant-wide tokens |
+| `test_concurrency.py` | 1 | local | Parallel API calls (regression for a shared-SQLite race fixed in session 2) |
 
-A real local model (`qwen2.5:3b-instruct` via Ollama) was also run on the fictional documents with expectations written before the run (`tools/model_eval.py`; evidence in `evidence/2026-12-03/`):
-- With the rules cross-check, 16 of 16 documents matched the expected level.
-- The model's own suggestion matched in 10 of the 14 documents it saw.
-- Every mismatch was a downgrade, and every one was sent to human review.
-
-What still needs a real tenant, with procedures and pass criteria, is listed in section H of the implementation guide and in the validation report.
+A real local model (`qwen2.5:3b-instruct` via Ollama) was also run on the fictional documents in session 1 (`evidence/2026-12-03/model_eval_*.json`). Live tenant steps: [`docs/TENANT_ADMIN_HANDOFF.md`](docs/TENANT_ADMIN_HANDOFF.md).
 
 ## 7. Simulation vs production identity and authorization
 
 | Aspect | Simulation (this build) | Production (pilot onwards) |
 |---|---|---|
-| Sign-in | Choose a fictional person in a drop-down; the browser sends `X-Demo-User` | Microsoft Entra ID sign-in (OIDC, MFA, Conditional Access). **Built:** `serve --auth entra --tenant-id … --audience …` validates bearer tokens on the server (RS256 against tenant JWKS, issuer, tenant, audience, expiry, one `GTCC.*` app role, provisioned `entra_oid`). **Not built:** sign-in in the web UI (MSAL), so entra mode is API-only for now. |
+| Sign-in | Choose a fictional person in a drop-down; the browser sends `X-Demo-User` | Microsoft Entra ID sign-in. **Built:** `serve --auth entra --tenant-id … --audience … --spa-client-id … --api-scope …` gives browser sign-in (authorization code + PKCE, `web/auth.js`) and server-side token validation (RS256 against tenant JWKS, issuer, tenant, audience, expiry, one `GTCC.*` app role, a user linked with `provision-user`). Tested against a simulated identity provider only. |
 | Roles | `person.role` and `person.scopes` columns, seeded | Entra app roles or security groups mapped to Administrator, Champion, Steward, Owner and Auditor; scopes from group membership per collection |
 | Enforcement | Server-side checks on every call, re-checked at apply time (revoked reviewer, then blocked) | The same checks, with identities from token claims; access reviews; the app's own Graph access is limited to the approved library (guide §E) |
 | Source access | Local files, read-only | App-only Graph with `Sites.Selected` or selected scopes, read-only, certificate credential |
@@ -175,7 +173,7 @@ classification-companion/
     policy.py      policy text → candidate rules + flags
     inference.py   InferenceEngine: RulesEngine, LocalModelEngine
     connectors.py  Connector: LocalFolderConnector, MockGraphConnector (read-only); neutral label results
-    graph.py       read-only Microsoft Graph connector (one library) — not yet run against a tenant
+    graph.py       read-only Microsoft Graph connector (one library, recursive) — not yet run against a tenant
     auth.py        Entra bearer-token validation (--auth entra)
     service.py     versions, scans, review, staleness, simulated apply, audit
     store.py       SQLite schema (append-only audit triggers)
@@ -186,7 +184,7 @@ classification-companion/
   sample_data/     fictional policy (EN, AR), documents, mock SharePoint manifest, local folder
   tests/           unittest suite
   scripts/         Windows .bat / .ps1 helpers
-  tools/           sample/manifest generators, model_eval.py (real local model), tenant_probe.py (boundary probe)
+  tools/           sample/manifest generators, model_eval.py (real local model), tenant_probe.py (boundary probe), pilot_scan.py (platform pilot run)
   evidence/        dated evidence files (test logs, model run, network traces, doc verification)
   docs/            Microsoft guide, update register, architecture decisions
 ```

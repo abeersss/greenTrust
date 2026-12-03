@@ -605,6 +605,16 @@
    "title": "Microsoft Copilot Roadmap | Microsoft 365",
    "checked": "2026-12-03",
    "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "ms_date": "2026-01-09T00:00:00Z",
+   "title": "Microsoft identity platform and OAuth 2.0 authorization code flow",
+   "checked": "2026-12-03",
+   "error": null,
+   "note": "added in session 2"
   }
  ]
 }

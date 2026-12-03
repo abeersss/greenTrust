@@ -6,7 +6,8 @@ interface plus a neutral label result (see `connectors.label_result`).
 Graph v1.0 calls made (and nothing else):
   GET  /sites/{site-id}                                          (scope check / probe only)
   GET  /drives/{drive-id}                                        (scope check / probe only)
-  GET  /drives/{drive-id}/root/children   (+ @odata.nextLink)     list_items
+  GET  /drives/{drive-id}/root/children   (+ @odata.nextLink)     list_items (library root)
+  GET  /drives/{drive-id}/items/{folder-id}/children (+ nextLink) list_items (sub-folders, recursive)
   GET  /drives/{drive-id}/items/{item-id}                        item_version (eTag, cTag)
   GET  /drives/{drive-id}/items/{item-id}/content                read_content
   POST /drives/{drive-id}/items/{item-id}/extractSensitivityLabels  read_label
@@ -148,14 +149,19 @@ class GraphClient:
 
 
 class GraphConnector(Connector):
-    """One document library (drive) in one site. Read-only. Non-recursive (pilot library root)."""
+    """One document library (drive) in one site. Read-only. Walks sub-folders breadth-first
+    (max_depth levels, max_items files). A folder the app cannot open is recorded in
+    `skipped_folders` (with HTTP status and request-id) and the rest of the scan continues."""
 
     kind = "graph"
 
-    def __init__(self, client: GraphClient, site_id: str, drive_id: str, tenant_id: str, pdf_labels_enabled=False):
+    def __init__(self, client: GraphClient, site_id: str, drive_id: str, tenant_id: str, pdf_labels_enabled=False,
+                 recursive=True, max_depth=20, max_items=50000):
         self.g, self.site_id, self.drive_id, self.tenant_id = client, site_id, drive_id, tenant_id
         self.label_ext = set(LABEL_EXTENSIONS) | ({".pdf"} if pdf_labels_enabled else set())
+        self.recursive, self.max_depth, self.max_items = recursive, max_depth, max_items
         self._meta = {}
+        self.skipped_folders = []
 
     def _item(self, external_id):
         if external_id not in self._meta:
@@ -163,14 +169,32 @@ class GraphConnector(Connector):
         return self._meta[external_id]
 
     def list_items(self):
-        out = []
-        for it in self.g.paged(f"/drives/{self.drive_id}/root/children"):
-            if "file" not in it:
+        out, self.skipped_folders = [], []
+        queue = [(f"/drives/{self.drive_id}/root/children", "", 0)]
+        while queue:
+            path, prefix, depth = queue.pop(0)
+            try:
+                children = list(self.g.paged(path))
+            except (AccessDenied, GraphError) as e:
+                if depth == 0:
+                    raise  # the library root itself is out of reach: the whole scan fails visibly
+                self.skipped_folders.append({"path": prefix or "/", "http_status": getattr(e, "status", None),
+                                             "code": getattr(e, "code", None), "request_id": getattr(e, "request_id", None)})
                 continue
-            self._meta[it["id"]] = it
-            out.append({"external_id": it["id"], "name": it["name"],
-                        "path": (it.get("parentReference", {}).get("path", "").split("root:")[-1] or "") + "/" + it["name"],
-                        "size": it.get("size", 0)})
+            for it in children:
+                if "folder" in it:
+                    if self.recursive and depth < self.max_depth:
+                        queue.append((f"/drives/{self.drive_id}/items/{it['id']}/children", f"{prefix}/{it['name']}", depth + 1))
+                    elif self.recursive:
+                        self.skipped_folders.append({"path": f"{prefix}/{it['name']}", "code": "max_depth_reached"})
+                    continue
+                if "file" not in it:
+                    continue  # OneNote packages, remote items etc. are not scanned
+                if len(out) >= self.max_items:
+                    self.skipped_folders.append({"path": prefix or "/", "code": "max_items_reached"})
+                    return out
+                self._meta[it["id"]] = it
+                out.append({"external_id": it["id"], "name": it["name"], "path": f"{prefix}/{it['name']}", "size": it.get("size", 0)})
         return out
 
     def read_content(self, external_id):
@@ -260,4 +284,5 @@ def build_connector(cfg, env=None, sleep=time.sleep):
             raise SourceError(f"credential_env_missing:{name}")
         cred = ClientSecretCredential(cfg["tenant_id"], cfg["client_id"], env[name], authority)
     client = GraphClient(cred, base_url=cfg.get("graph_base") or GRAPH, sleep=sleep)
-    return GraphConnector(client, cfg["site_id"], cfg["drive_id"], cfg["tenant_id"], cfg.get("pdf_labels_enabled", False))
+    return GraphConnector(client, cfg["site_id"], cfg["drive_id"], cfg["tenant_id"], cfg.get("pdf_labels_enabled", False),
+                          recursive=cfg.get("recursive", True), max_depth=int(cfg.get("max_depth", 20)))

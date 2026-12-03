@@ -29,10 +29,34 @@ class FakeGraph:
         self.roles = ["Sites.Selected"]
         self.page_size = 2
 
-    def add_item(self, drive, site, item_id, name, content=b"", labels=None, error=None, e_tag=1, c_tag=1, forbidden=False):
+    def add_item(self, drive, site, item_id, name, content=b"", labels=None, error=None, e_tag=1, c_tag=1, forbidden=False, parent=None):
         d = self.drives.setdefault(drive, {"site": site, "items": {}})
         d["items"][item_id] = {"id": item_id, "name": name, "content": content, "labels": labels or [], "error": error,
-                               "eTag": f'"{{{item_id}}},{e_tag}"', "cTag": f'"c:{{{item_id}}},{c_tag}"', "forbidden": forbidden}
+                               "eTag": f'"{{{item_id}}},{e_tag}"', "cTag": f'"c:{{{item_id}}},{c_tag}"', "forbidden": forbidden,
+                               "parent": parent, "is_folder": False}
+
+    def add_folder(self, drive, site, folder_id, name, parent=None, forbidden=False):
+        d = self.drives.setdefault(drive, {"site": site, "items": {}})
+        d["items"][folder_id] = {"id": folder_id, "name": name, "content": b"", "labels": [], "error": None, "eTag": f'"{{{folder_id}}},1"',
+                                 "cTag": "", "forbidden": forbidden, "parent": parent, "is_folder": True}
+
+    def change_label(self, drive, item_id, labels):
+        """Label-only change: eTag advances, cTag (content) does not — as SharePoint is expected to behave (to be confirmed live)."""
+        it = self.drives[drive]["items"][item_id]
+        it["labels"] = labels
+        n = int(it["eTag"].rsplit(",", 1)[1].rstrip('"')) + 1
+        it["eTag"] = f'"{{{item_id}}},{n}"'
+
+    def _children_body(self, drive_id, drive, parent, query, host, path):
+        items = [i for i in drive["items"].values() if i["parent"] == parent]
+        skip = int(query.partition("skip=")[2] or "0")
+        page = items[skip:skip + self.page_size]
+        body = {"value": [{"id": i["id"], "name": i["name"], "eTag": i["eTag"], **({"folder": {"childCount": 0}} if i["is_folder"] else
+                           {"cTag": i["cTag"], "size": len(i["content"]), "file": {}}),
+                           "parentReference": {"driveId": drive_id}} for i in page]}
+        if skip + self.page_size < len(items):
+            body["@odata.nextLink"] = f"http://{host}{path}?skip={skip + self.page_size}"
+        return body
 
     def start(self):
         fg = self
@@ -82,20 +106,16 @@ class FakeGraph:
                     return self._send(403, {"error": {"code": "accessDenied", "message": "Access denied"}})
                 if len(p) == 2:
                     return self._send(200, {"id": p[1]})
+                q = urlparse(self.path).query
                 if p[2:4] == ["root", "children"]:
-                    items = list(drive["items"].values())
-                    skip = int((urlparse(self.path).query.partition("skip=")[2] or "0"))
-                    page = items[skip:skip + fg.page_size]
-                    body = {"value": [{"id": i["id"], "name": i["name"], "eTag": i["eTag"], "cTag": i["cTag"], "size": len(i["content"]),
-                                       "file": {}, "parentReference": {"driveId": p[1], "path": f"/drives/{p[1]}/root:"}} for i in page]}
-                    if skip + fg.page_size < len(items):
-                        body["@odata.nextLink"] = f"http://{self.headers['Host']}/v1.0/drives/{p[1]}/root/children?skip={skip + fg.page_size}"
-                    return self._send(200, body)
+                    return self._send(200, fg._children_body(p[1], drive, None, q, self.headers["Host"], path))
                 it = drive["items"].get(p[3]) if p[2] == "items" and len(p) > 3 else None
                 if it is None:
                     return self._send(404, {"error": {"code": "itemNotFound", "message": "not found"}})
                 if it["forbidden"]:
                     return self._send(403, {"error": {"code": "accessDenied", "message": "Access denied"}})
+                if it["is_folder"] and len(p) == 5 and p[4] == "children":
+                    return self._send(200, fg._children_body(p[1], drive, it["id"], q, self.headers["Host"], path))
                 if len(p) == 4:
                     return self._send(200, {"id": it["id"], "name": it["name"], "eTag": it["eTag"], "cTag": it["cTag"], "file": {}})
                 if p[4] == "content":

@@ -238,3 +238,42 @@ class TestGraphCollection(unittest.TestCase):
             self.assertFalse([x for x in fg.log if x[0] == "POST" and not x[1].endswith(("/extractSensitivityLabels", "/token"))])
         finally:
             fg.stop()
+
+
+class TestNestedFolders(unittest.TestCase):
+    """GraphConnector recursion against the SIMULATED Graph."""
+
+    def setUp(self):
+        self.fg = FakeGraph()
+        D, S = "drv", "site"
+        self.fg.add_item(D, S, "r1", "root.docx", b"a")
+        self.fg.add_folder(D, S, "f1", "A")
+        for n in range(3):  # paging inside a folder (page_size 2)
+            self.fg.add_item(D, S, f"a{n}", f"a{n}.docx", b"b", parent="f1")
+        self.fg.add_folder(D, S, "f2", "B", parent="f1")
+        self.fg.add_item(D, S, "b1", "deep.docx", b"c", parent="f2")
+        self.fg.add_folder(D, S, "fx", "Denied", forbidden=True)
+        self.fg.allowed_drives = {D}
+        self.fg.start()
+        self.addCleanup(self.fg.stop)
+        cred = ClientSecretCredential(TENANT, "app", "x", authority=self.fg.base)
+        self.client = GraphClient(cred, base_url=self.fg.base + "/v1.0", sleep=lambda s: None)
+
+    def test_recursive_paths_paging_and_denied_subfolder(self):
+        con = GraphConnector(self.client, "site", "drv", TENANT)
+        paths = sorted(i["path"] for i in con.list_items())
+        self.assertEqual(paths, ["/A/B/deep.docx", "/A/a0.docx", "/A/a1.docx", "/A/a2.docx", "/root.docx"])
+        self.assertEqual([(f["path"], f["http_status"]) for f in con.skipped_folders], [("/Denied", 403)])
+        self.assertTrue(con.skipped_folders[0]["request_id"])
+
+    def test_depth_limit_is_recorded_not_silent(self):
+        con = GraphConnector(self.client, "site", "drv", TENANT, max_depth=1)
+        self.assertNotIn("/A/B/deep.docx", [i["path"] for i in con.list_items()])
+        self.assertIn({"path": "/A/B", "code": "max_depth_reached"}, con.skipped_folders)
+
+    def test_non_recursive_mode_and_denied_root(self):
+        con = GraphConnector(self.client, "site", "drv", TENANT, recursive=False)
+        self.assertEqual([i["path"] for i in con.list_items()], ["/root.docx"])
+        from gtcc.connectors import AccessDenied
+        with self.assertRaises(AccessDenied):
+            GraphConnector(self.client, "site", "other-drive", TENANT).list_items()

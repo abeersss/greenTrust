@@ -1,6 +1,8 @@
 # Validation Report — Purview labels on SharePoint Online under an approved access boundary
 
-**Date:** 2026-12-03 · **Build:** branch `claude/data-classification-companion-7va9tz` (this commit) · **Evidence folder:** `evidence/2026-12-03/`
+**Date:** 2026-12-03 · **Build:** branch `claude/data-classification-companion-7va9tz`, session 1 = commit `f29308b`, session 2 = the commit that adds §7 · **Evidence folder:** `evidence/2026-12-03/`
+
+> **Session 2 update:** see **§7** (nested-folder scanning, browser sign-in, platform pilot rehearsal, concurrency fix, admin handoff). The live tenant checks are still **Blocked**.
 
 **Scope note.** The task refers to "ACIG" and a "GADC research paper". Neither name nor any such paper exists in this repository. This report covers the GreenTrust Classification Companion (`classification-companion/`). The "GADC level" in the task is the approved classification level in the app's policy (`public`, `internal`, `confidential`, `board_restricted` in the fictional sample policy).
 
@@ -131,8 +133,8 @@ Columns: ID · check · environment · steps · expected · actual · evidence �
 | F8 | Model-eval expectation file carried a wrong `defined_at` | Corrected with a note; content unchanged (verified against git index) | — |
 
 **Open gaps (not fixed):**
-- **G1.** No interactive Entra sign-in in the web UI. Entra mode needs a client that acquires tokens (for example MSAL.js with auth code + PKCE), or a reverse proxy that does.
-- **G2.** The connector reads the library root only (no folders, no `delta`).
+- **G1.** ~~No interactive Entra sign-in in the web UI~~ → **closed in session 2** (§7). Originally: no interactive Entra sign-in in the web UI. Entra mode needs a client that acquires tokens (for example MSAL.js with auth code + PKCE), or a reverse proxy that does.
+- **G2.** ~~Library root only~~ → **closed in session 2** (§7). Originally: the connector reads the library root only (no folders, no `delta`).
 - **G3.** `CertificateCredential` needs `msal`, which is not installed or tested here.
 
 ## 5. Blocked checks — dependencies, procedure, pass criteria
@@ -201,3 +203,53 @@ python -m gtcc --db data/pilot.sqlite3 serve     # Policy Setup → map labels; 
 | **Internal demo** | **Ready.** Fictional data, simulation mode, no outbound connections. | O8, demo run |
 | **Synthetic-data tenant pilot** | **Not yet. Ready to start as soon as D1–D5 exist.** Gate: B1 or B2 pass, B3 pass, and L1 decided (pass, or a written decision to run content-only). Fix G1 or use API-only access for O3. | §5 |
 | **Customer-data pilot** | **Not ready.** It needs: the synthetic pilot passed; O9 on the customer host and O10 by the customer; certificate credential tested (G3); written authorization for the exact permission set. | — |
+
+## 7. Session 2 (2026-12-03, base `f29308b`)
+
+**Goal:** determine whether existing Purview labels can be read in SharePoint Online with **only** an approved site- or library-level permission, through the platform itself.
+
+### 7.1 Tenant availability: none (Step 1 Blocked)
+
+Checked at 15:14Z. Evidence: `tenant_availability_session2.txt`.
+- No tenant, client, site or drive identifiers.
+- No credentials or certificates.
+- No probe or collection configs.
+- `graph.microsoft.com` is blocked by this environment's network policy.
+
+Therefore `tools/tenant_probe.py` (live) and `tools/pilot_scan.py` (live) were **not run**, and **no test in this session ran against Microsoft 365**. No permission, tenant setting or data was changed anywhere.
+
+### 7.2 What was built and executed
+
+| ID | Work | Env | Expected | Actual | Evidence | Status | Provenance |
+|---|---|---|---|---|---|---|---|
+| S1 | **Nested-folder scanning.** `GraphConnector` walks sub-folders breadth-first: `GET /drives/{d}/items/{folder}/children` + paging. Depth limit 20. A denied sub-folder is recorded (path, HTTP status, request-id) in the scan result and the `scan_completed` audit event; a denied library root fails the scan. | Container | Paths `/A/B/deep.docx` etc.; paging inside folders; `/Denied` 403 recorded; depth limit recorded | as expected | `tests/test_labels_graph.py::TestNestedFolders` (3) | **Pass** | SIMULATED |
+| S2 | Probe check `label_nested_labeled` (label of a file in a sub-folder, same grant) | Container | 200 + expected GUID | as expected for both `--grant site` and `--grant list` | `tenant_probe_selftest_{site,list}.json` | **Pass** | SIMULATED |
+| S3 | **Platform pilot run** `tools/pilot_scan.py`: scan via a `graph` collection → per-item label status/GUID/mapped level/flags/request-id vs. expectations. Then a test-steward decision, a label-only change, a recheck (staleness), a rescan and the audit trail. | Container, fictional sample docs | labeled → mapped `confidential`; nested labeled → `confidential`; unlabeled → `unlabeled`; DKE → `extraction_failed` + `label_unavailable`; Board-labeled file whose content matches Confidential → `would_downgrade`, and confirm without a reason refused; label-only change (eTag moves, cTag not) → `existing_label_changed`, rescan shows the new label mapped (admin mapping audited); sibling drive never called; only GET/POST | as expected; 5/5 items pass; denied folder `/HR-restricted` recorded | `pilot_scan_selftest.json`, `tests/test_pilot_scan.py` (5), `pilot_results_simulated_graph.png` | **Pass** | SIMULATED |
+| S4 | **Display of outcomes** in the UI. Results and review cards show the folder path and a label-status badge (Label read / No label / Label could not be extracted / Access denied / Other tenant's label only / Label not mapped / Error / File type not labelable), EN + AR. | Chromium headless | Each S3 outcome visible and distinct | as expected; no page errors | `pilot_results_simulated_graph.png` | **Pass** | LOCAL UI + SIMULATED data |
+| S5 | **Browser Entra sign-in.** `web/auth.js`: authorization code + PKCE (S256), no library, no secret, authority from `/api/auth-config`, token in `sessionStorage` only, code removed from URL, `state` checked. Server: `serve --auth entra … --spa-client-id … --api-scope …`, CSP `connect-src` limited to the authority, `/api/me`. | Chromium headless + simulated IdP `tests/fake_entra.py` (real RS256, JWKS fetched over HTTP) | Unauthenticated API call 401 (demo header ignored); Steward signs in, name/role shown, confirms in UI (Approved); Champion refused server-side (`role_champion_lacks_review.decide`); no-role user → "no GreenTrust app role"; unprovisioned oid → "not provisioned"; forged redirect (`state` mismatch) rejected with no token request; sign-out clears the session | as expected | `tests/test_entra_browser.py` (6), `entra_signin_steward_simulated_idp.png` | **Pass** | SIMULATED IdP (not Entra) |
+| S6 | `provision-user` CLI / `link_entra_identity`: admin only, GUID only, audited `identity_linked` | Container | as stated | as expected | `tests/test_auth.py::TestProvisioning` | **Pass** | LOCAL |
+| S7 | **Defect found and fixed: concurrent API requests corrupted the shared SQLite connection.** The browser's parallel calls in entra mode caused `sqlite3.InterfaceError` → HTTP 500/403. Demo mode had the same latent race. Fix: API calls are serialized on an app lock. | Container | 150 parallel GETs all 200 | **fails before the fix, passes after** | `tests/test_concurrency.py` | **Pass** | LOCAL |
+| S8 | Demo mode unchanged (identity picker, walkthrough) | Chromium | as before | as expected, no page errors | manual Playwright check (session log) | **Pass** | LOCAL |
+| S9 | Full suite | Container | all pass | **80 tests, OK** (64 baseline + 16 new) | `unittest_run_session2.txt`; `verify_offline.txt` (0 outbound) | **Pass** | mixed, per module |
+
+### 7.3 Live checks (unchanged: all Blocked)
+
+| Check | Status | Dependency |
+|---|---|---|
+| Site-scoped access boundary (`--grant site`) | **Blocked** | tenant + `GTCC-Pilot-Site` app + site grant |
+| Library-scoped access boundary (`--grant list`) | **Blocked** | tenant + `GTCC-Pilot-List` app + list grant |
+| **Site-scoped label reading** | **Blocked: neither passed nor failed** | same |
+| **Library-scoped label reading** | **Blocked: neither passed nor failed** | same |
+| Live platform scan (nested, label-only change, unlabeled, DKE) | **Blocked** | a probe pass first |
+| Live Entra sign-in / roles | **Blocked** | API + SPA app registrations, test users |
+
+Exact setup, values, commands and pass criteria: **`docs/TENANT_ADMIN_HANDOFF.md`**. Purview integration counts as **verified** only when a live platform scan returns the expected label **and** the same app permissions are shown to deny access outside the approved boundary. Neither has happened.
+
+### 7.4 Readiness decision (session 2)
+
+| Stage | Decision | Basis |
+|---|---|---|
+| **Internal demo** | **Ready** | Simulation mode, fictional data, 0 outbound connections, 80/80 tests |
+| **Fictional-data tenant pilot** | **Ready to start; not passed.** The code, probe, pilot runner, sign-in and handoff are complete and rehearsed against simulated services. Pass requires the handoff §5 criteria, including label reading under a Selected-only grant, which Microsoft does not document. | §7.2, §7.3 |
+| **Customer-data pilot** | **Not ready** | Needs a passed fictional-data pilot plus customer-host network monitoring, and written authorization for the exact permission set |
+

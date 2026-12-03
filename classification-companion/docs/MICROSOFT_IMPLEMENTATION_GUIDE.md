@@ -307,7 +307,7 @@ Steps:
 
 1. Configure the app: `python -m gtcc add-graph-collection --name … --config pilot_collection.json` with `{tenant_id, client_id, site_id, drive_id, credential:{type: certificate, key_path, thumbprint} | {type: secret_env}}`. Secrets are rejected in the config file and never stored in the database.
 2. Token request: `POST https://login.microsoftonline.com/{tenant-id}/oauth2/v2.0/token` with `client_assertion` (certificate), scope `https://graph.microsoft.com/.default`.
-3. Run `list_items` → `read_label` → `item_version` → `read_content` for each item. Before any of this, run the boundary probe `tools/tenant_probe.py` (section H). Store only IDs, hashes, label GUIDs, rule results, decisions in SQLite.
+3. Run `list_items` (recursive) → `read_label` → `item_version` → `read_content` for each item. Before any of this, run the boundary probe `tools/tenant_probe.py`, then the platform run `tools/pilot_scan.py` (section H; `docs/TENANT_ADMIN_HANDOFF.md`). Store only IDs, hashes, label GUIDs, rule results, decisions in SQLite.
 4. Throttling: honour `Retry-After` on 429/503.
 
 ### E.7 Verifying effective scope (negative tests)
@@ -424,7 +424,9 @@ No other outbound destinations are required. In particular: **no AI/LLM API endp
 
 ---
 
-## H. Checks that still require a real tenant (status 2026-12-03)
+## H. Checks that still require a real tenant (status 2026-12-03, session 2)
+
+**Session 2 (2026-12-03, base `f29308b`).** No tenant was configured (`evidence/2026-12-03/tenant_availability_session2.txt`), so **no check below ran against Microsoft 365.** Added: nested-folder scanning (H17), a platform-level pilot runner (H18), and browser sign-in (H14). All were rehearsed against simulated services. Admin steps to unblock everything: **`docs/TENANT_ADMIN_HANDOFF.md`**.
 
 Full procedure, dependencies (D1–D7) and pass criteria: `docs/VALIDATION_REPORT_2026-12-03.md` §5. Boundary and label checks run with `tools/tenant_probe.py`, which writes evidence JSON with HTTP status, request-id and the decoded token claims (signature dropped). It refuses to run if the token carries a tenant-wide role, unless `--allow-tenant-wide` is given with explicit authorization.
 
@@ -432,7 +434,7 @@ Provenance: **LIVE** = real Microsoft service / real model; **SIMULATED** = `tes
 
 | # | Check | Docs finding 2026-12-03 | Done so far (provenance, evidence) | Status | Remaining dependency |
 |---|---|---|---|---|---|
-| H1 | `extractSensitivityLabels` under `Sites.Selected` / `Lists.SelectedOperations.Selected` (T6) | Least privileged still `Files.Read.All`; no Selected scope listed (not conclusive: list-children/get-content pages also omit them) | Probe row `label_approved_labeled` (SIMULATED self-test passes) | **Blocked** | D1–D5 |
+| H1 | `extractSensitivityLabels` under `Sites.Selected` / `Lists.SelectedOperations.Selected` (T6) | Least privileged still `Files.Read.All`; no Selected scope listed (not conclusive: list-children/get-content pages also omit them) | Probe rows `label_approved_labeled`, `label_nested_labeled` (SIMULATED self-test passes for site and list grants) | **Blocked** — site-scoped and library-scoped label reading both **not yet run** | D1–D5; handoff §1–4 |
 | H2 | List-level enforcement of `Lists.SelectedOperations.Selected` (T11/T12) | Grant POST is v1.0; enforcement not documentable | Probe rows `drive_sibling_list`, `item_sibling_content`, `label_sibling` expect 403. Leak detection proven SIMULATED (`tests/test_tenant_probe.py`) | **Blocked** | D1–D4 |
 | H3 | Site grant role names | **Resolved by docs:** read / write / owner / fullcontrol | — | **Closed (docs)** | — |
 | H4 | Real response shape vs fixture (T7) | Documented shape read in full; fixture and fake now use it | `test_documented_shape_and_tenant_filter` (MOCK) | **Blocked** for the live comparison | D1–D5 |
@@ -445,8 +447,10 @@ Provenance: **LIVE** = real Microsoft service / real model; **SIMULATED** = `tes
 | H11 | `assignSensitivityLabel` completion | **Docs:** 202 + `Location` monitor URL | — | Docs **closed**; behaviour out of scope | separate authorization |
 | H12 | Licensing assigned in tenant | — | — | **Blocked** | D1 |
 | H13 | Label list endpoint v1.0? | **Resolved by docs: beta only.** Keep `Get-Label` export → mapping table | Mapping table + human resolution (MOCK + LOCAL UI) | **Closed (docs)** | — |
-| H14 | Entra: live sign-in, role assignment, denial without role | App roles in `roles` claim (docs) | Backend validation with locally signed RS256 tokens (SIMULATED, `tests/test_auth.py`). **Web UI has no MSAL sign-in (gap)** | **Blocked** | D1, D7 |
+| H14 | Entra: live sign-in, role assignment, denial without role | App roles in `roles` claim (docs) | Backend validation with locally signed RS256 tokens (SIMULATED, `tests/test_auth.py`). **Session 2:** browser sign-in (auth code + PKCE, `web/auth.js`) driven in Chromium against a simulated IdP: Steward allowed, Champion refused on decide, no-role and unprovisioned users refused, forged redirect rejected (`tests/test_entra_browser.py`) | **Blocked** (live) | D1, D7; handoff §2C |
 | H15 | Throttling 429/Retry-After, no duplicates | Honour Retry-After; else backoff | `test_429_honours_retry_after_without_duplicates`, service scan under throttling (SIMULATED) | **Pass (simulated only)** | live not planned |
+| H17 | Nested folders in the approved library | — | Recursive listing with paging, depth limit and denied-subfolder recording (SIMULATED, `TestNestedFolders`) | **Pass (simulated)**; live **Blocked** | handoff `/Finance/2026/nested.docx` |
+| H18 | Live scan through the platform: label → mapped level, decision and mapping in audit, label-only change invalidates, unlabeled vs. unextractable, downgrade needs reason | — | `tools/pilot_scan.py self-test` 5/5 + recheck pass (SIMULATED, `pilot_scan_selftest.json`, `tests/test_pilot_scan.py`) | **Blocked** (live) | a probe pass first; handoff §4 step 2 |
 | H16 | Real configured local model | — | `qwen2.5:3b-instruct` Q4_K_M via Ollama 0.40.19: pipeline 16/16 vs expectations fixed before the run; model alone 10/14 (downgrades caught by rules cross-check) (LIVE local) | **Pass** | — |
 
 ---

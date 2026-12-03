@@ -94,6 +94,19 @@ class Service:
             self.db.execute("UPDATE person SET active=? WHERE id=?", (1 if active else 0, pid))
             self.audit("access_changed", actor, details={"person": pid, "active": bool(active)})
 
+    def link_entra_identity(self, actor, pid, oid):
+        """Provision a person for entra mode: tie the app's person row (role scopes) to an Entra object id."""
+        import re
+        self.require(actor, "people.manage")
+        if not re.fullmatch(r"[0-9a-fA-F-]{36}", oid or ""):
+            raise Invalid("oid_must_be_a_guid")
+        self.person(pid)
+        with self.lock:
+            self.db.execute("UPDATE person SET entra_oid=NULL WHERE entra_oid=? AND id<>?", (oid.lower(), pid))
+            self.db.execute("UPDATE person SET entra_oid=? WHERE id=?", (oid.lower(), pid))
+            self.audit("identity_linked", actor, details={"person": pid, "entra_oid": oid.lower()})
+        return self.person(pid)
+
     # ------------------------------------------------------------------ audit
     def audit(self, event_type, actor=None, asset=None, version=None, **fields):
         """Append-only, hash-chained. Callers pass identifiers and labels only — never content or policy text."""
@@ -416,14 +429,18 @@ class Service:
                        details={"collection": cid, "scan_run": run_id, "engine": self.engine.name})
             summary = {}
             items = con.list_items()
+            skipped = list(getattr(con, "skipped_folders", []))  # folders the source refused (recorded, never silently dropped)
+            if skipped:
+                summary["skipped_folders"] = len(skipped)
             for it in items:
                 p = self._propose_item(run_id, coll, con, it, pol)
                 for f in p["flags"] or ["clean"]:
                     summary[f] = summary.get(f, 0) + 1
             self.db.execute("UPDATE scan_run SET finished_at=?, item_count=?, summary=? WHERE id=?", (now(), len(items), _j(summary), run_id))
             self.audit("scan_completed", actor, policy_version=pol["version_no"],
-                       details={"collection": cid, "scan_run": run_id, "items": len(items), "summary": summary, "labels_applied": 0})
-        return {"scan_run_id": run_id, "items": len(items), "summary": summary}
+                       details={"collection": cid, "scan_run": run_id, "items": len(items), "summary": summary, "labels_applied": 0,
+                                "skipped_folders": skipped})
+        return {"scan_run_id": run_id, "items": len(items), "summary": summary, "skipped_folders": skipped}
 
     # ------------------------------------------------------------------ existing labels
     def resolve_label(self, lab, record=True, actor=None):

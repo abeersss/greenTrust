@@ -21,7 +21,7 @@ probe.json (identifiers only, no secrets):
      "expected_label_id": "...  (GUID of the label the tester applied)",
      "unlabeled_item_id": "...  (in approved drive, no label)",
      "sibling_item_id": "...    (in sibling drive)",
-     "optional": {"encrypted_item_id": "...", "dke_item_id": "..."}}
+     "optional": {"encrypted_item_id": "...", "dke_item_id": "...", "nested_labeled_item_id": "... (sub-folder, same label)"}}
 
 Safety: the probe refuses to run if the token carries a tenant-wide SharePoint/Files application
 permission (e.g. Sites.Read.All, Files.Read.All) unless --allow-tenant-wide is given, because
@@ -72,6 +72,8 @@ def matrix(cfg, grant):
     opt = cfg.get("optional", {})
     if opt.get("encrypted_item_id"):
         rows.append(("label_encrypted", "POST", f"/drives/{a}/items/{opt['encrypted_item_id']}/extractSensitivityLabels", 200, "label_retrieval"))
+    if opt.get("nested_labeled_item_id"):  # labeled file in a sub-folder of the approved library, same expected label
+        rows.append(("label_nested_labeled", "POST", f"/drives/{a}/items/{opt['nested_labeled_item_id']}/extractSensitivityLabels", 200, "label_retrieval"))
     if opt.get("dke_item_id"):  # documented: 423 fileDoubleKeyEncrypted
         rows.append(("label_dke", "POST", f"/drives/{a}/items/{opt['dke_item_id']}/extractSensitivityLabels", 423, "label_retrieval"))
     return rows
@@ -118,7 +120,7 @@ def judge(row, cfg):
     if row["status"] != row["expected_status"]:
         return "fail"
     interp = row.get("body", {}).get("interpreted")
-    if row["check"] == "label_approved_labeled":
+    if row["check"] in ("label_approved_labeled", "label_nested_labeled"):
         return "pass" if interp and interp["status"] == "labeled" and interp["label_id"] == cfg["expected_label_id"] else "fail"
     if row["check"] == "label_approved_unlabeled":
         return "pass" if interp and interp["status"] == "unlabeled" else "fail"
@@ -142,6 +144,8 @@ def self_test(grant):
     fg.add_item("drv-ok", "site-ok", "it-lab", "labeled.docx", b"x", labels=[{"sensitivityLabelId": L, "assignmentMethod": "standard", "tenantId": TENANT}])
     fg.add_item("drv-ok", "site-ok", "it-unl", "plain.docx", b"y")
     fg.add_item("drv-ok", "site-ok", "it-dke", "dke.xlsx", b"z", error=(423, "fileDoubleKeyEncrypted"))
+    fg.add_folder("drv-ok", "site-ok", "fold", "Finance")
+    fg.add_item("drv-ok", "site-ok", "it-nest", "nested.docx", b"n", labels=[{"sensitivityLabelId": L, "assignmentMethod": "standard", "tenantId": TENANT}], parent="fold")
     fg.add_item("drv-sib", "site-ok", "it-sib", "sib.docx", b"s")
     fg.add_item("drv-other", "site-other", "it-oth", "oth.docx", b"o")
     fg.allowed_drives = {"drv-ok", "drv-sib"} if grant == "site" else {"drv-ok"}
@@ -154,7 +158,7 @@ def self_test(grant):
         cfg = {"tenant_id": TENANT, "client_id": "test-app", "approved_site_id": "site-ok", "approved_drive_id": "drv-ok",
                "sibling_drive_id": "drv-sib", "other_site_id": "site-other", "other_drive_id": "drv-other",
                "labeled_item_id": "it-lab", "expected_label_id": L, "unlabeled_item_id": "it-unl", "sibling_item_id": "it-sib",
-               "optional": {"dke_item_id": "it-dke"}}
+               "optional": {"dke_item_id": "it-dke", "nested_labeled_item_id": "it-nest"}}
         return run(client, cfg, grant, "simulated (tests/fake_graph.py on 127.0.0.1; not Microsoft Graph)")
     finally:
         fg.stop()

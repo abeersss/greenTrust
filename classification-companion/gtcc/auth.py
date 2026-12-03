@@ -21,6 +21,9 @@ import json
 import time
 import urllib.request
 
+LOGIN_AUTHORITY = "https://login.microsoftonline.com"
+LOOPBACK = ("http://127.0.0.1:", "http://localhost:", "http://[::1]:")
+
 ROLE_CLAIMS = {"GTCC.Admin": "admin", "GTCC.Champion": "champion", "GTCC.Steward": "steward",
                "GTCC.Owner": "owner", "GTCC.Auditor": "auditor"}
 
@@ -91,3 +94,15 @@ def role_from_claims(claims):
     if len(set(roles)) > 1:
         raise AuthError("multiple_app_roles", 403)  # one role per identity keeps separation of duties explicit
     return roles[0]
+
+
+def spa_config(tenant_id, client_id, scope, authority=None):
+    """Public sign-in settings for the browser (authorization code flow with PKCE, no client secret).
+    `authority` may only be overridden with a loopback URL (local tests with a simulated identity provider)."""
+    if not (tenant_id and client_id and scope):
+        raise ValueError("spa sign-in needs tenant_id, client_id and scope")
+    if authority and not authority.startswith(LOOPBACK):
+        raise ValueError("authority override must be loopback")
+    base = (authority or LOGIN_AUTHORITY).rstrip("/")
+    return {"mode": "entra", "authority": f"{base}/{tenant_id}", "client_id": client_id,
+            "scopes": ["openid", "profile", scope]}

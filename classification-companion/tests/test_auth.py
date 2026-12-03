@@ -103,3 +103,18 @@ class TestEntraMode(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestProvisioning(unittest.TestCase):
+    def test_link_entra_identity_admin_only_guid_only_audited(self):
+        from gtcc.service import Forbidden, Invalid
+        s = fresh()
+        oid = "0F8FAD5B-D9CB-469F-A165-70867728950E"
+        with self.assertRaises(Forbidden):
+            s.link_entra_identity(s.person("u-champion"), "u-steward-sara", oid)
+        with self.assertRaises(Invalid):
+            s.link_entra_identity(s.person("u-admin"), "u-steward-sara", "sara@example.org")
+        self.assertEqual(s.link_entra_identity(s.person("u-admin"), "u-steward-sara", oid)["entra_oid"], oid.lower())
+        s.link_entra_identity(s.person("u-admin"), "u-owner-noura", oid)  # moving an oid unlinks the previous person
+        self.assertIsNone(s.person("u-steward-sara")["entra_oid"])
+        self.assertEqual(len(s.audit_events(s.person("u-auditor"), {"event_type": "identity_linked"})), 2)
