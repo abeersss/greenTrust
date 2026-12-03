@@ -123,6 +123,26 @@ export default async function ForOrganizationsPage({ params }: { params: Promise
         </div>
       </section>
 
+      {/* Aegis GRC: demo or paid pilot */}
+      <section className="mx-auto max-w-4xl px-4 py-12 text-center tablet:px-6">
+        <h2 className="font-display text-xl font-semibold text-text-primary">
+          {l === "ar" ? "Aegis GRC: عرض توضيحي أو تجربة مدفوعة" : "Aegis GRC: a demo or a paid pilot"}
+        </h2>
+        <p className="mt-3 text-text-secondary">
+          {l === "ar"
+            ? "منصة مستضافة ذاتيًا لإدارة السياسات والمخاطر والتدقيق وضوابط ISO/IEC 27001:2022 داخل بيئتك."
+            : "A self-hosted platform to run policies, risks, audits and ISO/IEC 27001:2022 controls in your own environment."}
+        </p>
+        <div className="mt-6">
+          <Button asChild size="lg">
+            <Link href="/aegis">
+              {l === "ar" ? "اكتشف Aegis واطلب عرضًا" : "See Aegis and request a demo"}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       {/* Free organizational tool */}
       <section className="mx-auto max-w-4xl px-4 py-12 text-center tablet:px-6">
         <h2 className="font-display text-xl font-semibold text-text-primary">

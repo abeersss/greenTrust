@@ -42,6 +42,11 @@ declare global {
  * Readiness tool) keeps its own "assessment_started" /
  * "assessment_question_completed" / "lead_created" names, since it is
  * a separate, still-generic tool rather than this dedicated engine.
+ *
+ * Aegis GRC buyer journey: "aegis_page_viewed" (app/[locale]/aegis/page.tsx),
+ * then "enterprise_contact_started" and "enterprise_enquiry_submitted" with
+ * props { source: "aegis", interest: "aegis-demo" | "aegis-pilot" } from
+ * components/forms/enterprise-enquiry-form.tsx.
  */
 export function trackEvent(event: string, props?: Record<string, string | number | boolean>): void {
   if (typeof window === "undefined" || !window.plausible) return;

@@ -109,6 +109,22 @@ export default async function ToolDownloadPage({
         </Button>
       )}
 
+      {/aegis/i.test(tool.name) && (
+        <div className="mt-8 rounded-lg border border-border bg-surface-raised p-5">
+          <p className="font-semibold text-text-primary">
+            {l === "ar" ? "تريد رؤية Aegis تعمل لدى مؤسستك؟" : "Want to see Aegis working for your organization?"}
+          </p>
+          <p className="mt-1 text-sm text-text-secondary">
+            {l === "ar"
+              ? "اطلب عرضًا توضيحيًا مباشرًا، أو ناقش تجربة مدفوعة داخل بيئتك."
+              : "Request a live demo, or discuss a paid pilot in your own environment."}
+          </p>
+          <Button asChild variant="outline" size="sm" className="mt-3">
+            <Link href="/aegis#request-aegis">{l === "ar" ? "اطلب عرضًا توضيحيًا" : "Request a demo"}</Link>
+          </Button>
+        </div>
+      )}
+
       <Link href="/free-tools" className="mt-10 block text-sm text-primary hover:underline">
         {t("backToFreeTools")}
       </Link>
