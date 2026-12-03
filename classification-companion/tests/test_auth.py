@@ -118,3 +118,19 @@ class TestProvisioning(unittest.TestCase):
         s.link_entra_identity(s.person("u-admin"), "u-owner-noura", oid)  # moving an oid unlinks the previous person
         self.assertIsNone(s.person("u-steward-sara")["entra_oid"])
         self.assertEqual(len(s.audit_events(s.person("u-auditor"), {"event_type": "identity_linked"})), 2)
+
+    def test_reset_with_sample_scan_prepares_a_review_queue(self):
+        import contextlib
+        import io
+        import os
+        import tempfile
+        from gtcc import __main__ as cli
+        from gtcc import seed
+        from gtcc.service import Service
+        db = os.path.join(tempfile.mkdtemp(), "e.sqlite3")
+        with contextlib.redirect_stdout(io.StringIO()):
+            cli.main(["--db", db, "reset", "--with-sample-scan"])
+        s = Service(db, seed.BASE_DIR)
+        self.assertTrue(s.current_policy())
+        self.assertGreater(len(s.queue({})), 10)
+

@@ -7,6 +7,8 @@ Replaces, consistently across every file in one run (the same value always gets 
   SharePoint / onmicrosoft host names                           -> host-001.example
   Graph drive IDs (b!...) and driveItem IDs (01ABC...)          -> drive-001, item-001
   e-mail addresses / UPNs                                       -> user-001@redacted.example
+  IPv4 addresses                                                -> ip-001
+  sign-in log "location" objects and ipAddress/city/country/latitude/longitude fields -> "redacted"
 Public Microsoft constants (Graph's app ID and the two Selected permission IDs) stay readable.
 
 Because placeholders are consistent, a reviewer can still see that the returned label ID equals the
@@ -34,6 +36,7 @@ PATTERNS = [  # order matters: hosts and e-mails before GUIDs (an e-mail domain 
     ("host", re.compile(r"\b[a-z0-9-]+(?:-my|-admin)?\.(?:sharepoint\.com|onmicrosoft\.com|sharepoint-df\.com)\b", re.I), "{}.example"),
     ("drive", re.compile(r"\bb![A-Za-z0-9_-]{20,}"), "{}"),
     ("item", re.compile(r"\b01[A-Z0-9]{32}\b"), "{}"),
+    ("ip", re.compile(r"\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b"), "{}"),
     ("guid", re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"), "{}"),
 ]
 FORBIDDEN = [
@@ -41,6 +44,11 @@ FORBIDDEN = [
     ("pem", re.compile(r"-----BEGIN [A-Z ]+-----")),
     ("secret_field", re.compile(r'"(?:client_secret|access_token|refresh_token|id_token|password|private_key)"\s*:', re.I)),
 ]
+
+
+# Values redacted by field name (Entra sign-in log exports): network location and geography of the test user.
+LOCATION_FIELDS = re.compile(r'("(?:ipAddress|ipAddressFromResourceProvider|city|countryOrRegion|latitude|longitude)"\s*:\s*)("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?)')
+LOCATION_OBJECT = re.compile(r'("location"\s*:\s*)\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}')
 
 
 class Redactor:
@@ -65,6 +73,8 @@ class Redactor:
         return repl
 
     def text(self, s):
+        s = LOCATION_OBJECT.sub(lambda m: m.group(1) + '"redacted"', s)
+        s = LOCATION_FIELDS.sub(lambda m: m.group(1) + ('"redacted"' if m.group(2) not in ('""', "null") else m.group(2)), s)
         for kind, rx, fmt in PATTERNS:
             s = rx.sub(self._sub(kind, fmt), s)
         return s
@@ -79,7 +89,7 @@ def check_forbidden(name, raw):
 def residue(s):
     """Anything that still looks like a real identifier after redaction."""
     left = [m.group(0) for _, rx, _ in PATTERNS for m in rx.finditer(s)]
-    return [x for x in left if x.lower() not in KEEP and not re.fullmatch(r"(guid|item|drive|host|user)-\d{3}.*", x)]
+    return [x for x in left if x.lower() not in KEEP and not re.fullmatch(r"(guid|item|drive|host|user|ip)-\d{3}.*", x)]
 
 
 def main(argv=None):

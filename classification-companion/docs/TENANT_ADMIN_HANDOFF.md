@@ -69,6 +69,8 @@ Keep both returned permission IDs; they're needed for cleanup.
 
 **C. Browser sign-in.**
 
+No company tenant? The sign-in, app-role and MFA part can run on its own in an isolated Entra tenant: [`ENTRA_TEST_TENANT_SETUP.md`](ENTRA_TEST_TENANT_SETUP.md). That tenant has no SharePoint, so the label pilot (§1–§2B) stays pending.
+
 `GTCC-Pilot-API`:
 1. Expose an API with `api://<api-app-id>` and scope `access_as_user`.
 2. Add the app roles `GTCC.Admin`, `GTCC.Champion`, `GTCC.Steward`, `GTCC.Owner` and `GTCC.Auditor` (member type: Users/Groups).

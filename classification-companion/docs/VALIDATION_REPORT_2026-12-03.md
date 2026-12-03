@@ -267,3 +267,13 @@ Exact setup, values, commands and pass criteria: **`docs/TENANT_ADMIN_HANDOFF.md
 
 Live checks (§7.3) are unchanged: **all Blocked**. Site- and library-scoped label reading have neither passed nor failed. Readiness (§7.4) is unchanged: internal demo **ready** (now also scripted for customers, with the simulation disclosed on screen and in the script); fictional-data tenant pilot **ready to start, not passed**; customer-data pilot **not ready**.
 
+### 8.1 Isolated Entra test tenant (added later in session 3)
+
+The user has no company test tenant. `docs/ENTRA_TEST_TENANT_SETUP.md` covers an isolated CyberAbeer Entra tenant with a P2 trial (Microsoft Learn documents only a P2 trial, and P2 includes P1). It sets up the SPA redirect URI `http://localhost:8765/`, two app registrations with no client secret, two synthetic users, and an app-specific Conditional Access policy targeting `GTCC-Pilot-API`. The policy goes report-only, then on for one user, then on for all users, with live MFA evidence (E1–E4) required before password-only sign-in is turned off (E5–E6). **Not run.** Every tenant change is a pause point for the user.
+
+Supporting changes:
+- `gtcc reset --with-sample-scan` prepares a review queue for the sign-in test;
+- `tools/redact_evidence.py` now also removes IPv4 addresses and sign-in-log location data, while keeping the MFA fields.
+
+Two new tests; **85 tests pass**. This tenant has no SharePoint, so the **Purview label pilot remains pending**, and readiness (§7.4) is unchanged.
+

@@ -138,7 +138,7 @@ The VM gives isolation only; nothing in the app needs it.
 
 ## 6. Test results (this build)
 
-**2026-12-03, session 3:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **83 tests, all passing, none skipped**. The log is in `evidence/2026-12-03/unittest_run_session3.txt`. **None of these tests talked to Microsoft 365. No tenant is configured.** Provenance per module:
+**2026-12-03, session 3:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **85 tests, all passing, none skipped**. The log is in `evidence/2026-12-03/unittest_run_session3.txt`. **None of these tests talked to Microsoft 365. No tenant is configured.** Provenance per module:
 
 | Module | Tests | Provenance | Covers |
 |---|---|---|---|
@@ -147,11 +147,11 @@ The VM gives isolation only; nothing in the app needs it.
 | `test_server_engine.py` | 6 | local; model tests use a **stub** model server | HTTP API, CSP, loopback-only model guard, offline checks |
 | `test_labels_graph.py` | 16 | mock + **simulated Graph** | Distinct label outcomes; mapping; label-only change; paging, 403/423, 429; `graph` collection; **nested folders** (paging, depth limit, denied sub-folder) |
 | `test_pilot_scan.py` | 5 | **simulated Graph**, through the platform | Nested file, mapping, unlabeled vs. unextractable, downgrade needs a reason, label-only change invalidates the decision, audit trail, sibling library never called |
-| `test_auth.py` | 4 | **simulated** issuer | Bearer-token validation, app roles, backend enforcement, `provision-user` |
+| `test_auth.py` | 5 | **simulated** issuer | Bearer-token validation, app roles, backend enforcement, `provision-user`, `reset --with-sample-scan` |
 | `test_entra_browser.py` | 6 | real browser (Chromium) + **simulated identity provider** | Sign-in with PKCE, roles enforced by the server, no-role / unprovisioned users refused, forged redirect rejected. Skipped if Node + Playwright are missing. |
 | `test_tenant_probe.py` | 3 | **simulated** | The probe detects a sibling-library leak and refuses tenant-wide tokens |
 | `test_concurrency.py` | 1 | local | Parallel API calls (regression for a shared-SQLite race fixed in session 2) |
-| `test_demo_and_redaction.py` | 3 | **simulated Graph** + local | Customer-demo launcher reproduces every scripted beat; evidence redaction is consistent and refuses tokens/keys |
+| `test_demo_and_redaction.py` | 4 | **simulated Graph** + local | Customer-demo launcher reproduces every scripted beat; evidence redaction is consistent and refuses tokens/keys |
 
 A real local model (`qwen2.5:3b-instruct` via Ollama) was also run on the fictional documents in session 1 (`evidence/2026-12-03/model_eval_*.json`). Live tenant steps: [`docs/TENANT_ADMIN_HANDOFF.md`](docs/TENANT_ADMIN_HANDOFF.md).
 

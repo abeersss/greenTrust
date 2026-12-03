@@ -29,7 +29,9 @@ def main(argv=None):
         p.add_argument("--engine", choices=["rules", "local-model"], default="rules")
         p.add_argument("--model", default="qwen2.5:3b-instruct")
         p.add_argument("--model-url", default="http://127.0.0.1:11434")
-    sub.add_parser("reset", help="delete local data and reseed the fictional demo")
+    rp = sub.add_parser("reset", help="delete local data and reseed the fictional demo")
+    rp.add_argument("--with-sample-scan", action="store_true",
+                    help="also approve the fictional sample policy and scan the mock library (review queue ready for a sign-in test)")
     sub.add_parser("verify-offline", help="static + runtime checks that the app makes no outbound connections")
     sub.add_parser("check-audit", help="verify the audit hash chain")
     lp = sub.add_parser("provision-user", help="entra mode: link a person row to a Microsoft Entra object id (oid)")
@@ -48,7 +50,11 @@ def main(argv=None):
             pass
 
     if args.cmd == "reset":
-        seed.reset(args.db)
+        s = seed.reset(args.db)
+        if args.with_sample_scan:
+            seed.resolve_and_approve_sample_policy(s)
+            run = s.scan(s.person("u-champion"), "mock-sp")
+            print(f"Sample policy approved; mock library scanned ({run['items']} fictional files in the review queue).")
         print(f"Demo data reset at {args.db}. Source files were not modified.")
     elif args.cmd == "demo":
         s = seed.reset(args.db, _engine(args))

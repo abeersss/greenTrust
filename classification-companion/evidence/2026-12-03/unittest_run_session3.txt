@@ -16,34 +16,25 @@ test_role_required_and_enforced_by_backend (tests.test_auth.TestEntraMode.test_r
 [gtcc] GET /api/audit -> 200
 ok
 test_link_entra_identity_admin_only_guid_only_audited (tests.test_auth.TestProvisioning.test_link_entra_identity_admin_only_guid_only_audited) ... ok
+test_reset_with_sample_scan_prepares_a_review_queue (tests.test_auth.TestProvisioning.test_reset_with_sample_scan_prepares_a_review_queue) ... ok
 test_parallel_reads_do_not_fail (tests.test_concurrency.TestParallelRequests.test_parallel_reads_do_not_fail) ... [gtcc] GET /api/people -> 200
+[gtcc] GET /api/policy -> 200
 [gtcc] GET /api/system -> 200
-/usr/local/lib/python3.13/socketserver.py:664: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab4e50>
-  self[:] = (thread for thread in self if thread.is_alive())
+[gtcc] GET /api/collections -> 200/usr/local/lib/python3.13/urllib/request.py:485: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cab4e50>
+  meth = getattr(processor, meth_name)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-/usr/local/lib/python3.13/threading.py:972: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fbe45e0>
-  with _active_limbo_lock:
+/usr/local/lib/python3.13/urllib/request.py:485: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cab6f20>
+  meth = getattr(processor, meth_name)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/local/lib/python3.13/urllib/request.py:485: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cab7100>
+  meth = getattr(processor, meth_name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
 [gtcc] GET /api/queue -> 200
+/usr/local/lib/python3.13/urllib/request.py:1285: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cbe85e0>
+  name = name.capitalize()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
 [gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
 [gtcc] GET /api/collections -> 200
@@ -60,11 +51,48 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/policy -> 200
 [gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
+[gtcc] GET /api/people -> 200
 [gtcc] GET /api/label-mappings -> 200
 [gtcc] GET /api/people -> 200
 [gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
 [gtcc] GET /api/collections -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/people -> 200[gtcc] GET /api/system -> 200
+
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/collections -> 200[gtcc] GET /api/policy -> 200
+
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/policy -> 200
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/label-mappings -> 200
 [gtcc] GET /api/people -> 200
@@ -80,8 +108,8 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/label-mappings -> 200
 [gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
+[gtcc] GET /api/system -> 200
 [gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/label-mappings -> 200
@@ -89,40 +117,10 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
 [gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
 [gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
 [gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/label-mappings -> 200
 [gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
 [gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
@@ -155,6 +153,12 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
 [gtcc] GET /api/collections -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/label-mappings -> 200
 [gtcc] GET /api/people -> 200
@@ -163,68 +167,41 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/people -> 200
 [gtcc] GET /api/system -> 200
 [gtcc] GET /api/collections -> 200
 [gtcc] GET /api/policy -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/label-mappings -> 200
-[gtcc] GET /api/people -> 200
 [gtcc] GET /api/queue -> 200
-[gtcc] GET /api/policy -> 200
 [gtcc] GET /api/label-mappings -> 200
-/usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=9, family=2, type=1, proto=0, laddr=('127.0.0.1', 36305)>
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/label-mappings -> 200
+[gtcc] GET /api/queue -> 200
+/usr/local/lib/python3.13/unittest/case.py:655: ResourceWarning: unclosed <socket.socket fd=11, family=2, type=1, proto=0, laddr=('127.0.0.1', 37869)>
   self.doCleanups()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_demo_collection_shows_every_scripted_beat (tests.test_demo_and_redaction.TestDemoRehearsal.test_demo_collection_shows_every_scripted_beat) ... ok
-test_consistent_placeholders_keep_constants_and_map_stays_local (tests.test_demo_and_redaction.TestRedaction.test_consistent_placeholders_keep_constants_and_map_stays_local) ... Redacted 2 file(s) into /tmp/tmpv2pzb59e/redacted; 7 values replaced. Map kept locally at /tmp/tmpv2pzb59e/pilot/map.json (do not send or commit).
+test_consistent_placeholders_keep_constants_and_map_stays_local (tests.test_demo_and_redaction.TestRedaction.test_consistent_placeholders_keep_constants_and_map_stays_local) ... Redacted 2 file(s) into /tmp/tmp18ujjn29/redacted; 7 values replaced. Map kept locally at /tmp/tmp18ujjn29/pilot/map.json (do not send or commit).
+ok
+test_entra_sign_in_log_location_and_ip_removed_but_mfa_evidence_kept (tests.test_demo_and_redaction.TestRedaction.test_entra_sign_in_log_location_and_ip_removed_but_mfa_evidence_kept) ... Redacted 1 file(s) into /tmp/tmptz1w78to/o; 3 values replaced. Map kept locally at /tmp/tmptz1w78to/m.json (do not send or commit).
 ok
 test_refuses_tokens_and_keys (tests.test_demo_and_redaction.TestRedaction.test_refuses_tokens_and_keys) ... ok
-/usr/local/lib/python3.13/mimetypes.py:107: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 34965)>
-  exts = self.types_map_inv[strict].setdefault(type, [])
+/usr/local/lib/python3.13/mimetypes.py:92: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 36329)>
+  def add_type(self, type, ext, strict=True):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/mimetypes.py:107: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab6d40>
-  exts = self.types_map_inv[strict].setdefault(type, [])
+/usr/local/lib/python3.13/mimetypes.py:92: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471d7b0>
+  def add_type(self, type, ext, strict=True):
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET / -> 200
 [gtcc] GET /styles.css -> 200
-[gtcc] GET /i18n.js -> 200
-[gtcc] GET /app.js -> 200
 [gtcc] GET /auth.js -> 200
+[gtcc] GET /app.js -> 200
+[gtcc] GET /i18n.js -> 200
 [gtcc] GET /api/auth-config -> 200
 [gtcc] GET /api/queue -> 401
-[gtcc] GET / -> 200
-[gtcc] GET /styles.css -> 200
-[gtcc] GET /auth.js -> 200
-[gtcc] GET /i18n.js -> 200
-[gtcc] GET /app.js -> 200
-[gtcc] GET /api/auth-config -> 200
-[gtcc] GET / -> 200
-[gtcc] GET /styles.css -> 200
-[gtcc] GET /auth.js -> 200
-[gtcc] GET /i18n.js -> 200[gtcc] GET /app.js -> 200
-
-[gtcc] GET /api/auth-config -> 200
-[gtcc] GET /api/me -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/simulated-labels -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/simulated-labels -> 200
-[gtcc] POST /api/proposals/1/decide -> 200
-[gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
-[gtcc] GET /api/policy -> 200
-[gtcc] GET /api/collections -> 200
-[gtcc] GET /api/queue -> 200
-[gtcc] GET /api/simulated-labels -> 200
 [gtcc] GET / -> 200
 [gtcc] GET /styles.css -> 200
 [gtcc] GET /i18n.js -> 200
@@ -234,26 +211,58 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET / -> 200
 [gtcc] GET /styles.css -> 200
 [gtcc] GET /i18n.js -> 200
-[gtcc] GET /auth.js -> 200
 [gtcc] GET /app.js -> 200
-[gtcc] GET /api/auth-config -> 200
-[gtcc] GET / -> 200
-[gtcc] GET /i18n.js -> 200
-[gtcc] GET /styles.css -> 200
 [gtcc] GET /auth.js -> 200
-[gtcc] GET /app.js -> 200
 [gtcc] GET /api/auth-config -> 200
 [gtcc] GET /api/me -> 200
 [gtcc] GET /api/people -> 200
-[gtcc] GET /api/system -> 200
 [gtcc] GET /api/policy -> 200
+[gtcc] GET /api/system -> 200
 [gtcc] GET /api/collections -> 200
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/simulated-labels -> 200
 [gtcc] GET /api/people -> 200
 [gtcc] GET /api/system -> 200
-[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/collections -> 200[gtcc] GET /api/policy -> 200
+
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/simulated-labels -> 200
+[gtcc] POST /api/proposals/1/decide -> 200
+[gtcc] GET /api/people -> 200
 [gtcc] GET /api/policy -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/simulated-labels -> 200
+[gtcc] GET / -> 200
+[gtcc] GET /styles.css -> 200
+[gtcc] GET /i18n.js -> 200
+[gtcc] GET /app.js -> 200
+[gtcc] GET /auth.js -> 200
+[gtcc] GET /api/auth-config -> 200
+[gtcc] GET / -> 200
+[gtcc] GET /styles.css -> 200
+[gtcc] GET /i18n.js -> 200[gtcc] GET /auth.js -> 200
+
+[gtcc] GET /app.js -> 200
+[gtcc] GET /api/auth-config -> 200
+[gtcc] GET / -> 200
+[gtcc] GET /styles.css -> 200
+[gtcc] GET /i18n.js -> 200
+[gtcc] GET /app.js -> 200
+[gtcc] GET /auth.js -> 200
+[gtcc] GET /api/auth-config -> 200
+[gtcc] GET /api/me -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/system -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/queue -> 200
+[gtcc] GET /api/simulated-labels -> 200
+[gtcc] GET /api/people -> 200
+[gtcc] GET /api/policy -> 200
+[gtcc] GET /api/collections -> 200
+[gtcc] GET /api/system -> 200
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/simulated-labels -> 200
 [gtcc] POST /api/proposals/2/decide -> 403
@@ -264,10 +273,16 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /api/queue -> 200
 [gtcc] GET /api/simulated-labels -> 200
 [gtcc] GET / -> 200
+[gtcc] GET /app.js -> 200
+[gtcc] GET /auth.js -> 200[gtcc] GET /i18n.js -> 200
 [gtcc] GET /styles.css -> 200
-[gtcc] GET /i18n.js -> 200
-[gtcc] GET /auth.js -> 200[gtcc] GET /app.js -> 200
 
+[gtcc] GET /api/auth-config -> 200
+[gtcc] GET / -> 200
+[gtcc] GET /auth.js -> 200[gtcc] GET /i18n.js -> 200
+
+[gtcc] GET /app.js -> 200
+[gtcc] GET /styles.css -> 200
 [gtcc] GET /api/auth-config -> 200
 [gtcc] GET / -> 200
 [gtcc] GET /styles.css -> 200
@@ -275,30 +290,24 @@ ResourceWarning: Enable tracemalloc to get the object allocation traceback
 [gtcc] GET /app.js -> 200
 [gtcc] GET /i18n.js -> 200
 [gtcc] GET /api/auth-config -> 200
+[gtcc] GET /api/me -> 403
 [gtcc] GET / -> 200
 [gtcc] GET /styles.css -> 200
 [gtcc] GET /i18n.js -> 200
+[gtcc] GET /auth.js -> 200
+[gtcc] GET /app.js -> 200
+[gtcc] GET /api/auth-config -> 200
+[gtcc] GET / -> 200
+[gtcc] GET /i18n.js -> 200
+[gtcc] GET /styles.css -> 200
 [gtcc] GET /auth.js -> 200
 [gtcc] GET /app.js -> 200
 [gtcc] GET /api/auth-config -> 200
 [gtcc] GET /api/me -> 403
 [gtcc] GET / -> 200
-[gtcc] GET /app.js -> 200
-[gtcc] GET /auth.js -> 200
-[gtcc] GET /styles.css -> 200
-[gtcc] GET /i18n.js -> 200
-[gtcc] GET /api/auth-config -> 200
-[gtcc] GET / -> 200
-[gtcc] GET /app.js -> 200[gtcc] GET /auth.js -> 200[gtcc] GET /styles.css -> 200
+[gtcc] GET /i18n.js -> 200[gtcc] GET /styles.css -> 200
 
-[gtcc] GET /i18n.js -> 200
-
-[gtcc] GET /api/auth-config -> 200
-[gtcc] GET /api/me -> 403
-[gtcc] GET / -> 200
-[gtcc] GET /styles.css -> 200
 [gtcc] GET /auth.js -> 200
-[gtcc] GET /i18n.js -> 200
 [gtcc] GET /app.js -> 200
 [gtcc] GET /api/auth-config -> 200
 test_backend_refuses_wrong_role (tests.test_entra_browser.TestEntraBrowserSignIn.test_backend_refuses_wrong_role) ... ok
@@ -312,23 +321,23 @@ test_429_honours_retry_after_without_duplicates (tests.test_labels_graph.TestGra
 test_boundary_sibling_library_and_other_site_denied (tests.test_labels_graph.TestGraphConnectorSimulated.test_boundary_sibling_library_and_other_site_denied) ... ok
 test_list_follows_paging_and_labels (tests.test_labels_graph.TestGraphConnectorSimulated.test_list_follows_paging_and_labels) ... ok
 test_retry_exhaustion_is_an_error_not_unlabeled (tests.test_labels_graph.TestGraphConnectorSimulated.test_retry_exhaustion_is_an_error_not_unlabeled) ... ok
-test_scan_through_service_with_throttling_creates_one_proposal_per_item (tests.test_labels_graph.TestGraphConnectorSimulated.test_scan_through_service_with_throttling_creates_one_proposal_per_item) ... /home/user/greenTrust/classification-companion/gtcc/textnorm.py:40: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 34717)>
-  for i, t in enumerate(doc_tokens):
+test_scan_through_service_with_throttling_creates_one_proposal_per_item (tests.test_labels_graph.TestGraphConnectorSimulated.test_scan_through_service_with_throttling_creates_one_proposal_per_item) ... /home/user/greenTrust/classification-companion/gtcc/policy.py:81: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 33985)>
+  quoted = [next(g for g in m.groups() if g) for m in QUOTED_RE.finditer(text)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/textnorm.py:40: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7010>
-  for i, t in enumerate(doc_tokens):
+/home/user/greenTrust/classification-companion/gtcc/policy.py:81: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471d4e0>
+  quoted = [next(g for g in m.groups() if g) for m in QUOTED_RE.finditer(text)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/textnorm.py:40: ResourceWarning: unclosed <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 38141)>
-  for i, t in enumerate(doc_tokens):
+/home/user/greenTrust/classification-companion/gtcc/policy.py:81: ResourceWarning: unclosed <socket.socket fd=13, family=2, type=1, proto=0, laddr=('127.0.0.1', 33307)>
+  quoted = [next(g for g in m.groups() if g) for m in QUOTED_RE.finditer(text)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/textnorm.py:40: ResourceWarning: unclosed <socket.socket fd=14, family=2, type=1, proto=0, laddr=('127.0.0.1', 46881)>
-  for i, t in enumerate(doc_tokens):
+/home/user/greenTrust/classification-companion/gtcc/policy.py:81: ResourceWarning: unclosed <socket.socket fd=14, family=2, type=1, proto=0, laddr=('127.0.0.1', 35365)>
+  quoted = [next(g for g in m.groups() if g) for m in QUOTED_RE.finditer(text)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/textnorm.py:40: ResourceWarning: unclosed <socket.socket fd=15, family=2, type=1, proto=0, laddr=('127.0.0.1', 32837)>
-  for i, t in enumerate(doc_tokens):
+/home/user/greenTrust/classification-companion/gtcc/policy.py:81: ResourceWarning: unclosed <socket.socket fd=15, family=2, type=1, proto=0, laddr=('127.0.0.1', 46307)>
+  quoted = [next(g for g in m.groups() if g) for m in QUOTED_RE.finditer(text)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/textnorm.py:40: ResourceWarning: unclosed <socket.socket fd=16, family=2, type=1, proto=0, laddr=('127.0.0.1', 36447)>
-  for i, t in enumerate(doc_tokens):
+/home/user/greenTrust/classification-companion/gtcc/policy.py:81: ResourceWarning: unclosed <socket.socket fd=16, family=2, type=1, proto=0, laddr=('127.0.0.1', 35793)>
+  quoted = [next(g for g in m.groups() if g) for m in QUOTED_RE.finditer(text)]
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
 test_decision_stays_tied_to_reviewed_revision (tests.test_labels_graph.TestMappingAndRevisions.test_decision_stays_tied_to_reviewed_revision) ... ok
@@ -341,22 +350,22 @@ test_depth_limit_is_recorded_not_silent (tests.test_labels_graph.TestNestedFolde
 test_non_recursive_mode_and_denied_root (tests.test_labels_graph.TestNestedFolders.test_non_recursive_mode_and_denied_root) ... ok
 test_recursive_paths_paging_and_denied_subfolder (tests.test_labels_graph.TestNestedFolders.test_recursive_paths_paging_and_denied_subfolder) ... ok
 test_documented_shape_and_tenant_filter (tests.test_labels_graph.TestParse.test_documented_shape_and_tenant_filter) ... ok
-/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab4e50>
+/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cb487c0>
   levels_seen = sorted({cand["level_id"] for _, cand in entries if cand["level_id"]})
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7100>
+/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cb48c70>
   levels_seen = sorted({cand["level_id"] for _, cand in entries if cand["level_id"]})
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7c40>
+/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471ee30>
   levels_seen = sorted({cand["level_id"] for _, cand in entries if cand["level_id"]})
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed <socket.socket fd=15, family=2, type=1, proto=0, laddr=('127.0.0.1', 41829)>
+/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed <socket.socket fd=15, family=2, type=1, proto=0, laddr=('127.0.0.1', 40359)>
   levels_seen = sorted({cand["level_id"] for _, cand in entries if cand["level_id"]})
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed <socket.socket fd=16, family=2, type=1, proto=0, laddr=('127.0.0.1', 39129)>
+/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed <socket.socket fd=16, family=2, type=1, proto=0, laddr=('127.0.0.1', 40617)>
   levels_seen = sorted({cand["level_id"] for _, cand in entries if cand["level_id"]})
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed <socket.socket fd=19, family=2, type=1, proto=0, laddr=('127.0.0.1', 45477)>
+/home/user/greenTrust/classification-companion/gtcc/policy.py:137: ResourceWarning: unclosed <socket.socket fd=19, family=2, type=1, proto=0, laddr=('127.0.0.1', 36037)>
   levels_seen = sorted({cand["level_id"] for _, cand in entries if cand["level_id"]})
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 test_downgrade_needs_human_reason (tests.test_pilot_scan.TestPilotScanRehearsal.test_downgrade_needs_human_reason) ... ok
@@ -399,7 +408,7 @@ test_ui_served_with_csp_and_bilingual_assets (tests.test_server_engine.TestHttp.
 [gtcc] GET /../gtcc/service.py -> 404
 ok
 test_falls_back_to_rules_when_unavailable (tests.test_server_engine.TestLocalModelEngine.test_falls_back_to_rules_when_unavailable) ... ok
-test_model_answers_are_checked_against_rules (tests.test_server_engine.TestLocalModelEngine.test_model_answers_are_checked_against_rules) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=24, family=2, type=1, proto=0, laddr=('127.0.0.1', 38485)>
+test_model_answers_are_checked_against_rules (tests.test_server_engine.TestLocalModelEngine.test_model_answers_are_checked_against_rules) ... /usr/local/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=24, family=2, type=1, proto=0, laddr=('127.0.0.1', 35781)>
   if method() is not None:
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -408,38 +417,38 @@ test_static_scan_and_runtime_no_outbound (tests.test_server_engine.TestOffline.t
 test_both_grant_types_pass_when_boundary_holds (tests.test_tenant_probe.TestTenantProbe.test_both_grant_types_pass_when_boundary_holds) ... ok
 test_detects_sibling_library_leak_under_list_grant (tests.test_tenant_probe.TestTenantProbe.test_detects_sibling_library_leak_under_list_grant) ... ok
 test_refuses_tenant_wide_token (tests.test_tenant_probe.TestTenantProbe.test_refuses_tenant_wide_token) ... ok
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7f10>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cb48c70>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab72e0>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cb487c0>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab73d0>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471fa60>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab74c0>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471f880>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7880>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471c9a0>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab4e50>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471ee30>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fb48c70>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471ed40>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed <socket.socket fd=24, family=2, type=1, proto=0, laddr=('127.0.0.1', 34569)>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed <socket.socket fd=24, family=2, type=1, proto=0, laddr=('127.0.0.1', 46593)>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed <socket.socket fd=26, family=2, type=1, proto=0, laddr=('127.0.0.1', 42591)>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed <socket.socket fd=26, family=2, type=1, proto=0, laddr=('127.0.0.1', 41649)>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed <socket.socket fd=27, family=2, type=1, proto=0, laddr=('127.0.0.1', 34043)>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed <socket.socket fd=27, family=2, type=1, proto=0, laddr=('127.0.0.1', 45299)>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/user/greenTrust/classification-companion/gtcc/service.py:451: ResourceWarning: unclosed <socket.socket fd=28, family=2, type=1, proto=0, laddr=('127.0.0.1', 46247)>
-  row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+/usr/local/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed <socket.socket fd=28, family=2, type=1, proto=0, laddr=('127.0.0.1', 35909)>
+  obj, end = self.scan_once(s, idx)
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 test_audit_record_fields (tests.test_workflow.TestIsolationAndAudit.test_audit_record_fields) ... ok
 test_demo_outcomes (tests.test_workflow.TestIsolationAndAudit.test_demo_outcomes) ... ok
@@ -455,31 +464,31 @@ test_escalation_flow (tests.test_workflow.TestReviewAndApply.test_escalation_flo
 test_existing_label_change_makes_decision_stale (tests.test_workflow.TestReviewAndApply.test_existing_label_change_makes_decision_stale) ... ok
 test_flagged_items_need_reason_and_unreadable_needs_choice (tests.test_workflow.TestReviewAndApply.test_flagged_items_need_reason_and_unreadable_needs_choice) ... ok
 test_pending_cannot_be_applied (tests.test_workflow.TestReviewAndApply.test_pending_cannot_be_applied) ... ok
-test_policy_version_change_makes_decision_stale (tests.test_workflow.TestReviewAndApply.test_policy_version_change_makes_decision_stale) ... /usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fb487c0>
+test_policy_version_change_makes_decision_stale (tests.test_workflow.TestReviewAndApply.test_policy_version_change_makes_decision_stale) ... /usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7b1cb487c0>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab4e50>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471d4e0>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab6c50>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471db70>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab74c0>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471e200>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7880>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471f3d0>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab73d0>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471f5b0>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab72e0>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471ff10>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307fab7f10>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471ee30>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f307f8d94e0>
+/usr/local/lib/python3.13/json/decoder.py:346: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f7af471f100>
   end = _w(s, end).end()
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -495,6 +504,6 @@ test_scope_preview_lists_files_before_scan (tests.test_workflow.TestScan.test_sc
 test_unreadable_and_ambiguous_never_silently_low (tests.test_workflow.TestScan.test_unreadable_and_ambiguous_never_silently_low) ... ok
 
 ----------------------------------------------------------------------
-Ran 83 tests in 24.690s
+Ran 85 tests in 24.260s
 
 OK

@@ -69,6 +69,26 @@ class TestRedaction(unittest.TestCase):
         self.assertIn("883ea226-0bf2-4a8f-9f9d-92c9162a727d", ra)
         self.assertEqual(json.loads(read(mp))[self.REQ], r["request_ids"][0])  # admin can map back for Microsoft support
 
+    def test_entra_sign_in_log_location_and_ip_removed_but_mfa_evidence_kept(self):
+        d = tempfile.mkdtemp()
+        p = self.write(d, "signin.json", {
+            "id": self.REQ, "userPrincipalName": "gtcc.steward@cyberabeertest.onmicrosoft.com", "ipAddress": "203.0.113.45",
+            "location": {"city": "Riyadh", "state": "Riyadh", "countryOrRegion": "SA", "geoCoordinates": {"latitude": 24.7, "longitude": 46.7}},
+            "authenticationRequirement": "multiFactorAuthentication",
+            "authenticationDetails": [{"authenticationMethod": "Password", "succeeded": True},
+                                      {"authenticationMethod": "Mobile app notification", "succeeded": True}],
+            "appliedConditionalAccessPolicies": [{"displayName": "GTCC-Pilot-API: require MFA", "result": "success"}],
+            "note": "client at 198.51.100.7", "decision": {"state": "stale"}})
+        out = os.path.join(d, "o")
+        redact_evidence.main([p, "--out-dir", out, "--map", os.path.join(d, "m.json")])
+        raw = read(os.path.join(out, "signin.json"))
+        for real in ("203.0.113.45", "198.51.100.7", "Riyadh", "24.7", "cyberabeertest", "gtcc.steward"):
+            self.assertNotIn(real, raw)
+        r = json.loads(raw)
+        self.assertEqual((r["authenticationRequirement"], r["appliedConditionalAccessPolicies"][0]["result"], r["decision"]["state"]),
+                         ("multiFactorAuthentication", "success", "stale"))
+        self.assertEqual(r["authenticationDetails"][1]["authenticationMethod"], "Mobile app notification")
+
     def test_refuses_tokens_and_keys(self):
         d = tempfile.mkdtemp()
         for name, obj in (("t.json", {"x": "eyJhbGciOiJSUzI1NiJ9.eyJ0aWQiOiIxMjM0NTY3ODkwIn0.sig"}),
