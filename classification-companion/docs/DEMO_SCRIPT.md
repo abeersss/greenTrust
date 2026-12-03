@@ -1,135 +1,142 @@
 # Five-minute customer demo: GreenTrust Classification Companion
 
 **Audience:** prospective customers (security, compliance, data-governance leads).
-**Data:** fictional only. **SharePoint Online and Microsoft Purview are simulated** on the presenter's laptop. The app, the policy rules, label mapping, review rules, roles and the hash-chained audit log are the real product code.
-**Rehearsed:** 2026-12-03, by a scripted Chromium run of every step below. All outcomes matched this script. Screens are in `docs/demo/`.
+**What it is:** a **local simulation** on the presenter's Windows PC. All files, people and the policy are **fictional**. SharePoint Online and Microsoft Purview are **simulated**. The policy rules engine, review rules, roles and hash-chained audit log are the real product code.
+**Rehearsed:** 2026-12-03 on Windows 11 (Python 3.13), clicking through every step below in a browser. Every outcome matched this script, in English and Arabic.
+
+**Live validation is pending**, and must be described that way:
+- Microsoft Entra ID sign-in against a real tenant: **pending** (tested only against a simulated identity provider).
+- Microsoft 365 / SharePoint file access and Purview label reading in a real tenant: **pending** (see `TENANT_ADMIN_HANDOFF.md`).
 
 ---
 
-## Before the meeting (5 minutes, not on screen)
+## Before the meeting (not on screen)
 
-1. In `classification-companion/`, run:
-   ```bash
-   python tools/demo_rehearsal.py
+1. Start the demo in PowerShell, from the `classification-companion` folder:
+   ```powershell
+   python tools\demo_rehearsal.py --reset
    ```
-   It prints `Open http://127.0.0.1:8765`. Leave that terminal open; you'll type one letter into it in the optional step.
-2. Open <http://127.0.0.1:8765> in a browser. Set zoom to 90%. Click the **English** / **العربية** button until the UI is in English.
-3. To rehearse again, stop the launcher (`q` then Enter) and start it again. It resets the fictional data. **Don't use the "Reset demo data" button in the app**: it removes the simulated SharePoint library.
-4. Keep these reasons ready to paste (or type them):
-   - Downgrade: `Board label kept until the Data Owner confirms the board pack was removed.`
-   - Protected file: `Protected merger model; treated as Board Restricted until the owner can open it.`
-   - Owner: `Keep Board Restricted: file still contains board material.`
+   `--reset` gives fresh fictional data. Use it before each customer meeting. Leave the window open. Without `--reset`, the launcher keeps whatever you did last time.
+2. Open <http://127.0.0.1:8765>. Set browser zoom to 90%. If the UI is in Arabic, click **English** (top right).
+3. Keep this reason ready to type: `Newsletter is also posted on the public website; Public is correct.`
+4. To stop: close the PowerShell window, or type `q` and Enter in it.
 
-**Say once, at the start, and don't oversell later:**
-> "Everything you'll see runs on this laptop with fictional files. SharePoint and Purview are simulated here, answering the same way Microsoft's documented Graph API does. The classification engine, review rules and audit log are the real product. I'll finish by telling you exactly what our live pilot in a Microsoft 365 test tenant still has to prove."
+**What each person sees** (switch with the **Acting as** menu, top right):
+
+| Acting as (fictional) | Role | Sees and can do |
+|---|---|---|
+| Layla | Administrator | Policy Setup: the approved policy, its rules with the exact clause in English and Arabic, label mapping, version history. Can edit and approve the policy. |
+| Omar | Data Champion | Classification Results: files in scope, then recommendations. Can scan. **Cannot decide**: the server refuses with "Your role does not allow this action." |
+| Sara | Data Steward | Review Queue for her collections: Confirm, Change to (reason required), Escalate (reason required), Apply label (simulated). |
+| Noura | Data Owner | Escalated items. Resolves them and can apply in simulation. |
+| Ahmed | Auditor | Audit Log only (read-only), with the hash-chain status and JSON/CSV export. |
 
 ---
 
 ## Timed script
 
-### 0:00–0:30 · Opening
+### 0:00–0:40 · The customer problem
 
-**Screen:** any tab. The header shows *Local simulation · fictional data · no labels are written to any source* and the badge *Inference: Rules baseline (deterministic, no AI model) · Policy v1*.
+**Screen:** any tab. Point at the header: *Local simulation · fictional data · no labels are written to any source*.
 
-> "The problem: you already have Purview sensitivity labels on some files, many unlabeled files, and a written classification policy that nobody can apply by hand at scale. GreenTrust reads the labels you already have, checks file content against **your** approved policy, and routes every disagreement to a named person. It never applies a label by itself."
+> "Most organizations already have a written classification policy. The hard part is applying it: different people read the same clause differently, and when someone asks *why is this file Confidential?*, nobody can show the reasoning.
+> GreenTrust turns your approved policy into rules, recommends a label for each file with the exact clause behind it, lets a named person make the decision, and keeps the evidence.
+> What you'll see is a local simulation on this laptop with fictional files. SharePoint and Purview are simulated. The rules engine, review rules and audit log are the real product."
 
-### 0:30–1:15 · Label-to-policy mapping
+### 0:40–1:30 · The policy becomes reviewable rules
 
-**Screen:** **Acting as** → *Layla Admin (fictional) — Administrator*. Tab **Policy Setup**. Scroll to the **Sensitivity label mapping** panel, just below *Approved policy* (`docs/demo/1_mapping.png`).
-
-Point at the rows `…0003 Confidential → Confidential` and `…0004 Board Only → Board Restricted`.
-
-> "Purview labels are identified by GUIDs, and your label names won't match your policy's level names. An administrator maps each label ID to an approved policy level, once. Board Only becomes our Board Restricted level, for example. A label the system has never seen arrives as **Pending**. It is never treated as unlabeled, and every mapping change is audited."
-
-### 1:15–2:15 · Scan a SharePoint library, including a nested folder and a protected file
-
-**Screen:** **Acting as** → *Omar Champion (fictional) — Data Champion*. Tab **Classification Results**. **Collection** → *SharePoint (simulated) · PilotDocs*. Click **Show files in scope**.
-
-> "Omar is a Data Champion. He can scan, but he can't approve anything. First he sees what's in scope before a single file is read for classification."
+**Screen:** **Acting as** → *Layla Admin (fictional) — Administrator*. Tab **Policy Setup**. The **Approved policy** panel is at the top, with **Approved rules** open below it.
 
 Point at:
-- `nested.docx`, path `/Finance/2026/nested.docx`, with **Confidential** and **Label read**. *"We walk sub-folders, so a file three levels deep is found and its existing label is read."*
-- `protected-dke.xlsx`, with **Label could not be extracted** in red. *"This one is protected with Double Key Encryption, so even Purview's own extraction refuses. We say so. We don't pretend it's unlabeled."*
-- `unlabeled.docx`, with **No label**. *"Compare that with a genuinely unlabeled file. These are two different statuses, never merged."*
+- the line `Version v1 · Northwind Example Co. — Information Classification Policy (FICTIONAL) · Approved by Layla Admin (fictional)`;
+- rule **R3.1**: clause *§3.1 (EN)* "Documents containing "salary", "payroll", "IBAN" or "bank account" must be classified as Confidential", the Arabic clause *§3.1 (AR)* under it, and the red **Confidential** level;
+- rule **R3.5**: "all staff", "staff newsletter" → **Internal**.
 
-Click **Start scan** (`docs/demo/2_results.png`).
+> "This is the customer's own policy, in English and Arabic. Each clause became a rule your administrator reviewed and approved. Nothing is a black box. Every rule shows the exact sentence it came from, in both languages. Changing a rule means a new draft and a new approved version, so you always know which policy a decision was made under."
 
-Point at the summary line `… skipped_folders: 1 …`.
-> "There's also a folder, HR-restricted, that this connector isn't allowed to open. The scan records it as skipped and audits it. It doesn't silently drop it, and it doesn't ask for more access."
+### 1:30–2:20 · Recommendations, with the reason
 
-Point at the `unlabeled.docx` row: *Proposed Confidential*, with the Arabic clause §3.2.
-> "The proposal cites the exact clause of your approved policy, in English and Arabic. This Arabic employee file matched the national-ID clause."
+**Screen:** **Acting as** → *Omar Champion (fictional) — Data Champion*. Tab **Classification Results**. **Collection** → *Mock SharePoint — Corporate Documents (simulated Microsoft Graph)*.
 
-### 2:15–3:30 · A potential downgrade goes to a human, and the protected file needs a human decision
+Click **Show files in scope**. The list shows `Files in scope (nothing has been read for classification yet) — 18`.
+> "Omar is a Data Champion. Before anything is read, he sees exactly which files are in scope: 18 fictional files, some in Arabic, some already labelled."
 
-**Screen:** **Acting as** → *Sara Steward (fictional) — Data Steward*. Tab **Review Queue**. **Flag** → *Would downgrade* (`docs/demo/3_downgrade.png`).
+Click **Start scan**. The **Results of scan #1** table appears.
 
-> "Here's the case that worries security teams. The file is labelled **Board Restricted**, but its content only matches our **Confidential** rule. An automated tool might quietly lower the label. We won't."
+Point at the first row, `payroll_march_2026.docx`: Current label **No label**, Proposed **Confidential**, Reason *Matched indicator phrases of an approved rule: "salary", "payroll", "IBAN"*, *Method: rules*, the clause §3.1 in English and Arabic, and Status **Pending review**.
+> "For every file: the recommended label, why it was recommended — the phrases that matched — and the approved clause behind it. The method is plain rules, no AI guesswork. And the status is *Pending review*. GreenTrust never applies a label by itself."
 
-Click **Confirm** with the reason box empty. A red toast appears: `reason_required_for_flagged_item`.
-> "Even the steward can't wave it through. A flagged item needs a written reason."
+Optional, 10 seconds: tab **Review Queue**, click **Confirm** on any card. Red message: *Your role does not allow this action.*
+> "Omar prepared the work, but he can't decide. The server enforces that."
 
-Paste the downgrade reason, then click **Escalate to Data Owner**.
-> "She escalates it to the Data Owner, with her reason on record."
+### 2:20–3:30 · The human decision: one approval, one rejection
 
-**Flag** → *Label unknown*. Card `protected-dke.xlsx`: **Confirm** is greyed out (`docs/demo/4_protected.png`).
-> "For the protected file there's nothing to confirm, because nothing could be read. A person must choose a level explicitly and explain why."
+**Screen:** **Acting as** → *Sara Steward (fictional) — Data Steward*. Tab **Review Queue**.
 
-In the drop-down choose **Board Restricted**, paste the protected-file reason, then click **Change to**.
+**Approve.** On the `payroll_march_2026.docx` card, click **▸ Approved clause** to show the clause, then click **Confirm**. The badge becomes **Approved — awaiting application**, and under **Decisions**: *Sara Steward (fictional) · confirm → Confidential*. Click **Apply label (simulated)**. The badge becomes **Applied (simulated)**.
+> "Sara is the Data Steward for this library. She agrees, so she confirms. Applying is a separate step. In this simulation it records the decision and writes nothing to the file."
 
-### 3:30–4:00 · The Data Owner decides
+**Reject.** **Level** filter → *Internal*. On the `staff_newsletter_nov_2026.md` card (Proposed **Internal**), choose **Public** in the drop-down and click **Change to** with the reason box empty. Red message: *Write a reason before changing the level or escalating.*
+> "She disagrees with this one. The newsletter is also published on the website. But she can't overrule the recommendation silently."
 
-**Screen:** **Acting as** → *Noura Owner (fictional) — Data Owner*. **Flag** → *Any*, **Status** → *Escalated*. Card `downgrade-check.docx`.
+Type the reason, then click **Change to** again. The badge becomes **Approved — awaiting application**, and under **Decisions**: *Sara Steward (fictional) · change → Public · "Newsletter is also posted on the public website; Public is correct."*
+> "Her decision wins, and her reason is on record. That's the point: the policy is applied consistently, and every exception is explained."
 
-In the drop-down choose **Board Restricted**, paste the owner reason, then click **Change to**.
-> "The owner keeps the higher label. The downgrade didn't happen, and we know who decided and why."
+### 3:30–4:20 · The audit evidence
 
-### 4:00–4:40 · The audit trail
+**Screen:** **Acting as** → *Ahmed Auditor (fictional) — Auditor*. Tab **Audit Log**.
 
-**Screen:** **Acting as** → *Ahmed Auditor (fictional) — Auditor*. Tab **Audit Log** (`docs/demo/5_audit.png`).
+Point at the green **Hash chain intact** badge, then at the newest rows:
+- `review_change` · Sara · `staff_newsletter_nov_2026.md` · Proposed **Internal** · Action `change` · Reason *Newsletter is also posted…* · Final label **Public**;
+- `label_application_simulated` · Sara · `payroll_march_2026.docx` · **Confidential** · `simulated_success`;
+- `review_confirm` · Sara · `payroll_march_2026.docx` · **Confidential**;
+- `scan_completed` · Omar, and one `proposal_created` per file.
 
-Point at the green **Hash chain intact** badge, then at these rows, newest first:
-- `review_change` by Noura, with her reason and **Board Restricted**;
-- `review_change` by Sara on `protected-dke.xlsx`;
-- `review_escalate` by Sara, with her reason;
-- `scan_completed` by Omar;
-- `proposal_created` per file.
+> "When an auditor asks why a file is Confidential, or why someone overrode the recommendation, the answer is here: who decided, on which version of the file, under which policy version, what was recommended, what was decided and why. The log is append-only and hash-chained, so a tampered entry shows. It stores identifiers and hashes, not document content. Export it as JSON or CSV."
 
-> "Every step is in an append-only, hash-chained log: who, which file version, which policy version, what was proposed, what was decided and why. No document content is stored in the log. Auditors get read-only access, and it exports to JSON or CSV."
+Optional: click **العربية** to show the same screen in Arabic, right to left. Click **English** to switch back.
 
-### 4:40–5:00 · Close: what is simulated and what the pilot proves
+### 4:20–5:00 · Close: what is simulated and what comes next
 
-> "To be precise about what you've just seen: the SharePoint library and the Purview label answers were simulated on this laptop. Our next step is a pilot in a Microsoft 365 **test** tenant with fictional files, run by your administrator from their own workstation. It proves four things:
-> 1. With access granted to **one site or one library only**, the app can list and read those files, and it is **refused** everywhere else.
-> 2. Under that same narrow permission, it reads the **real** Purview label IDs, including files in sub-folders, and correctly reports protected files it can't read.
-> 3. Changing only a file's label in SharePoint invalidates an earlier review decision.
-> 4. Sign-in uses your Microsoft Entra ID, and roles are enforced by the server.
+> "To be precise: everything you saw ran on this laptop with fictional files, and SharePoint and Purview were simulated. Two things are still pending live validation:
+> 1. **Microsoft Entra ID sign-in** with your tenant, with roles enforced by the server.
+> 2. **Microsoft 365 and Purview**: reading files and existing sensitivity labels from one approved SharePoint library, with read-only access, in a test tenant with fictional files.
 >
-> One honest caveat: Microsoft documents label extraction only with a tenant-wide read permission. Reading labels with a site- or library-only permission is exactly what the pilot tests. If it doesn't work, we record that result and pause. We don't quietly ask for broader access."
+> That pilot is run by your administrator from their own workstation. If a step doesn't work with narrow permissions, we record it and pause. We don't quietly ask for broader access."
 
 ---
 
-## Optional (if asked, about 40 seconds): changing only the label invalidates an approval
+## Optional extensions (if asked, about 1 minute each)
 
-1. As **Sara**, **Status** → *Any*, **Flag** → *Any*. On `labeled.docx` click **Confirm**.
-2. In the launcher's terminal type `c` and press Enter. It prints: `label of /labeled.docx changed to 'Internal' (content unchanged)`.
-   > "Someone just changed only the label in SharePoint. The text didn't change."
-3. Click **Check for changes**, then **Status** → *Stale — fresh review required*. `labeled.docx` is now **Stale**, and its earlier decision is marked `stale`.
-4. Tab **Audit Log** (as Ahmed): `decision_marked_stale`, outcome `fresh_review_required`, `existing_label_changed`.
-   > "An approval only applies to the exact version and label it was made on."
+**Existing Purview labels and protected files** (simulated SharePoint). As Omar, **Collection** → *SharePoint (simulated) · PilotDocs*, **Show files in scope**, then **Start scan**. Point at:
+- `/Finance/2026/nested.docx` with **Label read**: sub-folders are walked;
+- `protected-dke.xlsx` with **Label could not be extracted**: this is never treated as "unlabeled";
+- the summary `skipped_folders: 1`: a folder the connector may not open is recorded and audited, not silently dropped.
+
+As Sara, **Flag** → *Would downgrade*: `downgrade-check.docx` is labelled Board Restricted but its content matches Confidential. **Confirm** without a reason is refused with *This item is flagged. Write a reason before confirming it.*
+
+**Changing only the label invalidates an approval.** As Sara, confirm `labeled.docx`. In the launcher window type `c` and Enter. It prints `label of /labeled.docx changed to 'Internal' (content unchanged)`. Click **Check for changes**, then **Status** → *Stale — fresh review required*. In the Audit Log: `decision_marked_stale`. This change lives only in the simulated SharePoint, so it is undone when the launcher stops.
+
+**Escalation.** As Sara, escalate `meeting_notes_misc.txt` (flag *Ambiguous*) with a reason. As Noura (Data Owner), **Status** → *Escalated*, choose a level, give a reason and click **Change to**.
 
 ## Likely questions
 
 | Question | Accurate answer |
 |---|---|
-| "Does it work with our SharePoint today?" | Not yet verified against any tenant. The connector is built and rehearsed against a simulation of Microsoft's documented API. The test-tenant pilot is the verification step. |
+| "Does it work with our SharePoint today?" | Not yet verified against any tenant. The connector is built and rehearsed against a simulation of Microsoft's documented Graph API. The test-tenant pilot is the verification step. |
 | "Does it write labels to our files?" | No. This version is read-only. "Apply label (simulated)" records the decision only. Writing labels back would be a separate, separately authorized phase. |
-| "What permissions does it need?" | The pilot uses only `Sites.Selected` (one site) or `Lists.SelectedOperations.Selected` (one library), with read-only grants. We don't request `Files.Read.All` or any other tenant-wide permission. |
+| "What permissions does it need?" | The pilot uses only `Sites.Selected` (one site) or `Lists.SelectedOperations.Selected` (one library), read-only. No `Files.Read.All` or other tenant-wide permission. |
 | "Is AI reading our documents?" | This demo uses deterministic rules (shown in the header badge). An optional local model can run on your own hardware. No cloud AI service is called. |
-| "Where does data go?" | Nowhere outside the host. The app binds to the local machine, and the audit log stores identifiers and hashes, not content. |
+| "Can people sign in with their Microsoft accounts?" | Entra ID sign-in is built, but tested only against a simulated identity provider. Live validation is pending. |
 
 ## Don't say
 
-- That labels are read from a real SharePoint or Purview (they're simulated here).
-- That the product is "integrated with Purview" or "verified with Microsoft 365". The pilot hasn't run yet.
+- That labels are read from a real SharePoint or Purview. They're simulated here.
+- That the product is "integrated with Purview", "verified with Microsoft 365" or "works with Entra ID". Those validations are pending.
 - That it works with site-only or library-only permissions. That is what the pilot tests, and Microsoft doesn't document it.
+
+## Resetting
+
+- Normal launch (`python tools\demo_rehearsal.py`) keeps the reviews and the audit log from last time.
+- `python tools\demo_rehearsal.py --reset` deletes the demo database (`data\demo_rehearsal.sqlite3`) and starts over with fresh fictional data. It never modifies the sample files.
+- The in-app **Reset demo data** button (Demo Walkthrough) resets to an unapproved policy. The next normal launch adds the simulated SharePoint library back. Prefer `--reset` before a meeting.

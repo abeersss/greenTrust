@@ -12,7 +12,10 @@ from http.server import ThreadingHTTPServer
 
 from gtcc.auth import EntraValidator, spa_config
 from gtcc.server import App, make_handler
-from tests.fake_entra import FakeEntra
+try:  # fake_entra signs tokens with the test-only `cryptography` package
+    from tests.fake_entra import FakeEntra
+except ImportError:
+    FakeEntra = None
 from tests.helpers import fresh
 
 TENANT, SPA, API = "11111111-2222-4333-8444-555555555555", "22222222-0000-4000-8000-0000000000aa", "33333333-0000-4000-8000-0000000000bb"
@@ -20,15 +23,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _node_playwright():
-    node = shutil.which("node")
-    if not node:
+    node, npm = shutil.which("node"), shutil.which("npm")  # which() finds npm.cmd on Windows
+    if FakeEntra is None or not node or not npm:
         return None
-    root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    root = subprocess.run([npm, "root", "-g"], capture_output=True, text=True).stdout.strip()
     ok = subprocess.run([node, "-e", "require('playwright')"], env={**os.environ, "NODE_PATH": root}, capture_output=True).returncode == 0
     return (node, root) if ok else None
 
 
-@unittest.skipUnless(_node_playwright(), "node + playwright not available")
+@unittest.skipUnless(_node_playwright(), "needs node + playwright and the cryptography package")
 class TestEntraBrowserSignIn(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

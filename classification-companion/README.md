@@ -17,12 +17,32 @@ Classification is the first module of the GreenTrust data-governance product. It
 
 ## 1. Install on Windows (native, recommended)
 
-1. Install Python 3.12 or 3.13 from python.org. In the installer, tick **"Add python.exe to PATH"**. No `pip install` is needed, because the app uses only the standard library.
-2. Get the project: clone the repository, or download the ZIP and extract it. Then open **Command Prompt** in the `classification-companion` folder:
-   ```bat
-   cd path\to\greenTrust\classification-companion
-   python --version
-   ```
+You need **Git for Windows** and **Python 3.10 or newer** (3.12 or 3.13 recommended; from python.org, tick **"Add python.exe to PATH"**). No `pip install` is needed: the app uses only the standard library.
+
+**First-time setup** (PowerShell). Fetch only the `classification-companion` folder. A full checkout of this repository fails on Windows, because another folder (`design-system/`) contains a file name longer than Windows allows.
+
+```powershell
+cd $HOME\Documents
+git clone --filter=blob:none --no-checkout --branch claude/data-classification-companion-7va9tz https://github.com/abeersss/greenTrust.git greenTrust-companion
+cd greenTrust-companion
+git sparse-checkout set classification-companion
+git checkout claude/data-classification-companion-7va9tz
+cd classification-companion
+python --version
+python tools\demo_rehearsal.py --reset
+```
+
+Then open <http://127.0.0.1:8765>. `--reset` creates fresh fictional demo data. Leave the PowerShell window open while you use the app.
+
+**Every later launch** keeps your reviews and audit log:
+
+```powershell
+cd $HOME\Documents\greenTrust-companion\classification-companion; python tools\demo_rehearsal.py
+```
+
+Stop it by closing the window, or by typing `q` and Enter. Start over with fresh fictional data only when you mean to: `python tools\demo_rehearsal.py --reset`. To get later updates, run `git pull` in `greenTrust-companion`.
+
+The plain app without the simulated SharePoint library (`python -m gtcc serve`, below) also keeps its data between launches. Its data file is separate (`data\gtcc.sqlite3`).
 
 All commands below run from that folder. Each one also has a double-click script in `scripts\`.
 
@@ -35,7 +55,7 @@ All commands below run from that folder. Each one also has a double-click script
 | Verify offline operation | `python -m gtcc verify-offline` | `scripts\verify-offline.bat` |
 | Verify the audit hash chain | `python -m gtcc check-audit` | |
 | Use another port | `python -m gtcc serve --port 9000` | |
-| Customer demo (fictional data, **simulated** SharePoint/Purview) | `python tools/demo_rehearsal.py`, then follow [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | |
+| **Customer demo** (fictional data, **simulated** SharePoint/Purview); keeps data between launches | `python tools\demo_rehearsal.py` (add `--reset` to start over), then follow [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | |
 
 Local data lives in `data\gtcc.sqlite3`. Override the location with `set GTCC_DB=C:\path\file.sqlite3`. Reset deletes only that file. The sample files in `sample_data\` are opened read-only and never modified, and a test checks this with SHA-256 hashes.
 
@@ -138,6 +158,10 @@ The VM gives isolation only; nothing in the app needs it.
 
 ## 6. Test results (this build)
 
+**2026-12-03, session 4, Windows 11, Python 3.13.3 (standard library only):** `python -m unittest discover -s tests -t . -v` ran **86 tests: 77 passed, 0 failed, 9 skipped**. The 9 skipped are the Entra-mode sign-in tests (`test_auth.TestEntraMode`, 3; `test_entra_browser`, 6). They need the test-only `cryptography` package, and Node + Playwright for the browser test. Install them only if you work on Entra sign-in (`pip install cryptography`). Log: `evidence/2026-12-03/unittest_run_session4_windows.txt`. The browser demo path (policy rules, scan, approve, reject, audit, in English and Arabic) was also clicked through on Windows; see `docs/DEMO_SCRIPT.md`.
+
+The earlier Linux run, with `cryptography` and Playwright installed:
+
 **2026-12-03, session 3:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **85 tests, all passing, none skipped**. The log is in `evidence/2026-12-03/unittest_run_session3.txt`. **None of these tests talked to Microsoft 365. No tenant is configured.** Provenance per module:
 
 | Module | Tests | Provenance | Covers |
@@ -151,7 +175,7 @@ The VM gives isolation only; nothing in the app needs it.
 | `test_entra_browser.py` | 6 | real browser (Chromium) + **simulated identity provider** | Sign-in with PKCE, roles enforced by the server, no-role / unprovisioned users refused, forged redirect rejected. Skipped if Node + Playwright are missing. |
 | `test_tenant_probe.py` | 3 | **simulated** | The probe detects a sibling-library leak and refuses tenant-wide tokens |
 | `test_concurrency.py` | 1 | local | Parallel API calls (regression for a shared-SQLite race fixed in session 2) |
-| `test_demo_and_redaction.py` | 4 | **simulated Graph** + local | Customer-demo launcher reproduces every scripted beat; evidence redaction is consistent and refuses tokens/keys |
+| `test_demo_and_redaction.py` | 5 (session 4) | **simulated Graph** + local | Customer-demo launcher reproduces every scripted beat; evidence redaction is consistent and refuses tokens/keys |
 
 A real local model (`qwen2.5:3b-instruct` via Ollama) was also run on the fictional documents in session 1 (`evidence/2026-12-03/model_eval_*.json`). Live tenant steps: [`docs/TENANT_ADMIN_HANDOFF.md`](docs/TENANT_ADMIN_HANDOFF.md).
 

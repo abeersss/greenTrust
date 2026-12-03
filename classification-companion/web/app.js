@@ -38,9 +38,16 @@
     $("#toast").appendChild(d);
     setTimeout(() => d.remove(), err ? 7000 : 3500);
   }
+  // Server error codes -> a sentence in the current language; the code stays visible for support and the audit trail.
+  function errText(code) {
+    const c = String(code || "");
+    const k = /^role_.+_lacks_/.test(c) ? "err_role_lacks" : "err_" + c;
+    const msg = t(k);
+    return msg !== k ? `${msg} (${c})` : c;
+  }
   async function act(fn, okMsg) {
     try { const r = await fn(); if (okMsg) toast(okMsg); await render(); return r; }
-    catch (e) { toast(t("error") + ": " + e.message, true); await render(); }
+    catch (e) { toast(t("error") + ": " + errText(e.message), true); }  // no re-render: keep the reviewer's level and reason
   }
 
   // ---------- helpers
@@ -119,7 +126,12 @@
     const { approved, draft, history } = S.policy;
     let h = `<section class="panel"><h2>${t("approved_policy")}</h2>`;
     h += approved ? `<p>${t("version")} <b>v${approved.version_no}</b> · ${esc(approved.title)} · ${t("approved_by")} ${esc(personName(approved.approved_by))} · ${esc(approved.approved_at)}<br>
-        <span class="muted small">rules hash <code>${esc(approved.rules_hash.slice(0, 16))}</code> · ${approved.rules.filter((r) => r.enabled).length} ${t("rules")}</span></p>`
+        <span class="muted small">rules hash <code>${esc(approved.rules_hash.slice(0, 16))}</code> · ${approved.rules.filter((r) => r.enabled).length} ${t("approved_rules")}</span></p>
+        <details open><summary>${t("approved_rules")}</summary><p class="muted small">${t("approved_rules_help")}</p><div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>${t("source_clause")}</th><th>${t("level")}</th><th>${t("indicators")}</th><th>${t("enabled")}</th></tr></thead><tbody>
+        ${approved.rules.map((r) => `<tr><td><b>${esc(r.id)}</b>${r.rule_type === "default" ? ' <span class="badge">default</span>' : ""}</td><td style="min-width:280px">${clauseHtml(r.sources)}</td>
+          <td>${levelChip(r.level_id)}</td><td class="small">${esc((r.keywords || []).join(", "))}${(r.patterns || []).length ? `<br><code>${esc(r.patterns.join(" ;; "))}</code>` : ""}</td>
+          <td>${r.enabled ? "✓" : "—"}</td></tr>`).join("")}</tbody></table></div></details>`
       : `<p class="muted">${t("none_yet")}</p>`;
     if (approved && !draft) h += `<button class="btn ghost" data-action="draft-from-current">${t("new_draft_from_current")}</button>`;
     h += `</section>`;

@@ -8,8 +8,12 @@ import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric import padding, rsa
+try:  # test-only dependency for the simulated RS256 issuer; the app itself needs it only in --auth entra mode
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding, rsa
+    HAVE_CRYPTO = True
+except ImportError:
+    HAVE_CRYPTO = False
 
 from gtcc.auth import EntraValidator
 from gtcc.server import App, make_handler
@@ -40,6 +44,7 @@ class Issuer:
         return f"{h}.{p}.{b64(sig)}"
 
 
+@unittest.skipUnless(HAVE_CRYPTO, "cryptography not installed (Entra-mode tests only: pip install cryptography)")
 class TestEntraMode(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

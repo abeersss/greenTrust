@@ -34,6 +34,33 @@ class TestDemoRehearsal(unittest.TestCase):
         finally:
             fg.stop()
 
+    def test_normal_relaunch_keeps_decisions_and_reconnects_the_simulated_library(self):
+        db = os.path.join(tempfile.mkdtemp(), "demo.sqlite3")
+        fg, _, _ = pilot_scan.rehearsal_graph()
+        fg.start()
+        try:
+            cid = demo_rehearsal.prepare(db, fg)
+            s = Service(db, seed.BASE_DIR)
+            run = s.scan(s.person("u-champion"), cid)
+            by = {p["asset"]["name"]: p for p in s.results(run["scan_run_id"])["proposals"]}
+            s.decide(s.person("u-steward-sara"), by["labeled.docx"]["id"], "confirm", None, "")
+            audit_before = len(s.audit_events(s.person("u-auditor")))
+            s.db.close()
+        finally:
+            fg.stop()
+        fg2, _, _ = pilot_scan.rehearsal_graph()  # a new launch: new loopback port, same fictional library
+        fg2.start()
+        try:
+            self.assertEqual(demo_rehearsal.reconnect(db, fg2), cid)
+            s = Service(db, seed.BASE_DIR)
+            self.assertGreaterEqual(len(s.audit_events(s.person("u-auditor"))), audit_before)  # nothing was wiped
+            self.assertFalse(s.refresh_staleness())  # deterministic eTags: the kept decision is still current
+            self.assertIn("labeled.docx", [p["asset"]["name"] for p in s.queue({"status": "approved"})])
+            self.assertTrue(s.scan(s.person("u-champion"), cid)["items"] >= 5)  # the stored endpoint now points at fg2
+            self.assertTrue(s.verify_audit_chain()["ok"])
+        finally:
+            fg2.stop()
+
 
 def read(p):
     with open(p, encoding="utf-8") as f:
