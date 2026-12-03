@@ -15,7 +15,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS person (
   id TEXT PRIMARY KEY, display_name TEXT NOT NULL, display_name_ar TEXT, email TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('admin','champion','steward','owner','auditor')),
-  scopes TEXT NOT NULL DEFAULT '[]', active INTEGER NOT NULL DEFAULT 1);
+  scopes TEXT NOT NULL DEFAULT '[]', active INTEGER NOT NULL DEFAULT 1, entra_oid TEXT UNIQUE);
 CREATE TABLE IF NOT EXISTS policy_version (
   id INTEGER PRIMARY KEY, version_no INTEGER, status TEXT NOT NULL CHECK (status IN ('draft','approved','superseded')),
   title TEXT, sources TEXT NOT NULL, levels TEXT NOT NULL, rules TEXT NOT NULL, flags TEXT NOT NULL,
@@ -29,8 +29,11 @@ CREATE TABLE IF NOT EXISTS asset (
   name TEXT NOT NULL, path TEXT, language TEXT, owner_id TEXT, steward_id TEXT, first_seen TEXT, last_seen TEXT,
   UNIQUE (collection_id, external_id));
 CREATE TABLE IF NOT EXISTS asset_version (
-  id INTEGER PRIMARY KEY, asset_id TEXT NOT NULL REFERENCES asset(id), version TEXT, content_hash TEXT NOT NULL,
-  existing_label TEXT, observed_at TEXT);
+  id INTEGER PRIMARY KEY, asset_id TEXT NOT NULL REFERENCES asset(id), version TEXT, content_tag TEXT, content_hash TEXT,
+  existing_label TEXT, label_status TEXT, label_guid TEXT, label_detail TEXT, observed_at TEXT);
+CREATE TABLE IF NOT EXISTS label_mapping (
+  label_guid TEXT PRIMARY KEY, level_id TEXT, status TEXT NOT NULL CHECK (status IN ('mapped','pending','rejected')),
+  display_name TEXT, source TEXT, first_seen TEXT, updated_by TEXT, updated_at TEXT, note TEXT);
 CREATE TABLE IF NOT EXISTS scan_run (
   id INTEGER PRIMARY KEY, collection_id TEXT NOT NULL, policy_version_id INTEGER NOT NULL, engine TEXT,
   started_by TEXT, started_at TEXT, finished_at TEXT, item_count INTEGER, summary TEXT);

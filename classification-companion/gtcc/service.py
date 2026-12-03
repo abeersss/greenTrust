@@ -10,7 +10,7 @@ import os
 import threading
 
 from . import extract, inference, policy as policy_mod, store
-from .connectors import LocalFolderConnector, MockGraphConnector
+from .connectors import AccessDenied, LocalFolderConnector, MockGraphConnector, SourceError
 
 ROLE_PERMS = {
     "admin": {"policy.edit", "policy.approve", "scan.run", "collection.manage", "people.manage", "demo.control", "audit.read"},
@@ -19,7 +19,10 @@ ROLE_PERMS = {
     "owner": {"review.resolve_escalation", "label.apply", "audit.read"},
     "auditor": {"audit.read"},
 }
-FLAGS_REQUIRING_REASON = {"ambiguous", "conflict", "existing_label_conflict", "unreadable", "model_rules_disagree", "model_unverifiable"}
+FLAGS_REQUIRING_REASON = {"ambiguous", "conflict", "existing_label_conflict", "unreadable", "model_rules_disagree", "model_unverifiable",
+                          "label_unmapped", "label_unavailable", "access_denied"}
+# Label statuses that mean "we do not know what label is on the file" -> human review, never "unlabeled".
+LABEL_UNKNOWN = {"extraction_failed", "access_denied", "error", "foreign_label_only"}
 
 
 class Forbidden(Exception):
@@ -50,6 +53,7 @@ class Service:
         self.db = store.connect(db_path)
         self.engine_config = engine_config or {"engine": "rules"}
         self.engine = inference.make_engine(self.engine_config)
+        self._graph_cache = {}
 
     # ------------------------------------------------------------------ identity / authorization
     def person(self, pid):
@@ -99,7 +103,7 @@ class Service:
             "actor_id": actor["id"] if actor else "system", "actor_role": actor["role"] if actor else "system",
             "asset_id": asset["id"] if asset else None, "asset_name": asset["name"] if asset else None,
             "asset_version": version["version"] if version else None,
-            "content_hash": (version["content_hash"][:16] if version else None),
+            "content_hash": ((version.get("content_hash") or "")[:16] or None) if version else None,
             "policy_version": fields.get("policy_version"), "proposed_label": fields.get("proposed_label"),
             "reviewer_action": fields.get("reviewer_action"), "reason": fields.get("reason"),
             "final_label": fields.get("final_label"), "outcome": fields.get("outcome"),
@@ -343,7 +347,33 @@ class Service:
             row = self.db.execute("SELECT state FROM connector_state WHERE collection_id=?", (cid,)).fetchone()
             state = _l(row["state"], {}) if row else {}
             return MockGraphConnector(self._abs(c["config"]["manifest"]), self._abs(c["config"]["content_dir"]), state)
+        if c["connector_kind"] == "graph":  # live, read-only; one library; credentials from env/cert, never the DB
+            from .graph import build_connector
+            if cid not in self._graph_cache:
+                self._graph_cache[cid] = build_connector(c["config"])
+            return self._graph_cache[cid]
         raise Invalid("unknown_connector")
+
+    def add_graph_collection(self, actor, name, config, steward_id=None, owner_id=None):
+        """Register ONE SharePoint library (drive) for read-only scanning via Microsoft Graph."""
+        from .graph import validate_collection_config
+        self.require(actor, "collection.manage")
+        try:
+            validate_collection_config(config)
+        except ValueError as e:
+            raise Invalid(str(e))
+        cid = "graph-" + hashlib.sha256(f"{config['tenant_id']}/{config['drive_id']}".encode()).hexdigest()[:8]
+        with self.lock:
+            self.db.execute("INSERT OR REPLACE INTO collection (id,name,connector_kind,config,owner_id,steward_id) VALUES (?,?,?,?,?,?)",
+                            (cid, name, "graph", _j(config), owner_id, steward_id))
+            for pid in {steward_id, owner_id} - {None}:  # reviewers need the collection in their scope
+                person = self.person(pid)
+                if cid not in person["scopes"]:
+                    self.db.execute("UPDATE person SET scopes=? WHERE id=?", (_j(person["scopes"] + [cid]), pid))
+            self.audit("collection_added", actor, details={"collection": cid, "kind": "graph", "site_id": config["site_id"],
+                                                          "drive_id": config["drive_id"], "credential": config.get("credential", {}).get("type", "secret_env")})
+        self._graph_cache.pop(cid, None)
+        return self.collection(cid)
 
     def add_local_collection(self, actor, name, folder, steward_id=None, owner_id=None):
         self.require(actor, "collection.manage")
@@ -361,7 +391,8 @@ class Service:
         con = self.connector(cid)
         items = con.list_items()
         for it in items:
-            it["existing_label"] = con.get_existing_label(it["external_id"])
+            lab = self.resolve_label(con.read_label(it["external_id"]), record=False)
+            it["existing_label"], it["label_status"] = lab["level_id"], lab["status"]
             ext = it["name"].rsplit(".", 1)[-1].lower() if "." in it["name"] else ""
             it["supported_format"] = ("." + ext) in (extract.TEXT_EXT | extract.DOCX_EXT)
         return {"collection": self.collection(cid), "items": items, "connector_kind": con.kind, "read_only": True}
@@ -394,24 +425,73 @@ class Service:
                        details={"collection": cid, "scan_run": run_id, "items": len(items), "summary": summary, "labels_applied": 0})
         return {"scan_run_id": run_id, "items": len(items), "summary": summary}
 
+    # ------------------------------------------------------------------ existing labels
+    def resolve_label(self, lab, record=True, actor=None):
+        """Map a connector label result to an org level using the customer-approved mapping.
+        A GUID without an approved mapping becomes status 'unmapped' and is queued for an admin."""
+        lab = dict(lab)
+        if lab["status"] == "labeled" and lab.get("label_id") and not lab.get("level_id"):
+            row = self.db.execute("SELECT * FROM label_mapping WHERE label_guid=?", (lab["label_id"],)).fetchone()
+            if row and row["status"] == "mapped":
+                lab["level_id"] = row["level_id"]
+            else:
+                lab["status"] = "unmapped"
+                if record and not row:
+                    self.db.execute("INSERT INTO label_mapping (label_guid,status,source,first_seen) VALUES (?,?,?,?)",
+                                    (lab["label_id"], "pending", "discovered_by_scan", now()))
+                    self.audit("label_mapping_pending", actor, details={"label_guid": lab["label_id"]})
+        return lab
+
+    def label_mappings(self):
+        return [dict(r) for r in self.db.execute("SELECT * FROM label_mapping ORDER BY status DESC, label_guid")]
+
+    def set_label_mapping(self, actor, guid, level_id, note=""):
+        """Admin resolves a customer label GUID -> approved level (or rejects it: stays unmapped)."""
+        self.require(actor, "policy.edit")
+        pol = self.current_policy() or self.draft_policy()
+        if level_id is not None and level_id not in {lv["id"] for lv in pol["levels"]}:
+            raise Invalid("unknown_level")
+        status = "mapped" if level_id else "rejected"
+        with self.lock:
+            self.db.execute("""INSERT INTO label_mapping (label_guid,level_id,status,source,first_seen,updated_by,updated_at,note)
+                               VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(label_guid) DO UPDATE SET level_id=excluded.level_id,
+                               status=excluded.status, updated_by=excluded.updated_by, updated_at=excluded.updated_at, note=excluded.note""",
+                            (guid, level_id, status, "admin", now(), actor["id"], now(), note))
+            self.audit("label_mapping_resolved", actor, final_label=level_id, reason=note or None,
+                       details={"label_guid": guid, "status": status, "note": "rescan to refresh affected proposals"})
+        return self.label_mappings()
+
     def _propose_item(self, run_id, coll, con, it, pol):
         ext_id = it["external_id"]
         aid = self._asset_id(coll["id"], ext_id)
-        ver = con.item_version(ext_id)
-        existing = con.get_existing_label(ext_id)
-        data = con.read_content(ext_id)
-        lang = None
+        lab = self.resolve_label(con.read_label(ext_id))
+        existing = lab["level_id"]
+        lang, unreadable, ver = None, None, None
         try:
-            text = extract.extract_text(it["name"], data)
-            lang = extract.sniff_language(text)
-            res = self.engine.propose(text, pol)
-            unreadable = None
-        except extract.Unreadable as e:
-            res = {"method": "rules", "matched": [], "flags": ["unreadable"], "level_id": None, "rule_ids": [], "reason_code": "unreadable"}
-            unreadable = e.code
-        finally:
-            data = text = None  # content is not retained anywhere
+            ver = con.item_version(ext_id)
+            data = con.read_content(ext_id)
+            try:
+                text = extract.extract_text(it["name"], data)
+                lang = extract.sniff_language(text)
+                res = self.engine.propose(text, pol)
+            except extract.Unreadable as e:
+                res = {"method": "rules", "matched": [], "flags": ["unreadable"], "level_id": None, "rule_ids": [], "reason_code": "unreadable"}
+                unreadable = e.code
+            finally:
+                data = text = None  # content is not retained anywhere
+        except AccessDenied as e:
+            res = {"method": "none", "matched": [], "flags": ["access_denied"], "level_id": None, "rule_ids": [], "reason_code": "access_denied"}
+            unreadable = f"access_denied:{e.code or e.status}"
+            ver = ver or {"version": None, "content_tag": None, "content_hash": None}
+        except SourceError as e:
+            res = {"method": "none", "matched": [], "flags": ["unreadable"], "level_id": None, "rule_ids": [], "reason_code": "unreadable"}
+            unreadable = "source_error"
+            ver = ver or {"version": None, "content_tag": None, "content_hash": None}
         flags = list(res["flags"])
+        if lab["status"] == "unmapped":
+            flags.append("label_unmapped")
+        elif lab["status"] in LABEL_UNKNOWN and "access_denied" not in flags:
+            flags.append("label_unavailable")
         if existing and res["level_id"] and existing != res["level_id"]:
             flags.append("existing_label_conflict")
             if self._rank(pol, res["level_id"]) < self._rank(pol, existing):
@@ -421,8 +501,11 @@ class Service:
                            VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name, path=excluded.path,
                            language=excluded.language, last_seen=excluded.last_seen""",
                         (aid, coll["id"], ext_id, it["name"], it["path"], lang, coll["owner_id"], coll["steward_id"], ts, ts))
-        av = self.db.execute("INSERT INTO asset_version (asset_id,version,content_hash,existing_label,observed_at) VALUES (?,?,?,?,?)",
-                             (aid, ver["version"], ver["content_hash"], existing, ts)).lastrowid
+        detail = {k: lab.get(k) for k in ("code", "http_status", "request_id", "assignment_method", "foreign_labels") if lab.get(k)}
+        av = self.db.execute("""INSERT INTO asset_version (asset_id,version,content_tag,content_hash,existing_label,label_status,label_guid,label_detail,observed_at)
+                                VALUES (?,?,?,?,?,?,?,?,?)""",
+                             (aid, ver["version"], ver.get("content_tag"), ver["content_hash"], existing, lab["status"], lab.get("label_id"),
+                              _j(detail), ts)).lastrowid
         # Older open proposals for this asset are superseded; their active decisions become stale.
         for old in self.db.execute("SELECT id,status FROM proposal WHERE asset_id=? AND status IN ('pending','escalated','approved')", (aid,)).fetchall():
             self.db.execute("UPDATE proposal SET status='superseded' WHERE id=?", (old["id"],))
@@ -434,7 +517,8 @@ class Service:
         asset = {"id": aid, "name": it["name"]}
         self.audit("proposal_created", None, asset, ver, policy_version=pol["version_no"], proposed_label=res["level_id"],
                    outcome="pending_review", details={"proposal": pid, "flags": flags, "rules": res["rule_ids"], "method": res["method"],
-                                                      "existing_label": existing, "unreadable_code": unreadable})
+                                                      "existing_label": existing, "label_status": lab["status"], "label_guid": lab.get("label_id"),
+                                                      "content_tag": ver.get("content_tag"), "unreadable_code": unreadable})
         return {"id": pid, "flags": flags}
 
     @staticmethod
@@ -458,7 +542,9 @@ class Service:
         pol = self._policy_by_id(p["policy_version_id"])
         rules = {r["id"]: r for r in pol["rules"]}
         p["asset"] = a
-        p["asset_version"] = {"version": v["version"], "content_hash": v["content_hash"][:16], "existing_label": v["existing_label"]}
+        p["asset_version"] = {"version": v["version"], "content_tag": v["content_tag"], "content_hash": (v["content_hash"] or "")[:16],
+                              "existing_label": v["existing_label"], "label_status": v["label_status"], "label_guid": v["label_guid"],
+                              "label_detail": _l(v["label_detail"], {})}
         p["policy_version_no"] = pol["version_no"]
         p["clauses"] = [{"rule_id": rid, "sources": rules[rid]["sources"]} for rid in p["rule_ids"] if rid in rules]
         if p.get("flags") and "conflict" in p["flags"]:
@@ -563,7 +649,9 @@ class Service:
             else:
                 raise Invalid("unknown_action")
             snapshot = {"content_hash": p["asset_version"]["content_hash"], "version": p["asset_version"]["version"],
-                        "existing_label": p["asset_version"]["existing_label"], "policy_version_id": p["policy_version_id"]}
+                        "content_tag": p["asset_version"]["content_tag"], "existing_label": p["asset_version"]["existing_label"],
+                        "label_status": p["asset_version"]["label_status"], "label_guid": p["asset_version"]["label_guid"],
+                        "policy_version_id": p["policy_version_id"]}
             did = self.db.execute("INSERT INTO review_decision (proposal_id,reviewer_id,reviewer_role,action,final_level,reason,snapshot,created_at) VALUES (?,?,?,?,?,?,?,?)",
                                   (pid, actor["id"], actor["role"], action, final, reason, _j(snapshot), now())).lastrowid
             new_status = "escalated" if action == "escalate" else "approved"
@@ -586,11 +674,16 @@ class Service:
             con = con or self.connector(p["asset"]["collection_id"])
             ext_id = p["asset"]["external_id"]
             cur = con.item_version(ext_id)
-            if cur["content_hash"][:16] != snap["content_hash"][:16]:
+            if (cur["content_hash"] or "")[:16] != (snap["content_hash"] or "")[:16]:
                 reasons.append("content_changed")
-            if con.get_existing_label(ext_id) != snap["existing_label"]:
+            lab = self.resolve_label(con.read_label(ext_id), record=False)
+            if (lab["status"], lab.get("label_id"), lab["level_id"]) != (snap.get("label_status", lab["status"]), snap.get("label_guid"), snap["existing_label"]):
                 reasons.append("existing_label_changed")
-        except (FileNotFoundError, KeyError):
+            if snap.get("version") and cur.get("version") != snap["version"] and not reasons:
+                reasons.append("item_version_changed")
+        except AccessDenied:
+            reasons.append("access_revoked")
+        except (FileNotFoundError, KeyError, SourceError):
             reasons.append("item_missing")
         cur_pol = self.current_policy()
         if not cur_pol or cur_pol["id"] != snap["policy_version_id"]:

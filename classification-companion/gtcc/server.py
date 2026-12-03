@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from . import seed
+from .auth import AuthError, role_from_claims
 from .service import Forbidden, Invalid, Service
 
 WEB_DIR = os.path.join(seed.BASE_DIR, "web")
@@ -18,9 +19,10 @@ CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; 
 
 
 class App:
-    def __init__(self, db_path, engine_config=None):
+    def __init__(self, db_path, engine_config=None, validator=None):
         self.db_path = db_path
         self.engine_config = engine_config
+        self.validator = validator  # EntraValidator in entra mode; None = demo identities
         self.svc = Service(db_path, seed.BASE_DIR, engine_config)
 
     def reset(self):
@@ -54,7 +56,19 @@ def make_handler(app: App):
             return json.loads(self.rfile.read(n) or b"{}") if n else {}
 
         def _actor(self):
-            return app.svc.person(self.headers.get("X-Demo-User") or "")
+            if app.validator is None:
+                return app.svc.person(self.headers.get("X-Demo-User") or "")
+            authz = self.headers.get("Authorization") or ""
+            if not authz.startswith("Bearer "):
+                raise AuthError("missing_bearer_token")
+            claims = app.validator.validate(authz[7:])
+            role = role_from_claims(claims)
+            row = app.svc.db.execute("SELECT id FROM person WHERE entra_oid=?", (claims.get("oid"),)).fetchone()
+            if not row:
+                raise AuthError("user_not_provisioned", 403)
+            person = dict(app.svc.person(row["id"]))
+            person["role"] = role  # the token's app role is authoritative; scopes come from the provisioned row
+            return person
 
         def do_GET(self):
             self._dispatch("GET")
@@ -80,6 +94,8 @@ def make_handler(app: App):
                     if origin and urlparse(origin).hostname not in ("127.0.0.1", "localhost"):
                         raise Forbidden("cross_origin")
                 return self._send(200, self._api(method, parts[1:], q))
+            except AuthError as e:
+                self._send(e.status, {"error": e.code})
             except Forbidden as e:
                 self._send(403, {"error": str(e)})
             except Invalid as e:
@@ -102,7 +118,9 @@ def make_handler(app: App):
         def _api(self, m, p, q):
             s = app.svc
             if m == "GET" and p == ["system"]:
-                return s.system_info()
+                return {**s.system_info(), "auth_mode": "entra" if app.validator else "demo"}
+            if app.validator is not None and not (m == "GET" and p == ["system"]):
+                self._actor()  # entra mode: every other API call requires a valid token
             if m == "GET" and p == ["people"]:
                 return s.people()
             if m == "POST" and p[:1] == ["people"] and p[2:] == ["active"]:
@@ -129,6 +147,11 @@ def make_handler(app: App):
                 return s.resolve_flag(self._actor(), p[3], b.get("action", ""), b.get("note", ""))
             if m == "POST" and p == ["policy", "draft", "approve"]:
                 return s.approve_draft(self._actor(), self._body().get("note", ""))
+            if m == "GET" and p == ["label-mappings"]:
+                return s.label_mappings()
+            if m == "POST" and p[:1] == ["label-mappings"] and len(p) == 2:
+                b = self._body()
+                return s.set_label_mapping(self._actor(), p[1], b.get("level_id"), b.get("note", ""))
             if m == "GET" and p == ["collections"]:
                 return s.collections()
             if m == "POST" and p == ["collections"]:
@@ -169,12 +192,13 @@ def make_handler(app: App):
     return H
 
 
-def serve(db_path, port=8765, engine_config=None):
-    app = App(db_path, engine_config)
+def serve(db_path, port=8765, engine_config=None, validator=None):
+    app = App(db_path, engine_config, validator)
     httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
     print(f"GreenTrust Classification Companion — local simulation")
     print(f"  Open http://127.0.0.1:{port}  (bound to loopback only; no outbound connections)")
     print(f"  Inference: {app.svc.engine.describe()['label']}")
+    print(f"  Auth: {'Microsoft Entra ID bearer tokens (API only)' if validator else 'DEMO identities (not authentication)'}")
     print(f"  Data: {db_path}    Stop with Ctrl+C")
     try:
         httpd.serve_forever()

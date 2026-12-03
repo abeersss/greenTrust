@@ -1,0 +1,7 @@
+# python3 -m gtcc verify-offline (2026-12-03T13:46:23Z)
+1) Static scan of gtcc/ and web/ for non-loopback URLs ...
+   OK — none found
+2) Full demo run with outbound connections blocked and recorded ...
+   OK — 0 outbound connection attempts
+3) Server bind address: 127.0.0.1 (hard-coded in gtcc/server.py); UI loads no external fonts/scripts (CSP default-src 'self').
+   For an OS-level check while the app runs, see README → 'Verify offline operation'.

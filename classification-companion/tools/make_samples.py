@@ -63,6 +63,13 @@ def main():
         ],
         rtl=True,
     )
+    make_docx(
+        os.path.join(DOCS, "legacy_finance_note.docx"),
+        [
+            "Finance note — legacy archive (FICTIONAL)",
+            "Quarterly accrual adjustments for the fictional Eastern region; bank account reconciliation attached.",
+        ],
+    )
     print("Generated .docx samples in", DOCS)
 
 

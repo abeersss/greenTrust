@@ -25,6 +25,11 @@ EXPECTED = {  # file -> (existing label, proposed level, flags)
     "بيانات_الموظفين.docx": (None, "confidential", []),
     "تعميم_سياسة_الإجازات.txt": ("public", "internal", ["existing_label_conflict"]),
     "بيان_صحفي_افتتاح_الفرع.md": (None, "public", []),
+    "q4_forecast_protected.docx": ("confidential", None, ["unreadable"]),
+    "merger_model_dke.xlsx": (None, None, ["unreadable", "label_unavailable"]),
+    "legacy_finance_note.docx": (None, "confidential", ["label_unmapped"]),
+    "hr_case_restricted.docx": (None, None, ["access_denied"]),
+    "partner_brief_external.docx": (None, "confidential", ["label_unavailable"]),
 }
 
 
@@ -36,7 +41,7 @@ class TestScan(unittest.TestCase):
     def test_scope_preview_lists_files_before_scan(self):
         s = fresh()
         prev = s.preview_scope("mock-sp")
-        self.assertEqual(len(prev["items"]), 13)
+        self.assertEqual(len(prev["items"]), 18)
         self.assertEqual(s.db.execute("SELECT COUNT(*) FROM proposal").fetchone()[0], 0)
 
     def test_scan_requires_approved_policy(self):
@@ -86,7 +91,7 @@ class TestScan(unittest.TestCase):
         self.assertEqual({x["asset"]["name"] for x in self.s.queue({"label_conflict": "1"})},
                          {"board_minutes_q3_2026.md", "vendor_contract_draft.txt", "تعميم_سياسة_الإجازات.txt"})
         self.assertEqual(len(self.s.queue({"level": "board_restricted"})), 2)
-        self.assertEqual(len(self.s.queue({"status": "pending"})), 13)
+        self.assertEqual(len(self.s.queue({"status": "pending"})), 18)
 
     def test_local_folder_collection(self):
         s = fresh()
@@ -213,7 +218,8 @@ class TestReviewAndApply(unittest.TestCase):
         con = self.s.connector("mock-sp")
         # simulate someone relabelling the item in the (mock) service
         self.s.connector = lambda cid, _c=con: _c
-        con.items[p["asset"]["external_id"]]["sensitivityLabel"]["labels"][0]["sensitivityLabelId"] = "a1000000-0000-4000-8000-000000000002"
+        con.items[p["asset"]["external_id"]]["versions"][0]["extractSensitivityLabels"]["body"]["value"]["labels"][0]["sensitivityLabelId"] = \
+            "a1000000-0000-4000-8000-000000000002"
         with self.assertRaises(Invalid) as cm:
             self.s.apply(self.sara, p["id"])
         self.assertIn("existing_label_changed", str(cm.exception))

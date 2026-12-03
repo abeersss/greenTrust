@@ -47,7 +47,15 @@ def reset(db_path, engine_config=None):
     s.db.execute("INSERT INTO collection (id,name,connector_kind,config,owner_id,steward_id) VALUES (?,?,?,?,?,?)",
                  ("local-demo", "Local folder — sample_data/local_folder_demo", "local_folder",
                   json.dumps({"folder": "sample_data/local_folder_demo"}), "u-owner-noura", "u-steward-khalid"))
-    s.audit("demo_reset", None, details={"note": "fictional demo data seeded"})
+    with open(os.path.join(BASE_DIR, "sample_data", "mock_sharepoint", "library_manifest.json"), encoding="utf-8") as f:
+        man = json.load(f)
+    names = {l["id"]: l["name"] for l in man["tenantLabels"]}
+    for guid, level in man["customerLabelMapping"].items():
+        if guid.startswith("_"):
+            continue
+        s.db.execute("INSERT INTO label_mapping (label_guid,level_id,status,display_name,source,first_seen,updated_by,updated_at) VALUES (?,?,?,?,?,?,?,?)",
+                     (guid, level, "mapped", names.get(guid), "customer_mapping_seed", svc_mod.now(), "seed", svc_mod.now()))
+    s.audit("demo_reset", None, details={"note": "fictional demo data seeded", "label_mappings": len(man["customerLabelMapping"]) - 1})
     admin = s.person("u-admin")
     s.save_draft(admin, "Northwind Example Co. — Information Classification Policy (FICTIONAL)",
                  [{"lang": "en", "text": read_sample_policy("en")}, {"lang": "ar", "text": read_sample_policy("ar")}],
@@ -82,7 +90,8 @@ def run_demo(s, out=print):
     out(f"Scan run {r['scan_run_id']}: {r['items']} proposals, flags {r['summary']}; labels applied by scan: 0")
     res = {x["asset"]["name"]: x for x in s.results(r["scan_run_id"])["proposals"]}
     for name, x in res.items():
-        out(f"  {name:38} existing={x['asset_version']['existing_label'] or '-':13} proposed={x['proposed_level'] or '-':16} "
+        out(f"  {name:38} label={x['asset_version'].get('label_status') or '-':18} existing={x['asset_version']['existing_label'] or '-':13} "
+            f"proposed={x['proposed_level'] or '-':16} "
             f"rules={','.join(x['rule_ids']) or '-':10} flags={','.join(x['flags']) or '-'}")
 
     out("== 3. Human review ==")

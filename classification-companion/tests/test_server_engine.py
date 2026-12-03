@@ -52,7 +52,7 @@ class TestHttp(unittest.TestCase):
         self.assertEqual(self.call("POST", "/api/scan", {"collection_id": "mock-sp"}, user="u-auditor")[0], 403)
         self.assertEqual(self.call("POST", "/api/scan", {"collection_id": "mock-sp"}, user="u-champion")[0], 200)
         q = json.loads(self.call("GET", "/api/queue?flag=unreadable")[2])
-        self.assertEqual([p["asset"]["name"] for p in q], ["scanned_agreement.pdf"])
+        self.assertEqual([p["asset"]["name"] for p in q], ["scanned_agreement.pdf", "q4_forecast_protected.docx", "merger_model_dke.xlsx"])
         ar = json.loads(self.call("GET", "/api/queue?level=board_restricted")[2])
         self.assertIn("محضر_اجتماع_مجلس_الإدارة.txt", [p["asset"]["name"] for p in ar])
         pid = next(p["id"] for p in ar if p["asset"]["name"] == "محضر_اجتماع_مجلس_الإدارة.txt")

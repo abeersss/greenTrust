@@ -1,0 +1,610 @@
+{
+ "checked_on": "2026-12-03",
+ "method": "curl through the session proxy, full page HTML fetched and converted to text locally; only metadata kept here (no page copies)",
+ "network": "cloud container, personal environment 'greentrust-classification' with learn.microsoft.com, developer.microsoft.com, techcommunity.microsoft.com and www.microsoft.com allowed; devblogs.microsoft.com not allowed",
+ "pages": [
+  {
+   "url": "https://devblogs.microsoft.com/microsoft365dev/",
+   "http_status": "000",
+   "final_url": "https://devblogs.microsoft.com/microsoft365dev/",
+   "ms_date": null,
+   "title": null,
+   "checked": "2026-12-03",
+   "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+   "url": "https://devblogs.microsoft.com/microsoft365dev/sharepoint-now-supports-delegated-sites-selected-authentication/",
+   "http_status": "000",
+   "final_url": "https://devblogs.microsoft.com/microsoft365dev/sharepoint-now-supports-delegated-sites-selected-authentication/",
+   "ms_date": null,
+   "title": null,
+   "checked": "2026-12-03",
+   "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+   "url": "https://devblogs.microsoft.com/microsoft365dev/updates-on-controlling-app-specific-access-on-specific-sharepoint-sites-sites-selected/",
+   "http_status": "000",
+   "final_url": "https://devblogs.microsoft.com/microsoft365dev/updates-on-controlling-app-specific-access-on-specific-sharepoint-sites-sites-selected/",
+   "ms_date": null,
+   "title": null,
+   "checked": "2026-12-03",
+   "error": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+   "url": "https://developer.microsoft.com/en-us/graph/changelog/rss",
+   "http_status": "200",
+   "final_url": "https://developer.microsoft.com/en-us/graph/changelog/rss",
+   "ms_date": null,
+   "title": "Microsoft Graph Changelog",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://developer.microsoft.com/graph/changelog",
+   "http_status": "200",
+   "final_url": "https://developer.microsoft.com/en-us/graph/changelog",
+   "ms_date": null,
+   "title": "Changelog - Microsoft Graph",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+   "ms_date": "2026-07-13T00:00:00Z",
+   "title": "Information protection in Fabric - Microsoft Fabric | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0",
+   "ms_date": "2026-04-09T00:00:00Z",
+   "title": "driveItem: assignSensitivityLabel - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "driveItem: extractSensitivityLabels - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/api/security-informationprotection-list-sensitivitylabels?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/security-informationprotection-list-sensitivitylabels?view=graph-rest-beta&viewFallbackFrom=graph-rest-1.0",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "List sensitivityLabels - Microsoft Graph beta | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/metered-api-list",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/metered-api-list",
+   "ms_date": "2025-08-06T00:00:00Z",
+   "title": "Metered APIs and services in Microsoft Graph - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "ms_date": "2024-11-07T00:00:00Z",
+   "title": "Overview of Selected Permissions in OneDrive and SharePoint - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/purview/whats-new",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/whats-new",
+   "ms_date": "2026-10-16T00:00:00Z",
+   "title": "What's new in Microsoft Purview | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity-platform/access-token-claims-reference",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference",
+   "ms_date": "2023-05-26T00:00:00Z",
+   "title": "Access token claims reference - Microsoft identity platform | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity-platform/certificate-credentials",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/certificate-credentials",
+   "ms_date": "2025-01-04T00:00:00Z",
+   "title": "Microsoft identity platform certificate credentials - Microsoft identity platform | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity-platform/howto-add-app-roles-in-apps",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps",
+   "ms_date": "2026-09-25T00:00:00Z",
+   "title": "Add app roles and get them from a token - Microsoft identity platform | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity-platform/howto-configure-app-instance-property-locks",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-app-instance-property-locks",
+   "ms_date": "2026-10-01T00:00:00Z",
+   "title": "How to configure app instance property lock in your applications - Microsoft identity platform | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
+   "ms_date": "2026-01-30T00:00:00Z",
+   "title": "OAuth 2.0 client credentials flow on the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity",
+   "ms_date": "2026-03-24T00:00:00Z",
+   "title": "Microsoft Entra Conditional Access for workload identities - Microsoft Entra ID | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/deactivate-app-registration",
+   "ms_date": "2026-10-15T00:00:00Z",
+   "title": "Deactivate an app registration - Microsoft Entra ID | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent",
+   "ms_date": "2025-03-25T00:00:00Z",
+   "title": "Grant tenant-wide admin consent to an application - Microsoft Entra ID | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/entra/workload-id/workload-identities-faqs",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-faqs",
+   "ms_date": "2025-03-18T00:00:00Z",
+   "title": "Frequently asked questions about Microsoft Entra Workload ID - Microsoft Entra Workload ID | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/fabric/governance/information-protection",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/fabric/governance/information-protection",
+   "ms_date": "2026-07-13T00:00:00Z",
+   "title": "Information protection in Fabric - Microsoft Fabric | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/drive-get",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/drive-get?view=graph-rest-1.0",
+   "ms_date": "2017-09-10T00:00:00Z",
+   "title": "Get drive - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0",
+   "ms_date": "2026-04-09T00:00:00Z",
+   "title": "driveItem: assignSensitivityLabel - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/driveitem-delta",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-delta?view=graph-rest-1.0",
+   "ms_date": "2017-09-10T00:00:00Z",
+   "title": "driveItem: delta - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "driveItem: extractSensitivityLabels - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/driveitem-get-content",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0",
+   "ms_date": "2024-06-12T00:00:00Z",
+   "title": "Download driveItem content - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/driveitem-list-children",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/driveitem-list-children?view=graph-rest-1.0",
+   "ms_date": "2017-09-10T00:00:00Z",
+   "title": "List the contents of a folder - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/list-get",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/list-get?view=graph-rest-1.0",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "Get a SharePoint list - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/list-list-permissions",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/list-list-permissions?view=graph-rest-1.0",
+   "ms_date": "2026-06-05T00:00:00Z",
+   "title": "List permissions on a list - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/list-post-permissions",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/list-post-permissions?view=graph-rest-1.0",
+   "ms_date": "2026-06-05T00:00:00Z",
+   "title": "Create permission on a list - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/resources/change-notifications-api-overview",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/change-notifications-api-overview?view=graph-rest-1.0",
+   "ms_date": "2022-09-10T00:00:00Z",
+   "title": "Overview:  Microsoft Graph API change notifications - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/resources/driveitem",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/driveitem?view=graph-rest-1.0",
+   "ms_date": "2024-06-28T00:00:00Z",
+   "title": "driveItem resource type - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/resources/extractsensitivitylabelsresult?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/extractsensitivitylabelsresult?view=graph-rest-1.0",
+   "ms_date": "2024-07-22T00:00:00Z",
+   "title": "extractSensitivityLabelsResult resource type - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/resources/sensitivitylabelassignment?view=graph-rest-1.0",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/resources/sensitivitylabelassignment?view=graph-rest-1.0",
+   "ms_date": "2024-04-03T00:00:00Z",
+   "title": "sensitivityLabelAssignment resource type - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/security-informationprotection-list-sensitivitylabels",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/security-informationprotection-list-sensitivitylabels?view=graph-rest-beta",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "List sensitivityLabels - Microsoft Graph beta | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/site-list-permissions",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/site-list-permissions?view=graph-rest-1.0",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "List permissions - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/api/site-post-permissions",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/api/site-post-permissions?view=graph-rest-1.0",
+   "ms_date": "2024-04-04T00:00:00Z",
+   "title": "Create permission - Microsoft Graph v1.0 | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/metered-api-faq",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/metered-api-faq",
+   "ms_date": "2024-11-07T00:00:00Z",
+   "title": "Metered APIs and services in Microsoft Graph FAQ - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/metered-api-list",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/metered-api-list",
+   "ms_date": "2025-08-06T00:00:00Z",
+   "title": "Metered APIs and services in Microsoft Graph - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/metered-api-overview",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/metered-api-overview",
+   "ms_date": "2024-11-07T00:00:00Z",
+   "title": "Overview of metered APIs and services in Microsoft Graph - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/metered-api-setup",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/metered-api-setup",
+   "ms_date": "2024-11-07T00:00:00Z",
+   "title": "Enable metered APIs and services in Microsoft Graph - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/permissions-reference",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+   "ms_date": "2026-12-02T00:00:00Z",
+   "title": "Microsoft Graph permissions reference  - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/permissions-selected-overview",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/permissions-selected-overview",
+   "ms_date": "2024-11-07T00:00:00Z",
+   "title": "Overview of Selected Permissions in OneDrive and SharePoint - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/throttling",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/throttling",
+   "ms_date": "2025-01-14T00:00:00Z",
+   "title": "Microsoft Graph throttling guidance - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/throttling-limits",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/throttling-limits",
+   "ms_date": "2025-01-14T00:00:00Z",
+   "title": "Microsoft Graph service-specific throttling limits - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/graph/whats-new-overview",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/graph/whats-new-overview",
+   "ms_date": "2026-11-17T00:00:00Z",
+   "title": "What's new in Microsoft Graph - Microsoft Graph | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/information-protection/develop/version-release-history",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/information-protection/develop/version-release-history",
+   "ms_date": "2026-09-18T00:00:00Z",
+   "title": "Microsoft Information Protection (MIP) SDK version release history and support policy | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/microsoft-365/enterprise/microsoft-365-ip-web-service",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-ip-web-service?view=o365-worldwide",
+   "ms_date": "2026-06-26T00:00:00Z",
+   "title": "Microsoft 365 IP Address and URL web service - Microsoft 365 Enterprise | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide",
+   "ms_date": "2026-08-14T00:00:00Z",
+   "title": "Microsoft 365 URLs and IP address ranges - Microsoft 365 Enterprise | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/office365/servicedescriptions/azure-information-protection",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/azure-information-protection",
+   "ms_date": "2024-08-20T00:00:00Z",
+   "title": "Microsoft Azure Information Protection service description - Service Descriptions | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance",
+   "ms_date": "2025-10-24T00:00:00Z",
+   "title": "Microsoft 365 guidance for security & compliance - Service Descriptions | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/about-infoprotect-client",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/azure/information-protection/about-aip-client",
+   "ms_date": "2024-05-11T00:00:00Z",
+   "title": "Learn about the Azure Information Protection (AIP) unified labeling client | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically",
+   "ms_date": "2026-12-01T00:00:00Z",
+   "title": "Automatically apply a sensitivity label to Microsoft 365 data | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/classifier-learn-about",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/trainable-classifiers-learn-about",
+   "ms_date": "2026-06-01T00:00:00Z",
+   "title": "Learn about trainable classifiers | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/data-classification-overview",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/data-classification-overview",
+   "ms_date": "2026-09-29T00:00:00Z",
+   "title": "Microsoft Purview Classifiers Overview | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/double-key-encryption",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/double-key-encryption",
+   "ms_date": "2026-10-27T00:00:00Z",
+   "title": "Double Key Encryption (DKE) | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/encryption-sensitivity-labels",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels",
+   "ms_date": "2026-04-15T00:00:00Z",
+   "title": "Apply encryption using sensitivity labels | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/purview-portal",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/purview-portal",
+   "ms_date": "2026-08-05T00:00:00Z",
+   "title": "Learn about the Microsoft Purview portal | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-default-label",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-default-label",
+   "ms_date": "2026-11-13T00:00:00Z",
+   "title": "Configure a default sensitivity label for a SharePoint document library | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files",
+   "ms_date": "2026-12-01T00:00:00Z",
+   "title": "Enable sensitivity labels for files in SharePoint and OneDrive | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/sit-defn-saudi-arabia-national-id",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/sit-defn-saudi-arabia-national-id",
+   "ms_date": "2024-09-13T00:00:00Z",
+   "title": "Saudi Arabia National ID entity definition | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/purview/whats-new",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/purview/whats-new",
+   "ms_date": "2026-10-16T00:00:00Z",
+   "title": "What's new in Microsoft Purview | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://learn.microsoft.com/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "http_status": "200",
+   "final_url": "https://learn.microsoft.com/en-us/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online",
+   "ms_date": "2025-10-02T00:00:00Z",
+   "title": "Avoid getting throttled or blocked in SharePoint Online | Microsoft Learn",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422",
+   "http_status": "200",
+   "final_url": "https://techcommunity.microsoft.com/blog/analyticsonazure/from-purview-data-governance-to-the-fabric-onelake-catalog/4573422",
+   "ms_date": null,
+   "title": "",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://www.microsoft.com/en-us/microsoft-365/RoadmapFeatureRSS/",
+   "http_status": "200",
+   "final_url": "https://www.microsoft.com/releasecommunications/api/v2/m365/rss/",
+   "ms_date": null,
+   "title": "Microsoft 365 Roadmap - Get the Latest Updates",
+   "checked": "2026-12-03",
+   "error": null
+  },
+  {
+   "url": "https://www.microsoft.com/microsoft-365/roadmap",
+   "http_status": "200",
+   "final_url": "https://www.microsoft.com/en-us/microsoft-365/roadmap",
+   "ms_date": null,
+   "title": "Microsoft Copilot Roadmap | Microsoft 365",
+   "checked": "2026-12-03",
+   "error": null
+  }
+ ]
+}

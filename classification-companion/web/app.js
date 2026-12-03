@@ -45,7 +45,7 @@
   }
   const personName = (id) => { const p = S.people.find((x) => x.id === id); return p ? (S.lang === "ar" ? p.display_name_ar : p.display_name) : id || "system"; };
   const me = () => S.people.find((p) => p.id === S.user) || {};
-  const flagChips = (flags) => (flags || []).map((f) => `<span class="badge ${f === "unreadable" || f === "would_downgrade" ? "bad" : "flag"}">${esc(t("f_" + f))}</span>`).join("");
+  const flagChips = (flags) => (flags || []).map((f) => `<span class="badge ${["unreadable", "would_downgrade", "access_denied", "label_unavailable"].includes(f) ? "bad" : "flag"}">${esc(t("f_" + f))}</span>`).join("");
   const statusChip = (s) => `<span class="badge ${s === "applied" ? "ok" : s === "stale" ? "bad" : s === "escalated" ? "flag" : ""}">${esc(t("st_" + s))}</span>`;
   function clauseHtml(sources) {
     return (sources || []).map((s) => `<div class="clause" dir="${s.lang === "ar" ? "rtl" : "ltr"}" lang="${esc(s.lang)}"><span class="badge src">${esc(s.clause_ref)}</span> ${esc(s.text)}</div>`).join("");
@@ -102,6 +102,17 @@
       : `<p class="muted">${t("none_yet")}</p>`;
     if (approved && !draft) h += `<button class="btn ghost" data-action="draft-from-current">${t("new_draft_from_current")}</button>`;
     h += `</section>`;
+
+    const maps = await api("GET", "label-mappings");
+    const lvls = (approved || draft || { levels: [] }).levels;
+    h += `<section class="panel"><h2>${t("label_mapping")}</h2><p class="muted small">${t("label_mapping_help")}</p><div class="table-wrap"><table>
+      <thead><tr><th>${t("label_id")}</th><th>${t("name_en")}</th><th>${t("status")}</th><th>${t("level")}</th><th>${t("source")}</th><th></th></tr></thead><tbody>
+      ${maps.map((m) => `<tr data-guid="${esc(m.label_guid)}"><td><code>${esc(m.label_guid)}</code></td><td>${esc(m.display_name || "—")}</td>
+        <td><span class="badge ${m.status === "mapped" ? "ok" : m.status === "pending" ? "flag" : "bad"}">${esc(t("lm_" + m.status))}</span></td>
+        <td><select data-f="level"><option value="">—</option>${lvls.map((l) => `<option value="${esc(l.id)}" ${m.level_id === l.id ? "selected" : ""}>${esc(levelName(l.id))}</option>`).join("")}</select></td>
+        <td class="small">${esc(m.source || "")}${m.updated_by ? " · " + esc(personName(m.updated_by)) : ""}</td>
+        <td><input data-f="note" placeholder="${esc(t("note"))}" size="18"> <button class="btn ghost" data-action="map-label">${t("save")}</button>
+        <button class="btn ghost" data-action="reject-label">${t("reject")}</button></td></tr>`).join("")}</tbody></table></div></section>`;
 
     const d = draft || { title: "", sources: [], levels: approved ? approved.levels : [] };
     const src = (lang) => ((d.sources || []).find((s) => s.lang === lang) || {}).text || "";
@@ -204,7 +215,7 @@
     let h = `<section class="panel"><h2>${t("filters")}</h2><div class="row">
       <label>${t("level")} <select data-filter="level"><option value="">${t("all_levels")}</option>${levelOptions(f.level)}</select></label>
       <label>${t("status")} <select data-filter="status"><option value="">${t("any")}</option>${["pending", "escalated", "approved", "applied", "stale"].map((s) => `<option value="${s}" ${f.status === s ? "selected" : ""}>${esc(t("st_" + s))}</option>`).join("")}</select></label>
-      <label>Flag <select data-filter="flag"><option value="">${t("any")}</option>${["ambiguous", "conflict", "unreadable", "existing_label_conflict", "would_downgrade"].map((s) => `<option value="${s}" ${f.flag === s ? "selected" : ""}>${esc(t("f_" + s))}</option>`).join("")}</select></label>
+      <label>Flag <select data-filter="flag"><option value="">${t("any")}</option>${["ambiguous", "conflict", "unreadable", "existing_label_conflict", "would_downgrade", "label_unmapped", "label_unavailable", "access_denied"].map((s) => `<option value="${s}" ${f.flag === s ? "selected" : ""}>${esc(t("f_" + s))}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-filter="label_conflict" ${f.label_conflict ? "checked" : ""}> ${t("only_conflicts")}</label>
       <button class="btn ghost" data-action="check-changes">${t("check_changes")}</button></div>
       <p class="muted small">${esc(t("acting_as"))}: <b>${esc(personName(S.user))}</b> (${esc(t("role_" + (me().role || "")))})</p></section>`;
@@ -216,7 +227,7 @@
     const flagged = p.flags.length > 0;
     const sim = sims.find((s) => s.asset_id === p.asset.id);
     const canDecide = p.status === "pending" || p.status === "escalated";
-    const explains = p.flags.filter((f) => I18N.en["x_" + f]).map((f) => `<div class="explain ${f === "unreadable" || f === "would_downgrade" ? "bad" : ""}">${esc(t("x_" + f))}</div>`).join("");
+    const explains = p.flags.filter((f) => I18N.en["x_" + f]).map((f) => `<div class="explain ${["unreadable", "would_downgrade", "access_denied", "label_unavailable"].includes(f) ? "bad" : ""}">${esc(t("x_" + f))}</div>`).join("");
     const conflictClauses = (p.conflict_clauses || []).map((c) => `<div><span class="muted small">${esc(c.rule_id)} → ${esc(levelName(c.level_id))}</span>${clauseHtml(c.sources)}</div>`).join("");
     const decisions = p.decisions.map((d) => `<li>${esc(d.created_at)} · <b>${esc(personName(d.reviewer_id))}</b> · ${esc(d.action)} ${d.final_level ? "→ " + esc(levelName(d.final_level)) : ""} ${d.reason ? "· “" + esc(d.reason) + "”" : ""} <span class="badge ${d.state === "stale" ? "bad" : ""}">${esc(d.state)}</span></li>`).join("");
     const apps = p.applications.map((a) => `<li>${esc(a.created_at)} · ${esc(personName(a.actor_id))} · <span class="badge ${a.outcome === "blocked" ? "bad" : "ok"}">${esc(a.outcome)}</span> ${esc(a.block_reason || levelName(a.level_id))}</li>`).join("");
@@ -345,6 +356,10 @@
     } else if (a === "resolve-flag") {
       const c = b.closest("[data-flag]");
       act(() => api("POST", `policy/draft/flags/${encodeURIComponent(c.dataset.flag)}/resolve`, { action: c.querySelector('[data-f="action"]').value, note: c.querySelector('[data-f="note"]').value }), t("resolved"));
+    } else if (a === "map-label" || a === "reject-label") {
+      const tr = b.closest("tr");
+      const level = a === "map-label" ? tr.querySelector('[data-f="level"]').value || null : null;
+      act(() => api("POST", "label-mappings/" + encodeURIComponent(tr.dataset.guid), { level_id: level, note: tr.querySelector('[data-f="note"]').value }), t("saved"));
     } else if (a === "approve") { act(() => api("POST", "policy/draft/approve", { note: $("#approveNote").value }), t("done"));
     } else if (a === "preview") { S.collection = $("#collSel").value; act(async () => { S.preview = await api("GET", `collections/${S.collection}/preview`); });
     } else if (a === "scan") { act(() => api("POST", "scan", { collection_id: S.collection }), t("done"));

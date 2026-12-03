@@ -1,8 +1,8 @@
 # Microsoft 365 Implementation Guide: Read-Only Pilot and Later Write-Back
 
-**Document date:** 2026-12-01
+**Document date:** 2026-12-01 · **Re-verified:** 2026-12-03 (full pages read; see section 0 and `docs/VALIDATION_REPORT_2026-12-03.md`)
 **Scope of this document:** how to move the Classification Companion from its local simulation to an authorized, read-only pilot on one SharePoint document library in a customer's Microsoft 365 test tenant, and what a later label write-back pilot would need.
-**Status of the build:** the current build is a local simulation that uses a mock Microsoft connector. Live Microsoft integration and label write-back are not part of the current build.
+**Status of the build (2026-12-03):** the demo runs as a local simulation with a mock connector. A read-only `GraphConnector` (`gtcc/graph.py`) and a `graph` collection kind now exist, but they have been tested only against a simulated Graph server, **never against a tenant**. Label write-back is not part of the build. Any label write-back requires separate validation and authorization.
 
 > **ملخص بالعربية:** يشرح هذا الدليل كيفية الانتقال من المحاكاة المحلية إلى تجربة محدودة للقراءة فقط على مكتبة مستندات واحدة في SharePoint ضمن بيئة اختبار لدى العميل في Microsoft 365. يوضح الدليل الصلاحيات الأقل امتيازًا (مثل Sites.Selected والصلاحيات المحددة الأحدث)، وخطوات تسجيل التطبيق في Entra ID باستخدام شهادة، والاختبارات السلبية للتحقق من حدود الوصول، وأين تعمل الخدمة والتخزين والاستدلال داخل البيئة المعتمدة لدى العميل دون إرسال أي محتوى إلى خدمات ذكاء اصطناعي خارجية. كما يميّز بين ما توفره Microsoft Purview أصلًا (أنواع المعلومات الحساسة، المصنفات القابلة للتدريب، الوسم التلقائي) وبين القيمة المضافة لهذا المنتج (تحويل سياسة المنظمة المكتوبة بالعربية والإنجليزية إلى قواعد قابلة للمراجعة، والتأكيد البشري لكل تصنيف، وسجل القرارات). كتابة الوسوم (write-back) خارج نطاق الإصدار الحالي، ويشرح الدليل بوابة الموافقة وإجراءات التراجع وسحب الصلاحيات لتجربة لاحقة. جميع المعلومات مؤرخة بتاريخ 2026-12-01، وما لم نتمكن من التحقق منه مُعلَّم بوضوح بأنه غير مُتحقق منه.
 
@@ -19,6 +19,16 @@
 | What that means | A claim marked **"Verified (search excerpt) 2026-12-01"** was seen in an excerpt of the official page on that date, but the full page was not read. Treat these as strong but not final. Re-read the linked page before relying on it for a customer decision. |
 | Claims seen only in third-party or community sources | Marked **UNVERIFIED (official source not reachable on 2026-12-01)** or **Community report only**. |
 | Background knowledge | Marked **"Background, not re-verified"** with the official URL to check. |
+
+**Re-verification 2026-12-03.** Every official Learn link in this guide and the register was fetched in full from a network that reaches `learn.microsoft.com`. Per-URL HTTP status, final URL and `ms.date` are in `evidence/2026-12-03/doc_verification.json`. Corrections from that pass are marked **[2026-12-03]** below. They are:
+- `fileDecryptionDeferred` is a documented 423 code.
+- The list-permission POST is on **v1.0**.
+- The grant roles are read/write/**owner**/fullcontrol.
+- The sensitivity-label *list* endpoint is **beta only**.
+- The official supported-file-type list for label extraction now exists.
+- `assignSensitivityLabel` returns a `Location` monitor header.
+
+`devblogs.microsoft.com` was not reachable on 2026-12-03, and the techcommunity Purview → OneLake post renders client-side, so its dates stay unverified.
 
 Status vocabulary used throughout: **GA**, **Preview**, **Announced change**, **Unknown**.
 
@@ -99,11 +109,11 @@ Legend: **VS** = Verified (search excerpt of official page) 2026-12-01. **NV** =
 
 | Operation | API | Status | Permissions | Verification | Link | Pilot test |
 |---|---|---|---|---|---|---|
-| Read label(s) on a file | `POST /drives/{drive-id}/items/{item-id}/extractSensitivityLabels` | GA (v1.0 page exists) | Application least privileged: `Files.Read.All` (higher: `Files.ReadWrite.All`, `Sites.Read.All`, `Sites.ReadWrite.All`). Page also states "your app must have the necessary container type permissions" (SharePoint Embedded wording) | VS. Errors: `fileDoubleKeyEncrypted`, `fileDecryptionNotSupported`, 423 Locked. Not listed as metered. | <https://learn.microsoft.com/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0> | **T6 (critical): whether `extractSensitivityLabels` works with only `Sites.Selected` + site read grant is UNVERIFIED.** The v1.0 page lists `Files.Read.All` as least privileged. Test with `Sites.Selected` only; if 403, record it and decide (see E.4). |
-| Response shape | `extractSensitivityLabelsResult` → `labels[]` of `sensitivityLabelAssignment` (`sensitivityLabelId`, `assignmentMethod`, `tenantId`) | GA | – | VS (resource page surfaced); field list from background | <https://learn.microsoft.com/graph/api/resources/extractsensitivitylabelsresult?view=graph-rest-1.0> | T7: compare live response to `MockGraphConnector` fixture; fix mock if fields differ. |
-| Supported file types | Office Open XML and PDF (per community); legacy .doc/.xls/.ppt not supported (community) | Unknown | – | NV – official list not seen | Same as above | T8: run against .docx, .xlsx, .pptx, .pdf, .doc, .txt; record per-type result. |
+| Read label(s) on a file | `POST /drives/{drive-id}/items/{item-id}/extractSensitivityLabels` | GA (v1.0 page exists) | Application least privileged: `Files.Read.All` (higher: `Files.ReadWrite.All`, `Sites.Read.All`, `Sites.ReadWrite.All`). Page also states "your app must have the necessary container type permissions" (SharePoint Embedded wording) | VS. Errors: `fileDoubleKeyEncrypted`, `fileDecryptionNotSupported`, 423 Locked. Not listed as metered. **[2026-12-03] Full page read (ms.date 2024-04-04):** no `*.Selected` scope listed; 423 codes also include **`fileDecryptionDeferred`**; `assignmentMethod` = standard/privileged/auto; not supported for SharePoint Embedded. | <https://learn.microsoft.com/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0> | **T6 (critical): whether `extractSensitivityLabels` works with only `Sites.Selected` + site read grant is UNVERIFIED.** The v1.0 page lists `Files.Read.All` as least privileged. Test with `Sites.Selected` only; if 403, record it and decide (see E.4). |
+| Response shape | `extractSensitivityLabelsResult` → `labels[]` of `sensitivityLabelAssignment` (`sensitivityLabelId`, `assignmentMethod`, `tenantId`) | GA | – | **[2026-12-03] Verified (full page):** `{"value":{"labels":[…]}}`; may contain several labels and other tenants' labels. Fixture and parser now match. | <https://learn.microsoft.com/graph/api/resources/extractsensitivitylabelsresult?view=graph-rest-1.0> | T7: compare live response to `MockGraphConnector` fixture; fix mock if fields differ. |
+| Supported file types | **[2026-12-03]** Official list (Learn *Enable sensitivity labels for files in SharePoint and OneDrive*, ms.date 2026-12-01): Word .doc .docx .docm .dot .dotx .dotm; Excel .xls .xlt .xla .xlc .xlm .xlw .xlsx .xltx .xlsm .xltm .xlam .xlsb; PowerPoint .ppt .pot .pps .ppa .pptx .ppsx .ppsxm .potx .ppam .pptm .potm .ppsm; PDF only after `Set-SPOTenant -EnableSensitivityLabelforPDF $true` | GA | – | Verified (full page) | <https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files> | T8: run against .docx, .xlsx, .pptx, .pdf, .doc, .txt; record per-type result. |
 | Alternative: label column on list item | `GET /drives/{id}/items/{id}/listItem?$expand=fields` (sensitivity label field, display name) | Unknown | Same | NV | – | T9: optional; do not depend on it. |
-| List the tenant's labels | `GET /security/informationProtection/sensitivityLabels` (app) or `/users/{id}/security/informationProtection/sensitivityLabels` | **Unknown whether v1.0** – excerpts seen were from the beta reference | `InformationProtectionPolicy.Read.All` (application, admin consent) | VS that beta exists; v1.0 status NV. Old `informationProtection/policy/labels` is deprecated. | <https://learn.microsoft.com/graph/api/security-informationprotection-list-sensitivitylabels> | T10: do **not** call in pilot. Instead, the compliance admin exports label names/GUIDs with `Get-Label` (Security & Compliance PowerShell) and enters them in the local label-mapping table. |
+| List the tenant's labels | `GET /security/informationProtection/sensitivityLabels` (app) or `/users/{id}/security/informationProtection/sensitivityLabels` | **[2026-12-03] Beta only** – the v1.0 URL redirects to the beta page | `InformationProtectionPolicy.Read.All` (application, admin consent) | VS that beta exists; v1.0 status NV. Old `informationProtection/policy/labels` is deprecated. | <https://learn.microsoft.com/graph/api/security-informationprotection-list-sensitivitylabels> | T10: do **not** call in pilot. Instead, the compliance admin exports label names/GUIDs with `Get-Label` (Security & Compliance PowerShell) and enters them in the local label-mapping table. |
 
 ### C.3 Applying labels (out of scope now; for section G)
 
@@ -120,12 +130,12 @@ Legend: **VS** = Verified (search excerpt of official page) 2026-12-01. **NV** =
 | Permission | What it allows | Status | Verification | Link |
 |---|---|---|---|---|
 | `Sites.Selected` | Nothing until an explicit per-site grant is made (`POST /sites/{site-id}/permissions`) | GA | VS ("the application still can't access any target site collection" until granted) | <https://learn.microsoft.com/graph/permissions-selected-overview> |
-| `Lists.SelectedOperations.Selected` | Access to specific **lists/libraries** after `POST /sites/{site-id}/lists/{list-id}/permissions` | Exists; **list-level enforcement reliability UNVERIFIED** | VS that scope and endpoint exist ("You can only use this method to create a new application permission"). Community reports (2024–2025) said list-level grants did not restrict as expected / "in rollout phase". | <https://learn.microsoft.com/graph/api/list-post-permissions> |
+| `Lists.SelectedOperations.Selected` | Access to specific **lists/libraries** after `POST /sites/{site-id}/lists/{list-id}/permissions` | Exists; **list-level enforcement reliability UNVERIFIED** | **[2026-12-03]** list-post-permissions is **v1.0** (ms.date 2026-06-05; caller least privileged Sites.ReadWrite.All). VS that scope and endpoint exist ("You can only use this method to create a new application permission"). Community reports (2024–2025) said list-level grants did not restrict as expected / "in rollout phase". | <https://learn.microsoft.com/graph/api/list-post-permissions> |
 | `ListItems.SelectedOperations.Selected` | Specific list items/folders/files | Exists | VS (overview) | <https://learn.microsoft.com/graph/permissions-selected-overview> |
 | `Files.SelectedOperations.Selected` | Specific files or library folders (folder grant covers all files inside) | Exists | VS | Same |
 | `Files.Read.All` / `Sites.Read.All` | **All** files/sites in the tenant | GA | NV | <https://learn.microsoft.com/graph/permissions-reference> |
 | `Sites.FullControl.All` | Needed (by the granting admin tool, not by our app) to create site/list grants | GA | VS (community + SharePoint doc wording) | <https://learn.microsoft.com/graph/api/site-post-permissions> |
-| Roles for site grants | `read`, `write`, `owner`(?), `fullcontrol` | **Discrepancy**: Learn overview lists read/write/owner/fullcontrol; 2022 devblog lists read/write/manage/fullcontrol | VS (both seen) | Same + <https://devblogs.microsoft.com/microsoft365dev/updates-on-controlling-app-specific-access-on-specific-sharepoint-sites-sites-selected/> |
+| Roles for site grants | `read`, `write`, `owner`(?), `fullcontrol` | **[2026-12-03] Resolved:** current Learn overview (ms.date 2024-11-07) lists **read, write, owner, fullcontrol**; `manage` appears only in the 2022 blog | Verified (full page) | Same + <https://devblogs.microsoft.com/microsoft365dev/updates-on-controlling-app-specific-access-on-specific-sharepoint-sites-sites-selected/> |
 | Property name | `grantedToIdentitiesV2` (`grantedToIdentities` marked deprecated) | GA | VS | <https://learn.microsoft.com/graph/api/site-post-permissions> |
 
 ### C.5 Licensing
@@ -179,17 +189,17 @@ Microsoft-specific behaviour lives **only** in connector implementations. The co
 
 | Method | Returns | Read-only pilot behaviour | `GraphConnector` mapping (future) |
 |---|---|---|---|
-| `list_items(scope)` | Iterable of neutral `Item` (id, name, path, size, mime, modified, web_url) | Implemented | `GET /drives/{drive-id}/root/children` (recursive) or `/root/delta` |
-| `read_content(item)` | `bytes` (read-only) | Implemented; returns `EncryptedContent` marker if label-encrypted / unreadable | `GET /drives/{drive-id}/items/{item-id}/content` |
-| `get_existing_label(item)` | `ExistingLabel(label_id, assignment_method, tenant_id) \| None \| Error(code)` | Implemented | `POST .../extractSensitivityLabels` |
-| `item_version(item)` | `ItemVersion(etag, ctag, sha256)` | Implemented | `eTag`, `cTag` from driveItem + local SHA-256 of bytes |
+| `list_items()` | list of neutral items (external_id, name, path, size, modified) | Implemented | **[2026-12-03] implemented in `gtcc/graph.py`:** `GET /drives/{drive-id}/root/children` + `@odata.nextLink` (library root only; folders skipped) |
+| `read_content(id)` | `bytes` (read-only); raises `AccessDenied` / `SourceError` | Implemented | `GET /drives/{drive-id}/items/{item-id}/content` |
+| `read_label(id)` | neutral `label_result`: `labeled` \| `unlabeled` \| `unsupported` \| `extraction_failed` \| `access_denied` \| `foreign_label_only` \| `error` (+ `label_id`, `assignment_method`, `code`, `http_status`, `request_id`). The service adds `unmapped` via the customer mapping table. **Only `unlabeled` means "no label".** | Implemented | `POST .../extractSensitivityLabels` (only for documented extensions) |
+| `item_version(id)` | `{version: eTag, content_tag: cTag, hash: sha256 \| None}` | Implemented | `GET /drives/{d}/items/{id}` + local SHA-256 |
 | `apply_label(item, label_id, justification, expected_version)` | – | **Raises `ReadOnlyViolation`** in all connectors in the current build | Future: `POST .../assignSensitivityLabel` behind approval gate (section G) |
 
 ### D.3 Rules that the implementation must keep
 
 1. Every proposal requires a human confirmation; no automatic acceptance.
 2. Scans never call `apply_label`.
-3. A decision is **stale** if any of: content SHA-256 or eTag changed; existing label changed; policy version changed.
+3. A decision is **stale** if any of: content SHA-256 changed (`content_changed`); label status/GUID/level changed (`existing_label_changed`); eTag or cTag changed (`item_version_changed`); access lost (`access_revoked`); item gone (`item_missing`); policy version changed.
 4. Label mapping (`org_level <-> label_guid`) is a configuration table owned by the customer's compliance team, versioned, and part of the decision audit.
 5. `LocalModelEngine` binds to `127.0.0.1` only; no remote inference endpoints are configurable.
 6. Logs contain item IDs, hashes, rule IDs and decisions — never document text, extracted text, prompts or policy text excerpts.
@@ -263,9 +273,9 @@ Steps:
      ]
    }
    ```
-   List-level (option A) – verify v1.0 availability on the page first (the Learn example seen used beta):
+   List-level (option A) – **[2026-12-03] v1.0 confirmed** (list-post-permissions, ms.date 2026-06-05):
    ```http
-   POST https://graph.microsoft.com/beta/sites/{site-id}/lists/{list-id}/permissions
+   POST https://graph.microsoft.com/v1.0/sites/{site-id}/lists/{list-id}/permissions
    Content-Type: application/json
 
    {
@@ -295,9 +305,9 @@ Steps:
 
 ### E.6 Connecting read-only
 
-1. Configure the app: tenant id, client id, certificate thumbprint, site id, drive id, `mode=read_only`.
+1. Configure the app: `python -m gtcc add-graph-collection --name … --config pilot_collection.json` with `{tenant_id, client_id, site_id, drive_id, credential:{type: certificate, key_path, thumbprint} | {type: secret_env}}`. Secrets are rejected in the config file and never stored in the database.
 2. Token request: `POST https://login.microsoftonline.com/{tenant-id}/oauth2/v2.0/token` with `client_assertion` (certificate), scope `https://graph.microsoft.com/.default`.
-3. Run `list_items` → `item_version` → `get_existing_label` → `read_content` for each item. Store only IDs, hashes, label GUIDs, rule results, decisions in SQLite.
+3. Run `list_items` → `read_label` → `item_version` → `read_content` for each item. Before any of this, run the boundary probe `tools/tenant_probe.py` (section H). Store only IDs, hashes, label GUIDs, rule results, decisions in SQLite.
 4. Throttling: honour `Retry-After` on 429/503.
 
 ### E.7 Verifying effective scope (negative tests)
@@ -414,27 +424,34 @@ No other outbound destinations are required. In particular: **no AI/LLM API endp
 
 ---
 
-## H. Checks that still require a real tenant
+## H. Checks that still require a real tenant (status 2026-12-03)
 
-| # | Check | Why it cannot be settled from documentation |
-|---|---|---|
-| H1 | `extractSensitivityLabels` with `Sites.Selected` / `Lists.SelectedOperations.Selected` only (T6) | Docs list `Files.Read.All` as least privileged |
-| H2 | List-level enforcement of `Lists.SelectedOperations.Selected` (T11/T12) | Community reports of non-enforcement |
-| H3 | Valid role names on site grant (`owner` vs `manage`) | Official sources disagree |
-| H4 | Real `extractSensitivityLabels` JSON vs mock fixture (T7) | Update `MockGraphConnector` |
-| H5 | Per-file-type label extraction results (T8) | No official extension list seen |
-| H6 | Behaviour on encrypted files (T4) | Depends on label config/usage rights |
-| H7 | eTag/cTag change semantics (T5) | Background only |
-| H8 | Sign-in log and audit evidence of app activity (T17/T18) | Tenant-specific |
-| H9 | Outbound monitoring confirms only F.2 destinations | Host-specific |
-| H10 | Whether active auto-labeling policies would override confirmed labels | Tenant policy config; new override/remove flow (2026) |
-| H11 | `assignSensitivityLabel` 202 → completion timing; Location header | Not confirmed |
-| H12 | Licensing actually assigned in the customer tenant | Tenant-specific |
-| H13 | Graph `sensitivityLabels` list endpoint v1.0 vs beta | Not confirmed; use `Get-Label` meanwhile |
+Full procedure, dependencies (D1–D7) and pass criteria: `docs/VALIDATION_REPORT_2026-12-03.md` §5. Boundary and label checks run with `tools/tenant_probe.py`, which writes evidence JSON with HTTP status, request-id and the decoded token claims (signature dropped). It refuses to run if the token carries a tenant-wide role, unless `--allow-tenant-wide` is given with explicit authorization.
+
+Provenance: **LIVE** = real Microsoft service / real model; **SIMULATED** = `tests/fake_graph.py` on loopback; **MOCK** = manifest fixture. All checks ran 2026-12-03 in the session's cloud container (Linux, Python 3.13, no tenant).
+
+| # | Check | Docs finding 2026-12-03 | Done so far (provenance, evidence) | Status | Remaining dependency |
+|---|---|---|---|---|---|
+| H1 | `extractSensitivityLabels` under `Sites.Selected` / `Lists.SelectedOperations.Selected` (T6) | Least privileged still `Files.Read.All`; no Selected scope listed (not conclusive: list-children/get-content pages also omit them) | Probe row `label_approved_labeled` (SIMULATED self-test passes) | **Blocked** | D1–D5 |
+| H2 | List-level enforcement of `Lists.SelectedOperations.Selected` (T11/T12) | Grant POST is v1.0; enforcement not documentable | Probe rows `drive_sibling_list`, `item_sibling_content`, `label_sibling` expect 403. Leak detection proven SIMULATED (`tests/test_tenant_probe.py`) | **Blocked** | D1–D4 |
+| H3 | Site grant role names | **Resolved by docs:** read / write / owner / fullcontrol | — | **Closed (docs)** | — |
+| H4 | Real response shape vs fixture (T7) | Documented shape read in full; fixture and fake now use it | `test_documented_shape_and_tenant_filter` (MOCK) | **Blocked** for the live comparison | D1–D5 |
+| H5 | Per-type extraction (T8) | **Official type list found** and coded (`LABEL_EXTENSIONS`); other types → `unsupported`, no call | `test_list_follows_paging_and_labels` (SIMULATED) | Docs **closed**; live spot-check **Blocked** | D1–D5 |
+| H6 | Encrypted / DKE files (T4) | DKE files can't be processed by SPO; 423 codes incl. `fileDecryptionDeferred` | Encrypted-readable-label + DKE + 403 outcomes all distinct from unlabeled (MOCK + SIMULATED) | **Blocked** (live) | D1–D5 |
+| H7 | eTag/cTag semantics on label-only change (T5) | Not documented precisely | Staleness on eTag-only change proven MOCK (`test_label_change_without_content_change_invalidates_decision`) | **Blocked** | D1–D4, D6 |
+| H8 | Sign-in log and Purview audit evidence (T17/T18) | — | — | **Blocked** | D1 |
+| H9 | Outbound monitoring during Graph sync | — | Local model + app: only 127.0.0.1 observed (LIVE local, `strace_*.txt`) | Local **Pass**; Graph sync **Blocked**; customer **Pending** | D1–D4; customer |
+| H10 | Auto-labeling override of confirmed labels | Replace-label / remove options documented (ms.date 2026-12-01) | — | **Blocked** (write-back out of scope) | separate authorization |
+| H11 | `assignSensitivityLabel` completion | **Docs:** 202 + `Location` monitor URL | — | Docs **closed**; behaviour out of scope | separate authorization |
+| H12 | Licensing assigned in tenant | — | — | **Blocked** | D1 |
+| H13 | Label list endpoint v1.0? | **Resolved by docs: beta only.** Keep `Get-Label` export → mapping table | Mapping table + human resolution (MOCK + LOCAL UI) | **Closed (docs)** | — |
+| H14 | Entra: live sign-in, role assignment, denial without role | App roles in `roles` claim (docs) | Backend validation with locally signed RS256 tokens (SIMULATED, `tests/test_auth.py`). **Web UI has no MSAL sign-in (gap)** | **Blocked** | D1, D7 |
+| H15 | Throttling 429/Retry-After, no duplicates | Honour Retry-After; else backoff | `test_429_honours_retry_after_without_duplicates`, service scan under throttling (SIMULATED) | **Pass (simulated only)** | live not planned |
+| H16 | Real configured local model | — | `qwen2.5:3b-instruct` Q4_K_M via Ollama 0.40.19: pipeline 16/16 vs expectations fixed before the run; model alone 10/14 (downgrades caught by rules cross-check) (LIVE local) | **Pass** | — |
 
 ---
 
-## Official links used (all checked via search excerpt on 2026-12-01 unless marked)
+## Official links used (checked via search excerpt on 2026-12-01; **all Learn links re-fetched in full on 2026-12-03**, see `evidence/2026-12-03/doc_verification.json`; devblogs links not reachable on 2026-12-03)
 
 - driveItem assignSensitivityLabel: <https://learn.microsoft.com/graph/api/driveitem-assignsensitivitylabel?view=graph-rest-1.0>
 - driveItem extractSensitivityLabels: <https://learn.microsoft.com/graph/api/driveitem-extractsensitivitylabels?view=graph-rest-1.0>
@@ -444,7 +461,7 @@ No other outbound destinations are required. In particular: **no AI/LLM API endp
 - List permissions POST: <https://learn.microsoft.com/graph/api/list-post-permissions>
 - Sites.Selected updates (2022): <https://devblogs.microsoft.com/microsoft365dev/updates-on-controlling-app-specific-access-on-specific-sharepoint-sites-sites-selected/>
 - Delegated Sites.Selected (2024): <https://devblogs.microsoft.com/microsoft365dev/sharepoint-now-supports-delegated-sites-selected-authentication/>
-- Sensitivity labels list (beta seen): <https://learn.microsoft.com/graph/api/security-informationprotection-list-sensitivitylabels>
+- Sensitivity labels list (**beta only**, confirmed 2026-12-03): <https://learn.microsoft.com/graph/api/security-informationprotection-list-sensitivitylabels>
 - Delta: <https://learn.microsoft.com/graph/api/driveitem-delta>
 - Change notifications: <https://learn.microsoft.com/graph/api/resources/change-notifications-api-overview>
 - Grant admin consent: <https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent>
@@ -460,3 +477,4 @@ No other outbound destinations are required. In particular: **no AI/LLM API endp
 - Purview What's new: <https://learn.microsoft.com/purview/whats-new>
 - Fabric information protection: <https://learn.microsoft.com/fabric/governance/information-protection>
 - M365 URLs and IP ranges: <https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges>
+- **Added 2026-12-03:** throttling <https://learn.microsoft.com/graph/throttling>; SharePoint throttling <https://learn.microsoft.com/sharepoint/dev/general-development/how-to-avoid-getting-throttled-or-blocked-in-sharepoint-online>; permissions reference <https://learn.microsoft.com/graph/permissions-reference>; list permissions POST (v1.0) <https://learn.microsoft.com/graph/api/list-post-permissions>; DKE <https://learn.microsoft.com/purview/double-key-encryption>; client credentials <https://learn.microsoft.com/entra/identity-platform/v2-oauth2-client-creds-grant-flow>; certificate credentials <https://learn.microsoft.com/entra/identity-platform/certificate-credentials>; app roles <https://learn.microsoft.com/entra/identity-platform/howto-add-app-roles-in-apps>; access token claims <https://learn.microsoft.com/entra/identity-platform/access-token-claims-reference>; Graph changelog RSS <https://developer.microsoft.com/en-us/graph/changelog/rss>

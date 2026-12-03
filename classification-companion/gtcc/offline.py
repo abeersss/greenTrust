@@ -7,6 +7,9 @@ import tempfile
 
 from . import seed
 
+# Microsoft endpoints referenced only by gtcc/graph.py (live read-only connector, used only when a
+# tenant collection is configured) and gtcc/auth.py (Entra signing keys, only with --auth entra); never in the demo. Reported, not counted as violations.
+MICROSOFT_URL = re.compile(r"https://(graph\.microsoft\.com|login\.microsoftonline\.com|sts\.windows\.net)")
 ALLOWED_URL = re.compile(r"https?://(127\.0\.0\.1|localhost|\[::1\]|schemas\.openxmlformats\.org/)")  # XML namespace ids, never fetched
 
 
@@ -15,12 +18,14 @@ def static_scan():
     for folder in ("gtcc", "web"):
         for root, _, files in os.walk(os.path.join(seed.BASE_DIR, folder)):
             for f in files:
-                if not f.endswith((".py", ".js", ".html", ".css")):
+                if not f.endswith((".py", ".js", ".html", ".css")) or f == "offline.py":  # skip the scanner's own patterns
                     continue
                 path = os.path.join(root, f)
                 with open(path, encoding="utf-8") as fh:
                     for n, line in enumerate(fh, 1):
                         for m in re.finditer(r"https?://[^\s\"')]+", line):
+                            if MICROSOFT_URL.match(m.group(0)) and f in ("graph.py", "auth.py"):
+                                continue
                             if not ALLOWED_URL.match(m.group(0)):
                                 hits.append(f"{os.path.relpath(path, seed.BASE_DIR)}:{n}: {m.group(0)}")
     return hits

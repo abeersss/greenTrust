@@ -13,6 +13,34 @@ class ReadOnlyViolation(Exception):
     pass
 
 
+class SourceError(Exception):
+    """The source could not serve the item (other than an authorization refusal)."""
+
+
+class AccessDenied(SourceError):
+    def __init__(self, msg="access denied", status=403, code=None, request_id=None):
+        super().__init__(msg)
+        self.status, self.code, self.request_id = status, code, request_id
+
+
+# Neutral outcome of reading the label already on an item. Distinct statuses on purpose: only
+# "unlabeled" means "the source says there is no label". Everything else must not be read as
+# unlabeled (see tests/test_labels.py).
+LABEL_STATUSES = ("labeled", "unlabeled", "unsupported", "extraction_failed", "access_denied",
+                  "foreign_label_only", "error")
+
+
+def label_result(status, label_id=None, level_id=None, assignment_method=None, code=None, http_status=None,
+                 request_id=None, foreign_labels=0):
+    assert status in LABEL_STATUSES, status
+    return {"status": status, "label_id": label_id, "level_id": level_id, "assignment_method": assignment_method,
+            "code": code, "http_status": http_status, "request_id": request_id, "foreign_labels": foreign_labels}
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
 class Connector:
     kind = "abstract"
 
@@ -23,20 +51,21 @@ class Connector:
     def read_content(self, external_id: str) -> bytes:
         raise NotImplementedError
 
-    def get_existing_label(self, external_id: str):
-        """Org level id of the label already on the item, or None."""
+    def read_label(self, external_id: str) -> dict:
+        """`label_result(...)`. Either a source label GUID (`label_id`, mapped to an org level by the
+        core's customer-approved mapping table) or an org `level_id` for sources that store levels."""
         raise NotImplementedError
 
     def item_version(self, external_id: str) -> dict:
-        """{version, content_hash} — changes whenever the item content changes."""
+        """{version, content_tag?, content_hash} — version changes on any change the source tracks
+        (Graph eTag); content_hash changes only when the bytes change."""
         raise NotImplementedError
 
     def apply_label(self, *_a, **_kw):
         raise ReadOnlyViolation("Connectors are read-only in this build; label application is simulated in the app's own state.")
 
 
-def _sha(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+_sha = sha256
 
 
 class LocalFolderConnector(Connector):
@@ -69,12 +98,13 @@ class LocalFolderConnector(Connector):
         with open(self._path(external_id), "rb") as f:
             return f.read()
 
-    def get_existing_label(self, external_id):
+    def read_label(self, external_id):
         side = os.path.join(self.folder, self.SIDECAR)
-        if not os.path.exists(side):
-            return None
-        with open(side, encoding="utf-8") as f:
-            return json.load(f).get(external_id)
+        level = None
+        if os.path.exists(side):
+            with open(side, encoding="utf-8") as f:
+                level = json.load(f).get(external_id)
+        return label_result("labeled", level_id=level) if level else label_result("unlabeled")
 
     def item_version(self, external_id):
         data = self.read_content(external_id)
@@ -86,7 +116,7 @@ class MockGraphConnector(Connector):
     """Mimics one SharePoint document library as Microsoft Graph describes it.
 
     The manifest holds driveItem-like JSON and extractSensitivityLabels-like label data; tenant
-    label GUIDs are mapped to org levels via `labelMapping`. `state` is a dict persisted by the app
+    label GUIDs are returned raw and mapped to org levels by the core's label_mapping table. `state` is a dict persisted by the app
     that stands in for the remote service (current version index per item), so the demo can
     simulate an external edit without modifying any source file on disk.
     """
@@ -116,23 +146,42 @@ class MockGraphConnector(Connector):
         return out
 
     def read_content(self, external_id):
-        _, v = self._current(external_id)
+        it, v = self._current(external_id)
+        if v.get("contentAccess") == 403 or it.get("contentAccess") == 403:
+            raise AccessDenied("HTTP 403 accessDenied", status=403, code="accessDenied", request_id="mock")
         with open(os.path.join(self.content_dir, v["file"]), "rb") as f:
             return f.read()
 
     def extract_sensitivity_labels(self, external_id):
-        """Same response shape as Graph `POST /drives/{id}/items/{id}/extractSensitivityLabels`."""
-        return self.items[external_id]["sensitivityLabel"]
+        """Simulated HTTP result of Graph `POST /drives/{d}/items/{id}/extractSensitivityLabels`:
+        (status, body) with the documented v1.0 body shape {"value": {"labels": [...]}} or an error."""
+        it, v = self._current(external_id)
+        spec = v.get("extractSensitivityLabels", it.get("extractSensitivityLabels", {"status": 200, "body": {"value": {"labels": []}}}))
+        return spec["status"], spec.get("body", {})
 
-    def get_existing_label(self, external_id):
-        labels = self.extract_sensitivity_labels(external_id)["labels"]
-        if not labels:
-            return None
-        return self.manifest["labelMapping"].get(labels[0]["sensitivityLabelId"], "unmapped:" + labels[0]["sensitivityLabelId"])
+    def read_label(self, external_id):
+        from .graph import EXTRACTION_ERROR_CODES, parse_extract_response
+        it, v = self._current(external_id)
+        if v.get("contentAccess") == 403 or it.get("contentAccess") == 403:
+            return label_result("access_denied", code="accessDenied", http_status=403, request_id="mock")
+        if it.get("labelSupport") == "unsupported":
+            return label_result("unsupported", code="file_type_not_labelable")
+        status, body = self.extract_sensitivity_labels(external_id)
+        if status in (401, 403):
+            return label_result("access_denied", code=body.get("error", {}).get("code"), http_status=status, request_id="mock")
+        if status != 200:
+            code = body.get("error", {}).get("code", str(status))
+            return label_result("extraction_failed" if status == 423 or code in EXTRACTION_ERROR_CODES else "error",
+                                code=code, http_status=status, request_id="mock")
+        return parse_extract_response(body, self.manifest.get("tenantId"), request_id="mock")
 
     def item_version(self, external_id):
         _, v = self._current(external_id)
-        return {"version": v["eTag"], "content_hash": _sha(self.read_content(external_id))}
+        try:
+            h = _sha(self.read_content(external_id))
+        except AccessDenied:
+            h = None  # metadata visible, content refused (item with unique permissions)
+        return {"version": v["eTag"], "content_tag": v.get("cTag"), "content_hash": h}
 
     def can_simulate_edit(self, external_id):
         it, _ = self._current(external_id)
