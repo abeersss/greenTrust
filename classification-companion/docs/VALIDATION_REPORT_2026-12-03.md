@@ -277,3 +277,25 @@ Supporting changes:
 
 Two new tests; **85 tests pass**. This tenant has no SharePoint, so the **Purview label pilot remains pending**, and readiness (§7.4) is unchanged.
 
+## 9. Session 4 (2026-12-03, base `7fc918a`): live test blocked pending a test tenant
+
+| Step | Result | Evidence |
+|---|---|---|
+| Microsoft 365 Developer Program E5 sandbox | **Not available.** The user's dashboard says the account does not currently qualify. Microsoft Learn lists only Visual Studio Professional/Enterprise subscribers, ISV Success / Microsoft AI Cloud Partner Program members, and Premier/Unified Support customers. No paid alternative was approved. | `evidence/2026-12-03/tenant_availability_session4.txt` (user-reported; no account details kept) |
+| Company or customer non-production tenant | None available | same |
+| Live permission probes, live app scan | **Not run** | — |
+
+| Check | Status |
+|---|---|
+| Site-scoped file access (`Sites.Selected`) | **BLOCKED**, no tenant |
+| Site-scoped label retrieval | **BLOCKED** |
+| Library-scoped file access (`Lists.SelectedOperations.Selected`) | **BLOCKED** |
+| Library-scoped label retrieval | **BLOCKED** |
+| Normal app scan against SharePoint | **BLOCKED** |
+
+**Purview integration: not verified.** It passes only when a live app scan returns the expected label inside the approved SharePoint scope **and** the same connector permissions are shown to deny access outside it (handoff §5). `Files.Read.All` stays out of scope.
+
+**Next step:** ask a customer's IT admin to run `docs/TENANT_ADMIN_HANDOFF.md` in a non-production tenant with fictional files. The request text is in `docs/CUSTOMER_TEST_TENANT_REQUEST.md`.
+
+Readiness (§7.4) is unchanged.
+
