@@ -1,13 +1,16 @@
 # Administrator handoff: live label-reading test in a non-production tenant
 
-**Purpose.** Prove, or disprove, that the platform can read Purview sensitivity labels in SharePoint Online with **only** a site-level (`Sites.Selected`) or library-level (`Lists.SelectedOperations.Selected`) permission, and that the same app is denied outside that boundary. **Status 2026-12-03:** not run, because no tenant is configured (`evidence/2026-12-03/tenant_availability_session2.txt`).
+**Purpose.** Prove, or disprove, that the platform can read Purview sensitivity labels in SharePoint Online with **only** a site-level (`Sites.Selected`) or library-level (`Lists.SelectedOperations.Selected`) permission, and that the same app is denied outside that boundary. **Status 2026-12-03: pending.** Not run, because no tenant is configured (`evidence/2026-12-03/tenant_availability_session2.txt`). It stays pending until an authorized administrator runs it in a non-production tenant. Until then, all live checks are Blocked and the Purview integration is **not verified**.
+
+**Who runs it, and where.** An authorized administrator of the non-production tenant runs **both** Selected-only configurations (site and library) from **their own workstation**. GreenTrust staff and the AI-assisted development session never receive certificates, keys, secrets or tokens, and never run against the tenant themselves. Only redacted evidence (§6) comes back.
 
 **Rules**
 - Non-production tenant only.
 - Fictional files only.
-- Do **not** grant `Files.Read.All`, `Sites.Read.All` or any other tenant-wide permission to the GTCC apps.
+- Do **not** grant `Files.Read.All`, `Sites.Read.All` or any other tenant-wide permission to the GTCC apps. **`Files.Read.All` has no approval** for this project, in any tenant. Requesting it would need a new, separate written authorization (see §5a).
 - Nothing is written to SharePoint.
-- Certificates, keys and secrets stay on the test workstation in `pilot/`. That folder is git-ignored. Never paste them into chat, Git or evidence files. The tools record decoded token claims without the signature, never the token itself.
+- Certificates, keys and secrets are created on, and stay on, the administrator's workstation in `pilot/`. That folder is git-ignored. Never paste them into chat, email, Git or evidence files. The tools record decoded token claims without the signature, never the token itself.
+- Share **redacted** evidence only (§6). The redaction tool refuses to run if a file contains a token, a key or a secret field.
 
 ## 1. Tenant preparation (SharePoint/Purview admin, about 30 minutes)
 
@@ -126,9 +129,35 @@ python -m gtcc --db data/pilot_site.sqlite3 serve --auth entra --tenant-id <tid>
 | Label-only change | `pilot_*_recheck.json`: `decision_invalidated.reasons` contains `existing_label_changed`, `new_label_after_rescan.outcome = pass`, and the audit trail shows mapping → decision → `decision_marked_stale`. |
 | **Verified** | Only when one configuration passes **all** of the above. |
 
-## 6. Send back, then clean up
+### 5a. If file access passes but label extraction fails: record both, then pause
 
-Send the `$D/*.json` files. They contain tenant, site, drive and item IDs and Graph request IDs, but no tokens or secrets. Commit them to `claude/data-classification-companion-7va9tz` under `evidence/<date>/`, or attach them.
+This is a plausible outcome. Microsoft documents `extractSensitivityLabels` with `Files.Read.All` as the least-privileged permission, and documents nothing for `Sites.Selected` or `Lists.SelectedOperations.Selected`.
+
+1. **Record both results, separately.** Keep the probe file as it is: `summary.file_access = pass` and `summary.label_retrieval = fail`, with each check's HTTP status, error code and request ID. Don't rerun until it "passes", and don't edit the JSON.
+2. **Run both configurations anyway.** A failure under the site grant doesn't predict the library grant, or the other way round.
+3. **Skip the platform scan** (`pilot_scan.py`) for a configuration whose label reading failed. It would only repeat the failure.
+4. **Pause.** Send the redacted evidence (§6) and stop. **Do not** add `Files.Read.All`, `Sites.Read.All` or any other permission, not even briefly, and not even in the test tenant.
+5. **What happens next is a decision for the project owner, not the administrator:**
+   - continue the pilot as **content-only** (the platform classifies by content and marks existing labels as unavailable); or
+   - raise a **new, written authorization request** for a time-boxed `Files.Read.All` test in the non-production tenant only, stating the exact app, tenant, dates and removal step. **There is no such approval today.**
+
+The result is recorded in `docs/VALIDATION_REPORT_*.md` as "file access: pass; label reading under a Selected-only grant: fail", with request IDs. It is a finding about Microsoft's platform, not a defect to work around.
+
+## 6. Redact, send back, then clean up
+
+The raw `$D/*.json` files contain no tokens or secrets, but they do contain tenant, app, site, list, drive, item and label IDs and Graph request IDs. Redact them on the workstation before they leave it:
+
+```bash
+python tools/redact_evidence.py $D/*.json --out-dir $D/redacted
+# writes $D/redacted/*.json and pilot/redaction_map.json (the map stays on this workstation)
+```
+
+- Every ID gets a consistent placeholder (`guid-001`, `drive-001`, `item-001`, `host-001.example`, `user-001@redacted.example`). The same value always gets the same placeholder across all files, so a reviewer can still see that the returned label equals the expected one and which call was refused.
+- Public Microsoft constants stay readable: Graph's app ID and the two Selected permission IDs.
+- The run **refuses** and writes nothing if a file contains a JWT, a PEM block or a field named like a secret.
+- `pilot/redaction_map.json` maps placeholders back to real values. **Keep it on the workstation; never send or commit it.** Use it to quote a real Graph request ID if you open a Microsoft support case.
+
+Send **only** `$D/redacted/*.json`, as an attachment or committed under `evidence/<date>/` on `claude/data-classification-companion-7va9tz`. Delete `$D` (unredacted) when the pilot is closed.
 
 Cleanup:
 - `DELETE /v1.0/sites/{siteA-id}/permissions/{id}` and `DELETE /v1.0/sites/{siteA-id}/lists/{list-id}/permissions/{id}`.

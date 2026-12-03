@@ -1,0 +1,83 @@
+"""Customer-demo launcher (SIMULATED SharePoint) and evidence redaction for the administrator handoff."""
+import json
+import os
+import tempfile
+import unittest
+
+from gtcc import seed
+from gtcc.service import Invalid, Service
+from tools import demo_rehearsal, pilot_scan, redact_evidence
+
+
+class TestDemoRehearsal(unittest.TestCase):
+    def test_demo_collection_shows_every_scripted_beat(self):
+        fg, _, lab = pilot_scan.rehearsal_graph()
+        fg.start()
+        try:
+            db = os.path.join(tempfile.mkdtemp(), "demo.sqlite3")
+            cid = demo_rehearsal.prepare(db, fg)
+            s = Service(db, seed.BASE_DIR)
+            run = s.scan(s.person("u-champion"), cid)
+            by = {p["asset"]["name"]: p for p in s.results(run["scan_run_id"])["proposals"]}
+            self.assertEqual(by["nested.docx"]["asset"]["path"], "/Finance/2026/nested.docx")
+            self.assertEqual(by["protected-dke.xlsx"]["asset_version"]["label_status"], "extraction_failed")
+            self.assertIn("label_unavailable", by["protected-dke.xlsx"]["flags"])
+            self.assertIn("would_downgrade", by["downgrade-check.docx"]["flags"])
+            self.assertEqual(run["summary"].get("skipped_folders"), 1)
+            sara = s.person("u-steward-sara")  # the scripted refusal: a downgrade cannot be confirmed without a reason
+            with self.assertRaises(Invalid):
+                s.decide(sara, by["downgrade-check.docx"]["id"], "confirm", None, "")
+            s.decide(sara, by["labeled.docx"]["id"], "confirm", None, "")
+            fg.change_label(pilot_scan.REHEARSAL_DRIVE, "f-lab", lab(pilot_scan.REHEARSAL_LABELS["internal"]))
+            self.assertTrue(s.refresh_staleness())
+            self.assertTrue(s.verify_audit_chain()["ok"])
+        finally:
+            fg.stop()
+
+
+def read(p):
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+
+class TestRedaction(unittest.TestCase):
+    TID, LABEL, REQ = "6f1c2a3b-1111-4222-8333-944455556666", "7a7a7a7a-0000-4000-8000-0000000000c1", "0b0b0b0b-1234-4abc-8def-0123456789ab"
+
+    def write(self, d, name, obj):
+        p = os.path.join(d, name)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(obj, f)
+        return p
+
+    def test_consistent_placeholders_keep_constants_and_map_stays_local(self):
+        d = tempfile.mkdtemp()
+        a = self.write(d, "probe_site.json", {
+            "token_claims": {"tid": self.TID, "roles": ["Sites.Selected"]}, "permission_id": "883ea226-0bf2-4a8f-9f9d-92c9162a727d",
+            "results": [{"path": f"/sites/contoso.sharepoint.com,{self.TID},{self.LABEL}", "request_ids": [self.REQ],
+                         "drive": "b!AbCdEfGhIjKlMnOpQrStUvWxYz012345", "item": "01ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",
+                         "expected_label_id": self.LABEL, "returned_label_id": self.LABEL.upper(), "user": "admin@contoso.onmicrosoft.com"}]})
+        b = self.write(d, "pilot_site_baseline.json", {"tenant": self.TID})
+        out, mp = os.path.join(d, "redacted"), os.path.join(d, "pilot", "map.json")
+        redact_evidence.main([a, b, "--out-dir", out, "--map", mp])
+        ra = read(os.path.join(out, "probe_site.json"))
+        rb = json.loads(read(os.path.join(out, "pilot_site_baseline.json")))
+        for real in (self.TID, self.LABEL, self.REQ, "contoso", "b!AbCd", "01ABCDEF"):
+            self.assertNotIn(real, ra)
+        r = json.loads(ra)["results"][0]
+        self.assertEqual(r["expected_label_id"], r["returned_label_id"])  # equality survives redaction
+        self.assertEqual(rb["tenant"], json.loads(ra)["token_claims"]["tid"])  # consistent across files
+        self.assertIn("883ea226-0bf2-4a8f-9f9d-92c9162a727d", ra)
+        self.assertEqual(json.loads(read(mp))[self.REQ], r["request_ids"][0])  # admin can map back for Microsoft support
+
+    def test_refuses_tokens_and_keys(self):
+        d = tempfile.mkdtemp()
+        for name, obj in (("t.json", {"x": "eyJhbGciOiJSUzI1NiJ9.eyJ0aWQiOiIxMjM0NTY3ODkwIn0.sig"}),
+                          ("k.json", {"k": "-----BEGIN PRIVATE KEY-----"}), ("s.json", {"client_secret": "x"})):
+            p = self.write(d, name, obj)
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                redact_evidence.main([p, "--out-dir", os.path.join(d, "o"), "--map", os.path.join(d, "m.json")])
+        self.assertFalse(os.path.exists(os.path.join(d, "o")))
+
+
+if __name__ == "__main__":
+    unittest.main()

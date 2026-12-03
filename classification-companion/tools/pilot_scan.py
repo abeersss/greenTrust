@@ -163,19 +163,27 @@ def recheck(s, expect, provenance):
     return out
 
 
-def self_test(out_dir=None):
-    """Rehearsal on the SIMULATED Graph with fictional sample documents."""
-    from unittest import mock
+REHEARSAL_LABELS = {"confidential": "a1000000-0000-4000-8000-000000000003",
+                    "internal": "b2000000-0000-4000-8000-0000000000aa",
+                    "board_restricted": "a1000000-0000-4000-8000-000000000004"}
+REHEARSAL_DRIVE, REHEARSAL_SITE = "drv-pilot", "site-pilot"
+
+
+def rehearsal_graph():
+    """SIMULATED SharePoint library with fictional files (tests/fake_graph.py). Shared by the self-test and
+    tools/demo_rehearsal.py. Returns (fake_graph, expect, label_fn); the caller starts and stops it."""
     from tests.fake_graph import FakeGraph, TENANT
     docs = os.path.join(ROOT, "sample_data", "documents")
-    rd = lambda n: open(os.path.join(docs, n), "rb").read()
+
+    def rd(name):
+        with open(os.path.join(docs, name), "rb") as f:
+            return f.read()
     # CONF/BOARD are in the seeded customer mapping; NEW is not (as a tenant's own label IDs would not be),
     # so the pilot's admin mapping step creates an audited label_mapping_resolved event.
-    CONF, INTERNAL, BOARD = ("a1000000-0000-4000-8000-000000000003", "b2000000-0000-4000-8000-0000000000aa",
-                             "a1000000-0000-4000-8000-000000000004")
+    CONF, INTERNAL, BOARD = (REHEARSAL_LABELS[k] for k in ("confidential", "internal", "board_restricted"))
     lab = lambda g: [{"sensitivityLabelId": g, "assignmentMethod": "standard", "tenantId": TENANT}]
     fg = FakeGraph()
-    D, S = "drv-pilot", "site-pilot"
+    D, S = REHEARSAL_DRIVE, REHEARSAL_SITE
     fg.add_item(D, S, "f-lab", "labeled.docx", rd("payroll_march_2026.docx"), labels=lab(CONF))
     fg.add_item(D, S, "f-unl", "unlabeled.docx", rd("بيانات_الموظفين.docx"))
     fg.add_item(D, S, "f-dke", "protected-dke.xlsx", rd("merger_model_dke.xlsx"), error=(423, "fileDoubleKeyEncrypted"))
@@ -187,7 +195,6 @@ def self_test(out_dir=None):
     fg.add_item(D, S, "f-hr", "secret.docx", b"x", parent="d-hr")
     fg.add_item("drv-sibling", S, "f-sib", "sibling.docx", rd("payroll_march_2026.docx"), labels=lab(CONF))
     fg.allowed_drives, fg.allowed_sites, fg.roles = {D}, set(), ["Lists.SelectedOperations.Selected"]
-    fg.start()
     expect = {"items": {"/labeled.docx": {"label_status": "labeled", "label_id": CONF, "level": "confidential"},
                         "/Finance/2026/nested.docx": {"label_status": "labeled", "label_id": CONF, "level": "confidential"},
                         "/unlabeled.docx": {"label_status": "unlabeled"},
@@ -196,6 +203,16 @@ def self_test(out_dir=None):
                                                   "flags_include": ["would_downgrade"]}},
               "label_change": {"path": "/labeled.docx", "new_label_id": INTERNAL, "new_level": "internal"},
               "label_mapping": {CONF: "confidential", INTERNAL: "internal", BOARD: "board_restricted"}}
+    return fg, expect, lab
+
+
+def self_test(out_dir=None):
+    """Rehearsal on the SIMULATED Graph with fictional sample documents."""
+    from unittest import mock
+    from tests.fake_graph import TENANT
+    fg, expect, lab = rehearsal_graph()
+    INTERNAL, D, S = REHEARSAL_LABELS["internal"], REHEARSAL_DRIVE, REHEARSAL_SITE
+    fg.start()
     cfg = {"tenant_id": TENANT, "client_id": "test-app", "site_id": S, "drive_id": D, "credential": {"type": "secret_env", "env": "GTCC_SELFTEST_SECRET"},
            "graph_base": fg.base + "/v1.0", "authority": fg.base}
     prov = "simulated (tests/fake_graph.py on 127.0.0.1; fictional sample documents; not Microsoft Graph)"

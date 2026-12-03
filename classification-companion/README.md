@@ -35,6 +35,7 @@ All commands below run from that folder. Each one also has a double-click script
 | Verify offline operation | `python -m gtcc verify-offline` | `scripts\verify-offline.bat` |
 | Verify the audit hash chain | `python -m gtcc check-audit` | |
 | Use another port | `python -m gtcc serve --port 9000` | |
+| Customer demo (fictional data, **simulated** SharePoint/Purview) | `python tools/demo_rehearsal.py`, then follow [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | |
 
 Local data lives in `data\gtcc.sqlite3`. Override the location with `set GTCC_DB=C:\path\file.sqlite3`. Reset deletes only that file. The sample files in `sample_data\` are opened read-only and never modified, and a test checks this with SHA-256 hashes.
 
@@ -137,7 +138,7 @@ The VM gives isolation only; nothing in the app needs it.
 
 ## 6. Test results (this build)
 
-**2026-12-03, session 2:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **80 tests, all passing**. The log is in `evidence/2026-12-03/unittest_run_session2.txt`. **None of these tests talked to Microsoft 365. No tenant is configured.** Provenance per module:
+**2026-12-03, session 3:** `python -m unittest discover -s tests -t . -v` on Python 3.13 (Linux container). Result: **83 tests, all passing, none skipped**. The log is in `evidence/2026-12-03/unittest_run_session3.txt`. **None of these tests talked to Microsoft 365. No tenant is configured.** Provenance per module:
 
 | Module | Tests | Provenance | Covers |
 |---|---|---|---|
@@ -150,6 +151,7 @@ The VM gives isolation only; nothing in the app needs it.
 | `test_entra_browser.py` | 6 | real browser (Chromium) + **simulated identity provider** | Sign-in with PKCE, roles enforced by the server, no-role / unprovisioned users refused, forged redirect rejected. Skipped if Node + Playwright are missing. |
 | `test_tenant_probe.py` | 3 | **simulated** | The probe detects a sibling-library leak and refuses tenant-wide tokens |
 | `test_concurrency.py` | 1 | local | Parallel API calls (regression for a shared-SQLite race fixed in session 2) |
+| `test_demo_and_redaction.py` | 3 | **simulated Graph** + local | Customer-demo launcher reproduces every scripted beat; evidence redaction is consistent and refuses tokens/keys |
 
 A real local model (`qwen2.5:3b-instruct` via Ollama) was also run on the fictional documents in session 1 (`evidence/2026-12-03/model_eval_*.json`). Live tenant steps: [`docs/TENANT_ADMIN_HANDOFF.md`](docs/TENANT_ADMIN_HANDOFF.md).
 

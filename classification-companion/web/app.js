@@ -210,7 +210,7 @@
       <span class="muted small">${t("scan_note")}</span></div>`;
     if (S.preview && S.preview.collection.id === S.collection) {
       h += `<h3>${t("in_scope")} — ${S.preview.items.length}</h3><div class="table-wrap"><table><thead><tr><th>${t("file")}</th><th>${t("path")}</th><th>${t("size")}</th><th>${t("current_label")}</th><th>${t("format")}</th></tr></thead><tbody>
-        ${S.preview.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="mono">${esc(i.path)}</td><td>${i.size} B</td><td>${levelChip(i.existing_label)}</td><td>${i.supported_format ? `<span class="badge ok">${t("supported")}</span>` : `<span class="badge bad">${t("unsupported")}</span>`}</td></tr>`).join("")}
+        ${S.preview.items.map((i) => `<tr><td>${esc(i.name)}</td><td class="mono">${esc(i.path)}</td><td>${i.size} B</td><td>${levelChip(i.existing_label)} ${labelStatusChip(i)}</td><td>${i.supported_format ? `<span class="badge ok">${t("supported")}</span>` : `<span class="badge bad">${t("unsupported")}</span>`}</td></tr>`).join("")}
         </tbody></table></div>`;
     }
     h += `</section>`;

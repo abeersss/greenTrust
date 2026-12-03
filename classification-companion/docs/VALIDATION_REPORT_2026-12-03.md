@@ -253,3 +253,17 @@ Exact setup, values, commands and pass criteria: **`docs/TENANT_ADMIN_HANDOFF.md
 | **Fictional-data tenant pilot** | **Ready to start; not passed.** The code, probe, pilot runner, sign-in and handoff are complete and rehearsed against simulated services. Pass requires the handoff §5 criteria, including label reading under a Selected-only grant, which Microsoft does not document. | §7.2, §7.3 |
 | **Customer-data pilot** | **Not ready** | Needs a passed fictional-data pilot plus customer-host network monitoring, and written authorization for the exact permission set |
 
+## 8. Session 3 (2026-12-03, base `2042147`)
+
+**Scope:** a review PR, a customer demo on fictional data, and a stricter administrator handoff. **No tenant work.** The live pilot stays **pending** until an authorized administrator runs it in a non-production tenant.
+
+| ID | Work | Expected | Actual | Evidence | Status | Provenance |
+|---|---|---|---|---|---|---|
+| D1 | `tools/demo_rehearsal.py`: the real UI scanning the **simulated** SharePoint library used by the pilot self-test (nested file, DKE-protected file, Board-labelled file whose content reads Confidential, denied `/HR-restricted` folder). It can make a label-only change from the terminal. | Every beat of `docs/DEMO_SCRIPT.md` reproducible | Scripted Chromium run: nested path shown; DKE "Label could not be extracted" and Confirm disabled; confirm-without-reason on the downgrade refused (`reason_required_for_flagged_item`); escalate → owner keeps Board Restricted; label-only change → `decision_marked_stale` (`existing_label_changed`); hash chain intact; no page errors | `docs/demo/*.png`, `tests/test_demo_and_redaction.py::TestDemoRehearsal` | **Pass** | LOCAL UI + SIMULATED SharePoint/Purview |
+| D2 | Scope preview shows the label status (Label read / No label / Label could not be extracted), so a protected file no longer looks unlabeled before the scan | Distinct badges | as expected | `docs/demo/2_results.png` | **Pass** | LOCAL UI + SIMULATED data |
+| D3 | `tools/redact_evidence.py`: consistent placeholders across files; Microsoft permission constants kept; the map stays in git-ignored `pilot/`; refuses JWTs, PEM blocks and secret fields | as stated | as expected; also run on the session-2 self-test evidence (38 values replaced, no residue) | `tests/test_demo_and_redaction.py::TestRedaction` (2) | **Pass** | LOCAL |
+| D4 | Handoff: administrator runs both Selected-only configurations from their own workstation; certificates stay there; redacted evidence only; §5a "file access passes, label extraction fails → record both and pause"; **`Files.Read.All` has no approval** | — | written | `docs/TENANT_ADMIN_HANDOFF.md` | Done | — |
+| D5 | Full suite | all pass | **83 tests, OK** (80 + 3), 0 skipped | `unittest_run_session3.txt` | **Pass** | mixed, per module |
+
+Live checks (§7.3) are unchanged: **all Blocked**. Site- and library-scoped label reading have neither passed nor failed. Readiness (§7.4) is unchanged: internal demo **ready** (now also scripted for customers, with the simulation disclosed on screen and in the script); fictional-data tenant pilot **ready to start, not passed**; customer-data pilot **not ready**.
+
