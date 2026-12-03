@@ -48,6 +48,7 @@ const staticPaths = [
   "media",
   "greentrust",
   "for-organizations",
+  "aegis",
   "labs",
   "labs/decision-labs",
   "labs/ctf",
