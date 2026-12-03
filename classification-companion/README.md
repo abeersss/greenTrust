@@ -158,7 +158,7 @@ The VM gives isolation only; nothing in the app needs it.
 
 ## 6. Test results (this build)
 
-**2026-12-03, session 4, Windows 11, Python 3.13.3 (standard library only):** `python -m unittest discover -s tests -t . -v` ran **86 tests: 77 passed, 0 failed, 9 skipped**. The 9 skipped are the Entra-mode sign-in tests (`test_auth.TestEntraMode`, 3; `test_entra_browser`, 6). They need the test-only `cryptography` package, and Node + Playwright for the browser test. Install them only if you work on Entra sign-in (`pip install cryptography`). Log: `evidence/2026-12-03/unittest_run_session4_windows.txt`. The browser demo path (policy rules, scan, approve, reject, audit, in English and Arabic) was also clicked through on Windows; see `docs/DEMO_SCRIPT.md`.
+**2026-12-03, session 4, Windows 11, Python 3.13.14 (standard library only):** `python -m unittest discover -s tests -t . -v` ran **86 tests: 77 passed, 0 failed, 9 skipped**. The 9 skipped are the Entra-mode sign-in tests (`test_auth.TestEntraMode`, 3; `test_entra_browser`, 6). They need the test-only `cryptography` package, and Node + Playwright for the browser test. Install them only if you work on Entra sign-in (`pip install cryptography`). Log: `evidence/2026-12-03/unittest_run_session4_windows.txt`. The browser demo path (policy rules, scan, approve, reject, audit, in English and Arabic) was also clicked through on Windows; see `docs/DEMO_SCRIPT.md`.
 
 The earlier Linux run, with `cryptography` and Playwright installed:
 

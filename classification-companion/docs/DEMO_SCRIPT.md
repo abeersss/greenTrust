@@ -2,7 +2,7 @@
 
 **Audience:** prospective customers (security, compliance, data-governance leads).
 **What it is:** a **local simulation** on the presenter's Windows PC. All files, people and the policy are **fictional**. SharePoint Online and Microsoft Purview are **simulated**. The policy rules engine, review rules, roles and hash-chained audit log are the real product code.
-**Rehearsed:** 2026-12-03 on Windows 11 (Python 3.13), clicking through every step below in a browser. Every outcome matched this script, in English and Arabic.
+**Rehearsed:** 2026-12-03 on Windows 11 (Python 3.13.14), clicking through every step below in a browser. Every outcome matched this script, in English and Arabic.
 
 **Live validation is pending**, and must be described that way:
 - Microsoft Entra ID sign-in against a real tenant: **pending** (tested only against a simulated identity provider).

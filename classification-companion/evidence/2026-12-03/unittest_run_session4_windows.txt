@@ -1,4 +1,4 @@
-# Session 4, 2026-12-03. Windows 11, Python 3.13.3 (standard library only; no cryptography, no Playwright).
+# Session 4, 2026-12-03. Windows 11, Python 3.13.14 (standard library only; no cryptography, no Playwright).
 # Command: python -m unittest discover -s tests -t . -v   (local paths replaced with placeholders)
 test_demo_header_is_ignored_in_entra_mode (tests.test_auth.TestEntraMode.test_demo_header_is_ignored_in_entra_mode) ... skipped 'cryptography not installed (Entra-mode tests only: pip install cryptography)'
 test_rejects_bad_tokens (tests.test_auth.TestEntraMode.test_rejects_bad_tokens) ... skipped 'cryptography not installed (Entra-mode tests only: pip install cryptography)'
