@@ -10,6 +10,8 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Newspaper, ExternalLink } from "lucide-react";
 import { pressItems } from "@/lib/media/press";
+import { getSocialPosts } from "@/lib/media/social";
+import { SocialPostsSection } from "@/components/media/social-posts-section";
 
 export async function generateMetadata({
   params,
@@ -45,6 +47,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
   const tNav = await getTranslations({ locale, namespace: "nav" });
 
   const items = [...pressItems].sort((a, b) => b.date.localeCompare(a.date));
+  const socialPosts = await getSocialPosts();
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 tablet:px-6">
@@ -109,6 +112,8 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
 
         <p className="mt-6 text-sm text-text-muted">{t("disclaimer")}</p>
       </section>
+
+      <SocialPostsSection posts={socialPosts} locale={l} />
 
       <div className="mt-10 flex flex-wrap gap-4 rounded-card border border-border bg-surface-raised p-5">
         <Link href="/about" className="text-sm font-medium text-primary hover:underline">
