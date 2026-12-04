@@ -43,7 +43,14 @@ const nextConfig = {
           },
         ],
       },
+      // 2026-12-04: campaign landing page, shared only by link (email,
+      // social). Kept out of search results and the sitemap.
+      { source: "/showcase/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/showcase", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
+  },
+  async rewrites() {
+    return [{ source: "/showcase", destination: "/showcase/index.html" }];
   },
   // 2026-08-21: Stale-slug redirects. When an article's slug is
   // renamed after publication (e.g. Arabic route-repair pass), old

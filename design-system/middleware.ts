@@ -69,5 +69,5 @@ export const config = {
   // without a locale prefix, since Supabase's redirect target is a
   // fixed URL), and anything that looks like a static file (has a dot
   // in the last segment, e.g. sitemap.xml, robots.txt, favicon.ico).
-  matcher: ["/((?!api|_next|_vercel|auth|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|auth|showcase|.*\\..*).*)"],
 };
