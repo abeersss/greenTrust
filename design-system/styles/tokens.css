@@ -273,8 +273,8 @@
   --color-border: var(--neutral-700);
   --color-border-strong: var(--neutral-600);
   --color-text-primary: var(--neutral-50);
-  --color-text-secondary: var(--neutral-300);
-  --color-text-muted: var(--neutral-400);
+  --color-text-secondary: var(--neutral-200);
+  --color-text-muted: var(--neutral-300);
 
   --status-success-50: rgb(31 157 85 / 0.14);
   --status-warning-50: rgb(217 154 27 / 0.14);
@@ -287,18 +287,38 @@
   --shadow-xl: 0 20px 48px -8px rgb(0 0 0 / 0.6);
 }
 
-.dark[data-brand="cyberabeer"] {
+/* Dark-mode fix (2026-12-04, CEO report: headings unreadable on the
+ * GreenTrust page in dark mode). Pages and cards that set their own
+ * brand with a [data-brand] wrapper re-declared light-mode text and
+ * surface tokens, which beat the .dark values inherited from <html>,
+ * so text came out dark-on-dark. Re-apply the dark tokens to every
+ * branded element inside .dark, with near-white text. */
+.dark [data-brand] {
+  --color-bg: var(--neutral-950);
+  --color-surface: var(--neutral-900);
+  --color-surface-raised: var(--neutral-800);
+  --color-border: var(--neutral-700);
+  --color-border-strong: var(--neutral-600);
+  --color-text-primary: var(--neutral-50);
+  --color-text-secondary: var(--neutral-200);
+  --color-text-muted: var(--neutral-300);
+}
+
+.dark[data-brand="cyberabeer"],
+.dark [data-brand="cyberabeer"] {
   --color-primary: var(--color-primary-300);
   --color-primary-hover: var(--color-primary-100);
   --color-text-on-primary: var(--neutral-950);
   --color-accent: #e0bd4f;
 }
-.dark[data-brand="greentrust"] {
+.dark[data-brand="greentrust"],
+.dark [data-brand="greentrust"] {
   --color-primary: var(--color-primary-300);
   --color-primary-hover: var(--color-primary-100);
   --color-text-on-primary: var(--neutral-950);
 }
-.dark[data-brand="labs"] {
+.dark[data-brand="labs"],
+.dark [data-brand="labs"] {
   --color-primary: var(--color-primary-300);
   --color-primary-hover: var(--color-primary-100);
   --color-text-on-primary: var(--neutral-950);
