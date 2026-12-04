@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberAbeer · A film about one tap</title>
+<meta name="description" content="CyberAbeer: cybersecurity governance, AI assurance and hands-on labs. A short film in three acts.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;600&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f2efe8;--dim:#9aa7ab;--mint:#7fd1c4;--teal:#154d5b;--ember:#f08a4b;--bg:#030507}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+[dir=rtl] body{font-family:'Noto Kufi Arabic',Inter,sans-serif}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+.bars:before,.bars:after{content:"";position:fixed;left:0;right:0;height:9vh;background:#000;z-index:4;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.bars:before{top:0}.bars:after{bottom:0}
+.open .bars:before{transform:translateY(-100%)}.open .bars:after{transform:translateY(100%)}
+.hud{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.hud b{letter-spacing:.3em}
+.hud button,.cta a{font:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);padding:8px 12px;cursor:pointer;text-decoration:none;backdrop-filter:blur(6px)}
+.hud .ctrls{display:flex;gap:8px}
+.chapter{position:fixed;left:24px;bottom:24px;z-index:6;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+[dir=rtl] .chapter{left:auto;right:24px}
+.progress{position:fixed;left:0;bottom:0;height:2px;background:var(--mint);z-index:6;width:0}
+[dir=rtl] .progress{left:auto;right:0}
+main{position:relative;z-index:5}
+.scene{height:320vh;position:relative}
+.scene.short{height:200vh}
+.frame{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 8vw;pointer-events:none}
+.copy{max-width:560px;pointer-events:auto;position:relative}
+.copy:before{content:"";position:absolute;inset:-60px -80px;z-index:-1;background:radial-gradient(ellipse at center,rgba(3,5,7,.88) 35%,rgba(3,5,7,0) 72%);pointer-events:none}
+.copy.right{margin-inline-start:auto}
+.act{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.02em;margin:0}
+[dir=rtl] h1,[dir=rtl] h2{font-family:'Noto Kufi Arabic',serif;line-height:1.35;letter-spacing:0}
+h1{font-size:clamp(46px,8vw,120px)}h2{font-size:clamp(34px,5.4vw,78px)}
+h2 i{font-weight:500;color:var(--mint)}
+.line{display:block;opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s}
+.on .line{opacity:1;transform:none;filter:none}
+.on .line:nth-child(2){transition-delay:.15s}.on .line:nth-child(3){transition-delay:.3s}.on .line:nth-child(4){transition-delay:.45s}
+p.body{color:#c8d2d3;font-size:18px;max-width:46ch}
+.cold{height:100vh;display:grid;place-items:center;text-align:center}
+.cold .presents{font-size:12px;letter-spacing:.6em;text-transform:uppercase;color:var(--dim)}
+.scroll{position:absolute;bottom:13vh;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:var(--dim);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.credits{min-height:140vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20vh 24px;background:linear-gradient(transparent,#000 30%)}
+.credits .role{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin-top:22px}
+.credits .name{font-family:Fraunces,serif;font-size:clamp(22px,3vw,34px)}
+[dir=rtl] .credits .name{font-family:'Noto Kufi Arabic',serif}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.cta a.primary{background:var(--ink);color:#000;border-color:var(--ink)}
+.fine{font-size:12px;color:var(--dim);margin-top:28px;max-width:60ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.frame{align-items:flex-end;padding:0 22px 16vh}.copy.right{margin-inline-start:0}p.body{font-size:16px}.hud{padding:14px}}
+@media (prefers-reduced-motion:reduce){.grain,.scroll{animation:none}.line{transition:none;opacity:1;transform:none;filter:none}.bars:before,.bars:after{display:none}}
+</style>
+</head>
+<body class="bars">
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vignette"></div><div class="grain"></div>
+<header class="hud">
+  <b>CyberAbeer</b>
+  <div class="ctrls">
+    <button id="snd" aria-pressed="false" data-t="sound">Sound off</button>
+    <button id="lang">العربية</button>
+  </div>
+</header>
+<div class="chapter" id="chap">Prologue</div>
+<div class="progress" id="prog"></div>
+
+<main>
+  <section class="cold" aria-label="Opening">
+    <div>
+      <div class="presents" data-t="presents">CyberAbeer presents</div>
+      <h1 style="margin-top:22px"><span data-t="title">One tap.</span></h1>
+      <p class="body" style="margin:18px auto 0" data-t="sub">A short film about the three seconds that decide most breaches, and the people and systems that stop them.</p>
+    </div>
+    <div class="scroll" data-t="scroll">SCROLL</div>
+  </section>
+
+  <section class="scene" data-chap="I" aria-labelledby="h1a">
+    <div class="frame"><div class="copy">
+      <div class="act" data-t="act1">Act I · The tap</div>
+      <h2 id="h1a"><span class="line" data-t="a1l1">11:42 PM.</span><span class="line" data-t="a1l2">A message says</span><span class="line"><i data-t="a1l3">your account closes today.</i></span></h2>
+      <p class="body line" data-t="a1b">The thumb moves before the mind does. CyberAbeer Decision Labs train the pause: hands-on, bilingual exercises where you make the call and see what happens next.</p>
+    </div></div>
+  </section>
+
+  <section class="scene" data-chap="II" aria-labelledby="h2a">
+    <div class="frame"><div class="copy right">
+      <div class="act" data-t="act2">Act II · The machines</div>
+      <h2 id="h2a"><span class="line" data-t="a2l1">Now the agents</span><span class="line"><i data-t="a2l2">tap for you.</i></span></h2>
+      <p class="body line" data-t="a2b">AI agents read data, send messages and change records. GreenTrust AI registers every one, scores its risk across data, access and third parties, and keeps the trail your auditors will ask for.</p>
+    </div></div>
+  </section>
+
+  <section class="scene" data-chap="III" aria-labelledby="h3a">
+    <div class="frame"><div class="copy">
+      <div class="act" data-t="act3">Act III · The proof</div>
+      <h2 id="h3a"><span class="line" data-t="a3l1">131 controls.</span><span class="line"><i data-t="a3l2">One shield.</i></span></h2>
+      <p class="body line" data-t="a3b">93 controls of ISO/IEC 27001:2022 and 38 of ISO/IEC 42001:2023, each with an owner and evidence. Aegis GRC runs on your own machine, in English and Arabic. Free for 180 days.</p>
+    </div></div>
+  </section>
+
+  <section class="credits" aria-label="Credits">
+    <div class="role" data-t="c1">Governance</div><div class="name">Aegis GRC</div>
+    <div class="role" data-t="c2">AI assurance</div><div class="name">GreenTrust AI</div>
+    <div class="role" data-t="c3">Training the pause</div><div class="name">CyberAbeer Decision Labs</div>
+    <div class="role" data-t="c4">Written and directed by</div><div class="name" data-t="dr">Dr. Abeer Alshammari, CISSP, CISM</div>
+    <div class="cta">
+      <a class="primary" href="mailto:info@cyberabeer.com?subject=Aegis%20GRC%20180%20days" data-t="cta1">Start Aegis free for 180 days</a>
+      <a href="mailto:info@cyberabeer.com?subject=Demo" data-t="cta2">Book a demo</a>
+      <a href="https://cyberabeer.com/en/labs" data-t="cta3">Try a lab</a>
+    </div>
+    <p class="fine" data-t="fine">Aegis helps you track and manage compliance work; certification comes from an accredited certification body. Visuals are illustrations; the numbers are the published control counts of each standard.</p>
+  </section>
+</main>
+<audio id="song" loop preload="none" src="https://cyberabeer.com/audio/uri_ifs___A_pHanf2va3pU-rTK-eBqwKzDc-_TdCjTv3o-EAmx2pNk%20(1).m4a"></audio>
+
+<script>
+// ---------- language ----------
+const AR={sound:"الصوت متوقف",presents:"سايبر أبير تقدّم",title:"ضغطة واحدة.",sub:"فيلم قصير عن الثواني الثلاث التي تحسم أغلب الاختراقات، وعن الناس والأنظمة التي توقفها.",scroll:"مرّر",act1:"الفصل الأول · الضغطة",a1l1:"11:42 مساءً.",a1l2:"رسالة تقول",a1l3:"حسابك يُغلق اليوم.",a1b:"الإصبع يتحرك قبل العقل. مختبرات القرار من سايبر أبير تدرّب على لحظة التوقف: تمارين عملية بلغتين تتخذ فيها القرار وترى ما يحدث بعده.",act2:"الفصل الثاني · الآلات",a2l1:"الآن الوكلاء",a2l2:"يضغطون عنك.",a2b:"وكلاء الذكاء الاصطناعي يقرؤون البيانات ويرسلون الرسائل ويغيّرون السجلات. جرين ترست AI يسجّل كل وكيل، ويقيّم مخاطره في البيانات والصلاحيات والأطراف الخارجية، ويحفظ الأثر الذي سيطلبه المدقق.",act3:"الفصل الثالث · الدليل",a3l1:"131 ضابطًا.",a3l2:"درع واحد.",a3b:"93 ضابطًا في ISO/IEC 27001:2022 و38 في ISO/IEC 42001:2023، لكل منها مسؤول ودليل. إيجيس GRC يعمل على جهازك، بالعربية والإنجليزية. مجانًا لمدة 180 يومًا.",c1:"الحوكمة",c2:"ضمان الذكاء الاصطناعي",c3:"التدريب على التوقف",c4:"كتابة وإخراج",dr:"د. عبير الشمري، CISSP وCISM",cta1:"ابدأ إيجيس مجانًا 180 يومًا",cta2:"احجز عرضًا",cta3:"جرّب مختبرًا",fine:"إيجيس يساعدك على متابعة أعمال الامتثال، والشهادة تصدر من جهة اعتماد معتمدة. المرئيات توضيحية، والأرقام هي أعداد الضوابط المنشورة في كل معيار."};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.textContent);
+let lang='en';const chapNames={en:{P:"Prologue",I:"Act I",II:"Act II",III:"Act III",C:"Credits"},ar:{P:"تمهيد",I:"الفصل الأول",II:"الفصل الثاني",III:"الفصل الثالث",C:"الختام"}};
+document.getElementById('lang').onclick=()=>{lang=lang==='en'?'ar':'en';const D=lang==='ar'?AR:EN;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t]});document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';setSnd()};
+// ---------- sound ----------
+const song=document.getElementById('song'),snd=document.getElementById('snd');let playing=false;
+function setSnd(){snd.textContent=playing?(lang==='ar'?'الصوت يعمل':'Sound on'):(lang==='ar'?'الصوت متوقف':'Sound off');snd.setAttribute('aria-pressed',playing)}
+snd.onclick=()=>{playing=!playing;if(playing){song.volume=.5;song.play().catch(()=>{playing=false;setSnd()})}else song.pause();setSnd()};
+// ---------- open the letterbox ----------
+setTimeout(()=>document.body.classList.add('open'),500);
+// ---------- scroll state ----------
+const scenes=[...document.querySelectorAll('.scene')];let state={i:-1,p:0};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){const vh=innerHeight;state={i:-1,p:0};
+ scenes.forEach((s,i)=>{const r=s.getBoundingClientRect();const total=s.offsetHeight-vh;const p=Math.min(1,Math.max(0,-r.top/total));
+  if(r.top<vh*.5&&r.bottom>vh*.5){state={i,p}}s.classList.toggle('on',r.top<vh*.35&&r.bottom>vh*.6)});
+ const doc=document.documentElement;document.getElementById('prog').style.width=(scrollY/(doc.scrollHeight-vh)*100)+'%';
+ const key=state.i<0?(scrollY<vh?'P':'C'):scenes[state.i].dataset.chap;document.getElementById('chap').textContent=chapNames[lang][key]}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{size();onScroll()});
+// ---------- canvas ----------
+const cv=document.getElementById('stage'),c=cv.getContext('2d');let W,H,DPR;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;c.setTransform(DPR,0,0,DPR,0,0)}size();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),seg=(p,a,b)=>clamp((p-a)/(b-a));
+// dust (always)
+const dust=[...Array(70)].map(()=>({x:Math.random(),y:Math.random(),z:Math.random(),v:.0002+Math.random()*.0006}));
+function drawDust(t,tint){dust.forEach(d=>{d.y-=d.v;if(d.y<0)d.y=1;const r=.6+d.z*2.2;c.fillStyle=`rgba(${tint},${.08+d.z*.25})`;c.beginPath();c.arc(d.x*W+Math.sin(t/3000+d.z*9)*12,d.y*H,r,0,7);c.fill()})}
+// Act I: phone in the dark
+function act1(p,t){const k=ease(seg(p,0,.85)),cx=W*(W<760?.5:.68),cy=H*(W<760?.36:.52),s=lerp(1,W<760?1.25:1.55,k)*Math.min(W,H)/900;
+ const glow=c.createRadialGradient(cx,cy,10,cx,cy,520*s);glow.addColorStop(0,`rgba(127,209,196,${.18+.12*k})`);glow.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
+ c.save();c.translate(cx,cy);c.scale(s,s);c.rotate(lerp(-.12,0,k));
+ c.fillStyle='#0b1218';rr(-90,-180,180,360,26);c.fill();c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=2;c.stroke();
+ c.fillStyle='#dfe9ea';rr(-80,-168,160,336,18);c.fill();
+ const m=seg(p,.12,.3);c.globalAlpha=m;c.fillStyle='#fff';rr(-70,-120+20*(1-m),140,92,12);c.fill();
+ c.fillStyle='#14202b';c.font='600 9px Inter';c.fillText('Bank Security · now',-60,-102);c.font='9px Inter';c.fillText('Your account will be',-60,-86);c.fillText('closed today.',-60,-74);
+ const pulse=.6+.4*Math.sin(t/180);c.fillStyle=`rgba(240,138,75,${.25+.35*pulse})`;rr(-60,-64,110,20,6);c.fill();c.fillStyle='#9a3412';c.font='600 8px Inter';c.fillText('verify-account-now.co',-54,-50);c.globalAlpha=1;
+ // thumb
+ const th=ease(seg(p,.35,.8));const tx=lerp(140,-5,th),ty=lerp(260,-54,th);
+ c.fillStyle='rgba(205,160,130,.95)';c.beginPath();c.ellipse(tx,ty,26,34,-.5,0,7);c.fill();
+ c.restore();
+ // the pause: a ring freezes at the end
+ const f=seg(p,.82,1);if(f>0){c.strokeStyle=`rgba(127,209,196,${f})`;c.lineWidth=2;c.beginPath();c.arc(cx,cy-60*s,lerp(10,80,f)*s,0,7);c.stroke();
+  c.fillStyle=`rgba(242,239,232,${f})`;c.font=`600 ${Math.round(14*Math.max(1,s/1.5))}px Inter`;c.textAlign='center';c.fillText(lang==='ar'?'توقّف.':'PAUSE.',cx,cy+210*s);c.textAlign='start'}
+}
+function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+// Act II: agents and data
+const agents=[...Array(54)].map((_,i)=>({x:Math.random(),y:Math.random(),z:Math.random(),ph:Math.random()*7,g:i}));
+const nodes=[[.2,.3],[.78,.22],[.5,.55],[.25,.78],[.8,.75]];
+function act2(p,t){const chaos=1-ease(seg(p,.45,.85));const cols=9,rows=6;
+ nodes.forEach(([nx,ny],k)=>{const x=nx*W,y=ny*H;const gl=c.createRadialGradient(x,y,2,x,y,90);gl.addColorStop(0,chaos>.5?'rgba(240,138,75,.35)':'rgba(127,209,196,.3)');gl.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gl;c.fillRect(x-90,y-90,180,180);
+  c.strokeStyle='rgba(242,239,232,.6)';c.lineWidth=1.5;c.strokeRect(x-9,y-9,18,18)});
+ // governance grid fades in
+ const g=1-chaos;if(g>0){c.strokeStyle=`rgba(127,209,196,${.18*g})`;c.lineWidth=1;for(let i=1;i<cols;i++){c.beginPath();c.moveTo(W*i/cols,0);c.lineTo(W*i/cols,H);c.stroke()}for(let j=1;j<rows;j++){c.beginPath();c.moveTo(0,H*j/rows);c.lineTo(W,H*j/rows);c.stroke()}}
+ const appear=seg(p,0,.25);
+ agents.forEach((a,i)=>{const wx=a.x+Math.sin(t/1400+a.ph)*.03*chaos,wy=a.y+Math.cos(t/1700+a.ph)*.03*chaos;
+  const gx=((i%cols)+.5)/cols,gy=((Math.floor(i/cols)%rows)+.5)/rows;const x=lerp(wx,gx,g)*W,y=lerp(wy,gy,g)*H;
+  const n=nodes[i%nodes.length];c.strokeStyle=chaos>.5?`rgba(240,138,75,${.22*appear*chaos})`:`rgba(127,209,196,${.12*g})`;
+  if(chaos>.05||i%3===0){c.beginPath();c.moveTo(x,y);c.lineTo(n[0]*W,n[1]*H);c.stroke()}
+  c.fillStyle=chaos>.5?`rgba(242,239,232,${.5*appear+.3*a.z})`:'rgba(127,209,196,.9)';c.beginPath();c.arc(x,y,(1.5+a.z*2.5)*(.6+.4*appear),0,7);c.fill();
+  if(g>.9&&i%cols===0){c.fillStyle='rgba(127,209,196,.7)';c.font='10px Inter';c.fillText(lang==='ar'?'مسؤول · مسجّل':'owner · logged',x+8,y-6)}})}
+// Act III: 131 controls fly into a shield
+const ctrls=[];for(let i=0;i<131;i++){const u=Math.random()*2-1,a=Math.random()*7,r=Math.sqrt(1-u*u);ctrls.push({fw:i<93?27001:42001,sx:r*Math.cos(a),sy:u,sz:r*Math.sin(a)})}
+const hw=y=>y<.15?.78:.78*Math.sqrt(Math.max(0,1-((y-.15)/.9)**2));
+const SH=(()=>{const c=[];for(let y=-.9;y<=1.0;y+=.105)for(let x=-.78;x<=.78;x+=.105){if(Math.abs(x)<=hw(y)-.03)c.push([x,y])}
+ const out=[];for(let i=0;i<131;i++)out.push(c[Math.floor(i*c.length/131)]);return out})();
+function shieldPt(k){return SH[k]}
+function act3(p,t){const k=ease(seg(p,.05,.75)),R=Math.min(W*(W<760?.34:.26),H*(W<760?.2:.31)),cx=W*(W<760?.5:.66),cy=H*(W<760?.3:.54),rot=t/4000*(1-k);
+ const gl=c.createRadialGradient(cx,cy,5,cx,cy,R*1.6);gl.addColorStop(0,`rgba(127,209,196,${.1+.18*k})`);gl.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gl;c.fillRect(0,0,W,H);
+ ctrls.forEach((q,i)=>{const cr=Math.cos(rot),sr=Math.sin(rot);let x=q.sx*cr+q.sz*sr,z=-q.sx*sr+q.sz*cr;const sx=cx+x*R*1.25,sy=cy+q.sy*R*1.25;
+  const [tx,ty]=shieldPt(i);const px=lerp(sx,cx+tx*R,k),py=lerp(sy,cy+ty*R*.95,k);const d=(z+1.4)/2.4;
+  c.fillStyle=q.fw===27001?`rgba(242,239,232,${.35+.65*Math.max(d,k)})`:`rgba(127,209,196,${.4+.6*Math.max(d,k)})`;const s=2+2*Math.max(d,k);
+  if(q.fw===27001)c.fillRect(px-s/2,py-s/2,s,s);else{c.beginPath();c.arc(px,py,s*.6,0,7);c.fill()}});
+ const lock=seg(p,.75,.95);if(lock>0){c.strokeStyle=`rgba(127,209,196,${lock*.8})`;c.lineWidth=1.5;c.beginPath();shieldPath(cx,cy,R*1.12);c.stroke();
+  c.fillStyle=`rgba(242,239,232,${lock})`;c.textAlign='center';c.font=`600 ${Math.round(R*.22)}px Fraunces, serif`;c.fillText('93 · 38',cx,cy+R*.12);c.font=`${Math.round(R*.07)}px Inter`;c.fillStyle=`rgba(154,167,171,${lock})`;c.fillText('ISO/IEC 27001 · ISO/IEC 42001',cx,cy+R*.3);c.textAlign='start'}}
+function shieldPath(cx,cy,R){c.moveTo(cx-.78*R,cy-.95*R);c.lineTo(cx+.78*R,cy-.95*R);for(let y=-.95;y<=1.05;y+=.02)c.lineTo(cx+hw(y)*R,cy+y*R);for(let y=1.05;y>=-.95;y-=.02)c.lineTo(cx-hw(y)*R,cy+y*R);c.closePath()}
+// ---------- render loop ----------
+function frame(t){c.clearRect(0,0,W,H);const tint=state.i===2||state.i===1?'127,209,196':'242,239,232';drawDust(t,tint);
+ if(state.i===0)act1(state.p,t);else if(state.i===1)act2(state.p,t);else if(state.i===2)act3(state.p,t);
+ if(!reduce)requestAnimationFrame(frame)}
+onScroll();if(reduce){addEventListener('scroll',()=>frame(0),{passive:true});frame(0)}else requestAnimationFrame(frame);
+</script>
+</body>
+</html>
