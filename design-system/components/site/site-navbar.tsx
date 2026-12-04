@@ -316,7 +316,7 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
         );
       }}
       actions={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 tablet:gap-2">
           <LocaleSwitcher locale={locale} />
           <ThemeToggle />
           {isAuthenticated ? (

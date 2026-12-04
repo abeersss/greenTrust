@@ -102,9 +102,32 @@ export function Navbar({
       )}
       {...props}
     >
-      <div className="flex h-16 items-center justify-between gap-4 px-4 tablet:px-6">
+      <div className="flex min-h-16 items-center justify-between gap-2 px-4 py-2 tablet:gap-4 tablet:px-6 desktop:h-16 desktop:py-0">
         <div className="flex items-center gap-8">
-          <div className="font-display text-lg font-semibold text-text-primary">{logo}</div>
+          {/* Phone/tablet: the menu button sits directly under the logo
+           * (CEO request, 2026-12-04) instead of at the far end of the
+           * actions row, where it was squeezed against the screen edge. */}
+          <div className="flex flex-col items-start gap-0.5">
+            <div className="font-display text-lg font-semibold text-text-primary">{logo}</div>
+            <button
+              type="button"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-panel"
+              onClick={() => setMobileOpen((open) => !open)}
+              className="-ms-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary desktop:hidden"
+            >
+              {mobileOpen ? (
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+              <span>{mobileMenuLabel}</span>
+            </button>
+          </div>
           <nav aria-label="Primary" className="hidden desktop:flex items-center gap-1">
             {items.map((item) =>
               renderLink ? (
@@ -125,26 +148,8 @@ export function Navbar({
             )}
           </nav>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 tablet:gap-2">
           {actions}
-          <button
-            type="button"
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-panel"
-            aria-label={mobileMenuLabel}
-            onClick={() => setMobileOpen((open) => !open)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary desktop:hidden"
-          >
-            {mobileOpen ? (
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            )}
-          </button>
         </div>
       </div>
 
