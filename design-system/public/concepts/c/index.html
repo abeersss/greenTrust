@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberAbeer · Concept C · Bilingual Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef3f2;--grid:#d5e2e0;--ink:#0f1e2e;--teal:#154d5b;--mint:#2e7d6e;--amber:#b45309;--muted:#51626b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,sans-serif;background:var(--paper);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.ar{font-family:'Noto Kufi Arabic',sans-serif;direction:rtl}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1200px;margin:0 auto}
+header nav a{color:var(--ink);text-decoration:none;margin-inline-start:20px;font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:11px 18px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.btn.o{background:transparent;color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:end;padding:64px 0 40px;border-bottom:2px solid var(--ink)}
+.hero h1{font-size:clamp(34px,4.6vw,64px);line-height:1.02;margin:0;letter-spacing:-.02em}
+.hero .ar h1{line-height:1.35;letter-spacing:0}
+.axis{width:2px;align-self:stretch;background:var(--ink);position:relative}
+.axis:after{content:"EN ⇄ AR";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);background:var(--paper);padding:0 8px;font-size:12px;letter-spacing:.2em;white-space:nowrap}
+.sub{color:var(--muted);margin-top:14px;max-width:40ch}
+.ar .sub{margin-inline-start:auto}
+.tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600}
+section h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 8px;letter-spacing:-.01em}
+.bp{margin:56px 0;background:#f7faf9;border:2px solid var(--ink);padding:24px;position:relative}
+.bp .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-bottom:1px dashed var(--muted);padding-bottom:8px;margin-bottom:12px}
+svg text{font-family:'Space Grotesk',sans-serif}
+.node rect{fill:#fff;stroke:var(--ink);stroke-width:2;transition:fill .2s}
+.node:hover rect,.node:focus rect,.node.on rect{fill:#dcede9}
+.node{cursor:pointer;outline:none}
+.wire{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:6 6}
+.draw .wire{animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.reveal{opacity:0;transform:translateY(10px);transition:.6s}.draw .reveal{opacity:1;transform:none}
+.detail{min-height:76px;border-top:2px solid var(--ink);padding-top:12px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);background:#f7faf9}
+.cols>div{padding:22px;border-inline-end:2px solid var(--ink)}.cols>div:last-child{border:0}
+.cols h3{margin:6px 0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);background:#fff;margin-top:20px}
+.plans>div{padding:22px;border-inline-end:2px solid var(--ink)}.plans>div:last-child{border:0}
+.price{font-size:40px;font-weight:700}
+.was{text-decoration:line-through;color:var(--muted);margin-inline-start:8px}
+.found{color:var(--mint);font-weight:600;font-size:14px}
+.switch{display:inline-flex;border:2px solid var(--ink)}.switch button{font:inherit;border:0;background:none;padding:6px 12px;cursor:pointer}.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.honest{border-inline-start:6px solid var(--amber);padding:14px 18px;background:#fff7ed;margin:28px 0}
+.scroll{overflow-x:auto}.swipe{display:none;font-size:12px;color:var(--muted);margin:6px 0 0}
+footer{padding:40px 24px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:860px){.scroll svg{min-width:760px}.swipe{display:block}.hero{grid-template-columns:1fr}.axis{height:2px;width:auto}.axis:after{transform:translate(-50%,-50%)}.cols,.plans,.detail{grid-template-columns:1fr}.cols>div,.plans>div{border-inline-end:0;border-bottom:2px solid var(--ink)}header nav a:not(.btn){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong>CyberAbeer <span class="ar" style="font-weight:400">سايبر أبير</span></strong><nav><a href="#how">How Aegis works</a><a href="#plans">Plans</a><a class="btn" href="mailto:info@cyberabeer.com?subject=Aegis%20GRC%20180%20days">Start 180 days free</a></nav></header>
+
+<div class="wrap">
+<section class="hero" aria-label="Introduction in English and Arabic">
+  <div>
+    <div class="tag">Aegis GRC · for compliance teams</div>
+    <h1>Governance you can draw on one page.</h1>
+    <p class="sub">Policies, controls, owners, evidence and audits, connected. ISO 27001 and ISO/IEC 42001, running on your own machine.</p>
+  </div>
+  <div class="axis" aria-hidden="true"></div>
+  <div class="ar" lang="ar">
+    <div class="tag">إيجيس GRC · لفرق الامتثال</div>
+    <h1>حوكمة ترسمها في صفحة واحدة.</h1>
+    <p class="sub">السياسات والضوابط والمسؤولون والأدلة والتدقيق، مترابطة. ISO 27001 وISO/IEC 42001 على جهازك.</p>
+  </div>
+</section>
+
+<section class="bp" id="how" aria-labelledby="bph">
+  <div class="meta"><span id="bph">DRAWING 01 · How evidence flows in Aegis GRC</span><span>SCALE 1:1 · REV A</span></div>
+  <div class="scroll"><svg viewBox="0 0 1100 300" width="100%" role="img" aria-label="Blueprint: Policy to Control to Owner to Evidence to Audit, with the dashboard watching all five">
+    <path class="wire" d="M190 120 H260"/><path class="wire" d="M410 120 H480"/><path class="wire" d="M630 120 H700"/><path class="wire" d="M850 120 H920"/>
+    <path class="wire" d="M115 160 V240 H995 V160"/>
+    <g class="reveal" style="transition-delay:.0s"><g class="node" tabindex="0" data-k="0"><rect x="40" y="80" width="150" height="80"/><text x="115" y="115" text-anchor="middle" font-weight="700">Policy</text><text x="115" y="138" text-anchor="middle" font-size="13" fill="#51626b">review dates</text></g></g>
+    <g class="reveal" style="transition-delay:.15s"><g class="node" tabindex="0" data-k="1"><rect x="260" y="80" width="150" height="80"/><text x="335" y="115" text-anchor="middle" font-weight="700">Control</text><text x="335" y="138" text-anchor="middle" font-size="13" fill="#51626b">93 + 38 loaded</text></g></g>
+    <g class="reveal" style="transition-delay:.3s"><g class="node" tabindex="0" data-k="2"><rect x="480" y="80" width="150" height="80"/><text x="555" y="115" text-anchor="middle" font-weight="700">Owner</text><text x="555" y="138" text-anchor="middle" font-size="13" fill="#51626b">one name each</text></g></g>
+    <g class="reveal" style="transition-delay:.45s"><g class="node" tabindex="0" data-k="3"><rect x="700" y="80" width="150" height="80"/><text x="775" y="115" text-anchor="middle" font-weight="700">Evidence</text><text x="775" y="138" text-anchor="middle" font-size="13" fill="#51626b">attached files</text></g></g>
+    <g class="reveal" style="transition-delay:.6s"><g class="node" tabindex="0" data-k="4"><rect x="920" y="80" width="150" height="80"/><text x="995" y="115" text-anchor="middle" font-weight="700">Audit</text><text x="995" y="138" text-anchor="middle" font-size="13" fill="#51626b">findings, roles</text></g></g>
+    <g class="reveal" style="transition-delay:.75s"><g class="node" tabindex="0" data-k="5"><rect x="455" y="220" width="200" height="44" style="fill:#0f1e2e"/><text x="555" y="248" text-anchor="middle" fill="#fff" font-weight="700">Dashboard + alerts</text></g></g>
+  </svg></div>
+  <p class="swipe">Swipe to see the whole drawing →</p>
+  <div class="detail" aria-live="polite"><div id="dEn">Select any box on the drawing to read what Aegis records there.</div><div id="dAr" class="ar" lang="ar">اختر أي مربع في الرسم لتعرف ما يسجله إيجيس فيه.</div></div>
+</section>
+
+<section aria-labelledby="buy">
+  <div class="tag">For buyers in the United States and Canada</div>
+  <h2 id="buy">What your security review will ask, answered up front.</h2>
+  <div class="cols" style="margin-top:18px">
+    <div><div class="tag">Data residency</div><h3>Stays on your machine</h3><p>A single Python app on 127.0.0.1 with a local SQLite database. Nothing is sent to CyberAbeer.</p></div>
+    <div><div class="tag">Access</div><h3>Three roles</h3><p>Admin, auditor and QA, with CSRF protection on every form.</p></div>
+    <div><div class="tag">Frameworks</div><h3>27001 + 42001</h3><p>All 93 ISO/IEC 27001:2022 and 38 ISO/IEC 42001:2023 Annex A controls, by number and short title.</p></div>
+  </div>
+  <div class="honest"><b>What Aegis is not.</b> It helps you track and manage compliance work. It does not certify you; certification comes from an accredited certification body.</div>
+</section>
+
+<section id="plans" aria-labelledby="ph" style="margin-bottom:40px">
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px">
+    <div><div class="tag">After 180 free days</div><h2 id="ph">Plans</h2></div>
+    <div class="switch" role="group" aria-label="Billing"><button aria-pressed="true" data-b="y">Yearly</button><button aria-pressed="false" data-b="m">Monthly</button></div>
+  </div>
+  <div class="plans">
+    <div><div class="tag">Starter</div><div class="price" data-y="$600" data-m="$55">$600</div><div class="per">per year</div><p>1 user · ISO 27001</p></div>
+    <div><div class="tag">Professional</div><div class="price" data-y="$2,400" data-m="$220">$2,400</div><div class="per">per year</div><div class="found">Founding Partner: $1,200 in year one</div><p>Up to 5 users · adds ISO/IEC 42001</p></div>
+    <div><div class="tag">Business</div><div class="price" data-y="$4,800" data-m="$440">$4,800</div><div class="per">per year</div><div class="found">Founding Partner: $2,400 in year one</div><p>Up to 15 users · audit teams</p></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">US dollars, taxes not included. Founding Partner pricing is for the first 10 customers.</p>
+  <a class="btn" href="mailto:info@cyberabeer.com?subject=Aegis%20GRC%20180%20days">Start 180 days free</a> <a class="btn o" href="mailto:info@cyberabeer.com?subject=Aegis%20GRC%20demo">Book a demo</a>
+</section>
+</div>
+<footer>CyberAbeer · info@cyberabeer.com · Concept C: Bilingual Blueprint</footer>
+
+<script>
+const D=[["Policies with owners and review dates; overdue reviews raise alerts.","سياسات لها مسؤول وتاريخ مراجعة، وأي تأخير يرسل تنبيهًا."],["Every ISO 27001 and ISO/IEC 42001 Annex A control: applicable or not, status, notes.","كل ضوابط الملحق A في ISO 27001 وISO/IEC 42001: هل ينطبق، وحالته، وملاحظاته."],["One accountable person per control, and for 42001 the AI systems it covers.","مسؤول واحد لكل ضابط، ولضوابط 42001 أنظمة الذكاء الاصطناعي التي يغطيها."],["Evidence attached to the control it proves, ready for export to Excel.","الأدلة مرفقة بالضابط الذي تثبته، وجاهزة للتصدير إلى Excel."],["Audits and findings, with auditor and QA roles that can review without editing.","التدقيق والملاحظات، مع أدوار المدقق وضمان الجودة للمراجعة دون تعديل."],["One dashboard: progress per framework and alerts for what is overdue.","لوحة واحدة: التقدم لكل معيار وتنبيهات لما تأخر."]];
+document.querySelectorAll('.node').forEach(n=>{const f=()=>{document.querySelectorAll('.node').forEach(o=>o.classList.remove('on'));n.classList.add('on');const d=D[n.dataset.k];dEn.textContent=d[0];dAr.textContent=d[1]};n.addEventListener('click',f);n.addEventListener('focus',f);n.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('draw')}),{threshold:.3}).observe(document.querySelector('.bp'));
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const m=b.dataset.b;document.querySelectorAll('[data-b]').forEach(o=>o.setAttribute('aria-pressed',o===b));document.querySelectorAll('.price').forEach(p=>p.textContent=p.dataset[m]);document.querySelectorAll('.per').forEach(p=>p.textContent=m==='y'?'per year':'per month')});
+</script>
+</body>
+</html>

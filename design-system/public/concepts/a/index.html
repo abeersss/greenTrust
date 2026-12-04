@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberAbeer · Concept A · Control Instrument</title>
+<meta name="description" content="CyberAbeer concept A: the control catalogue as an instrument.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080a;--ink:#e8efee;--dim:#7c8b8f;--line:#1d2a2e;--teal:#7fd1c4;--amber:#f2b84b;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--mono)}
+[dir=rtl] body,[dir=rtl] .ar{font-family:'IBM Plex Sans Arabic',var(--mono)}
+a{color:inherit}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,8,10,.92);backdrop-filter:blur(6px);z-index:5}
+.bar b{letter-spacing:.04em}.bar nav{display:flex;gap:18px;color:var(--dim)}.bar nav a{text-decoration:none}.bar nav a:hover{color:var(--ink)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:7px 12px;font:inherit;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.cell{border-inline-end:1px solid var(--line);padding:20px;min-width:0}
+.label{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.12em;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+h1{font-size:clamp(28px,4.2vw,54px);line-height:1.05;margin:6px 0 16px;font-weight:600;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--teal)}
+.lede{color:#b9c6c6;max-width:52ch;font-size:15px}
+canvas{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none}
+.toggle{display:inline-flex;border:1px solid var(--line)}.toggle button{background:none;border:0;color:var(--dim);font:inherit;padding:6px 10px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.readout{min-height:66px;border:1px dashed var(--line);padding:10px;margin-top:10px;color:#cfdad9}
+.readout b{color:var(--teal)}
+table{width:100%;border-collapse:collapse}td,th{text-align:start;padding:5px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--dim)}td:last-child,th:last-child{text-align:end}
+.bars span{display:block;height:6px;background:var(--line);margin-top:4px}.bars i{display:block;height:100%;background:var(--teal);transition:width .6s}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.row4 .cell:last-child,.grid .cell:last-child{border-inline-end:0}
+.big{font-size:clamp(26px,3vw,40px);font-weight:600}
+.note{color:var(--dim);font-size:12px}
+.timeline{position:relative;height:34px;border:1px solid var(--line);margin-top:8px}
+.timeline .fill{position:absolute;inset:0 auto 0 0;background:rgba(127,209,196,.18);border-inline-end:2px solid var(--teal);transition:width .3s}
+[dir=rtl] .timeline .fill{inset:0 0 0 auto}
+.timeline .mark{position:absolute;top:0;bottom:0;border-inline-start:1px dashed var(--amber)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 20px;color:var(--dim);border-top:1px solid var(--line)}
+.kbd{border:1px solid var(--line);padding:1px 6px}
+@media (max-width:820px){.grid,.row4{grid-template-columns:1fr}.cell{border-inline-end:0;border-bottom:1px solid var(--line)}.bar nav{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>CYBERABEER<span style="color:var(--dim)"> / instrument</span></b>
+  <nav aria-label="Primary"><a href="#aegis" data-i18n="nav1">Aegis GRC</a><a href="#greentrust" data-i18n="nav2">GreenTrust AI</a><a href="#labs" data-i18n="nav3">Labs</a><a href="#research" data-i18n="nav4">Research</a></nav>
+  <div style="display:flex;gap:8px"><button class="btn ghost" id="lang" aria-label="Switch language">العربية</button><a class="btn" href="#aegis" data-i18n="cta">Start 180 days free</a></div>
+</header>
+
+<main>
+<section class="grid" aria-labelledby="h">
+  <div class="cell">
+    <div class="label"><span data-i18n="k1">Cybersecurity &amp; AI governance · Kuwait → US/Canada</span><span>01</span></div>
+    <h1 id="h" data-i18n-html="h1">Every control you must prove,<br><em>in one instrument.</em></h1>
+    <p class="lede" data-i18n="lede">The sphere is not decoration. Each point is a real control: the 93 controls of ISO/IEC 27001:2022 Annex A and the 38 controls of ISO/IEC 42001:2023 Annex A. Aegis GRC tracks every one of them, on your own machine, in English and Arabic.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <div class="toggle" role="group" aria-label="Framework">
+        <button aria-pressed="true" data-f="all" data-i18n="fAll">Both</button>
+        <button aria-pressed="false" data-f="27001">27001</button>
+        <button aria-pressed="false" data-f="42001">42001</button>
+      </div>
+      <span class="note" data-i18n="hint">Drag to turn. Hover or tap a point.</span>
+    </div>
+    <div class="readout" id="readout" aria-live="polite"><span data-i18n="ro0">Point at a control to read its family.</span></div>
+  </div>
+  <div class="cell" style="display:flex;align-items:center;justify-content:center">
+    <canvas id="sphere" width="640" height="640" role="img" aria-label="Interactive sphere of 131 dots: 93 ISO 27001 controls in four themes and 38 ISO 42001 controls in nine areas"></canvas>
+  </div>
+</section>
+
+<section class="row4" aria-label="Catalogue">
+  <div class="cell"><div class="label"><span>ISO/IEC 27001:2022</span><span>A.5–A.8</span></div><div class="big">93</div><div class="note" data-i18n="c1">Annex A controls in four themes</div></div>
+  <div class="cell"><div class="label"><span>ISO/IEC 42001:2023</span><span>A.2–A.10</span></div><div class="big">38</div><div class="note" data-i18n="c2">Annex A controls in nine areas</div></div>
+  <div class="cell"><div class="label"><span data-i18n="c3l">Where data lives</span><span>127.0.0.1</span></div><div class="big" data-i18n="c3">Your machine</div><div class="note" data-i18n="c3n">Local-first. Nothing sent to us.</div></div>
+  <div class="cell"><div class="label"><span data-i18n="c4l">Languages</span><span>EN ⇄ AR</span></div><div class="big">2</div><div class="note" data-i18n="c4">Switch the whole interface any time</div></div>
+</section>
+
+<section class="grid" id="aegis" aria-labelledby="ah">
+  <div class="cell">
+    <div class="label"><span id="ah">Aegis GRC · <span data-i18n="sim">your rollout simulator</span></span><span>02</span></div>
+    <p class="lede" data-i18n="simLede">Move the slider to see what a dashboard looks like as your team implements controls. These are your inputs, not our claims.</p>
+    <label class="note" for="pct" data-i18n="pctL">Controls implemented</label>
+    <input id="pct" type="range" min="0" max="100" value="35">
+    <table class="bars" aria-describedby="ah">
+      <thead><tr><th data-i18n="tA">Area</th><th data-i18n="tB">Implemented</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <div class="cell">
+    <div class="label"><span data-i18n="eval">Evaluation clock</span><span>180d</span></div>
+    <p class="lede" data-i18n="evalLede">Full product for 180 days. On day 181 it turns read-only; your data stays readable until you add a licence.</p>
+    <label class="note" for="day" data-i18n="dayL">Day of evaluation</label>
+    <input id="day" type="range" min="1" max="210" value="40">
+    <div class="timeline" aria-hidden="true"><div class="fill" id="fill"></div><div class="mark" style="inset-inline-start:85.7%"></div></div>
+    <div class="readout" id="state" aria-live="polite"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><a class="btn" href="mailto:info@cyberabeer.com?subject=Aegis%20GRC%20evaluation" data-i18n="cta">Start 180 days free</a><a class="btn ghost" href="mailto:info@cyberabeer.com?subject=Aegis%20GRC%20demo" data-i18n="demo">Book a demo</a></div>
+  </div>
+</section>
+
+<section class="row4" aria-label="Ecosystem">
+  <div class="cell" id="greentrust"><div class="label"><span>GreenTrust AI</span><span>03</span></div><p data-i18n="g1">Inventory every AI agent, score its risk across data, access and third parties, and keep an audit-ready trail.</p><a class="note" href="https://cyberabeer.com/en/greentrust" data-i18n="more">Read more →</a></div>
+  <div class="cell" id="labs"><div class="label"><span>Decision Labs</span><span>04</span></div><p data-i18n="g2">Hands-on, bilingual labs and CTF challenges where you make the call and see what happens.</p><a class="note" href="https://cyberabeer.com/en/labs" data-i18n="more">Read more →</a></div>
+  <div class="cell" id="research"><div class="label"><span>Research</span><span>05</span></div><p data-i18n="g3">Doctoral research and weekly intelligence on vulnerabilities, AI security and governance.</p><a class="note" href="https://cyberabeer.com/en/research" data-i18n="more">Read more →</a></div>
+  <div class="cell"><div class="label"><span data-i18n="who">Founder</span><span>06</span></div><p data-i18n="g4">Dr. Abeer Alshammari, CISSP, CISM. GRC practitioner for over 20 years.</p><a class="note" href="https://cyberabeer.com/en/about" data-i18n="more">Read more →</a></div>
+</section>
+</main>
+
+<footer><span>CyberAbeer · info@cyberabeer.com</span><span><span class="kbd">L</span> <span data-i18n="kb">switch language</span> · <span data-i18n="conc">Concept A: Control Instrument</span></span></footer>
+
+<script>
+// ---------- copy (EN/AR) ----------
+const T={en:{},ar:{nav1:"إيجيس GRC",nav2:"جرين ترست AI",nav3:"المختبرات",nav4:"الأبحاث",cta:"ابدأ 180 يومًا مجانًا",k1:"حوكمة الأمن السيبراني والذكاء الاصطناعي · الكويت ← أمريكا وكندا",h1:"كل ضابط تحتاج إثباته،<br><em>في أداة واحدة.</em>",lede:"هذه الكرة ليست زينة. كل نقطة ضابط حقيقي: 93 ضابطًا في الملحق A من ISO/IEC 27001:2022 و38 ضابطًا في الملحق A من ISO/IEC 42001:2023. إيجيس يتابعها كلها على جهازك، بالعربية والإنجليزية.",fAll:"الاثنان",hint:"اسحب للتدوير. مرّر أو اضغط على نقطة.",ro0:"أشر إلى ضابط لتعرف مجاله.",c1:"ضابطًا في أربعة محاور",c2:"ضابطًا في تسعة مجالات",c3l:"أين تُحفظ البيانات",c3:"جهازك",c3n:"محلي أولًا. لا شيء يُرسل إلينا.",c4l:"اللغات",c4:"بدّل الواجهة كاملة في أي وقت",sim:"محاكي التطبيق",simLede:"حرّك المؤشر لترى شكل لوحة المتابعة مع تقدّم فريقك. هذه مدخلاتك، لا ادعاءاتنا.",pctL:"الضوابط المطبقة",tA:"المجال",tB:"المطبق",eval:"ساعة التجربة",evalLede:"المنتج كاملًا لمدة 180 يومًا. في اليوم 181 يصبح للقراءة فقط، وتبقى بياناتك متاحة حتى تضيف الترخيص.",dayL:"يوم التجربة",demo:"احجز عرضًا",g1:"سجّل كل وكيل ذكاء اصطناعي، وقيّم مخاطره في البيانات والصلاحيات والأطراف الخارجية، واحتفظ بسجل جاهز للتدقيق.",g2:"مختبرات وتحديات CTF عملية بلغتين، تتخذ فيها القرار وترى النتيجة.",g3:"أبحاث دكتوراه وتحليلات أسبوعية عن الثغرات وأمن الذكاء الاصطناعي والحوكمة.",who:"المؤسِّسة",g4:"د. عبير الشمري، CISSP وCISM. ممارسة في الحوكمة والمخاطر والامتثال لأكثر من 20 عامًا.",more:"اقرأ المزيد ←",kb:"تبديل اللغة",conc:"المفهوم A: أداة الضوابط"}};
+document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(e=>{const k=e.dataset.i18n||e.dataset.i18nHtml;T.en[k]=e.dataset.i18nHtml?e.innerHTML:e.textContent});
+let lang='en';
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(v)e.textContent=v});
+ document.querySelectorAll('[data-i18n-html]').forEach(e=>{const v=T[l][e.dataset.i18nHtml];if(v)e.innerHTML=v});
+ document.getElementById('lang').textContent=l==='ar'?'English':'العربية';renderTable();renderDay()}
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'ar':'en');
+addEventListener('keydown',e=>{if(e.key==='l'||e.key==='L'){if(!/INPUT|TEXTAREA/.test(document.activeElement.tagName))setLang(lang==='en'?'ar':'en')}});
+
+// ---------- control catalogue (real counts) ----------
+const fam27=[["A.5","Organizational",37,"تنظيمية"],["A.6","People",8,"الأفراد"],["A.7","Physical",14,"مادية"],["A.8","Technological",34,"تقنية"]];
+const fam42=[["A.2","AI policies",3,"سياسات الذكاء الاصطناعي"],["A.3","Internal organization",2,"التنظيم الداخلي"],["A.4","Resources for AI systems",5,"موارد الأنظمة"],["A.5","Assessing impacts of AI systems",4,"تقييم الأثر"],["A.6","AI system life cycle",9,"دورة حياة النظام"],["A.7","Data for AI systems",5,"البيانات"],["A.8","Information for interested parties",4,"المعلومات للأطراف المعنية"],["A.9","Use of AI systems",3,"استخدام الأنظمة"],["A.10","Third-party and customer relationships",3,"الأطراف الخارجية والعملاء"]];
+const pts=[];
+fam27.forEach(([id,n,c,ar])=>{for(let i=0;i<c;i++)pts.push({fw:"27001",id,n,ar,i:i+1,c})});
+fam42.forEach(([id,n,c,ar])=>{for(let i=0;i<c;i++)pts.push({fw:"42001",id,n,ar,i:i+1,c})});
+const N=pts.length; // 131
+pts.forEach((p,k)=>{const y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),th=Math.PI*(3-Math.sqrt(5))*k;p.x=Math.cos(th)*r;p.y=y;p.z=Math.sin(th)*r});
+
+const cv=document.getElementById('sphere'),cx=cv.getContext('2d');let rotY=.6,rotX=-.25,vel=.0025,drag=null,filter='all',hover=null,proj=[];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){const W=cv.width,H=cv.height,R=W*.38;cx.clearRect(0,0,W,H);
+ // graticule
+ cx.strokeStyle='#14211f';cx.lineWidth=1;for(let k=1;k<6;k++){cx.beginPath();cx.ellipse(W/2,H/2,R,R*Math.abs(Math.cos(rotX+k*Math.PI/6)),0,0,Math.PI*2);cx.stroke()}
+ cx.beginPath();cx.arc(W/2,H/2,R,0,Math.PI*2);cx.stroke();
+ const cy=Math.cos(rotY),sy=Math.sin(rotY),cxr=Math.cos(rotX),sxr=Math.sin(rotX);proj=[];
+ pts.forEach(p=>{let x=p.x*cy+p.z*sy,z=-p.x*sy+p.z*cy,y=p.y*cxr-z*sxr;z=p.y*sxr+z*cxr;
+  const on=filter==='all'||filter===p.fw,s=(z+1.6)/2.6,px=W/2+x*R,py=H/2+y*R;proj.push({p,px,py,z});
+  const col=p.fw==='27001'?'232,239,238':'127,209,196';const a=on?(.25+.75*s):.06;
+  cx.fillStyle=`rgba(${col},${a})`;const sz=(p===hover?7:2.2+2.6*s);
+  if(p.fw==='42001'){cx.beginPath();cx.arc(px,py,sz*.75,0,Math.PI*2);cx.fill()}else cx.fillRect(px-sz/2,py-sz/2,sz,sz)});
+ if(hover){const q=proj.find(o=>o.p===hover);cx.strokeStyle='#f2b84b';cx.strokeRect(q.px-9,q.py-9,18,18);cx.fillStyle='#f2b84b';cx.font='22px JetBrains Mono';cx.fillText(hover.id,q.px+14,q.py-10)}
+}
+function loop(){if(!drag&&!reduce)rotY+=vel;draw();requestAnimationFrame(loop)}loop();
+function pos(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height]}
+function pick(x,y){let best=null,bd=400;proj.forEach(o=>{if(o.z<-.1)return;if(!(filter==='all'||filter===o.p.fw))return;const d=(o.px-x)**2+(o.py-y)**2;if(d<bd){bd=d;best=o.p}});return best}
+function read(p){const ro=document.getElementById('readout');if(!p){return}
+ const name=lang==='ar'?p.ar:p.n;ro.innerHTML=`<b>ISO/IEC ${p.fw==='27001'?'27001:2022':'42001:2023'}</b> · ${p.id} ${name}<br><span class="note">${lang==='ar'?'ضابط':'control'} ${p.i} / ${p.c} ${lang==='ar'?'في هذا المجال':'in this family'} · ${lang==='ar'?'يتابعه إيجيس':'tracked in Aegis'}</span>`}
+cv.addEventListener('pointerdown',e=>{drag=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(drag){rotY+=(x-drag[0])*.008;rotX=Math.max(-1.2,Math.min(1.2,rotX+(y-drag[1])*.008));drag=[x,y]}else{hover=pick(x,y);read(hover)}});
+cv.addEventListener('pointerup',e=>{const [x,y]=pos(e);hover=pick(x,y);read(hover);drag=null});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o===b));hover=null});
+
+// ---------- rollout simulator (user inputs only) ----------
+const pct=document.getElementById('pct');
+function renderTable(){const v=+pct.value/100,tb=document.getElementById('tb');tb.innerHTML='';
+ const rows=[...fam27.map(f=>["27001 "+f[0],lang==='ar'?f[3]:f[1],f[2]]),...fam42.slice(0,4).map(f=>["42001 "+f[0],lang==='ar'?f[3]:f[1],f[2]])];
+ rows.forEach(([id,n,c],k)=>{const w=Math.min(1,Math.max(0,v*(1.15-k*.06)));const done=Math.round(w*c);
+  tb.insertAdjacentHTML('beforeend',`<tr><td>${id} ${n}<span><i style="width:${w*100}%"></i></span></td><td>${done}/${c}</td></tr>`)})}
+pct.oninput=renderTable;renderTable();
+const day=document.getElementById('day');
+function renderDay(){const d=+day.value;document.getElementById('fill').style.width=(d/210*100)+'%';
+ const s=document.getElementById('state');
+ s.innerHTML=d<=180?(lang==='ar'?`اليوم ${d}: <b>كل الميزات تعمل</b>. متبقٍ ${180-d} يومًا.`:`Day ${d}: <b>every feature on</b>. ${180-d} days left.`):(lang==='ar'?`اليوم ${d}: <b style="color:var(--amber)">للقراءة فقط</b>. أضف الترخيص لمتابعة التعديل؛ بياناتك محفوظة.`:`Day ${d}: <b style="color:var(--amber)">read-only</b>. Add a licence to keep editing; your data is safe.`)}
+day.oninput=renderDay;renderDay();
+</script>
+</body>
+</html>

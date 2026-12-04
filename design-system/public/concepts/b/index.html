@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberAbeer · Concept B · Decision Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1e2e;--paper:#f6f3ec;--ink:#14202b;--teal:#154d5b;--mint:#7fd1c4;--red:#c2410c;--muted:#5b6670}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1160px;margin:0 auto}
+header a{color:var(--ink);text-decoration:none;margin-inline-start:18px;font-size:14px}
+.pill{background:var(--ink);color:var(--paper)!important;padding:9px 14px;border-radius:999px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 80px}
+.hero h1{font-size:clamp(40px,6vw,84px)}
+.hero h1 span{font-style:italic;color:var(--teal)}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px}
+.lede{font-size:19px;color:#3a4650;max-width:46ch;margin-top:20px}
+/* phone */
+.phone{width:min(340px,100%);margin:auto;background:#0b141c;border-radius:42px;padding:14px;box-shadow:0 30px 60px -25px rgba(15,30,46,.6)}
+.screen{background:#f1f4f5;border-radius:30px;min-height:520px;padding:18px 14px;position:relative;overflow:hidden}
+.msg{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.08);transform:translateY(12px);opacity:0;transition:.5s}
+.msg.in{transform:none;opacity:1}
+.from{font-size:12px;color:var(--muted)}.from b{color:var(--ink)}
+.link{display:inline-block;margin-top:8px;background:#ffedd5;color:var(--red);padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choices button{font:inherit;padding:12px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;text-align:start}
+.choices button:hover,.choices button:focus-visible{background:var(--ink);color:#fff;outline:none}
+.result{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14px;display:none}
+.result.show{display:block;animation:pop .35s ease-out}
+.bad{background:#fee2e2;color:#7f1d1d}.good{background:#dcfce7;color:#14532d}
+.inspect{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#0b141c;color:#a7f3d0;border-radius:10px;padding:10px;margin-top:8px;word-break:break-all}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+/* dark band */
+.band{background:var(--bg);color:#e8efee;padding:96px 0}
+.band h2{font-size:clamp(32px,4.5vw,60px)}
+.band .lede{color:#b8c7cc}
+.explorer{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.ctrl{margin-bottom:22px}.ctrl label{display:flex;justify-content:space-between;font-size:14px;color:#cfe0e0}
+.ctrl input{width:100%;accent-color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:13px;border:1px solid #33515a;background:none;color:#cfe0e0;padding:6px 12px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--mint);color:#0f1e2e;border-color:var(--mint)}
+.gauge{position:relative;aspect-ratio:1;max-width:340px;margin:auto}
+.gauge svg{width:100%;height:100%}
+.score{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.score b{font-family:Fraunces,serif;font-size:72px;line-height:1}
+.score span{font-size:14px;color:#b8c7cc}
+.why{margin-top:18px;font-size:14px;color:#b8c7cc;border-top:1px solid #23404a;padding-top:14px}
+.why li{margin:4px 0}
+.note{font-size:12px;color:#8aa3a9}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink);margin:80px 0}
+.paths a{padding:28px 24px 34px;border-inline-end:1.5px solid var(--ink);text-decoration:none;color:var(--ink);transition:background .25s}
+.paths a:last-child{border-inline-end:0}.paths a:hover{background:#ebe6da}
+.paths h3{font-family:Fraunces,serif;font-size:28px;margin:8px 0}
+footer{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+@media(max-width:860px){.hero,.explorer{grid-template-columns:1fr}.paths{grid-template-columns:1fr}.paths a{border-inline-end:0;border-bottom:1.5px solid var(--ink)}header nav a:not(.pill){display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><strong>CyberAbeer</strong><nav><a href="#lab">Decision Labs</a><a href="#greentrust">GreenTrust AI</a><a href="#paths">Aegis GRC</a><a class="pill" href="mailto:info@cyberabeer.com">Talk to us</a></nav></header>
+
+<section class="wrap hero" id="lab">
+  <div>
+    <div class="kicker">Decision Labs · try it now</div>
+    <h1>Security is a decision you make in <span>three seconds.</span></h1>
+    <p class="lede">Most breaches start with one tap. Our labs train the pause before it, in English and Arabic. Make the call on the phone and see what happens.</p>
+  </div>
+  <div class="phone" aria-label="Interactive phishing exercise">
+    <div class="screen">
+      <div class="msg" id="m1">
+        <div class="from"><b>Bank Security Team</b> · now</div>
+        <div style="margin-top:6px">Your account will be closed <b>today</b>. Verify your details to keep access.</div>
+        <span class="link">verify-account-now.co/login</span>
+      </div>
+      <div class="choices" id="choices">
+        <button data-c="tap">Tap the link, quickly</button>
+        <button data-c="check">Press and hold to check where it goes</button>
+        <button data-c="call">Call the bank on the number I already know</button>
+      </div>
+      <div class="result bad" id="r-tap" role="status"><b>Credentials captured.</b> The page looked real. In the lab you'd now trace how the attacker uses them, and what would have stopped it.</div>
+      <div class="result good" id="r-check" role="status"><b>Good instinct.</b> The link goes to a look-alike domain, not your bank:<div class="inspect">https://verify-account-now.co/login?ref=urgent</div></div>
+      <div class="result good" id="r-call" role="status"><b>Best move.</b> Your bank confirms it sent nothing. You delete the message and report it.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="greentrust">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--mint)">GreenTrust AI · agent risk explorer</div>
+    <h2>What can your AI agent actually touch?</h2>
+    <p class="lede">Describe one agent. Watch its exposure change. GreenTrust AI inventories every agent you run and keeps the evidence your auditors ask for.</p>
+    <div class="explorer">
+      <div>
+        <div class="ctrl"><label for="data">Data it can read <span id="dataV"></span></label><input id="data" type="range" min="0" max="3" value="2"></div>
+        <div class="ctrl"><label for="acc">What it can do <span id="accV"></span></label><input id="acc" type="range" min="0" max="3" value="2"></div>
+        <div class="ctrl"><label>Safeguards in place</label>
+          <div class="chips" role="group" aria-label="Safeguards">
+            <button aria-pressed="false" data-g="human">Human approval step</button>
+            <button aria-pressed="false" data-g="log">Activity logging</button>
+            <button aria-pressed="false" data-g="owner">Named owner</button>
+            <button aria-pressed="false" data-g="vendor">Vendor reviewed</button>
+          </div>
+        </div>
+        <p class="note">Illustration only: a simple disclosed formula (exposure = data × action, reduced by each safeguard). It is not a product score or a security rating.</p>
+      </div>
+      <div>
+        <div class="gauge">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="#23404a" stroke-width="14"/><circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#7fd1c4" stroke-width="14" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .5s,stroke .5s"/></svg>
+          <div class="score" aria-live="polite"><b id="sc">0</b><span id="lvl"></span></div>
+        </div>
+        <ul class="why" id="why"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="paths">
+  <div class="paths">
+    <a href="mailto:info@cyberabeer.com?subject=Aegis%20GRC"><div class="kicker">For GRC teams</div><h3>Aegis GRC</h3><p>ISO 27001 and ISO/IEC 42001 controls, owners and evidence on your own machine. Free for 180 days.</p></a>
+    <a href="https://cyberabeer.com/en/greentrust"><div class="kicker">For AI adopters</div><h3>GreenTrust AI</h3><p>Register AI agents, assess their risk, manage exceptions and approvals.</p></a>
+    <a href="https://cyberabeer.com/en/labs"><div class="kicker">For learners</div><h3>Decision Labs</h3><p>Bilingual hands-on labs and CTF challenges. Free.</p></a>
+  </div>
+</section>
+<footer>CyberAbeer · founded by Dr. Abeer Alshammari, CISSP, CISM · Concept B: Decision Lab</footer>
+
+<script>
+setTimeout(()=>document.getElementById('m1').classList.add('in'),400);
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.result').forEach(r=>r.classList.remove('show'));document.getElementById('r-'+b.dataset.c).classList.add('show')});
+const dataL=['Public info','Internal docs','Customer records','Financial & health data'],accL=['Read only','Drafts for review','Sends emails','Changes records & payments'];
+const g={human:false,log:false,owner:false,vendor:false};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g[b.dataset.g]=!g[b.dataset.g];b.setAttribute('aria-pressed',g[b.dataset.g]);calc()});
+function calc(){const d=+data.value,a=+acc.value;dataV.textContent=dataL[d];accV.textContent=accL[a];
+ let s=(d+1)*(a+1)*6.25; const red={human:.6,log:.85,owner:.85,vendor:.9};const why=[];
+ Object.keys(g).forEach(k=>{if(g[k])s*=red[k];});s=Math.round(s);
+ if(!g.human&&a>=2)why.push('No human approval before it acts');
+ if(!g.log)why.push('Its actions are not logged');
+ if(!g.owner)why.push('Nobody is named as accountable');
+ if(!g.vendor&&d>=2)why.push('Model vendor not reviewed for sensitive data');
+ if(!why.length)why.push('Main safeguards are in place. Keep the evidence.');
+ sc.textContent=s;const lv=s>=60?['High exposure','#f97316']:s>=30?['Medium exposure','#f2b84b']:['Low exposure','#7fd1c4'];lvl.textContent=lv[0];
+ arc.style.stroke=lv[1];arc.style.strokeDashoffset=528-528*s/100;
+ document.getElementById('why').innerHTML=why.map(w=>'<li>'+w+'</li>').join('')}
+data.oninput=calc;acc.oninput=calc;calc();
+</script>
+</body>
+</html>
