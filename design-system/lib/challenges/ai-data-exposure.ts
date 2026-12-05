@@ -219,3 +219,11 @@ export function resultTitle(r: ExposureResult): Bilingual {
   if (r.leaked.length <= 2) return { en: "Close call", ar: "نجوت بصعوبة" };
   return { en: "Data spill", ar: "تسرّب بيانات" };
 }
+
+/** Pass mark for the CyberAbeer certificate: the message was sent, no
+ * secret leaked, and the combined score is 80 or more. Shared by the
+ * challenge screen and the server action that issues the certificate. */
+export const CERTIFICATE_PASS_SCORE = 80;
+export function isCertificatePass(r: ExposureResult): boolean {
+  return r.mode === "send" && r.leaked.length === 0 && r.score >= CERTIFICATE_PASS_SCORE;
+}

@@ -10,10 +10,12 @@ import {
   SECRET_COUNT,
   computeExposure,
   resultTitle,
+  isCertificatePass,
   type ExposureResult,
   type SendMode,
 } from "@/lib/challenges/ai-data-exposure";
 import { trackEvent } from "@/lib/analytics/track";
+import { AiDataExposureCertificateClaim } from "./ai-data-exposure-certificate";
 import type { AppLocale } from "@/lib/i18n/config";
 import { Bot, Check, Copy, EyeOff, Send, ShieldAlert, ShieldCheck, Ban, RotateCcw, Share2, Clock } from "lucide-react";
 
@@ -101,7 +103,19 @@ function arLeakPhrase(n: number): string {
   return `سرّبت ${n} أسرار من أصل ${SECRET_COUNT}`;
 }
 
-export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocale; shareUrl: string }) {
+const LAST_RESULT_KEY = "cyberabeer:ai-data-exposure:last";
+
+export function AiDataExposureChallenge({
+  locale,
+  shareUrl,
+  signedIn = false,
+  accountFullName = null,
+}: {
+  locale: AppLocale;
+  shareUrl: string;
+  signedIn?: boolean;
+  accountFullName?: string | null;
+}) {
   const lang = locale === "ar" ? "ar" : "en";
   const t = (b: { en: string; ar: string }) => pick(b, locale);
   const [screen, setScreen] = React.useState<Screen>("intro");
@@ -123,6 +137,27 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
     if (screen === "reveal") resultRef.current?.focus();
   }, [screen]);
 
+  // Coming back from login (?claim=1): restore the passing result so the
+  // visitor can claim the certificate without replaying the challenge.
+  React.useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get("claim") !== "1") return;
+      const saved = JSON.parse(window.localStorage.getItem(LAST_RESULT_KEY) ?? "null") as {
+        redacted: string[];
+        mode: SendMode;
+        seconds: number;
+      } | null;
+      if (!saved || !Array.isArray(saved.redacted)) return;
+      const restored = new Set(saved.redacted);
+      setRedacted(restored);
+      setResult(computeExposure(restored, saved.mode));
+      setFinalSeconds(saved.seconds || 1);
+      setScreen("reveal");
+    } catch {
+      // storage unavailable or malformed; start normally
+    }
+  }, []);
+
   const start = () => {
     setRedacted(new Set());
     setResult(null);
@@ -143,7 +178,17 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
 
   const finish = (mode: SendMode) => {
     const r = computeExposure(redacted, mode);
-    setFinalSeconds(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+    const seconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+    setFinalSeconds(seconds);
+    try {
+      if (isCertificatePass(r)) {
+        window.localStorage.setItem(LAST_RESULT_KEY, JSON.stringify({ redacted: [...redacted], mode, seconds }));
+      } else {
+        window.localStorage.removeItem(LAST_RESULT_KEY);
+      }
+    } catch {
+      // storage unavailable; the certificate panel still works in this visit
+    }
     setResult(r);
     setScreen("reveal");
     trackEvent("challenge_completed", {
@@ -330,6 +375,16 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
               {copied === "share" ? t(COPY.shareCopied) : t(COPY.share)}
             </Button>
           </div>
+
+          {isCertificatePass(result) && (
+            <AiDataExposureCertificateClaim
+              locale={locale}
+              redacted={[...redacted]}
+              mode={result.mode}
+              signedIn={signedIn}
+              accountFullName={accountFullName}
+            />
+          )}
 
           {result.mode === "withhold" ? (
             <p className="rounded-xl border border-warning-500 bg-warning-50 p-4 text-text-primary">{t(COPY.withholdBody)}</p>

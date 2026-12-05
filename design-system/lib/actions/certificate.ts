@@ -6,6 +6,7 @@ import { actionError, actionSuccess, type ActionResult } from "./types";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 import { CTF_BADGE_KEYS } from "@/lib/challenges/keys";
+import { computeExposure, TOKENS, isCertificatePass } from "@/lib/challenges/ai-data-exposure";
 
 /**
  * CTF Completion Certificate (2026-08-03, founder instruction):
@@ -313,6 +314,12 @@ export interface CertificateVerification {
   fullName: string | null;
   issuedAt: string | null;
   referenceCode: string | null;
+  /** Which achievement the certificate is for ("ctf_completion" or
+   * "ai_data_exposure"); the public page picks its wording from this. */
+  certificateType?: string;
+  /** Display-safe result figures stored at issue time (AI Data Exposure:
+   * protection and usefulness percentages). */
+  metadata?: Record<string, unknown>;
 }
 
 /**
@@ -332,9 +339,9 @@ export async function verifyCertificate(referenceCode: string): Promise<Certific
     const admin = createSupabaseServiceRoleClient();
     const { data, error } = await admin
       .from("ctf_certificates")
-      .select("full_name, issued_at, reference_code")
+      .select("full_name, issued_at, reference_code, certificate_type, metadata")
       .eq("reference_code", normalized)
-      .eq("certificate_type", CTF_CERTIFICATE_TYPE)
+      .in("certificate_type", [CTF_CERTIFICATE_TYPE, AI_DATA_EXPOSURE_CERTIFICATE_TYPE])
       .maybeSingle();
     if (error || !data) {
       return { found: false, fullName: null, issuedAt: null, referenceCode: null };
@@ -344,9 +351,138 @@ export async function verifyCertificate(referenceCode: string): Promise<Certific
       fullName: data.full_name as string,
       issuedAt: data.issued_at as string,
       referenceCode: data.reference_code as string,
+      certificateType: data.certificate_type as string,
+      metadata: (data.metadata as Record<string, unknown> | null) ?? {},
     };
   } catch (err) {
     console.error("verifyCertificate failed", err);
     return { found: false, fullName: null, issuedAt: null, referenceCode: null };
+  }
+}
+
+/**
+ * AI Data Exposure Challenge certificate (2026-12-05, founder
+ * instruction: align the challenge with the site's certificate flow,
+ * put the learner's registered name on it, and show what was actually
+ * achieved). Same table, same CA-XXXXXXXX reference codes and the same
+ * public /certificate/[referenceCode] verification page as the CTF
+ * certificate; only certificate_type differs.
+ *
+ * The challenge itself runs in the browser, so the client's score is
+ * never trusted: the visitor's redaction choices are sent here and the
+ * result is recomputed server-side with the same computeExposure used
+ * on screen. A certificate is issued only for a sent message with
+ * every secret removed and a combined score of 80 or more.
+ */
+const AI_DATA_EXPOSURE_CERTIFICATE_TYPE = "ai_data_exposure";
+const TOKEN_IDS = new Set(TOKENS.map((t) => t.id));
+
+const aiCertificateSchema = z.object({
+  redacted: z.array(z.string().max(64)).max(TOKENS.length),
+  mode: z.enum(["send", "withhold"]),
+  fullName: z.string().trim().min(2).max(120).optional(),
+});
+
+export interface CertificateAccountStatus {
+  signedIn: boolean;
+  accountFullName: string | null;
+}
+
+/** Signed-in state and the account's name of record, for the claim panel. */
+export async function getCertificateAccountStatus(): Promise<CertificateAccountStatus> {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { signedIn: false, accountFullName: null };
+  try {
+    const admin = createSupabaseServiceRoleClient();
+    return { signedIn: true, accountFullName: await getAccountFullName(admin, user.id) };
+  } catch {
+    return { signedIn: true, accountFullName: null };
+  }
+}
+
+export async function issueAiDataExposureCertificate(
+  input: z.infer<typeof aiCertificateSchema>
+): Promise<ActionResult<IssuedCertificate>> {
+  const parsed = aiCertificateSchema.safeParse(input);
+  if (!parsed.success) {
+    return actionError("Please enter your full name as you'd like it to appear on the certificate.");
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return actionError("You must be logged in to claim your certificate.");
+  }
+
+  const ip = await getClientIp();
+  const rateLimit = await checkRateLimit(`certificate-issue:${ip}`);
+  if (!rateLimit.success) {
+    return actionError("Too many attempts. Please try again in a minute.");
+  }
+
+  const redacted = new Set(parsed.data.redacted.filter((id) => TOKEN_IDS.has(id)));
+  const result = computeExposure(redacted, parsed.data.mode);
+  if (!isCertificatePass(result)) {
+    return actionError("This certificate needs every secret removed, with a score of 80 or more. Try the challenge again.");
+  }
+
+  try {
+    const admin = createSupabaseServiceRoleClient();
+    const accountFullName = await getAccountFullName(admin, user.id);
+    const finalName = accountFullName ?? parsed.data.fullName;
+    if (!finalName) {
+      return actionError("Please enter your full name as you'd like it to appear on the certificate.");
+    }
+    if (!accountFullName) {
+      const { error: profileUpdateErr } = await admin.from("profiles").update({ full_name: finalName }).eq("id", user.id);
+      if (profileUpdateErr) console.error("issueAiDataExposureCertificate: could not backfill full_name", profileUpdateErr);
+    }
+
+    const { data: existing, error: existingErr } = await admin
+      .from("ctf_certificates")
+      .select("reference_code, full_name, issued_at")
+      .eq("user_id", user.id)
+      .eq("certificate_type", AI_DATA_EXPOSURE_CERTIFICATE_TYPE)
+      .maybeSingle();
+    if (existingErr) throw existingErr;
+    if (existing) {
+      return actionSuccess({
+        referenceCode: existing.reference_code as string,
+        fullName: existing.full_name as string,
+        issuedAt: existing.issued_at as string,
+      });
+    }
+
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const { data: inserted, error: insertErr } = await admin
+        .from("ctf_certificates")
+        .insert({
+          user_id: user.id,
+          certificate_type: AI_DATA_EXPOSURE_CERTIFICATE_TYPE,
+          full_name: finalName,
+          reference_code: generateReferenceCode(),
+          metadata: { protection: result.protection, usefulness: result.usefulness, score: result.score },
+        })
+        .select("reference_code, full_name, issued_at")
+        .single();
+      if (!insertErr && inserted) {
+        return actionSuccess({
+          referenceCode: inserted.reference_code as string,
+          fullName: inserted.full_name as string,
+          issuedAt: inserted.issued_at as string,
+        });
+      }
+      lastError = insertErr;
+    }
+    throw lastError ?? new Error("Could not generate a unique certificate reference code.");
+  } catch (err) {
+    console.error("issueAiDataExposureCertificate failed", err);
+    return actionError("Could not issue your certificate. Please try again.");
   }
 }

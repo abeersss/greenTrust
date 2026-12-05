@@ -27,10 +27,41 @@ export async function GET(request: Request) {
 
   const brand = locale === "ar" ? "سايبر أبير" : "CyberAbeer";
   const heading = locale === "ar" ? "شهادة إنجاز" : "Certificate of Achievement";
+  // 2026-12-05: other certificate types (AI Data Exposure) pass their
+  // own one-line achievement and seal label; the CTF wording stays the default.
   const sub =
-    locale === "ar"
+    searchParams.get("sub")?.trim().slice(0, 160) ||
+    (locale === "ar"
       ? "أتمّ جميع تحديات CyberAbeer الستة من نوع Capture the Flag"
-      : "Completed all six CyberAbeer Capture-the-Flag challenges";
+      : "Completed all six CyberAbeer Capture-the-Flag challenges");
+  const sealLabel = searchParams.get("seal")?.trim().slice(0, 24) || (locale === "ar" ? "تحديات CTF" : "CTF COMPLETE");
+
+  // CyberAbeer gold stamp, drawn with plain boxes (no SVG textPath in
+  // the OG renderer): achievement in the centre, cyberabeer.com below.
+  const seal = React.createElement(
+    "div",
+    {
+      style: {
+        position: "absolute",
+        right: 70,
+        bottom: 60,
+        width: 170,
+        height: 170,
+        borderRadius: 85,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "radial-gradient(circle at 38% 32%, #fbe7a1 0%, #d4a52c 45%, #8a6212 100%)",
+        border: "6px solid #f5d77a",
+        color: "#3d2a05",
+        textAlign: "center",
+      },
+    },
+    React.createElement("div", { style: { display: "flex", fontSize: 13, fontWeight: 700, letterSpacing: 2 } }, "CYBERABEER"),
+    React.createElement("div", { style: { display: "flex", fontSize: 19, fontWeight: 800, marginTop: 6, maxWidth: 140, justifyContent: "center" } }, sealLabel),
+    React.createElement("div", { style: { display: "flex", fontSize: 12, fontWeight: 700, marginTop: 6 } }, "cyberabeer.com"),
+  );
 
   const headingLine = React.createElement(
     "div",
@@ -105,8 +136,10 @@ export async function GET(request: Request) {
         background: "linear-gradient(135deg, #052e1a 0%, #0d4429 55%, #0f5c33 100%)",
         fontFamily: "sans-serif",
         color: "#f8fafc",
+        position: "relative",
       },
     },
+    seal,
     headingLine,
     nameLine,
     subLine,

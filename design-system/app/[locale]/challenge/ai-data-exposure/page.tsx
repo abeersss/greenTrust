@@ -8,6 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
+import { getCertificateAccountStatus } from "@/lib/actions/certificate";
 
 const TITLE = {
   en: "AI Data Exposure Challenge | CyberAbeer Decision Labs",
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 /**
  * AI Data Exposure Challenge (prototype, Dec 2026). Same routing/SEO
- * pattern as the other Decision Labs, but self-contained: no XP or
- * badge persistence yet, so it renders without a Supabase session.
+ * pattern as the other Decision Labs. No XP or badge yet; a passing
+ * result can be claimed as a CyberAbeer certificate (2026-12-05).
  */
 export default async function AiDataExposurePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -40,6 +41,7 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
   const l = locale as AppLocale;
   const tNav = await getTranslations({ locale, namespace: "nav" });
   const shareUrl = `${siteUrl}/${l}/challenge/ai-data-exposure`;
+  const account = await getCertificateAccountStatus();
 
   return (
     <div data-brand="labs" className="mx-auto max-w-6xl px-4 py-8 tablet:px-6 tablet:py-12">
@@ -56,7 +58,12 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
           }),
         ]}
       />
-      <AiDataExposureChallenge locale={l} shareUrl={shareUrl} />
+      <AiDataExposureChallenge
+        locale={l}
+        shareUrl={shareUrl}
+        signedIn={account.signedIn}
+        accountFullName={account.accountFullName}
+      />
     </div>
   );
 }

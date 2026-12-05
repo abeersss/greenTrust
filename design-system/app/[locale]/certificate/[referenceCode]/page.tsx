@@ -9,6 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { siteUrl } from "@/lib/seo/site";
 import CertificateShareButton from "@/components/certificate/certificate-share-button";
 import { ShieldCheck, ShieldX } from "lucide-react";
+import { CyberAbeerSeal } from "@/components/certificate/cyberabeer-seal";
 
 // Decorative fonts for the certificate artwork only (English name /
 // title styling). Arabic keeps the site's existing font-display
@@ -43,6 +44,41 @@ const copy = {
   backHome: { en: "← Back to CyberAbeer", ar: "← العودة إلى CyberAbeer" },
 } as const;
 
+/**
+ * Wording that depends on which achievement the certificate is for
+ * (2026-12-05: the AI Data Exposure Challenge joined the CTF
+ * certificate on the same verification page).
+ */
+function typeCopy(type: string | undefined, metadata: Record<string, unknown> | undefined, l: AppLocale) {
+  if (type === "ai_data_exposure") {
+    const protection = Number(metadata?.protection ?? 100);
+    const usefulness = Number(metadata?.usefulness ?? 0);
+    return {
+      title: l === "ar" ? "شهادة تحدي تسرّب البيانات إلى الذكاء الاصطناعي" : "AI Data Exposure Challenge Certificate",
+      body:
+        l === "ar"
+          ? `لإتمامه/إتمامها تحدي تسرّب البيانات إلى الذكاء الاصطناعي من CyberAbeer بنجاح: إزالة كل البيانات الحساسة قبل إرسال الرسالة إلى أداة ذكاء اصطناعي عامة، بحماية ${protection}% وفائدة ${usefulness}%.`
+          : `for successfully completing the CyberAbeer AI Data Exposure Challenge: removing every sensitive detail before a message reached a public AI tool, with ${protection}% protection and ${usefulness}% usefulness.`,
+      seal: l === "ar" ? "مشارك آمن" : "AI-SAFE SHARER",
+      share:
+        l === "ar"
+          ? "حصلت على شهادة تحدي تسرّب البيانات إلى الذكاء الاصطناعي من CyberAbeer!"
+          : "I just earned my CyberAbeer AI Data Exposure Challenge certificate!",
+      ogSub:
+        l === "ar"
+          ? "أتمّ تحدي تسرّب البيانات إلى الذكاء الاصطناعي دون تسريب أي سر"
+          : "Completed the AI Data Exposure Challenge with zero secrets leaked",
+    };
+  }
+  return {
+    title: pick(copy.title, l),
+    body: pick(copy.bodyText, l),
+    seal: l === "ar" ? "تحديات CTF" : "CTF COMPLETE",
+    share: l === "ar" ? "حصلت على شهادة إتمام تحديات CyberAbeer CTF!" : "I just earned my CyberAbeer CTF Completion Certificate!",
+    ogSub: "",
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -52,6 +88,7 @@ export async function generateMetadata({
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
   const result = await verifyCertificate(referenceCode);
+  const metaCopy = typeCopy(result.certificateType, result.metadata, l);
 
   // Founder instruction (2026-08-04): "make sharing for certificate
   // as an image post with link to site." Only wire a real OG/Twitter
@@ -75,14 +112,15 @@ export async function generateMetadata({
       name: result.fullName ?? "",
       locale,
       issued: issuedDate,
+      ...(metaCopy.ogSub ? { sub: metaCopy.ogSub, seal: metaCopy.seal } : {}),
     }).toString()}`;
   }
 
   return buildMetadata({
     locale,
     path: `certificate/${referenceCode}`,
-    title: copy.title[l],
-    description: pick(copy.bodyText, l),
+    title: metaCopy.title,
+    description: metaCopy.body,
     noIndex: true,
     ogImagePath,
   });
@@ -137,6 +175,7 @@ export default async function CertificatePage({
   const l = locale as AppLocale;
 
   const result = await verifyCertificate(referenceCode);
+  const tc = typeCopy(result.certificateType, result.metadata, l);
   const verifyUrl = `${siteUrl}/${l}/certificate/${referenceCode}`;
   const issuedDate = result.issuedAt
     ? new Date(result.issuedAt).toLocaleDateString(l === "ar" ? "ar" : "en-US", {
@@ -153,12 +192,10 @@ export default async function CertificatePage({
         name: result.fullName ?? "",
         locale,
         issued: issuedDate,
+        ...(tc.ogSub ? { sub: tc.ogSub, seal: tc.seal } : {}),
       }).toString()}`
     : "";
-  const shareText =
-    l === "ar"
-      ? `حصلت على شهادة إتمام تحديات CyberAbeer CTF!`
-      : `I just earned my CyberAbeer CTF Completion Certificate!`;
+  const shareText = tc.share;
 
   return (
     <div data-brand="labs" className="mx-auto max-w-3xl px-4 py-16 tablet:px-6">
@@ -217,7 +254,14 @@ export default async function CertificatePage({
                   </h1>
                   <div className="mx-auto mt-3 h-px w-64 bg-text-primary/30" />
 
-                  <p className="mx-auto mt-4 max-w-md text-sm text-text-secondary">{pick(copy.bodyText, l)}</p>
+                  <p className="mx-auto mt-4 max-w-md text-sm text-text-secondary">{tc.body}</p>
+
+                  {/* CyberAbeer gold stamp (2026-12-05 founder
+                      instruction): cyberabeer.com and the achievement,
+                      on every certificate. */}
+                  <div className="mx-auto mt-6 flex w-fit justify-center">
+                    <CyberAbeerSeal achievement={tc.seal} />
+                  </div>
 
                   {/* Fix (2026-08-04, founder feedback: "my signature
                       i want it in one line"): the bottom strip used
