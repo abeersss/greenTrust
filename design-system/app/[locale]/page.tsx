@@ -107,6 +107,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* SiteScore announcement (2026-12-05, CEO instruction) */}
+      <section aria-labelledby="sitescore-announce" className="border-b border-border bg-surface-raised">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 py-8 text-center tablet:flex-row tablet:justify-between tablet:text-start">
+          <div>
+            <Badge variant="primary">{t("siteScoreKicker")}</Badge>
+            <h2 id="sitescore-announce" className="mt-2 font-display text-xl font-semibold text-text-primary">
+              {t("siteScoreTitle")}
+            </h2>
+            <p className="mt-1 text-text-secondary">{t("siteScoreBody")}</p>
+          </div>
+          <Button asChild className="shrink-0">
+            <Link href="/free-tools/site-score" className="plausible-event-name=Home+SiteScore">
+              {t("siteScoreCta")}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       {/* Two journeys */}
       <section className="mx-auto w-full max-w-6xl px-4 py-16 tablet:px-6">
         <h2 className="text-center font-display text-2xl font-semibold text-text-primary">
