@@ -1,0 +1,353 @@
+{
+  "baseline": {
+    "phase": "baseline",
+    "provenance": "simulated (tests/fake_graph.py on 127.0.0.1; fictional sample documents; not Microsoft Graph)",
+    "run_at": "2026-12-03T15:12:19+00:00",
+    "collection": "graph-3560bb97",
+    "scan": {
+      "scan_run_id": 1,
+      "items": 5,
+      "summary": {
+        "skipped_folders": 1,
+        "clean": 3,
+        "unreadable": 1,
+        "label_unavailable": 1,
+        "existing_label_conflict": 1,
+        "would_downgrade": 1
+      },
+      "skipped_folders": [
+        {
+          "path": "/HR-restricted",
+          "http_status": 403,
+          "code": "accessDenied",
+          "request_id": "29b9e017-2b0e-4f48-92d0-94d16dfbef31"
+        }
+      ]
+    },
+    "items": [
+      {
+        "proposal": 1,
+        "path": "/labeled.docx",
+        "label_status": "labeled",
+        "label_id": "a1000000-0000-4000-8000-000000000003",
+        "existing_level": "confidential",
+        "proposed_level": "confidential",
+        "flags": [],
+        "status": "pending",
+        "etag": "\"{f-lab},1\"",
+        "ctag": "\"c:{f-lab},1\"",
+        "graph_request_id": "d44709d5-e614-4825-9d79-7506bd3fdc21",
+        "http_status": null,
+        "code": null,
+        "expected": {
+          "label_status": "labeled",
+          "label_id": "a1000000-0000-4000-8000-000000000003",
+          "level": "confidential"
+        },
+        "outcome": "pass",
+        "problems": []
+      },
+      {
+        "proposal": 5,
+        "path": "/Finance/2026/nested.docx",
+        "label_status": "labeled",
+        "label_id": "a1000000-0000-4000-8000-000000000003",
+        "existing_level": "confidential",
+        "proposed_level": "confidential",
+        "flags": [],
+        "status": "pending",
+        "etag": "\"{f-nest},1\"",
+        "ctag": "\"c:{f-nest},1\"",
+        "graph_request_id": "7121cb8c-ef4a-4511-b4cc-c5da4295d1bd",
+        "http_status": null,
+        "code": null,
+        "expected": {
+          "label_status": "labeled",
+          "label_id": "a1000000-0000-4000-8000-000000000003",
+          "level": "confidential"
+        },
+        "outcome": "pass",
+        "problems": []
+      },
+      {
+        "proposal": 2,
+        "path": "/unlabeled.docx",
+        "label_status": "unlabeled",
+        "label_id": null,
+        "existing_level": null,
+        "proposed_level": "confidential",
+        "flags": [],
+        "status": "pending",
+        "etag": "\"{f-unl},1\"",
+        "ctag": "\"c:{f-unl},1\"",
+        "graph_request_id": "4c8d5d06-7702-4699-b7c3-e6e61db1f59f",
+        "http_status": null,
+        "code": null,
+        "expected": {
+          "label_status": "unlabeled"
+        },
+        "outcome": "pass",
+        "problems": []
+      },
+      {
+        "proposal": 3,
+        "path": "/protected-dke.xlsx",
+        "label_status": "extraction_failed",
+        "label_id": null,
+        "existing_level": null,
+        "proposed_level": null,
+        "flags": [
+          "unreadable",
+          "label_unavailable"
+        ],
+        "status": "pending",
+        "etag": "\"{f-dke},1\"",
+        "ctag": "\"c:{f-dke},1\"",
+        "graph_request_id": "dfb37ed6-552e-4121-8c00-767455bf89ee",
+        "http_status": 423,
+        "code": "fileDoubleKeyEncrypted",
+        "expected": {
+          "label_status": "extraction_failed",
+          "flags_include": [
+            "label_unavailable"
+          ]
+        },
+        "outcome": "pass",
+        "problems": []
+      },
+      {
+        "proposal": 4,
+        "path": "/downgrade-check.docx",
+        "label_status": "labeled",
+        "label_id": "a1000000-0000-4000-8000-000000000004",
+        "existing_level": "board_restricted",
+        "proposed_level": "confidential",
+        "flags": [
+          "existing_label_conflict",
+          "would_downgrade"
+        ],
+        "status": "pending",
+        "etag": "\"{f-down},1\"",
+        "ctag": "\"c:{f-down},1\"",
+        "graph_request_id": "1020335b-5448-46c7-9bb5-32a3b993d4a9",
+        "http_status": null,
+        "code": null,
+        "expected": {
+          "label_status": "labeled",
+          "label_id": "a1000000-0000-4000-8000-000000000004",
+          "level": "board_restricted",
+          "flags_include": [
+            "would_downgrade"
+          ]
+        },
+        "outcome": "pass",
+        "problems": []
+      }
+    ],
+    "label_mappings": [
+      {
+        "label_guid": "a1000000-0000-4000-8000-000000000001",
+        "level_id": "public",
+        "status": "mapped",
+        "display_name": "Public",
+        "source": "customer_mapping_seed",
+        "first_seen": "2026-12-03T15:12:19+00:00",
+        "updated_by": "seed",
+        "updated_at": "2026-12-03T15:12:19+00:00",
+        "note": null
+      },
+      {
+        "label_guid": "a1000000-0000-4000-8000-000000000002",
+        "level_id": "internal",
+        "status": "mapped",
+        "display_name": "General",
+        "source": "customer_mapping_seed",
+        "first_seen": "2026-12-03T15:12:19+00:00",
+        "updated_by": "seed",
+        "updated_at": "2026-12-03T15:12:19+00:00",
+        "note": null
+      },
+      {
+        "label_guid": "a1000000-0000-4000-8000-000000000003",
+        "level_id": "confidential",
+        "status": "mapped",
+        "display_name": "Confidential",
+        "source": "customer_mapping_seed",
+        "first_seen": "2026-12-03T15:12:19+00:00",
+        "updated_by": "seed",
+        "updated_at": "2026-12-03T15:12:19+00:00",
+        "note": null
+      },
+      {
+        "label_guid": "a1000000-0000-4000-8000-000000000004",
+        "level_id": "board_restricted",
+        "status": "mapped",
+        "display_name": "Board Only",
+        "source": "customer_mapping_seed",
+        "first_seen": "2026-12-03T15:12:19+00:00",
+        "updated_by": "seed",
+        "updated_at": "2026-12-03T15:12:19+00:00",
+        "note": null
+      },
+      {
+        "label_guid": "b2000000-0000-4000-8000-0000000000aa",
+        "level_id": "internal",
+        "status": "mapped",
+        "display_name": null,
+        "source": "admin",
+        "first_seen": "2026-12-03T15:12:19+00:00",
+        "updated_by": "u-admin",
+        "updated_at": "2026-12-03T15:12:19+00:00",
+        "note": "pilot: customer-approved mapping for test labels"
+      }
+    ],
+    "unexpected_items": [],
+    "label_change_decision": {
+      "proposal": 1,
+      "decided_level": "confidential",
+      "by": "u-steward-sara"
+    },
+    "downgrade_guard": [
+      {
+        "path": "/downgrade-check.docx",
+        "result": "pass: refused without reason (reason_required_for_flagged_item)"
+      }
+    ],
+    "summary": {
+      "items_pass": 5,
+      "items_total": 5,
+      "skipped_folders": [
+        {
+          "path": "/HR-restricted",
+          "http_status": 403,
+          "code": "accessDenied",
+          "request_id": "29b9e017-2b0e-4f48-92d0-94d16dfbef31"
+        }
+      ],
+      "audit_ok": {
+        "ok": true
+      }
+    },
+    "graph_methods_seen": [
+      "GET",
+      "POST"
+    ],
+    "sibling_drive_calls": []
+  },
+  "recheck": {
+    "phase": "recheck",
+    "provenance": "simulated (tests/fake_graph.py on 127.0.0.1; fictional sample documents; not Microsoft Graph)",
+    "run_at": "2026-12-03T15:12:19+00:00",
+    "stale_changes": [
+      {
+        "proposal": 1,
+        "reasons": [
+          "existing_label_changed"
+        ]
+      }
+    ],
+    "decision_invalidated": {
+      "path": "/labeled.docx",
+      "reasons": [
+        "existing_label_changed"
+      ],
+      "outcome": "pass"
+    },
+    "new_label_after_rescan": {
+      "proposal": 6,
+      "path": "/labeled.docx",
+      "label_status": "labeled",
+      "label_id": "b2000000-0000-4000-8000-0000000000aa",
+      "existing_level": "internal",
+      "proposed_level": "confidential",
+      "flags": [
+        "existing_label_conflict"
+      ],
+      "status": "pending",
+      "etag": "\"{f-lab},2\"",
+      "ctag": "\"c:{f-lab},1\"",
+      "graph_request_id": "8a94e70f-66fb-454a-9ff9-40881e37be0f",
+      "http_status": null,
+      "code": null,
+      "expected_label_id": "b2000000-0000-4000-8000-0000000000aa",
+      "expected_level": "internal",
+      "outcome": "pass"
+    },
+    "audit_trail": [
+      {
+        "id": 9,
+        "event_type": "proposal_created",
+        "actor": "system",
+        "at": "2026-12-03T15:12:19+00:00",
+        "existing_label": "confidential",
+        "label_guid": "a1000000-0000-4000-8000-000000000003",
+        "final_label": null,
+        "outcome": "pending_review",
+        "reasons": null
+      },
+      {
+        "id": 15,
+        "event_type": "review_confirm",
+        "actor": "u-steward-sara",
+        "at": "2026-12-03T15:12:19+00:00",
+        "existing_label": null,
+        "label_guid": null,
+        "final_label": "confidential",
+        "outcome": "approved",
+        "reasons": null
+      },
+      {
+        "id": 16,
+        "event_type": "label_approved",
+        "actor": "u-steward-sara",
+        "at": "2026-12-03T15:12:19+00:00",
+        "existing_label": null,
+        "label_guid": null,
+        "final_label": "confidential",
+        "outcome": "awaiting_application",
+        "reasons": null
+      },
+      {
+        "id": 17,
+        "event_type": "decision_marked_stale",
+        "actor": "system",
+        "at": "2026-12-03T15:12:19+00:00",
+        "existing_label": null,
+        "label_guid": null,
+        "final_label": "confidential",
+        "outcome": "fresh_review_required",
+        "reasons": [
+          "existing_label_changed"
+        ]
+      },
+      {
+        "id": 19,
+        "event_type": "proposal_created",
+        "actor": "system",
+        "at": "2026-12-03T15:12:19+00:00",
+        "existing_label": "internal",
+        "label_guid": "b2000000-0000-4000-8000-0000000000aa",
+        "final_label": null,
+        "outcome": "pending_review",
+        "reasons": null
+      }
+    ],
+    "mapping_audit": [
+      {
+        "id": 7,
+        "event_type": "label_mapping_resolved",
+        "actor": "u-admin",
+        "at": "2026-12-03T15:12:19+00:00",
+        "label_guid": "b2000000-0000-4000-8000-0000000000aa",
+        "level": "internal"
+      }
+    ],
+    "summary": {
+      "invalidated": "pass",
+      "new_label": "pass",
+      "audit_ok": {
+        "ok": true
+      }
+    }
+  }
+}

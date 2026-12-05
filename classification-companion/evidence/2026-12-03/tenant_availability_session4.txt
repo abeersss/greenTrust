@@ -1,0 +1,15 @@
+Tenant availability check, session 4 (2026-12-03)
+
+Source: user's own sign-in, confirmed by a dashboard screenshot shared in the session (18:55Z). The screenshot is not
+retained because it shows the account holder's name; no account details are recorded here.
+- Microsoft 365 Developer Program dashboard, verbatim: "Thank you for joining. You don't currently qualify for a
+  Microsoft 365 Developer Program sandbox subscription." No sandbox or "Set up E5 subscription" option shown.
+- Microsoft Learn (FAQ ms.date 2026-09-04, get-started ms.date 2026-09-04, read 2026-12-03): the sandbox is offered to
+  Visual Studio Professional/Enterprise subscribers, ISV Success / Microsoft AI Cloud Partner Program members, and
+  Premier/Unified Support customers; no other route is stated; setup requires a billing account with a payment method.
+- No company or customer non-production tenant is available.
+- No user computer is attached to the development session (list_computer_folders: none).
+
+Result: live Purview label test BLOCKED pending a non-production Microsoft 365 tenant with SharePoint Online and
+sensitivity labels, and an authorized administrator (docs/TENANT_ADMIN_HANDOFF.md).
+No tenant, permission, consent or data was created or changed. Files.Read.All remains out of scope.
