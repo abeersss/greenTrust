@@ -57,6 +57,11 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <a href="/showcase" className="text-sm text-text-secondary hover:text-text-primary">
+                {tFooter("story")}
+              </a>
+            </li>
           </ul>
         </nav>
 

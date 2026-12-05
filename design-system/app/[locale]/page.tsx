@@ -96,6 +96,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">{t("heroSubtitle")}</p>
           <p className="mt-4 text-sm font-medium text-text-muted">{t("brandPromise")}</p>
+          <div className="mt-6">
+            <Button asChild variant="outline">
+              <a href="/showcase" className="plausible-event-name=Home+Story">
+                {t("storyCta")}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </a>
+            </Button>
+          </div>
         </div>
       </section>
 
