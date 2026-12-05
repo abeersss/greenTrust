@@ -14,15 +14,16 @@
 @font-face{font-family:Fraunces;font-weight:500;font-style:italic;font-display:swap;src:url(/showcase/fonts/fraunces-latin-500-italic.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/showcase/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/showcase/fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:'Noto Kufi Arabic';font-weight:400;font-display:swap;src:url(/showcase/fonts/noto-kufi-arabic-arabic-400-normal.woff2) format("woff2")}
-@font-face{font-family:'Noto Kufi Arabic';font-weight:700;font-display:swap;src:url(/showcase/fonts/noto-kufi-arabic-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:400;font-display:swap;src:url(/showcase/fonts/tajawal-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(/showcase/fonts/tajawal-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(/showcase/fonts/cairo-arabic-700-normal.woff2) format("woff2")}
 .playsong{margin-top:26px;font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;color:#0b1418;background:#e8f1ee;border:0;border-radius:999px;padding:14px 26px;cursor:pointer}.playsong:hover{background:#fff}.playsong:focus-visible{outline:2px solid #7fd1c0;outline-offset:3px}
 </style>
 <style>
 :root{--ink:#f2efe8;--dim:#9aa7ab;--mint:#7fd1c4;--teal:#154d5b;--ember:#f08a4b;--bg:#030507}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-[dir=rtl] body{font-family:'Noto Kufi Arabic',Inter,sans-serif}
+[dir=rtl] body{font-family:Tajawal,Inter,sans-serif}
 #stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}
 .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{background-position:0 0}33%{background-position:-40px 30px}66%{background-position:30px -40px}100%{background-position:0 0}}
@@ -47,7 +48,7 @@ main{position:relative;z-index:5;overflow-x:clip}
 .copy.right{margin-inline-start:auto}
 .act{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--mint);margin-bottom:18px}
 h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.02em;margin:0}
-[dir=rtl] h1,[dir=rtl] h2{font-family:'Noto Kufi Arabic',serif;line-height:1.35;letter-spacing:0}
+[dir=rtl] h1,[dir=rtl] h2{font-family:Cairo,Tajawal,sans-serif;line-height:1.35;letter-spacing:0}
 h1{font-size:clamp(46px,8vw,120px)}h2{font-size:clamp(34px,5.4vw,78px)}
 h2 i{font-weight:500;color:var(--mint)}
 .line{display:block;opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s}
@@ -61,7 +62,7 @@ p.body{color:#c8d2d3;font-size:18px;max-width:46ch}
 .credits{min-height:140vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20vh 24px;background:linear-gradient(transparent,#000 30%)}
 .credits .role{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--dim);margin-top:22px}
 .credits .name{font-family:Fraunces,serif;font-size:clamp(22px,3vw,34px)}
-[dir=rtl] .credits .name{font-family:'Noto Kufi Arabic',serif}
+[dir=rtl] .credits .name{font-family:Cairo,Tajawal,sans-serif}
 .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:36px}
 .cta a.primary{background:var(--ink);color:#000;border-color:var(--ink)}
 .fine{font-size:12px;color:var(--dim);margin-top:28px;max-width:60ch}
@@ -74,7 +75,7 @@ p.body{color:#c8d2d3;font-size:18px;max-width:46ch}
 a.item:hover,a.item:focus-visible{background:#0b1418;outline:none}
 .item .no{font-size:11px;letter-spacing:.35em;color:var(--mint)}
 .item h3{font-family:Fraunces,serif;font-size:26px;line-height:1.1;margin:0}
-[dir=rtl] .item h3{font-family:'Noto Kufi Arabic',serif;font-size:22px;line-height:1.5}
+[dir=rtl] .item h3{font-family:Cairo,Tajawal,sans-serif;font-size:22px;line-height:1.5}
 .item p{color:#b8c5c7;margin:0;font-size:15px}
 .item .go{margin-top:auto;font-size:13px;letter-spacing:.15em;text-transform:uppercase}
 .item video{width:100%;aspect-ratio:9/16;max-height:340px;object-fit:cover;background:#000;border:1px solid rgba(255,255,255,.12)}

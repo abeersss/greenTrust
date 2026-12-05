@@ -22,7 +22,8 @@ const PACKETS = [0, 2, 4];
 
 export function DevSecOpsLoop({ locale }: { locale: "en" | "ar" }) {
   const ar = locale === "ar";
-  const font = ar ? "'Noto Kufi Arabic', Tahoma, sans-serif" : "Inter, Arial, sans-serif";
+  // Same fonts as the rest of the site: Cairo for Arabic display text, Inter for English.
+  const font = ar ? "var(--font-arabic-display), Cairo, Tahoma, sans-serif" : "var(--font-latin-body), Inter, Arial, sans-serif";
   return (
     <svg
       viewBox="0 0 600 300"
@@ -60,10 +61,10 @@ export function DevSecOpsLoop({ locale }: { locale: "en" | "ar" }) {
         <line key={`h${i}`} x1="0" y1={i * 60} x2="600" y2={i * 60} stroke="#7fd1c4" strokeOpacity="0.05" />
       ))}
 
-      <text x="168" y="166" textAnchor="middle" fill="#7fd1c4" fillOpacity="0.22" fontFamily={font} fontSize="34" fontWeight="700">
+      <text x="168" y="166" textAnchor="middle" fill="#7fd1c4" fillOpacity="0.22" style={{ fontFamily: font }} fontSize="34" fontWeight="700">
         DEV
       </text>
-      <text x="432" y="166" textAnchor="middle" fill="#7fd1c4" fillOpacity="0.22" fontFamily={font} fontSize="34" fontWeight="700">
+      <text x="432" y="166" textAnchor="middle" fill="#7fd1c4" fillOpacity="0.22" style={{ fontFamily: font }} fontSize="34" fontWeight="700">
         OPS
       </text>
 
@@ -113,7 +114,7 @@ export function DevSecOpsLoop({ locale }: { locale: "en" | "ar" }) {
             y={s.y + s.dy}
             textAnchor={s.dx < 0 ? "end" : s.dx > 0 ? "start" : "middle"}
             fill="#f2efe8"
-            fontFamily={font}
+            style={{ fontFamily: font }}
             fontSize="21"
             fontWeight="600"
           >
@@ -140,7 +141,7 @@ export function DevSecOpsLoop({ locale }: { locale: "en" | "ar" }) {
       </circle>
       <path d="M300 128 l24 8 v17 c0 16 -10 26 -24 33 c-14 -7 -24 -17 -24 -33 v-17 z" fill="#154d5b" stroke="#d4a52c" strokeWidth="2.5" />
       <path d="M290 157 l7 7 l13 -14" fill="none" stroke="#d4a52c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="300" y="212" textAnchor="middle" fill="#d4a52c" fontFamily={font} fontSize="15" fontWeight="700" letterSpacing={ar ? 0 : 2}>
+      <text x="300" y="212" textAnchor="middle" fill="#d4a52c" style={{ fontFamily: font }} fontSize="15" fontWeight="700" letterSpacing={ar ? 0 : 2}>
         {ar ? "الأمن" : "SEC"}
       </text>
     </svg>
