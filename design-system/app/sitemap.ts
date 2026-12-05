@@ -49,6 +49,7 @@ const staticPaths = [
   "greentrust",
   "for-organizations",
   "aegis",
+  "data-governance/classification-companion",
   "labs",
   "labs/decision-labs",
   "labs/ctf",

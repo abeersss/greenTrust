@@ -27,7 +27,7 @@ const PROSE_CSS = `
 .dg-crumbs,.dg-crumbs *{color:#94a3b8 !important}
 .dg-crumbs a:hover{color:#fff !important}
 .dg-crumbs li:last-child,.dg-crumbs [aria-current]{color:#e2e8f0 !important}
-.dg-prose{color:#cbd5e1;font-size:1.0625rem;line-height:1.85}
+.dg-prose{color:#e2e8f0;font-size:1.0625rem;line-height:1.85}
 .dg-prose h2{margin:2.75rem 0 .85rem;font-size:1.65rem;line-height:1.3;font-weight:700;color:#fff;letter-spacing:-0.01em}
 .dg-prose h3{margin:2rem 0 .6rem;font-size:1.25rem;line-height:1.35;font-weight:650;color:#fff}
 .dg-prose p{margin:0 0 1.1rem}
@@ -37,12 +37,13 @@ const PROSE_CSS = `
 .dg-prose li{margin:.4rem 0}
 .dg-prose a{color:#67e8f9;text-decoration:underline;text-underline-offset:3px}
 .dg-prose strong{color:#fff}
-.dg-prose .content-callout{margin:1.75rem 0;padding:1.1rem 1.35rem;border:1px solid rgba(52,211,153,.28);border-inline-start:4px solid #34d399;border-radius:.85rem;background:rgba(52,211,153,.07);color:#cbd5e1}
+.dg-prose .content-callout{margin:1.75rem 0;padding:1.1rem 1.35rem;border:1px solid rgba(52,211,153,.28);border-inline-start:4px solid #34d399;border-radius:.85rem;background:rgba(52,211,153,.07);color:#e2e8f0}
 .dg-prose .content-callout p:last-child{margin-bottom:0}
 .dg-prose .content-callout-title{margin-bottom:.35rem;font-weight:700;color:#6ee7b7}
-.dg-prose .content-checklist{margin:1.75rem 0;padding:1.1rem 1.35rem;border:1px solid rgba(255,255,255,.12);border-radius:.85rem;background:rgba(255,255,255,.03);color:#cbd5e1}
+.dg-prose .content-checklist{margin:1.75rem 0;padding:1.1rem 1.35rem;border:1px solid rgba(255,255,255,.12);border-radius:.85rem;background:rgba(255,255,255,.03);color:#f1f5f9}
 .dg-prose .content-checklist ul{margin:0;padding:0;list-style:none}
-.dg-prose .content-checklist li{position:relative;margin:.55rem 0;padding-inline-start:1.9rem}
+.dg-prose .content-checklist li{position:relative;margin:.55rem 0;padding-inline-start:1.9rem;color:#f1f5f9 !important;font-weight:500}
+.dg-prose .content-checklist li *{color:inherit !important}
 .dg-prose .content-checklist li::before{content:"";position:absolute;inset-inline-start:0;top:.5rem;width:.95rem;height:.95rem;border:2px solid #34d399;border-radius:.3rem}
 .dg-prose table{display:block;width:100%;margin:1.75rem 0;overflow-x:auto;border-collapse:collapse;font-size:.95rem}
 .dg-prose th,.dg-prose td,.dg-prose td *,.dg-prose th *{padding:.65rem .85rem;border:1px solid rgba(255,255,255,.14);text-align:start;vertical-align:top;color:#fff !important}
@@ -51,7 +52,7 @@ const PROSE_CSS = `
 .dg-prose th{background:rgba(34,211,238,.1);font-weight:650}
 .dg-prose .dg-figure{margin:2.25rem 0;padding:1rem;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:#0a1b33}
 .dg-prose .dg-figure svg{display:block;width:100%;height:auto}
-.dg-prose .dg-figure figcaption{margin-top:.75rem;font-size:.875rem;color:#94a3b8;text-align:center}
+.dg-prose .dg-figure figcaption{margin-top:.75rem;font-size:.875rem;color:#cbd5e1;text-align:center}
 `;
 
 export async function generateMetadata({
@@ -217,7 +218,7 @@ export default async function DataGovernanceResourcePage({
                     {s.title}
                   </a>
                   {s.publisher ? <span className="text-slate-400">{` (${s.publisher})`}</span> : null}
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-xs text-slate-400">
                     {copy.resource.accessed} {dateFmt.format(new Date(s.accessedDate))}
                   </span>
                 </li>

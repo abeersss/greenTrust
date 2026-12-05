@@ -97,7 +97,7 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-sticky border-b border-border bg-surface/95 backdrop-blur",
+        "sticky top-0 z-sticky border-b border-border bg-surface backdrop-blur",
         className
       )}
       {...props}
