@@ -71,11 +71,17 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
           {items.map((item) => (
             <li key={item.id} className="rounded-card border border-border bg-surface-raised p-5 tablet:p-6">
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                <span>{item.kind === "column" ? t("kindColumn") : t("kindCoverage")}</span>
+                <span>
+                  {item.kind === "column" ? t("kindColumn") : item.kind === "tv" ? t("kindTv") : t("kindCoverage")}
+                </span>
                 <span aria-hidden="true"> · </span>
                 <span>{item.publication}</span>
                 <span aria-hidden="true"> · </span>
-                <time dateTime={item.date}>{formatDate(item.date, l)}</time>
+                {item.dateDisplay ? (
+                  <span>{item.dateDisplay[l]}</span>
+                ) : (
+                  <time dateTime={item.date}>{formatDate(item.date, l)}</time>
+                )}
               </p>
               <h3
                 lang={item.headlineLang}
@@ -100,7 +106,7 @@ export default async function MediaPage({ params }: { params: Promise<{ locale: 
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
-                {t("readOriginal", { publication: item.publication })}
+                {item.kind === "tv" ? t("watchOriginal") : t("readOriginal", { publication: item.publication })}
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             </li>
