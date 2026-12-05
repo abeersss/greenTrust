@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { AiDataExposureChallenge } from "@/components/challenge/ai-data-exposure-challenge";
+import { JsonLd } from "@/components/site/json-ld";
+import { PageViewTracker } from "@/components/analytics/page-view-tracker";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
+import { siteUrl } from "@/lib/seo/site";
+import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
+
+const TITLE = {
+  en: "AI Data Exposure Challenge | CyberAbeer Decision Labs",
+  ar: "تحدي تسرّب البيانات إلى الذكاء الاصطناعي | معامل قرار CyberAbeer",
+};
+const DESCRIPTION = {
+  en: "An employee is about to paste sensitive notes into a public AI chatbot. You have one minute to decide what to redact. See what leaks, and take away a rule your team can use tomorrow. Free, no signup.",
+  ar: "موظفة على وشك لصق ملاحظات حساسة في روبوت محادثة عام. أمامك دقيقة واحدة لتقرر ما تحجبه. اكتشف ما الذي تسرّب، واخرج بقاعدة يطبقها فريقك غدًا. مجاني ودون تسجيل.",
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isAppLocale(locale)) notFound();
+  return buildMetadata({
+    locale,
+    path: "challenge/ai-data-exposure",
+    title: locale === "ar" ? TITLE.ar : TITLE.en,
+    description: locale === "ar" ? DESCRIPTION.ar : DESCRIPTION.en,
+  });
+}
+
+/**
+ * AI Data Exposure Challenge (prototype, Dec 2026). Same routing/SEO
+ * pattern as the other Decision Labs, but self-contained: no XP or
+ * badge persistence yet, so it renders without a Supabase session.
+ */
+export default async function AiDataExposurePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isAppLocale(locale)) notFound();
+  const l = locale as AppLocale;
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const shareUrl = `${siteUrl}/${l}/challenge/ai-data-exposure`;
+
+  return (
+    <div data-brand="labs" className="mx-auto max-w-6xl px-4 py-8 tablet:px-6 tablet:py-12">
+      <PageViewTracker event="challenge_viewed" props={{ locale: l, challenge: "ai-data-exposure" }} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(l, [{ name: tNav("challenge"), path: "challenge/ai-data-exposure" }]),
+          learningResourceSchema({
+            locale: l,
+            path: "challenge/ai-data-exposure",
+            name: l === "ar" ? TITLE.ar : TITLE.en,
+            description: l === "ar" ? DESCRIPTION.ar : DESCRIPTION.en,
+            isFree: true,
+          }),
+        ]}
+      />
+      <AiDataExposureChallenge locale={l} shareUrl={shareUrl} />
+    </div>
+  );
+}

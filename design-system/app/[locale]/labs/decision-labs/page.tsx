@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
-import { Mail, ShieldCheck, Siren, Database, Scale, Bot } from "lucide-react";
+import { Mail, ShieldCheck, Siren, Database, Scale, Bot, EyeOff } from "lucide-react";
 
 const copy = {
   title: { en: "Decision Labs", ar: "معامل القرار" },
@@ -124,6 +124,17 @@ const LABS: LabEntry[] = [
     },
     href: "/challenge/agent-zero",
     accent: "bg-danger-50 text-danger-600",
+  },
+  {
+    key: "ai-data-exposure",
+    icon: EyeOff,
+    title: { en: "AI Data Exposure", ar: "تسرّب البيانات إلى الذكاء الاصطناعي" },
+    body: {
+      en: "One minute to clean a message before it reaches a public AI chatbot. See what leaks.",
+      ar: "دقيقة واحدة لتنظيف رسالة قبل وصولها إلى روبوت محادثة عام. اكتشف ما الذي يتسرّب.",
+    },
+    href: "/challenge/ai-data-exposure",
+    accent: "bg-warning-50 text-warning-600",
   },
 ];
 

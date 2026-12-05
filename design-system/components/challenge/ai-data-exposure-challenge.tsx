@@ -1,0 +1,416 @@
+"use client";
+
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
+import { pick } from "@/lib/challenges/bilingual";
+import {
+  TOKENS,
+  MESSAGE,
+  SECRET_COUNT,
+  computeExposure,
+  resultTitle,
+  type ExposureResult,
+  type SendMode,
+} from "@/lib/challenges/ai-data-exposure";
+import { trackEvent } from "@/lib/analytics/track";
+import type { AppLocale } from "@/lib/i18n/config";
+import { Bot, Check, Copy, EyeOff, Send, ShieldAlert, ShieldCheck, Ban, RotateCcw, Share2, Clock } from "lucide-react";
+
+type Screen = "intro" | "edit" | "reveal";
+
+const COPY = {
+  kicker: { en: "CyberAbeer Labs · AI Data Exposure Challenge", ar: "مختبرات CyberAbeer · تحدي تسرّب البيانات إلى الذكاء الاصطناعي" },
+  title: { en: "Would you hit Send?", ar: "هل كنت ستضغط إرسال؟" },
+  intro: {
+    en: "It's 4:52 pm. Sara in Finance needs a board summary by 5. She has pasted her notes into a free public AI chatbot. You have one minute to clean the message before it goes.",
+    ar: "الساعة 4:52 مساءً. تحتاج سارة من الإدارة المالية إلى ملخص لمجلس الإدارة قبل الخامسة، وقد ألصقت ملاحظاتها في روبوت محادثة عام ومجاني. أمامك دقيقة واحدة لتنظيف الرسالة قبل إرسالها.",
+  },
+  rules: {
+    en: "Tap anything you would redact. Tap again to undo. Then send it, or decide it should not go to AI at all.",
+    ar: "اضغط على أي جزء تريد حجبه، واضغط مرة أخرى للتراجع. ثم أرسل الرسالة، أو قرر ألا تُرسل إلى الذكاء الاصطناعي أصلًا.",
+  },
+  fictional: { en: "All names, numbers and keys are fictional.", ar: "جميع الأسماء والأرقام والمفاتيح وهمية." },
+  start: { en: "Start the clock", ar: "ابدأ المؤقت" },
+  chatHeader: { en: "Public AI assistant · new chat", ar: "مساعد ذكاء اصطناعي عام · محادثة جديدة" },
+  redactedCount: { en: "redacted", ar: "محجوب" },
+  send: { en: "Send to AI", ar: "أرسل إلى الذكاء الاصطناعي" },
+  withhold: { en: "Don't use AI for this", ar: "لا تستخدم الذكاء الاصطناعي لهذا" },
+  seconds: { en: "s", ar: "ث" },
+  providerHolds: { en: "What the AI provider now holds", ar: "ما أصبح لدى مزوّد الذكاء الاصطناعي الآن" },
+  protection: { en: "Secrets protected", ar: "الأسرار المحمية" },
+  usefulness: { en: "Answer still useful", ar: "فائدة الإجابة" },
+  leakedHeading: { en: "What leaked", ar: "ما الذي تسرّب" },
+  overHeading: { en: "What you over-redacted", ar: "ما حجبته دون داعٍ" },
+  noLeaks: {
+    en: "Nothing sensitive left the building. The AI still got what it needed to write the summary.",
+    ar: "لم يخرج أي شيء حساس من المؤسسة، وحصل الذكاء الاصطناعي على ما يحتاجه لكتابة الملخص.",
+  },
+  withholdBody: {
+    en: "Zero exposure, but the summary is late and the next person under pressure pastes it into a personal AI account you can't see. Blocking everything is not a control: people need a safe way to say yes.",
+    ar: "لا تسرّب على الإطلاق، لكن الملخص تأخر، والموظف التالي تحت الضغط سيلصقه في حساب ذكاء اصطناعي شخصي لا تراه. المنع الكامل ليس ضابطًا رقابيًا: يحتاج الناس طريقة آمنة لقول نعم.",
+  },
+  tradeoffHeading: { en: "The trade-off", ar: "المعادلة الصعبة" },
+  tradeoff: {
+    en: "Every word you remove protects someone, and every word you remove costs the answer something. Good AI governance keeps the business point and strips the identifiers.",
+    ar: "كل كلمة تحذفها تحمي أحدًا، وكل كلمة تحذفها تُضعف الإجابة. الحوكمة الجيدة للذكاء الاصطناعي تُبقي جوهر العمل وتنزع المعرّفات.",
+  },
+  controlHeading: { en: "Use this tomorrow: the 3R rule for AI prompts", ar: "طبّقها غدًا: قاعدة الخطوات الثلاث لأوامر الذكاء الاصطناعي" },
+  controls: [
+    {
+      en: "Replace people and clients with roles: Client A, Approver, Employee B.",
+      ar: "استبدل: ضع الأدوار بدل الأشخاص والعملاء، مثل العميل أ والمعتمِد والموظف ب.",
+    },
+    {
+      en: "Remove identifiers the task doesn't need: account numbers, national IDs, keys, health details.",
+      ar: "احذف: أزل المعرّفات التي لا تحتاجها المهمة، كأرقام الحسابات والأرقام المدنية والمفاتيح والتفاصيل الصحية.",
+    },
+    {
+      en: "Route secrets elsewhere: deals and credentials never go to public AI; use an approved enterprise tool with retention and training turned off.",
+      ar: "وجّه: الصفقات وبيانات الاعتماد لا تذهب أبدًا إلى ذكاء اصطناعي عام؛ استخدم أداة مؤسسية معتمدة مع إيقاف الاحتفاظ بالبيانات والتدريب عليها.",
+    },
+  ],
+  copyRule: { en: "Copy the rule for your team", ar: "انسخ القاعدة لفريقك" },
+  copied: { en: "Copied", ar: "تم النسخ" },
+  share: { en: "Challenge a colleague", ar: "تحدَّ زميلًا" },
+  shareCopied: { en: "Link and score copied", ar: "تم نسخ الرابط والنتيجة" },
+  ctaHeading: { en: "Your team pastes real data every day", ar: "فريقك يلصق بيانات حقيقية كل يوم" },
+  ctaBody: {
+    en: "Bring one real workflow your team runs through AI. In a 90-minute working session with Dr. Abeer Alshammari (CISSP, CISM) we map what it exposes, rewrite it with the 3R rule, and leave you with a one-page AI use rule your staff can follow.",
+    ar: "أحضر سير عمل حقيقيًا واحدًا يمرّ به فريقك عبر الذكاء الاصطناعي. في جلسة عمل مدتها 90 دقيقة مع د. عبير الشمري (CISSP، CISM) نحدد ما يكشفه، ونعيد صياغته بقاعدة الخطوات الثلاث، وتخرج بقاعدة استخدام من صفحة واحدة يلتزم بها موظفوك.",
+  },
+  ctaPrimary: { en: "Request a working session", ar: "اطلب جلسة عمل" },
+  ctaSecondary: { en: "Check your AI governance in 3 minutes", ar: "افحص حوكمة الذكاء الاصطناعي في 3 دقائق" },
+  again: { en: "Try again", ar: "حاول مرة أخرى" },
+  moreLabs: { en: "More Decision Labs", ar: "المزيد من معامل القرار" },
+} as const;
+
+const SESSION_TOPIC = "AI Data Exposure Working Session";
+
+export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocale; shareUrl: string }) {
+  const lang = locale === "ar" ? "ar" : "en";
+  const t = (b: { en: string; ar: string }) => pick(b, locale);
+  const [screen, setScreen] = React.useState<Screen>("intro");
+  const [redacted, setRedacted] = React.useState<Set<string>>(new Set());
+  const [startedAt, setStartedAt] = React.useState<number>(0);
+  const [elapsed, setElapsed] = React.useState(0);
+  const [result, setResult] = React.useState<ExposureResult | null>(null);
+  const [copied, setCopied] = React.useState<"" | "rule" | "share">("");
+  const resultRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (screen !== "edit") return;
+    const id = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 250);
+    return () => window.clearInterval(id);
+  }, [screen, startedAt]);
+
+  React.useEffect(() => {
+    if (screen === "reveal") resultRef.current?.focus();
+  }, [screen]);
+
+  const start = () => {
+    setRedacted(new Set());
+    setResult(null);
+    setStartedAt(Date.now());
+    setElapsed(0);
+    setScreen("edit");
+    trackEvent("challenge_started", { challenge: "ai-data-exposure", locale });
+  };
+
+  const toggle = (id: string) => {
+    setRedacted((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const finish = (mode: SendMode) => {
+    const r = computeExposure(redacted, mode);
+    setElapsed(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+    setResult(r);
+    setScreen("reveal");
+    trackEvent("challenge_completed", {
+      challenge: "ai-data-exposure",
+      locale,
+      mode,
+      leaked: r.leaked.length,
+      over_redacted: r.overRedacted.length,
+      score: r.score,
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const copyText = async (text: string, which: "rule" | "share") => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(which);
+      window.setTimeout(() => setCopied(""), 2000);
+    } catch {
+      /* clipboard blocked: leave the button state unchanged */
+    }
+    if (which === "share") trackEvent("challenge_result_shared", { challenge: "ai-data-exposure", locale });
+  };
+
+  const ruleText = `${t(COPY.controlHeading)}\n${COPY.controls.map((c, i) => `${i + 1}. ${t(c)}`).join("\n")}\n${shareUrl}`;
+
+  const shareText = result
+    ? lang === "ar"
+      ? result.mode === "withhold"
+        ? `رفضت استخدام الذكاء الاصطناعي في تحدي تسرّب البيانات من CyberAbeer. هل تستطيع حماية الأسرار وإنجاز العمل معًا؟ ${shareUrl}`
+        : `سرّبت ${result.leaked.length} من ${SECRET_COUNT} أسرار إلى روبوت محادثة خلال ${elapsed} ثانية في تحدي CyberAbeer. هل تستطيع أن تفعل أفضل؟ ${shareUrl}`
+      : result.mode === "withhold"
+        ? `I refused to use AI in the CyberAbeer AI Data Exposure Challenge. Can you protect the secrets and still get the work done? ${shareUrl}`
+        : `I leaked ${result.leaked.length} of ${SECRET_COUNT} secrets to an AI chatbot in ${elapsed} seconds in the CyberAbeer AI Data Exposure Challenge. Can you do better? ${shareUrl}`
+    : "";
+
+  const renderMessage = (mode: "edit" | "reveal") => (
+    <p className="text-base leading-9 text-text-primary">
+      {MESSAGE[lang].map((part, i) => {
+        if (!part.startsWith("@")) return <React.Fragment key={i}>{part}</React.Fragment>;
+        const token = TOKENS.find((tk) => tk.id === part.slice(1))!;
+        const isRedacted = redacted.has(token.id);
+        if (mode === "edit") {
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => toggle(token.id)}
+              aria-pressed={isRedacted}
+              className={
+                "mx-0.5 rounded-md px-1.5 py-0.5 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary " +
+                (isRedacted
+                  ? "bg-neutral-900 text-white line-through decoration-white/40"
+                  : "bg-warning-50 text-text-primary underline decoration-dotted decoration-warning-500 underline-offset-4 hover:bg-warning-500/20")
+              }
+            >
+              {isRedacted ? pick(token.placeholder, locale) : pick(token.text, locale)}
+            </button>
+          );
+        }
+        const leaked = !isRedacted && token.kind === "secret";
+        const over = isRedacted && token.kind === "useful";
+        return (
+          <span
+            key={i}
+            className={
+              "mx-0.5 rounded-md px-1.5 py-0.5 font-medium " +
+              (isRedacted
+                ? over
+                  ? "bg-warning-50 text-warning-600 ring-1 ring-warning-500"
+                  : "bg-success-50 text-success-600"
+                : leaked
+                  ? "bg-danger-50 text-danger-600 ring-1 ring-danger-500"
+                  : "")
+            }
+          >
+            {isRedacted ? pick(token.placeholder, locale) : pick(token.text, locale)}
+          </span>
+        );
+      })}
+    </p>
+  );
+
+  return (
+    <div className="mx-auto max-w-3xl" data-testid="ai-data-exposure">
+      <p className="text-xs font-semibold uppercase tracking-wider text-primary">{t(COPY.kicker)}</p>
+
+      {screen === "intro" && (
+        <section className="mt-3 space-y-5">
+          <h1 className="text-3xl font-bold text-text-primary tablet:text-4xl">{t(COPY.title)}</h1>
+          <p className="text-lg text-text-secondary">{t(COPY.intro)}</p>
+          <p className="text-base text-text-secondary">{t(COPY.rules)}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="lg" onClick={start} data-testid="start">
+              <Clock className="me-2 h-5 w-5" aria-hidden="true" />
+              {t(COPY.start)}
+            </Button>
+            <span className="text-sm text-text-muted">{t(COPY.fictional)}</span>
+          </div>
+        </section>
+      )}
+
+      {screen === "edit" && (
+        <section className="mt-3 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="text-2xl font-bold text-text-primary">{t(COPY.title)}</h1>
+            <span
+              className={"tabular-nums rounded-full px-3 py-1 text-sm font-semibold " + (elapsed >= 60 ? "bg-danger-50 text-danger-600" : "bg-neutral-100 text-text-primary")}
+              aria-live="off"
+            >
+              {elapsed}
+              {t(COPY.seconds)}
+            </span>
+          </div>
+          <p className="text-sm text-text-secondary">{t(COPY.rules)}</p>
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-sm">
+            <div className="flex items-center gap-2 border-b border-border bg-neutral-100 px-4 py-2 text-sm font-medium text-text-secondary">
+              <Bot className="h-4 w-4" aria-hidden="true" />
+              {t(COPY.chatHeader)}
+            </div>
+            <div className="p-4 tablet:p-6">{renderMessage("edit")}</div>
+            <div className="flex flex-col gap-3 border-t border-border p-4 tablet:flex-row tablet:items-center tablet:justify-between">
+              <span className="text-sm text-text-muted">
+                <EyeOff className="me-1 inline h-4 w-4" aria-hidden="true" />
+                {redacted.size} {t(COPY.redactedCount)}
+              </span>
+              <div className="flex flex-col gap-2 tablet:flex-row">
+                <Button variant="outline" onClick={() => finish("withhold")} data-testid="withhold">
+                  <Ban className="me-2 h-4 w-4" aria-hidden="true" />
+                  {t(COPY.withhold)}
+                </Button>
+                <Button onClick={() => finish("send")} data-testid="send">
+                  <Send className="me-2 h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                  {t(COPY.send)}
+                </Button>
+              </div>
+            </div>
+          </div>
+          <p className="text-xs text-text-muted">{t(COPY.fictional)}</p>
+        </section>
+      )}
+
+      {screen === "reveal" && result && (
+        <section className="mt-3 space-y-6" ref={resultRef} tabIndex={-1} aria-live="polite">
+          <div className="rounded-2xl bg-gradient-to-br from-[#0a323c] to-[#1f7a8c] p-6 text-white shadow-md" data-testid="result-card">
+            <div className="flex items-center gap-3">
+              {result.leaked.length === 0 ? (
+                <ShieldCheck className="h-8 w-8 text-[#c9a227]" aria-hidden="true" />
+              ) : (
+                <ShieldAlert className="h-8 w-8 text-[#ffb4a8]" aria-hidden="true" />
+              )}
+              <h1 className="text-2xl font-bold tablet:text-3xl">{t(resultTitle(result))}</h1>
+            </div>
+            <p className="mt-3 text-lg" data-testid="headline">
+              {result.mode === "withhold"
+                ? lang === "ar"
+                  ? "لم يُرسل شيء إلى الذكاء الاصطناعي."
+                  : "Nothing went to the AI."
+                : lang === "ar"
+                  ? `سرّبت ${result.leaked.length} من ${SECRET_COUNT} أسرار خلال ${elapsed} ثانية.`
+                  : `You leaked ${result.leaked.length} of ${SECRET_COUNT} secrets in ${elapsed} seconds.`}
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-4">
+              {[
+                { label: COPY.protection, value: result.protection },
+                { label: COPY.usefulness, value: result.usefulness },
+              ].map((m) => (
+                <div key={m.label.en}>
+                  <div className="text-sm opacity-85">{t(m.label)}</div>
+                  <div className="text-3xl font-bold tabular-nums">{m.value}%</div>
+                  <div className="mt-1 h-2 rounded-full bg-white/20">
+                    <div className="h-2 rounded-full bg-[#c9a227]" style={{ width: `${m.value}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Button
+              variant="secondary"
+              className="mt-5"
+              onClick={() => copyText(shareText, "share")}
+              data-testid="share"
+            >
+              <Share2 className="me-2 h-4 w-4" aria-hidden="true" />
+              {copied === "share" ? t(COPY.shareCopied) : t(COPY.share)}
+            </Button>
+          </div>
+
+          {result.mode === "withhold" ? (
+            <p className="rounded-xl border border-warning-500 bg-warning-50 p-4 text-text-primary">{t(COPY.withholdBody)}</p>
+          ) : (
+            <>
+              <div>
+                <h2 className="text-lg font-semibold text-text-primary">{t(COPY.providerHolds)}</h2>
+                <div className="mt-2 rounded-xl border border-border bg-surface-raised p-4">{renderMessage("reveal")}</div>
+              </div>
+              {result.leaked.length === 0 && result.overRedacted.length === 0 && (
+                <p className="rounded-xl border border-success-500 bg-success-50 p-4 text-text-primary">{t(COPY.noLeaks)}</p>
+              )}
+              {result.leaked.length > 0 && (
+                <div>
+                  <h2 className="text-lg font-semibold text-danger-600">{t(COPY.leakedHeading)}</h2>
+                  <ul className="mt-2 space-y-2">
+                    {result.leaked.map((tk) => (
+                      <li key={tk.id} className="rounded-xl border border-danger-500/40 bg-danger-50 p-3">
+                        <div className="font-semibold text-text-primary">{t(tk.label)}</div>
+                        <div className="text-sm text-text-secondary">{t(tk.impact)}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {result.overRedacted.length > 0 && (
+                <div>
+                  <h2 className="text-lg font-semibold text-warning-600">{t(COPY.overHeading)}</h2>
+                  <ul className="mt-2 space-y-2">
+                    {result.overRedacted.map((tk) => (
+                      <li key={tk.id} className="rounded-xl border border-warning-500/40 bg-warning-50 p-3">
+                        <div className="font-semibold text-text-primary">{t(tk.label)}</div>
+                        <div className="text-sm text-text-secondary">{t(tk.impact)}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          )}
+
+          <div>
+            <h2 className="text-lg font-semibold text-text-primary">{t(COPY.tradeoffHeading)}</h2>
+            <p className="mt-1 text-text-secondary">{t(COPY.tradeoff)}</p>
+          </div>
+
+          <div className="rounded-2xl border-2 border-primary bg-surface-raised p-5" data-testid="control">
+            <h2 className="text-lg font-bold text-text-primary">{t(COPY.controlHeading)}</h2>
+            <ol className="mt-3 space-y-2">
+              {COPY.controls.map((c, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-text-on-primary">
+                    {i + 1}
+                  </span>
+                  <span className="text-text-primary">{t(c)}</span>
+                </li>
+              ))}
+            </ol>
+            <Button variant="outline" className="mt-4" onClick={() => copyText(ruleText, "rule")}>
+              {copied === "rule" ? <Check className="me-2 h-4 w-4" aria-hidden="true" /> : <Copy className="me-2 h-4 w-4" aria-hidden="true" />}
+              {copied === "rule" ? t(COPY.copied) : t(COPY.copyRule)}
+            </Button>
+          </div>
+
+          <div className="rounded-2xl bg-[#0a323c] p-6 text-white" data-testid="cta">
+            <h2 className="text-xl font-bold">{t(COPY.ctaHeading)}</h2>
+            <p className="mt-2 opacity-90">{t(COPY.ctaBody)}</p>
+            <div className="mt-4 flex flex-col gap-3 tablet:flex-row">
+              <Link
+                href={{ pathname: "/contact", query: { topic: SESSION_TOPIC } }}
+                className="inline-flex h-12 items-center justify-center rounded-md bg-[#c9a227] px-6 font-semibold text-[#0a323c] hover:brightness-105"
+                onClick={() => trackEvent("challenge_cta_clicked", { challenge: "ai-data-exposure", cta: "session", locale })}
+              >
+                {t(COPY.ctaPrimary)}
+              </Link>
+              <Link
+                href="/free-tools/ai-governance-quick-check"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white hover:bg-white/10"
+                onClick={() => trackEvent("challenge_cta_clicked", { challenge: "ai-data-exposure", cta: "quick_check", locale })}
+              >
+                {t(COPY.ctaSecondary)}
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Button variant="ghost" onClick={start}>
+              <RotateCcw className="me-2 h-4 w-4" aria-hidden="true" />
+              {t(COPY.again)}
+            </Button>
+            <Link href="/labs/decision-labs" className="inline-flex h-10 items-center px-4 font-medium text-primary hover:underline">
+              {t(COPY.moreLabs)}
+            </Link>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
