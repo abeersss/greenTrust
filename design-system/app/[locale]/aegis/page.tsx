@@ -152,7 +152,7 @@ export default async function AegisPage({ params }: { params: Promise<{ locale: 
         <img
           src="/brand/aegis/aegis-grc-logo.svg"
           alt="Aegis GRC"
-          width={}
+          width={420}
           height={142}
           className="mx-auto mb-6 h-16 w-auto tablet:h-20 dark:hidden"
         />
@@ -160,7 +160,7 @@ export default async function AegisPage({ params }: { params: Promise<{ locale: 
         <img
           src="/brand/aegis/aegis-grc-logo-on-dark.svg"
           alt="Aegis GRC"
-          width={}
+          width={420}
           height={142}
           className="mx-auto mb-6 hidden h-16 w-auto tablet:h-20 dark:block"
         />
