@@ -153,8 +153,8 @@ a.item:hover,a.item:focus-visible{background:#0b1418;outline:none}
     <div class="role" data-t="c3">Training the pause</div><div class="name">CyberAbeer Decision Labs</div>
     <div class="role" data-t="c4">Written and directed by</div><div class="name" data-t="dr">Dr. Abeer Alshammari, CISSP, CISM</div>
     <div class="cta">
-      <a class="primary" href="/en/aegis" data-t="cta1">Start Aegis free for 180 days</a>
-      <a href="/en/aegis#request-aegis" data-t="cta2">Book a demo</a>
+      <a class="primary plausible-event-name=Showcase+StartEmail" id="mailStart" href="mailto:info@cyberabeer.com" data-t="cta1">Start Aegis free for 180 days</a>
+      <a class="plausible-event-name=Showcase+DemoEmail" id="mailDemo" href="mailto:info@cyberabeer.com" data-t="cta2">Book a demo</a>
       <a href="/en/labs" data-t="cta3">Try a lab</a>
     </div>
     <p class="fine" data-t="fine">Aegis helps you track and manage compliance work; certification comes from an accredited certification body. Visuals are illustrations; the numbers are the published control counts of each standard.</p>
@@ -171,8 +171,17 @@ document.getElementById('lang').onclick=()=>{lang=lang==='en'?'ar':'en';const D=
  document.querySelectorAll('[data-t]').forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t]});document.getElementById('lang').textContent=lang==='ar'?'English':'العربية';document.querySelectorAll('a[href^="/en/"],a[href^="/ar/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace(/^\/(en|ar)\//,'/'+lang+'/')));setSnd()};
 // ---------- sound ----------
 const song=document.getElementById('song'),snd=document.getElementById('snd');let playing=false;
-function setSnd(){const pb=document.getElementById('play');if(pb){pb.textContent=playing?(lang==='ar'?'❚❚ أوقف الأغنية':'❚❚ Pause our song'):(lang==='ar'?'♪ شغّل أغنيتنا':'♪ Play our song');pb.setAttribute('aria-pressed',playing)}snd.textContent=playing?(lang==='ar'?'الصوت يعمل':'Sound on'):(lang==='ar'?'الصوت متوقف':'Sound off');snd.setAttribute('aria-pressed',playing)}
-document.getElementById('play').onclick=()=>snd.onclick();snd.onclick=()=>{playing=!playing;if(playing){song.volume=.5;song.play().catch(()=>{playing=false;setSnd()})}else song.pause();setSnd()};
+
+// Ready-made emails (2026-12-05, CEO request): both buttons open an email
+// to info@cyberabeer.com that is already written, in the page's language.
+const MAIL={
+ en:{start:{s:"Aegis GRC: free 180-day evaluation",b:"Hello CyberAbeer team,\n\nI would like to start the free 180-day evaluation of Aegis GRC (ISO 27001 and ISO 42001).\n\nName:\nOrganisation:\nRole:\nCountry:\n\nThank you."},
+     demo:{s:"Aegis GRC: book a live demo",b:"Hello Dr. Abeer,\n\nI would like to book a live demo of Aegis GRC for our team.\n\nName:\nOrganisation:\nRole:\nStandard we are working on (ISO 27001, ISO 42001 or both):\nPreferred days and times, with time zone:\n\nThank you."}},
+ ar:{start:{s:"إيجيس GRC: التجربة المجانية لمدة 180 يومًا",b:"مرحبًا فريق سايبر أبير،\n\nأرغب في بدء التجربة المجانية لمنصة إيجيس GRC لمدة 180 يومًا (ISO 27001 وISO 42001).\n\nالاسم:\nالجهة:\nالمسمى الوظيفي:\nالدولة:\n\nشكرًا لكم."},
+     demo:{s:"إيجيس GRC: حجز عرض مباشر",b:"مرحبًا د. عبير،\n\nأرغب في حجز عرض مباشر لمنصة إيجيس GRC لفريقنا.\n\nالاسم:\nالجهة:\nالمسمى الوظيفي:\nالمعيار الذي نعمل عليه (ISO 27001 أو ISO 42001 أو كلاهما):\nالأيام والأوقات المناسبة مع المنطقة الزمنية:\n\nشكرًا لكم."}}};
+function setMail(){const m=MAIL[lang]||MAIL.en;const mk=x=>'mailto:info@cyberabeer.com?subject='+encodeURIComponent(x.s)+'&body='+encodeURIComponent(x.b);document.getElementById('mailStart').href=mk(m.start);document.getElementById('mailDemo').href=mk(m.demo)}
+function setSnd(){setMail();const pb=document.getElementById('play');if(pb){pb.textContent=playing?(lang==='ar'?'❚❚ أوقف الأغنية':'❚❚ Pause our song'):(lang==='ar'?'♪ شغّل أغنيتنا':'♪ Play our song');pb.setAttribute('aria-pressed',playing)}snd.textContent=playing?(lang==='ar'?'الصوت يعمل':'Sound on'):(lang==='ar'?'الصوت متوقف':'Sound off');snd.setAttribute('aria-pressed',playing)}
+setMail();document.getElementById('play').onclick=()=>snd.onclick();snd.onclick=()=>{playing=!playing;if(playing){song.volume=.5;song.play().catch(()=>{playing=false;setSnd()})}else song.pause();setSnd()};
 // ---------- open the letterbox ----------
 setTimeout(()=>document.body.classList.add('open'),500);
 // ---------- scroll state ----------
