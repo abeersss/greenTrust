@@ -149,6 +149,23 @@ export default async function AegisPage({ params }: { params: Promise<{ locale: 
       </div>
 
       <section className="mx-auto max-w-4xl px-4 py-12 text-center tablet:py-16">
+        {/* Aegis GRC wordmark (Cinzel): the A crossbar is a gold check, the I is a gold pillar. Teal #0F4C5C + gold #C9A227. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/aegis/aegis-grc-wordmark.svg"
+          alt="Aegis GRC"
+          width={329}
+          height={132}
+          className="mx-auto mb-6 h-20 w-auto tablet:h-24 dark:hidden"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/aegis/aegis-grc-wordmark-on-dark.svg"
+          alt="Aegis GRC"
+          width={329}
+          height={132}
+          className="mx-auto mb-6 hidden h-20 w-auto tablet:h-24 dark:block"
+        />
         <Badge variant="primary" className="mb-4">
           {c.kicker}
         </Badge>
