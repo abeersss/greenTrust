@@ -97,11 +97,8 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
         { label: t("greentrust"), href: "/greentrust" },
         { label: t("freeTools"), href: "/free-tools" },
         { label: "DevSecOps", href: "/for-organizations/devsecops" },
-        {
-          label: locale === "ar" ? "تراست تشيك AI" : "TrustCheck AI",
-          href: "/trustlab/index.html",
-          external: true,
-        },
+        // TrustCheck AI (/trustlab) hidden from the site on 2026-12-05 at Dr. Abeer's request,
+        // until it is needed again. The pages still exist but are not linked or indexed.
       ],
     },
     {
