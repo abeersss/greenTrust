@@ -147,6 +147,23 @@ export default async function AegisPage({ params }: { params: Promise<{ locale: 
       </div>
 
       <section className="mx-auto max-w-4xl px-4 py-12 text-center tablet:py-16">
+        {/* Aegis GRC logo (concept generated in Canva, redrawn as SVG). Teal #0F4C5C + gold #C9A227. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/aegis/aegis-grc-logo.svg"
+          alt="Aegis GRC"
+          width={409}
+          height={142}
+          className="mx-auto mb-6 h-16 w-auto tablet:h-20 dark:hidden"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/aegis/aegis-grc-logo-on-dark.svg"
+          alt="Aegis GRC"
+          width={409}
+          height={142}
+          className="mx-auto mb-6 hidden h-16 w-auto tablet:h-20 dark:block"
+        />
         <Badge variant="primary" className="mb-4">
           {c.kicker}
         </Badge>
