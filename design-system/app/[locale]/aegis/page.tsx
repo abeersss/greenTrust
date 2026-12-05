@@ -27,20 +27,21 @@ import { Link } from "@/lib/i18n/navigation";
 
 const copy = {
   en: {
-    seoTitle: "Aegis GRC: request a demo or a paid pilot | CyberAbeer",
+    seoTitle: "Aegis GRC: ISO 27001 and ISO 42001 compliance tool, free for 180 days | CyberAbeer",
     seoDescription:
-      "See Aegis GRC, CyberAbeer's self-hosted governance, risk and compliance platform, in a live demo, or scope a paid pilot that runs in your own environment.",
+      "Aegis GRC is a self-hosted GRC tool with all ISO/IEC 27001:2022 and ISO/IEC 42001:2023 Annex A controls. Free for 180 days. Book a live demo or scope a pilot.",
     crumb: "Aegis GRC",
     kicker: "Aegis GRC",
     title: "Run governance, risk and compliance in your own environment",
     subtitle:
       "Aegis GRC is a self-hosted GRC platform from CyberAbeer. Book a live demo, or scope a paid pilot with Dr. Abeer Alshammari around one workflow your team needs to run.",
     ctaDemo: "Request a demo",
-    ctaDownload: "Download the free version",
+    ctaDownload: "Start the free 180-day evaluation",
     whatHeading: "What Aegis does today",
     features: [
       { icon: "server", title: "Runs in your environment", body: "A self-hosted app with its own local database. Your data stays with you." },
       { icon: "list", title: "ISO/IEC 27001:2022 Annex A", body: "All 93 Annex A controls pre-loaded, to track applicability, status, owners and evidence." },
+      { icon: "list", title: "ISO/IEC 42001:2023 Annex A", body: "All 38 AI management controls pre-loaded, by number and short title, with status, owner, evidence and the AI systems each control covers." },
       { icon: "shield", title: "Connected registers", body: "Policies, risks, audits and findings, business continuity, compliance obligations, configuration and monitoring." },
       { icon: "users", title: "Role-based access", body: "Administrator, external auditor and read-only roles, with an internal audit log of changes." },
       { icon: "sheet", title: "Excel export", body: "Export any register, or every register in one workbook." },
@@ -65,10 +66,10 @@ const copy = {
     successTitle: "Thank you, your request has been received.",
     successBody: "We will reply by email from info@cyberabeer.com to arrange the next step.",
     note: "This starts a conversation, not a purchase. There is no obligation.",
-    freeNote: "Prefer to explore first? The free version is available to download.",
+    freeNote: "Prefer to explore first? Download Aegis and use every feature free for 180 days. After that it becomes read-only until you add a licence, and your data stays safe.",
   },
   ar: {
-    seoTitle: "Aegis GRC: اطلب عرضًا توضيحيًا أو تجربة مدفوعة | CyberAbeer",
+    seoTitle: "Aegis GRC: أداة امتثال ISO 27001 وISO 42001 مجانًا لمدة 180 يومًا | CyberAbeer",
     seoDescription:
       "شاهد منصة Aegis GRC لإدارة الحوكمة والمخاطر والالتزام في عرض توضيحي مباشر، أو حدّد نطاق تجربة مدفوعة تعمل داخل بيئتك.",
     crumb: "Aegis GRC",
@@ -77,11 +78,12 @@ const copy = {
     subtitle:
       "Aegis GRC منصة مستضافة ذاتيًا من CyberAbeer. احجز عرضًا توضيحيًا مباشرًا، أو حدّد مع د. عبير الشمري نطاق تجربة مدفوعة حول إجراء عمل واحد يحتاجه فريقك.",
     ctaDemo: "اطلب عرضًا توضيحيًا",
-    ctaDownload: "حمّل النسخة المجانية",
+    ctaDownload: "ابدأ التجربة المجانية لمدة 180 يومًا",
     whatHeading: "ما الذي تقدمه Aegis اليوم",
     features: [
       { icon: "server", title: "تعمل داخل بيئتك", body: "تطبيق مستضاف ذاتيًا بقاعدة بيانات محلية، فتبقى بياناتك لديك." },
       { icon: "list", title: "ضوابط الملحق (أ) من ISO/IEC 27001:2022", body: "جميع الضوابط الـ 93 محمّلة مسبقًا لتتبّع الانطباق والحالة والمسؤولين والأدلة." },
+      { icon: "list", title: "ضوابط الملحق (أ) من ISO/IEC 42001:2023", body: "جميع ضوابط إدارة الذكاء الاصطناعي الـ 38 محمّلة مسبقًا برقمها وعنوانها المختصر، مع الحالة والمسؤول والأدلة وأنظمة الذكاء الاصطناعي التي يغطيها كل ضابط." },
       { icon: "shield", title: "سجلات مترابطة", body: "السياسات والمخاطر والتدقيقات والملاحظات واستمرارية الأعمال والالتزامات والإعدادات والمراقبة." },
       { icon: "users", title: "صلاحيات حسب الدور", body: "أدوار المسؤول والمدقق الخارجي والقراءة فقط، مع سجل داخلي للتغييرات." },
       { icon: "sheet", title: "تصدير إلى Excel", body: "صدّر أي سجل منفردًا، أو جميع السجلات في ملف واحد." },
@@ -106,7 +108,7 @@ const copy = {
     successTitle: "شكرًا لك، تم استلام طلبك.",
     successBody: "سنرد عليك عبر البريد الإلكتروني من info@cyberabeer.com لترتيب الخطوة التالية.",
     note: "هذا بداية حوار وليس عملية شراء، ولا يترتب عليه أي التزام.",
-    freeNote: "تفضّل الاستكشاف أولًا؟ النسخة المجانية متاحة للتحميل.",
+    freeNote: "تفضّل الاستكشاف أولًا؟ حمّل Aegis واستخدم جميع الميزات مجانًا لمدة 180 يومًا، ثم تصبح للقراءة فقط حتى تضيف الترخيص، وتبقى بياناتك محفوظة.",
   },
 } as const;
 
