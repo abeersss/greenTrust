@@ -102,7 +102,7 @@ export function Navbar({
       )}
       {...props}
     >
-      <div className="flex min-h-16 items-center justify-between gap-2 px-4 py-2 tablet:gap-4 tablet:px-6 desktop:h-16 desktop:py-0">
+      <div className="flex min-h-16 items-center justify-between gap-1 px-3 py-2 tablet:gap-4 tablet:px-6 desktop:h-16 desktop:py-0">
         <div className="flex items-center gap-8">
           {/* Phone/tablet: the menu button sits directly under the logo
            * (CEO request, 2026-12-04) instead of at the far end of the

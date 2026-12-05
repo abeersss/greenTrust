@@ -44,13 +44,15 @@ export function LanguageSwitcher({ locale, onLocaleChange }: LanguageSwitcherPro
       aria-label={`Switch language to ${labels[target]}`}
       className={cn(
         "inline-flex h-10 items-center gap-1.5 rounded-control border border-border-strong",
-        "bg-surface px-3 text-sm text-text-primary",
+        "bg-surface px-2 tablet:px-3 text-sm text-text-primary",
         "hover:bg-neutral-100",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
       )}
     >
-      <Languages className="h-4 w-4 opacity-60" aria-hidden="true" />
-      {labels[target]}
+      <Languages className="hidden h-4 w-4 opacity-60 tablet:block" aria-hidden="true" />
+      {/* 2026-12-05: short label on phones so the Arabic header fits 390px */}
+      <span className="hidden tablet:inline">{labels[target]}</span>
+      <span className="tablet:hidden">{target === "ar" ? "ع" : "EN"}</span>
     </button>
   );
 }

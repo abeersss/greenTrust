@@ -76,6 +76,7 @@ const staticPaths = [
   "challenge/agent-zero",
   "challenge/ai-data-exposure",
   "free-tools/site-score",
+  "for-organizations/devsecops",
   "labs/ctf/web-hidden-in-plain-sight",
   "labs/ctf/web-broken-access-control",
   "labs/ctf/forensics-suspicious-log",

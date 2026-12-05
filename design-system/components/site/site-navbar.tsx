@@ -96,6 +96,7 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
       children: [
         { label: t("greentrust"), href: "/greentrust" },
         { label: t("freeTools"), href: "/free-tools" },
+        { label: "DevSecOps", href: "/for-organizations/devsecops" },
         {
           label: locale === "ar" ? "تراست تشيك AI" : "TrustCheck AI",
           href: "/trustlab/index.html",
@@ -321,19 +322,19 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
           <ThemeToggle />
           {isAuthenticated ? (
             <>
-              <Button asChild variant="ghost" size="sm">
+              <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">
                 <Link href="/account">{t("account")}</Link>
               </Button>
-              <Button variant="outline" size="sm" loading={loggingOut} onClick={handleLogout}>
+              <Button variant="outline" size="sm" className="px-2 tablet:px-3" loading={loggingOut} onClick={handleLogout}>
                 {t("logout")}
               </Button>
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm">
+              <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">
                 <Link href="/login">{t("login")}</Link>
               </Button>
-              <Button asChild variant="primary" size="sm">
+              <Button asChild variant="primary" size="sm" className="px-2 tablet:px-3">
                 <Link href="/register">{t("register")}</Link>
               </Button>
             </>
