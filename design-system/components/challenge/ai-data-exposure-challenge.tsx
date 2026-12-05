@@ -23,8 +23,8 @@ const COPY = {
   kicker: { en: "CyberAbeer Decision Labs · AI Data Exposure Challenge", ar: "معامل قرار CyberAbeer · تحدي تسرّب البيانات إلى الذكاء الاصطناعي" },
   title: { en: "Would you hit Send?", ar: "هل كنت ستضغط إرسال؟" },
   intro: {
-    en: "It's 4:52 pm. Sara in Finance needs a board summary by 5. She has pasted her notes into the company's AI assistant. It is an approved enterprise plan, but every prompt is still stored in the vendor's chat history. You have one minute to clean the message before it goes.",
-    ar: "الساعة 4:52 مساءً. تحتاج سارة من الإدارة المالية إلى ملخص لمجلس الإدارة قبل الخامسة، وقد ألصقت ملاحظاتها في مساعد الذكاء الاصطناعي المعتمد في الشركة، وهو اشتراك مؤسسي، لكن كل رسالة تبقى محفوظة في سجل المحادثات لدى المزوّد. أمامك دقيقة واحدة لتنظيف الرسالة قبل إرسالها.",
+    en: "It's 4:52 pm. Jane in Finance needs a board summary by 5. She has pasted her notes into the company's AI assistant. It is an approved enterprise plan, but every prompt is still stored in the vendor's chat history. You have one minute to clean the message before it goes.",
+    ar: "الساعة 4:52 مساءً. تحتاج جين من الإدارة المالية إلى ملخص لمجلس الإدارة قبل الخامسة، وقد ألصقت ملاحظاتها في مساعد الذكاء الاصطناعي المعتمد في الشركة، وهو اشتراك مؤسسي، لكن كل رسالة تبقى محفوظة في سجل المحادثات لدى المزوّد. أمامك دقيقة واحدة لتنظيف الرسالة قبل إرسالها.",
   },
   rules: {
     en: "Tap anything you would redact. Tap again to undo. Then send it, or decide it should not go to AI at all.",
