@@ -18,6 +18,7 @@ import { getClientIp } from "@/lib/request-ip";
 import { siteUrl } from "@/lib/seo/site";
 import { sendEmail } from "@/lib/email/send";
 import { welcomeEmail } from "@/lib/email/templates";
+import { notifyOwner } from "@/lib/email/notify-owner";
 import { safeAuthErrorMessage, buildEmailRedirectTo, rateLimitRetryMessage } from "./auth-helpers";
 import { getTranslations } from "next-intl/server";
 
@@ -158,6 +159,17 @@ export async function registerUser(input: RegisterInput): Promise<ActionResult> 
       // Best-effort: a failed welcome email never fails registration
       // itself, since the account and profile are already committed.
       await sendEmail({ to: parsed.data.email, ...welcomeEmail(parsed.data.locale, parsed.data.name) });
+      // 2026-12-05 (CEO: every submission must reach the team).
+      await notifyOwner({
+        kind: "New account registered",
+        replyTo: parsed.data.email,
+        fields: [
+          ["Name", parsed.data.name],
+          ["Email", parsed.data.email],
+          ["Organization", parsed.data.organization],
+          ["Language", parsed.data.locale],
+        ],
+      });
 
       return actionSuccess();
   } catch (err) {

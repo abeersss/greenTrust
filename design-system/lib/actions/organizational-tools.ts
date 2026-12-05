@@ -1,5 +1,7 @@
 "use server";
 
+import { notifyOwner } from "@/lib/email/notify-owner";
+
 import { createSupabaseServerClient, createSupabaseServiceRoleClient } from "@/lib/supabase/server";
 import { orgToolSubmissionSchema, type OrgToolSubmissionInput } from "@/lib/validation/schemas";
 import { scoreCyberPosture, type CyberPostureResult } from "@/lib/organizational-tools/cybersecurity-posture";
@@ -78,6 +80,18 @@ export async function submitCyberPostureAssessment(
         locale: parsed.data.locale,
       });
     }
+
+    // 2026-12-05 (CEO: every submission must reach the team).
+    await notifyOwner({
+      kind: "New Cybersecurity Posture Assessment",
+      replyTo: parsed.data.email || user?.email || undefined,
+      fields: [
+        ["Email", parsed.data.email || user?.email || "Not given"],
+        ["Overall", `${Math.round(result.overall.percent * 100)}%`],
+        ["Signed-in account", user ? "Yes" : "No"],
+        ["Language", parsed.data.locale],
+      ],
+    });
 
     return actionSuccess({ submissionId, result });
   } catch (err) {

@@ -6,6 +6,7 @@ import { upsertContactByEmail } from "./contacts";
 import { actionError, actionSuccess, type ActionResult } from "./types";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
+import { notifyOwner } from "@/lib/email/notify-owner";
 
 /**
  * Records a Free Tools self-assessment result to `tool_submissions`
@@ -68,6 +69,20 @@ export async function submitToolResult(input: ToolSubmissionInput, pagePath: str
         tool_submission_id: submission.id,
       });
       if (linkError) throw linkError;
+
+      // 2026-12-05 (CEO: every submission must reach the team): alert
+      // the owner inbox whenever a visitor leaves an email with a result.
+      await notifyOwner({
+        kind: "New free tool result",
+        replyTo: parsed.data.email,
+        fields: [
+          ["Email", parsed.data.email],
+          ["Tool", parsed.data.toolKey],
+          ["Score", parsed.data.score],
+          ["Page", pagePath],
+          ["Language", parsed.data.locale],
+        ],
+      });
     }
 
     return actionSuccess();
