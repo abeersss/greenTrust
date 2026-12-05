@@ -68,6 +68,14 @@ const nextConfig = {
       // 2026-11-04: Gallery page removed; send old links to Media & Press.
       { source: "/:locale(en|ar)/gallery", destination: "/:locale/media", permanent: true },
       { source: "/gallery", destination: "/media", permanent: true },
+      // 2026-12-05: TrustCheck AI (/trustlab) and the USA microsite built on it
+      // (/usa) are taken offline until Dr. Abeer's final decision. The files stay
+      // in public/ so they can be restored by deleting these four entries.
+      // Temporary (307) on purpose, so browsers and search engines do not cache it.
+      { source: "/trustlab", destination: "/", permanent: false },
+      { source: "/trustlab/:path*", destination: "/", permanent: false },
+      { source: "/usa", destination: "/", permanent: false },
+      { source: "/usa/:path*", destination: "/", permanent: false },
     ];
   },
   // No explicit "/" redirect here: middleware.ts already redirects the
