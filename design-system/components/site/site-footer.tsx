@@ -22,6 +22,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
     { label: tNav("greentrust"), href: "/greentrust" },
     { label: tNav("labs"), href: "/labs" },
     { label: tNav("freeTools"), href: "/free-tools" },
+    { label: locale === "ar" ? "حوكمة البيانات" : "Data Governance", href: "/data-governance" },
     { label: tNav("research"), href: "/research" },
     { label: tNav("insights"), href: "/insights" },
     { label: tNav("contact"), href: "/contact" },

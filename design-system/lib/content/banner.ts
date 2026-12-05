@@ -9,7 +9,7 @@ export interface HomepageBanner {
 
 const FALLBACK: Record<AppLocale, string> = {
   en: "Hello! Welcome to CyberAbeer.",
-  ar: "أهلاً بك في سايبر أبير!",
+  ar: "أهلاً بك في سايبر عبير!",
 };
 
 /**

@@ -21,6 +21,9 @@ export default function robots(): MetadataRoute.Robots {
           "/en/founder",
           "/ar/founder",
           "/api/",
+          // TrustCheck AI and the USA microsite are hidden for now (2026-12-05).
+          "/trustlab/",
+          "/usa/",
         ],
       },
     ],

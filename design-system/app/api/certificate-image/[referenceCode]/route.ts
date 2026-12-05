@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   const locale = searchParams.get("locale") === "ar" ? "ar" : "en";
   const issued = searchParams.get("issued")?.trim() || "";
 
-  const brand = locale === "ar" ? "سايبر أبير" : "CyberAbeer";
+  const brand = locale === "ar" ? "سايبر عبير" : "CyberAbeer";
   const heading = locale === "ar" ? "شهادة إنجاز" : "Certificate of Achievement";
   // 2026-12-05: other certificate types (AI Data Exposure) pass their
   // own one-line achievement and seal label; the CTF wording stays the default.

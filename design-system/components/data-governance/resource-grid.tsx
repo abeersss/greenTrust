@@ -29,7 +29,6 @@ export function ResourceGrid({
   const copy = getDgCopy(locale);
   const [query, setQuery] = React.useState(initialQuery);
   const [category, setCategory] = React.useState<DgCategoryRoute | "all">(lockedCategory ?? "all");
-  const [topic, setTopic] = React.useState("all");
   const [sort, setSort] = React.useState<SortMode>("recent");
 
   const scoped = React.useMemo(
@@ -37,17 +36,10 @@ export function ResourceGrid({
     [resources, lockedCategory]
   );
 
-  const topics = React.useMemo(() => {
-    const set = new Set<string>();
-    for (const r of scoped) for (const t of r.topics) set.add(t);
-    return Array.from(set).sort((a, b) => a.localeCompare(b, locale));
-  }, [scoped, locale]);
-
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = scoped.filter((r) => {
       if (category !== "all" && r.category !== category) return false;
-      if (topic !== "all" && !r.topics.includes(topic)) return false;
       if (q) {
         const hay = `${r.title} ${r.excerpt} ${r.topics.join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -58,14 +50,13 @@ export function ResourceGrid({
       return [...list].sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
     }
     return list;
-  }, [scoped, query, category, topic, sort]);
+  }, [scoped, query, category, sort]);
 
-  const isFiltered = query.trim() !== "" || (!lockedCategory && category !== "all") || topic !== "all" || sort !== "recent";
+  const isFiltered = query.trim() !== "" || (!lockedCategory && category !== "all") || sort !== "recent";
 
   function reset() {
     setQuery("");
     setCategory(lockedCategory ?? "all");
-    setTopic("all");
     setSort("recent");
   }
 
@@ -114,19 +105,6 @@ export function ResourceGrid({
           </div>
         )}
         <div>
-          <label htmlFor="dg-grid-topic" className="sr-only">
-            {copy.grid.topicFilter}
-          </label>
-          <select id="dg-grid-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={controlClass}>
-            <option value="all">{copy.grid.allTopics}</option>
-            {topics.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
           <label htmlFor="dg-grid-sort" className="sr-only">
             {copy.grid.sortLabel}
           </label>
@@ -137,7 +115,7 @@ export function ResourceGrid({
         </div>
       </div>
 
-      <div className="mt-3 flex min-h-[2rem] items-center justify-between gap-3 text-xs text-slate-400">
+      <div className="mt-3 flex min-h-[2rem] items-center justify-between gap-3 text-sm text-slate-300">
         <span aria-live="polite">{scoped.length > 0 ? copy.grid.showing(filtered.length, scoped.length) : ""}</span>
         {isFiltered && (
           <button

@@ -11,7 +11,6 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { DevSecOpsLoop } from "@/components/devsecops/devsecops-loop";
-import { CyberAbeerMascot } from "@/components/brand/cyberabeer-mascot";
 import { ArrowRight, GraduationCap, ClipboardCheck, FileText, ListChecks } from "lucide-react";
 
 /**
@@ -30,7 +29,7 @@ const TITLE: B = {
 };
 const DESC: B = {
   en: "What DevSecOps means, how a development company can build security into every stage of delivery, the first 90 days, the standards to follow, and how CyberAbeer can help. In English and Arabic.",
-  ar: "ما معنى DevSecOps، وكيف تدمج شركة البرمجيات الأمن في كل مرحلة من مراحل التطوير، وما الذي تفعله في أول 90 يومًا، والمعايير التي تتبعها، وكيف تساعدك سايبر أبير. بالعربية والإنجليزية.",
+  ar: "ما معنى DevSecOps، وكيف تدمج شركة البرمجيات الأمن في كل مرحلة من مراحل التطوير، وما الذي تفعله في أول 90 يومًا، والمعايير التي تتبعها، وكيف تساعدك سايبر عبير. بالعربية والإنجليزية.",
 };
 
 const WHAT: B = {
@@ -201,7 +200,6 @@ export default async function DevSecOpsPage({ params }: { params: Promise<{ loca
           <h1 className="mt-4 font-display text-3xl font-bold text-text-primary tablet:text-4xl">{L(TITLE)}</h1>
           <p className="mt-4 text-lg text-text-secondary">{L(DESC)}</p>
         </div>
-        <CyberAbeerMascot size={150} />
       </header>
 
       <figure className="mt-8 overflow-hidden rounded-3xl shadow-lg">
@@ -252,7 +250,7 @@ export default async function DevSecOpsPage({ params }: { params: Promise<{ loca
       </section>
 
       <section className="mt-12" aria-labelledby="dso-help">
-        <h2 id="dso-help" className={h2}>{l === "ar" ? "كيف تساعدك سايبر أبير" : "How CyberAbeer can help"}</h2>
+        <h2 id="dso-help" className={h2}>{l === "ar" ? "كيف تساعدك سايبر عبير" : "How CyberAbeer can help"}</h2>
         <div className="mt-5 grid gap-4 tablet:grid-cols-2">
           {HELP.map(({ icon: Icon, t, b }) => (
             <div key={t.en} className="rounded-lg border border-border bg-surface p-5">

@@ -91,9 +91,11 @@ export default async function DataGovernanceHubPage({
           className="pointer-events-none absolute -top-40 start-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl rtl:translate-x-1/2"
         />
         <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-8 tablet:px-6 tablet:pb-20">
-          <SiteBreadcrumb
-            items={[{ label: tNav("home"), href: "/" }, { label: copy.hub.breadcrumb }]}
-          />
+          <div className="[&_*]:!text-slate-300">
+            <SiteBreadcrumb
+              items={[{ label: tNav("home"), href: "/" }, { label: copy.hub.breadcrumb }]}
+            />
+          </div>
           <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
             {copy.hub.eyebrow}
@@ -164,6 +166,32 @@ export default async function DataGovernanceHubPage({
               )}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Classification Companion announcement (2026-12-05) */}
+      <section data-brand="greentrust" aria-labelledby="dg-companion" className="border-b border-border bg-primary-50">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-6 tablet:flex-row tablet:items-center tablet:justify-between tablet:px-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-700">
+              {l === "ar" ? "جديد" : "New"}
+            </p>
+            <h2 id="dg-companion" className="mt-1 font-display text-lg font-semibold text-text-primary">
+              {l === "ar" ? "رفيق تصنيف البيانات من GreenTrust" : "GreenTrust Classification Companion"}
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-text-secondary">
+              {l === "ar"
+                ? "ضع سياستك موضع التطبيق: مستوى مقترح لكل ملف مع البند الذي يستند إليه، وقرار بشري في كل مرة، وسجل تدقيق كامل."
+                : "Put your policy into practice: a proposed level for every file with the clause behind it, a human decision every time, and a full audit trail."}
+            </p>
+          </div>
+          <Link
+            href="/data-governance/classification-companion"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-text-on-primary hover:bg-primary-hover"
+          >
+            {l === "ar" ? "اطلب عرضًا توضيحيًا" : "Request a demo"}
+            <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
+          </Link>
         </div>
       </section>
 

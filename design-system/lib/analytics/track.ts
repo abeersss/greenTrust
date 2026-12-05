@@ -47,6 +47,11 @@ declare global {
  * then "enterprise_contact_started" and "enterprise_enquiry_submitted" with
  * props { source: "aegis", interest: "aegis-demo" | "aegis-pilot" } from
  * components/forms/enterprise-enquiry-form.tsx.
+ *
+ * Classification Companion journey: "companion_page_viewed"
+ * (app/[locale]/data-governance/classification-companion/page.tsx), then the
+ * same enquiry events with { source: "classification-companion",
+ * interest: "companion-demo" | "companion-pilot" }.
  */
 export function trackEvent(event: string, props?: Record<string, string | number | boolean>): void {
   if (typeof window === "undefined" || !window.plausible) return;

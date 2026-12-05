@@ -126,6 +126,35 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* Classification Companion announcement (2026-12-05, CEO request) */}
+      <section
+        data-brand="greentrust"
+        aria-labelledby="companion-announce"
+        className="border-b border-border bg-primary-50"
+      >
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 py-8 text-center tablet:flex-row tablet:justify-between tablet:text-start">
+          <div>
+            <Badge variant="primary">{l === "ar" ? "جديد · حوكمة البيانات" : "New · Data Governance"}</Badge>
+            <h2 id="companion-announce" className="mt-2 font-display text-xl font-semibold text-text-primary">
+              {l === "ar"
+                ? "رفيق تصنيف البيانات من GreenTrust"
+                : "Introducing the GreenTrust Classification Companion"}
+            </h2>
+            <p className="mt-1 text-text-secondary">
+              {l === "ar"
+                ? "يحوّل سياسة التصنيف لديك إلى قواعد، ويقترح مستوى لكل ملف في Microsoft 365 مع البند الذي يدعمه، ويترك القرار لشخص مسؤول."
+                : "It turns your classification policy into rules, proposes a level for each Microsoft 365 file with the clause behind it, and leaves the decision to a person."}
+            </p>
+          </div>
+          <Button asChild className="shrink-0">
+            <Link href="/data-governance/classification-companion" className="plausible-event-name=Home+Companion">
+              {l === "ar" ? "اطلب عرضًا توضيحيًا" : "Request a demo"}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       {/* Two journeys */}
       <section className="mx-auto w-full max-w-6xl px-4 py-16 tablet:px-6">
         <h2 className="text-center font-display text-2xl font-semibold text-text-primary">

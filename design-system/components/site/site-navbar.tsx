@@ -97,11 +97,8 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
         { label: t("greentrust"), href: "/greentrust" },
         { label: t("freeTools"), href: "/free-tools" },
         { label: "DevSecOps", href: "/for-organizations/devsecops" },
-        {
-          label: locale === "ar" ? "تراست تشيك AI" : "TrustCheck AI",
-          href: "/trustlab/index.html",
-          external: true,
-        },
+        // TrustCheck AI (/trustlab) hidden from the site on 2026-12-05 at Dr. Abeer's request,
+        // until it is needed again. The pages still exist but are not linked or indexed.
       ],
     },
     {
@@ -109,7 +106,7 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
       href: "/labs",
       children: [
         {
-          label: locale === "ar" ? "مختبرات القرار من سايبر أبير" : "CyberAbeer Decision Labs",
+          label: locale === "ar" ? "مختبرات القرار من سايبر عبير" : "CyberAbeer Decision Labs",
           href: "/labs/decision-labs",
         },
         {
@@ -131,12 +128,24 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
       ],
     },
     {
+      // Data Governance moved out of Insights into the main menu (2026-12-05, CEO request),
+      // with the new GreenTrust Classification Companion beneath it.
+      label: locale === "ar" ? "حوكمة البيانات" : "Data Governance",
+      href: "/data-governance",
+      children: [
+        { label: locale === "ar" ? "موارد حوكمة البيانات" : "Data Governance resources", href: "/data-governance" },
+        {
+          label: locale === "ar" ? "رفيق تصنيف البيانات (جديد)" : "Classification Companion (new)",
+          href: "/data-governance/classification-companion",
+        },
+      ],
+    },
+    {
       label: t("insights"),
       href: "/insights",
       children: [
         { label: t("research"), href: "/research" },
         { label: t("learn"), href: "/learn" },
-        { label: locale === "ar" ? "حوكمة البيانات" : "Data Governance", href: "/data-governance" },
         { label: t("intelligence"), href: "/intelligence" },
         { label: t("books"), href: "/books" },
         { label: t("media"), href: "/media" },
