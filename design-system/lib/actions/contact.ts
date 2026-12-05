@@ -6,6 +6,7 @@ import { upsertContactByEmail, splitFullName } from "./contacts";
 import { actionError, actionSuccess, type ActionResult } from "./types";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
+import { notifyOwner } from "@/lib/email/notify-owner";
 
 /**
  * General contact form (Contact page). Writes a `leads` row (so the
@@ -60,6 +61,19 @@ export async function submitContactForm(input: ContactInput, pagePath: string): 
     if (messageError) throw messageError;
 
     void lead; // kept for potential future assessment_leads-style linking
+
+    await notifyOwner({
+      kind: "New contact message",
+      replyTo: parsed.data.email,
+      fields: [
+        ["Name", parsed.data.name],
+        ["Email", parsed.data.email],
+        ["Organization", parsed.data.organization],
+        ["Language", parsed.data.locale],
+        ["Page", pagePath],
+        ["Message", parsed.data.message],
+      ],
+    });
     return actionSuccess();
   } catch (err) {
     console.error("submitContactForm failed", err);

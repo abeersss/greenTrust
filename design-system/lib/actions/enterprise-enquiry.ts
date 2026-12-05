@@ -6,6 +6,7 @@ import { upsertContactByEmail, splitFullName } from "./contacts";
 import { actionError, actionSuccess, type ActionResult } from "./types";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
+import { notifyOwner } from "@/lib/email/notify-owner";
 import { sendEmail } from "@/lib/email/send";
 import { enterpriseEnquiryConfirmationEmail } from "@/lib/email/templates";
 
@@ -59,6 +60,20 @@ export async function submitEnterpriseEnquiry(input: EnterpriseEnquiryInput): Pr
     await sendEmail({
       to: parsed.data.email,
       ...enterpriseEnquiryConfirmationEmail(parsed.data.locale, parsed.data.name),
+    });
+
+    await notifyOwner({
+      kind: "New enterprise enquiry",
+      replyTo: parsed.data.email,
+      fields: [
+        ["Name", parsed.data.name],
+        ["Email", parsed.data.email],
+        ["Organization", parsed.data.organization],
+        ["Size", parsed.data.companySize],
+        ["Interest", parsed.data.interest],
+        ["Language", parsed.data.locale],
+        ["Message", parsed.data.message],
+      ],
     });
 
     return actionSuccess();
