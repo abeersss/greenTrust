@@ -7,6 +7,7 @@ import { actionError, actionSuccess, type ActionResult } from "./types";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 import { sendEmail } from "@/lib/email/send";
+import { notifyOwner } from "@/lib/email/notify-owner";
 
 const SEGMENT_COPY: Record<string, { en: { subject: string; body: string }; ar: { subject: string; body: string } }> = {
   cyber_intelligence_brief: {
@@ -88,6 +89,15 @@ export async function subscribeToNewsletter(input: NewsletterInput): Promise<Act
     if (error) throw error;
 
     await sendSubscriptionConfirmation(parsed.data.email, parsed.data.locale, parsed.data.segment);
+    await notifyOwner({
+      kind: "New newsletter subscriber",
+      replyTo: parsed.data.email,
+      fields: [
+        ["Email", parsed.data.email],
+        ["List", parsed.data.segment],
+        ["Language", parsed.data.locale],
+      ],
+    });
 
     return actionSuccess();
   } catch (err) {

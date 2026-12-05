@@ -28,6 +28,8 @@ export interface SendEmailInput {
     html: string;
     /** Defaults to EMAIL_FROM_ADDRESS, falling back to a CyberAbeer-branded Resend sandbox sender. */
   from?: string;
+    /** Optional reply-to address (used by owner alerts so a reply goes to the visitor). */
+  replyTo?: string;
 }
 
 export interface SendEmailResult {
@@ -59,6 +61,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
                           to: [input.to],
                           subject: input.subject,
                           html: input.html,
+                          ...(input.replyTo ? { reply_to: input.replyTo } : {}),
                 }),
         });
 

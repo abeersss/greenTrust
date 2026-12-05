@@ -14,6 +14,7 @@ import { actionError, actionSuccess, type ActionResult } from "./types";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
 import { sendEmail } from "@/lib/email/send";
+import { notifyOwner } from "@/lib/email/notify-owner";
 import { enterpriseEnquiryConfirmationEmail, greentrustResultEmail, welcomeEmail } from "@/lib/email/templates";
 import type { AppLocale } from "@/lib/i18n/config";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -162,6 +163,20 @@ export async function submitGreenTrustAssessment(
                                         ),
                 });
           }
+
+          await notifyOwner({
+                    kind: parsed.data.requestEnterpriseReview
+                      ? "Enterprise review requested (GreenTrust assessment)"
+                      : "New GreenTrust assessment lead",
+                    replyTo: parsed.data.email,
+                    fields: [
+                      ["Email", parsed.data.email],
+                      ["Organization", parsed.data.organization],
+                      ["Score", `${result.overallScore}/100`],
+                      ["Enterprise review", parsed.data.requestEnterpriseReview ? "Yes" : "No"],
+                      ["Language", parsed.data.locale],
+                    ],
+          });
       }
 
       return actionSuccess({ submissionId, result });
