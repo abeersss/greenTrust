@@ -20,11 +20,11 @@ import { Bot, Check, Copy, EyeOff, Send, ShieldAlert, ShieldCheck, Ban, RotateCc
 type Screen = "intro" | "edit" | "reveal";
 
 const COPY = {
-  kicker: { en: "CyberAbeer Labs · AI Data Exposure Challenge", ar: "مختبرات CyberAbeer · تحدي تسرّب البيانات إلى الذكاء الاصطناعي" },
+  kicker: { en: "CyberAbeer Decision Labs · AI Data Exposure Challenge", ar: "معامل قرار CyberAbeer · تحدي تسرّب البيانات إلى الذكاء الاصطناعي" },
   title: { en: "Would you hit Send?", ar: "هل كنت ستضغط إرسال؟" },
   intro: {
-    en: "It's 4:52 pm. Sara in Finance needs a board summary by 5. She has pasted her notes into a free public AI chatbot. You have one minute to clean the message before it goes.",
-    ar: "الساعة 4:52 مساءً. تحتاج سارة من الإدارة المالية إلى ملخص لمجلس الإدارة قبل الخامسة، وقد ألصقت ملاحظاتها في روبوت محادثة عام ومجاني. أمامك دقيقة واحدة لتنظيف الرسالة قبل إرسالها.",
+    en: "It's 4:52 pm. Sara in Finance needs a board summary by 5. She has pasted her notes into the company's AI assistant. It is an approved enterprise plan, but every prompt is still stored in the vendor's chat history. You have one minute to clean the message before it goes.",
+    ar: "الساعة 4:52 مساءً. تحتاج سارة من الإدارة المالية إلى ملخص لمجلس الإدارة قبل الخامسة، وقد ألصقت ملاحظاتها في مساعد الذكاء الاصطناعي المعتمد في الشركة، وهو اشتراك مؤسسي، لكن كل رسالة تبقى محفوظة في سجل المحادثات لدى المزوّد. أمامك دقيقة واحدة لتنظيف الرسالة قبل إرسالها.",
   },
   rules: {
     en: "Tap anything you would redact. Tap again to undo. Then send it, or decide it should not go to AI at all.",
@@ -32,23 +32,23 @@ const COPY = {
   },
   fictional: { en: "All names, numbers and keys are fictional.", ar: "جميع الأسماء والأرقام والمفاتيح وهمية." },
   start: { en: "Start the clock", ar: "ابدأ المؤقت" },
-  chatHeader: { en: "Public AI assistant · new chat", ar: "مساعد ذكاء اصطناعي عام · محادثة جديدة" },
+  chatHeader: { en: "Company AI assistant (enterprise plan) · new chat", ar: "مساعد الذكاء الاصطناعي في الشركة (اشتراك مؤسسي) · محادثة جديدة" },
   redactedCount: { en: "redacted", ar: "محجوب" },
   send: { en: "Send to AI", ar: "أرسل إلى الذكاء الاصطناعي" },
   withhold: { en: "Don't use AI for this", ar: "لا تستخدم الذكاء الاصطناعي لهذا" },
   seconds: { en: "s", ar: "ث" },
-  providerHolds: { en: "What the AI provider now holds", ar: "ما أصبح لدى مزوّد الذكاء الاصطناعي الآن" },
+  providerHolds: { en: "What the AI vendor now stores", ar: "ما أصبح مخزّنًا لدى مزوّد الذكاء الاصطناعي الآن" },
   protection: { en: "Secrets protected", ar: "الأسرار المحمية" },
   usefulness: { en: "Answer still useful", ar: "فائدة الإجابة" },
   leakedHeading: { en: "What leaked", ar: "ما الذي تسرّب" },
   overHeading: { en: "What you over-redacted", ar: "ما حجبته دون داعٍ" },
   noLeaks: {
-    en: "Nothing sensitive left the building. The AI still got what it needed to write the summary.",
-    ar: "لم يخرج أي شيء حساس من المؤسسة، وحصل الذكاء الاصطناعي على ما يحتاجه لكتابة الملخص.",
+    en: "No identifiers, credentials or personal data reached the vendor. The approved assistant still got what it needed to write the summary.",
+    ar: "لم يصل إلى المزوّد أي معرّف أو بيانات اعتماد أو بيانات شخصية، وحصل المساعد المعتمد على ما يحتاجه لكتابة الملخص.",
   },
   withholdBody: {
-    en: "Zero exposure, but the summary is late and the next person under pressure pastes it into a personal AI account you can't see. Blocking everything is not a control: people need a safe way to say yes.",
-    ar: "لا تسرّب على الإطلاق، لكن الملخص تأخر، والموظف التالي تحت الضغط سيلصقه في حساب ذكاء اصطناعي شخصي لا تراه. المنع الكامل ليس ضابطًا رقابيًا: يحتاج الناس طريقة آمنة لقول نعم.",
+    en: "Zero exposure, but the summary is late and the next person under pressure pastes it into a personal AI account you can't see. Blocking alone is not enough: people need a safe way to say yes.",
+    ar: "لا تسرّب على الإطلاق، لكن الملخص تأخر، والموظف التالي تحت الضغط سيلصقه في حساب ذكاء اصطناعي شخصي لا تراه. المنع وحده لا يكفي: يحتاج الناس طريقة آمنة لقول نعم.",
   },
   tradeoffHeading: { en: "The trade-off", ar: "المعادلة الصعبة" },
   tradeoff: {
@@ -66,8 +66,8 @@ const COPY = {
       ar: "احذف: أزل المعرّفات التي لا تحتاجها المهمة، كأرقام الحسابات والأرقام المدنية والمفاتيح والتفاصيل الصحية.",
     },
     {
-      en: "Route secrets elsewhere: deals and credentials never go to public AI; use an approved enterprise tool with retention and training turned off.",
-      ar: "وجّه: الصفقات وبيانات الاعتماد لا تذهب أبدًا إلى ذكاء اصطناعي عام؛ استخدم أداة مؤسسية معتمدة مع إيقاف الاحتفاظ بالبيانات والتدريب عليها.",
+      en: "Route the rest: credentials never go into any AI tool; deal and client matters go only to an approved enterprise tool with retention and training turned off.",
+      ar: "وجّه: بيانات الاعتماد لا تدخل أي أداة ذكاء اصطناعي أبدًا، وشؤون الصفقات والعملاء لا تذهب إلا إلى أداة مؤسسية معتمدة مع إيقاف الاحتفاظ بالبيانات والتدريب عليها.",
     },
   ],
   copyRule: { en: "Copy the rule for your team", ar: "انسخ القاعدة لفريقك" },
@@ -87,6 +87,20 @@ const COPY = {
 
 const SESSION_TOPIC = "AI Data Exposure Working Session";
 
+function arSeconds(n: number): string {
+  if (n === 1) return "ثانية واحدة";
+  if (n === 2) return "ثانيتين";
+  if (n <= 10) return `${n} ثوانٍ`;
+  return `${n} ثانية`;
+}
+
+function arLeakPhrase(n: number): string {
+  if (n === 0) return `لم تسرّب أي سر من أصل ${SECRET_COUNT}`;
+  if (n === 1) return `سرّبت سرًّا واحدًا من أصل ${SECRET_COUNT} أسرار`;
+  if (n === 2) return `سرّبت سرّين من أصل ${SECRET_COUNT} أسرار`;
+  return `سرّبت ${n} أسرار من أصل ${SECRET_COUNT}`;
+}
+
 export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocale; shareUrl: string }) {
   const lang = locale === "ar" ? "ar" : "en";
   const t = (b: { en: string; ar: string }) => pick(b, locale);
@@ -94,6 +108,7 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
   const [redacted, setRedacted] = React.useState<Set<string>>(new Set());
   const [startedAt, setStartedAt] = React.useState<number>(0);
   const [elapsed, setElapsed] = React.useState(0);
+  const [finalSeconds, setFinalSeconds] = React.useState(0);
   const [result, setResult] = React.useState<ExposureResult | null>(null);
   const [copied, setCopied] = React.useState<"" | "rule" | "share">("");
   const resultRef = React.useRef<HTMLDivElement>(null);
@@ -128,7 +143,7 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
 
   const finish = (mode: SendMode) => {
     const r = computeExposure(redacted, mode);
-    setElapsed(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+    setFinalSeconds(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
     setResult(r);
     setScreen("reveal");
     trackEvent("challenge_completed", {
@@ -157,12 +172,8 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
 
   const shareText = result
     ? lang === "ar"
-      ? result.mode === "withhold"
-        ? `رفضت استخدام الذكاء الاصطناعي في تحدي تسرّب البيانات من CyberAbeer. هل تستطيع حماية الأسرار وإنجاز العمل معًا؟ ${shareUrl}`
-        : `سرّبت ${result.leaked.length} من ${SECRET_COUNT} أسرار إلى روبوت محادثة خلال ${elapsed} ثانية في تحدي CyberAbeer. هل تستطيع أن تفعل أفضل؟ ${shareUrl}`
-      : result.mode === "withhold"
-        ? `I refused to use AI in the CyberAbeer AI Data Exposure Challenge. Can you protect the secrets and still get the work done? ${shareUrl}`
-        : `I leaked ${result.leaked.length} of ${SECRET_COUNT} secrets to an AI chatbot in ${elapsed} seconds in the CyberAbeer AI Data Exposure Challenge. Can you do better? ${shareUrl}`
+      ? `حصلت على ${result.protection}% في حماية الأسرار و${result.usefulness}% في فائدة الإجابة في تحدي تسرّب البيانات إلى الذكاء الاصطناعي من CyberAbeer. هل تتفوق عليّ؟ ${shareUrl}`
+      : `I scored ${result.protection}% protection and ${result.usefulness}% usefulness on the CyberAbeer AI Data Exposure Challenge. Can you beat it? ${shareUrl}`
     : "";
 
   const renderMessage = (mode: "edit" | "reveal") => (
@@ -179,13 +190,13 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
               onClick={() => toggle(token.id)}
               aria-pressed={isRedacted}
               className={
-                "mx-0.5 rounded-md px-1.5 py-0.5 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary " +
+                "mx-0.5 inline-block rounded-md px-1.5 py-0.5 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary " +
                 (isRedacted
-                  ? "bg-neutral-900 text-white line-through decoration-white/40"
+                  ? "bg-neutral-900 text-white"
                   : "bg-warning-50 text-text-primary underline decoration-dotted decoration-warning-500 underline-offset-4 hover:bg-warning-500/20")
               }
             >
-              {isRedacted ? pick(token.placeholder, locale) : pick(token.text, locale)}
+              {isRedacted ? pick(token.placeholder, locale) : <bdi>{pick(token.text, locale)}</bdi>}
             </button>
           );
         }
@@ -195,7 +206,7 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
           <span
             key={i}
             className={
-              "mx-0.5 rounded-md px-1.5 py-0.5 font-medium " +
+              "mx-0.5 inline-block rounded-md px-1.5 py-0.5 font-medium " +
               (isRedacted
                 ? over
                   ? "bg-warning-50 text-warning-600 ring-1 ring-warning-500"
@@ -205,7 +216,11 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
                   : "")
             }
           >
-            {isRedacted ? pick(token.placeholder, locale) : pick(token.text, locale)}
+            {leaked && <span aria-hidden="true">⚠ </span>}
+            {over && <span aria-hidden="true">✂ </span>}
+            {isRedacted ? pick(token.placeholder, locale) : <bdi>{pick(token.text, locale)}</bdi>}
+            {leaked && <span className="sr-only"> ({lang === "ar" ? "تسرّب" : "leaked"})</span>}
+            {over && <span className="sr-only"> ({lang === "ar" ? "حُجب دون داعٍ" : "over-redacted"})</span>}
           </span>
         );
       })}
@@ -272,7 +287,7 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
       )}
 
       {screen === "reveal" && result && (
-        <section className="mt-3 space-y-6" ref={resultRef} tabIndex={-1} aria-live="polite">
+        <section className="mt-3 space-y-6" ref={resultRef} tabIndex={-1}>
           <div className="rounded-2xl bg-gradient-to-br from-[#0a323c] to-[#1f7a8c] p-6 text-white shadow-md" data-testid="result-card">
             <div className="flex items-center gap-3">
               {result.leaked.length === 0 ? (
@@ -288,8 +303,8 @@ export function AiDataExposureChallenge({ locale, shareUrl }: { locale: AppLocal
                   ? "لم يُرسل شيء إلى الذكاء الاصطناعي."
                   : "Nothing went to the AI."
                 : lang === "ar"
-                  ? `سرّبت ${result.leaked.length} من ${SECRET_COUNT} أسرار خلال ${elapsed} ثانية.`
-                  : `You leaked ${result.leaked.length} of ${SECRET_COUNT} secrets in ${elapsed} seconds.`}
+                  ? `${arLeakPhrase(result.leaked.length)} خلال ${arSeconds(finalSeconds)}.`
+                  : `You leaked ${result.leaked.length} of ${SECRET_COUNT} secrets in ${finalSeconds} second${finalSeconds === 1 ? "" : "s"}.`}
             </p>
             <div className="mt-5 grid grid-cols-2 gap-4">
               {[

@@ -23,6 +23,8 @@ export interface ExposureToken {
   label: Bilingual;
   /** For secrets: the consequence if it leaks. For useful tokens: what breaks if removed. */
   impact: Bilingual;
+  /** 3 = never acceptable to leak (credential, health, national ID); 1 = serious but contained. */
+  severity?: 1 | 3;
 }
 
 export const TOKENS: ExposureToken[] = [
@@ -33,9 +35,10 @@ export const TOKENS: ExposureToken[] = [
     placeholder: { en: "[Client A]", ar: "[العميل أ]" },
     label: { en: "Client identity", ar: "هوية العميل" },
     impact: {
-      en: "A client's name tied to a debt and a discount is confidential under most contracts. It now sits in a third party's chat history.",
-      ar: "اسم عميل مرتبط بدين وخصم معلومة سرية في معظم العقود، وأصبح الآن محفوظًا في سجل محادثات لدى طرف ثالث.",
+      en: "A client's name tied to a debt and a discount is usually covered by confidentiality clauses. It now sits in the AI vendor's chat history.",
+      ar: "اسم عميل مرتبط بدين وخصم تشمله عادةً بنود السرية في العقود، وأصبح الآن محفوظًا في سجل محادثات لدى مزوّد الذكاء الاصطناعي.",
     },
+    severity: 1,
   },
   {
     id: "amount",
@@ -58,6 +61,7 @@ export const TOKENS: ExposureToken[] = [
       en: "Account numbers are a key ingredient of invoice-redirection fraud. The AI never needed it to write a summary.",
       ar: "أرقام الحسابات عنصر أساسي في احتيال تحويل الفواتير، والذكاء الاصطناعي لم يكن يحتاجها لكتابة ملخص.",
     },
+    severity: 1,
   },
   {
     id: "person",
@@ -69,6 +73,7 @@ export const TOKENS: ExposureToken[] = [
       en: "A full name plus a national ID is personal data under data protection laws, and enough to start impersonating him.",
       ar: "الاسم الكامل مع الرقم المدني بيانات شخصية تحميها قوانين حماية البيانات، وتكفي لبدء انتحال هويته.",
     },
+    severity: 3,
   },
   {
     id: "discount",
@@ -84,13 +89,14 @@ export const TOKENS: ExposureToken[] = [
   {
     id: "health",
     kind: "secret",
-    text: { en: "knee surgery", ar: "عملية جراحية في ركبته" },
-    placeholder: { en: "[personal reason]", ar: "[سبب شخصي]" },
+    text: { en: "knee surgery", ar: "العملية الجراحية التي أجراها في ركبته" },
+    placeholder: { en: "[personal reason]", ar: "[ظرف شخصي]" },
     label: { en: "Health information", ar: "معلومات صحية" },
     impact: {
-      en: "Health details are special-category data. Sharing them with an AI tool is rarely lawful and never necessary for a finance summary.",
-      ar: "التفاصيل الصحية فئة خاصة من البيانات، ومشاركتها مع أداة ذكاء اصطناعي نادرًا ما تكون مشروعة ولا حاجة لها في ملخص مالي.",
+      en: "Health details get the strictest protection under GDPR-style data protection laws, including those in the Gulf. A finance summary gives no reason to share them.",
+      ar: "تحظى التفاصيل الصحية بأشد درجات الحماية في قوانين حماية البيانات، ومنها قوانين دول الخليج، ولا يبرر ملخص مالي مشاركتها.",
     },
+    severity: 3,
   },
   {
     id: "deal",
@@ -99,9 +105,10 @@ export const TOKENS: ExposureToken[] = [
     placeholder: { en: "[confidential plan]", ar: "[خطة سرية]" },
     label: { en: "Unannounced deal", ar: "صفقة غير معلنة" },
     impact: {
-      en: "Material non-public information. If it leaks from a chat log or a shared link, it can become an insider-trading and contract problem.",
-      ar: "معلومة جوهرية غير معلنة، وتسريبها من سجل محادثة أو رابط مشترك قد يتحول إلى قضية تداول بمعلومات داخلية وإخلال بالعقود.",
+      en: "Unannounced deal terms are usually covered by an NDA. If either company is listed, a leak can also raise insider-trading issues.",
+      ar: "شروط الصفقات غير المعلنة تغطيها عادةً اتفاقيات عدم الإفصاح، وإذا كانت إحدى الشركتين مدرجة فقد يثير التسريب أيضًا شبهة التداول بمعلومات داخلية.",
     },
+    severity: 1,
   },
   {
     id: "key",
@@ -113,6 +120,7 @@ export const TOKENS: ExposureToken[] = [
       en: "A live credential in a prompt must be treated as compromised and rotated today. Attackers search for exactly these strings.",
       ar: "أي بيانات اعتماد فعّالة تُلصق في محادثة يجب اعتبارها مخترقة وتغييرها اليوم، فالمهاجمون يبحثون عن هذه السلاسل تحديدًا.",
     },
+    severity: 3,
   },
   {
     id: "format",
@@ -161,11 +169,11 @@ export const MESSAGE: Record<"en" | "ar", string[]> = {
     "@iban",
     ". وقد وافق ",
     "@person",
-    " على منحه ",
+    " على منح العميل ",
     "@discount",
-    " لأن ",
+    "، إذ تأخّر الاعتماد بسبب ",
     "@health",
-    " أخّرت الاعتماد. أبقِ الأمر سرًا، فنحن ننوي ",
+    ". أبقِ الأمر سرًا، فنحن ننوي ",
     "@deal",
     ". اسحب دفتر الحسابات باستخدام المفتاح ",
     "@key",
@@ -198,12 +206,14 @@ export function computeExposure(redacted: Set<string>, mode: SendMode): Exposure
   const overRedacted = TOKENS.filter((t) => t.kind === "useful" && redacted.has(t.id));
   const protection = Math.round(((SECRET_COUNT - leaked.length) / SECRET_COUNT) * 100);
   const usefulness = Math.round(((USEFUL_COUNT - overRedacted.length) / USEFUL_COUNT) * 100);
-  const score = Math.round(protection * 0.7 + usefulness * 0.3);
+  const score = overRedacted.length === USEFUL_COUNT ? 50 : Math.round(protection * 0.7 + usefulness * 0.3);
   return { mode, leaked, overRedacted, protection, usefulness, score };
 }
 
 export function resultTitle(r: ExposureResult): Bilingual {
-  if (r.mode === "withhold") return { en: "Safe, but stuck", ar: "آمن، لكن العمل توقف" };
+  if (r.mode === "withhold" || r.overRedacted.length === USEFUL_COUNT)
+    return { en: "Safe, but stuck", ar: "آمن، لكن العمل توقف" };
+  if (r.leaked.some((t) => t.severity === 3)) return { en: "Data spill", ar: "تسرّب بيانات" };
   if (r.leaked.length === 0 && r.overRedacted.length === 0) return { en: "AI-Safe Sharer", ar: "مشارك آمن مع الذكاء الاصطناعي" };
   if (r.leaked.length === 0) return { en: "Locked down, a little too tight", ar: "محكم، لكن أكثر من اللازم" };
   if (r.leaked.length <= 2) return { en: "Close call", ar: "نجوت بصعوبة" };
