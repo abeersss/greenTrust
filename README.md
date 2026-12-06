@@ -4,6 +4,8 @@ CyberAbeer is Dr. Abeer Alshammari's bilingual (Arabic/English) cybersecurity go
 
 **This README reflects the actual state of the code as of Phase 8. Application code exists and is functional — the earlier claim in this file that "application code has not been written yet" is no longer accurate and has been removed.**
 
+**GreenTrust Classification Companion (new, offline simulation):** a privacy-first, bilingual data classification companion for Microsoft 365 organizations lives in [`classification-companion/`](classification-companion/README.md). It is independent of the Next.js/Supabase site, uses only the Python standard library, and runs fully offline on a personal Windows PC.
+
 ## What is implemented
 
 **Public bilingual site** (English `/en/...`, Arabic `/ar/...`): Home, About, GreenTrust marketing page, CyberAbeer Labs marketing page, Free Tools, Research, Insights, Contact, with full SEO (hreflang, sitemap, robots.txt, structured data), RTL support, and self-hosted Arabic (Tajawal/Cairo) and Latin (Inter/Space Grotesk) fonts.

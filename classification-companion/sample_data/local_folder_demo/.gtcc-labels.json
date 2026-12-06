@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional sidecar used by LocalFolderConnector to simulate labels that already exist on files. Keys are file names; values are org level ids.",
+  "hr_onboarding_checklist.txt": "internal"
+}
