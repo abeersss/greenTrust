@@ -10,7 +10,8 @@ import type { Category, Finding, SiteScoreReport } from "./types";
  * submissions, no password attempts, and the page body is never read.
  */
 
-const DKIM_SELECTORS = ["google", "selector1", "selector2", "default", "k1", "s1", "dkim", "mail"];
+// hostingermail-a: Hostinger Email; resend: Resend (both common in Kuwait/GCC small business setups).
+const DKIM_SELECTORS = ["google", "selector1", "selector2", "default", "k1", "s1", "dkim", "mail", "resend", "hostingermail-a"];
 
 function f(
   id: string,
