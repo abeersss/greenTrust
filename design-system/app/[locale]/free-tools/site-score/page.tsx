@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
 import { PageViewTracker } from "@/components/analytics/page-view-tracker";
-import { NewsletterForm } from "@/components/forms/newsletter-form";
+import { SiteScoreChecker } from "@/components/free-tools/site-score-checker";
 import { Badge } from "@/components/ui/badge";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
@@ -12,20 +12,19 @@ import { Mail, Lock, ShieldCheck, Globe, MessageSquareWarning, Info } from "luci
 /**
  * SiteScore announcement (2026-12-05, CEO instruction): a free,
  * look-only website security grade for any company, in English and
- * Arabic, plus an "Is this a scam?" message checker. This page only
- * announces the tools while they are built; nothing here scans
- * anything yet. The disclaimer is required by the CEO and states the
+ * Arabic. Live since 2026-12-05 (CEO approved launch); the checks run
+ * in app/api/site-score with the CEO's security rules. The disclaimer is required by the CEO and states the
  * look-only limits: public information only, no port scanning, no
  * password testing, guidance not a guarantee.
  */
 const C = {
   title: { en: "SiteScore: a free security grade for any website", ar: "سايت سكور: تقييم أمني مجاني لأي موقع" },
-  kicker: { en: "Coming soon · Free for everyone", ar: "قريبًا · مجاني للجميع" },
+  kicker: { en: "Free for everyone · New", ar: "مجاني للجميع · جديد" },
   intro: {
-    en: "Type any company's website and get a one-page grade in seconds, in English or Arabic, with plain advice on what to fix first. We are building it now.",
-    ar: "اكتب موقع أي شركة واحصل خلال ثوانٍ على تقييم من صفحة واحدة، بالعربية أو الإنجليزية، مع نصائح واضحة بما يجب إصلاحه أولًا. نعمل على بنائه الآن.",
+    en: "Type any company's website and get a one-page grade in seconds, in English or Arabic, with plain advice on what to fix first.",
+    ar: "اكتب موقع أي شركة واحصل خلال ثوانٍ على تقييم من صفحة واحدة، بالعربية أو الإنجليزية، مع نصائح واضحة بما يجب إصلاحه أولًا.",
   },
-  checksHeading: { en: "What SiteScore will check", ar: "ما الذي سيفحصه سايت سكور" },
+  checksHeading: { en: "What SiteScore checks", ar: "ما الذي يفحصه سايت سكور" },
   checks: [
     {
       icon: Mail,
@@ -78,10 +77,6 @@ const C = {
       en: "Public domain registry records (RDAP, the modern WHOIS), for dates such as when the domain expires.",
       ar: "سجلات تسجيل النطاقات العامة (RDAP، النسخة الحديثة من WHOIS)، لمعرفة تواريخ مثل موعد انتهاء النطاق.",
     },
-    {
-      en: "Public Certificate Transparency logs, which list every certificate issued for a domain.",
-      ar: "سجلات شفافية الشهادات العامة، التي تُدرج كل شهادة صدرت لأي نطاق.",
-    },
   ],
   sourcesNote: {
     en: "We do not use port scanners or internet-scanning services, and we never send attack or test traffic to any website.",
@@ -100,20 +95,24 @@ const C = {
   disclaimerHeading: { en: "Disclaimer", ar: "إخلاء مسؤولية" },
   disclaimer: [
     {
-      en: "SiteScore will only read information that a website already makes public to every visitor. It will not scan ports, test passwords, or try to break into or disrupt any system.",
-      ar: "سيقرأ سايت سكور فقط المعلومات التي يعرضها الموقع علنًا لكل زائر، ولن يفحص المنافذ أو يجرّب كلمات المرور أو يحاول اختراق أي نظام أو تعطيله.",
+      en: "SiteScore only reads information that a website already makes public to every visitor. It does not scan ports, test passwords, or try to break into or disrupt any system.",
+      ar: "يقرأ سايت سكور فقط المعلومات التي يعرضها الموقع علنًا لكل زائر، ولا يفحص المنافذ ولا يجرّب كلمات المرور ولا يحاول اختراق أي نظام أو تعطيله.",
     },
     {
       en: "A score covers only what is visible from outside. It is not a full security assessment, an audit or a certification, and a good grade does not mean a company is secure.",
       ar: "يغطي التقييم ما يظهر من الخارج فقط، وليس تقييمًا أمنيًا شاملًا أو تدقيقًا أو شهادة، والدرجة الجيدة لا تعني أن الشركة آمنة.",
     },
     {
+      en: "Only check websites you own or have a legitimate reason to look at. You are responsible for how you use the results.",
+      ar: "افحص فقط المواقع التي تملكها أو لديك سبب مشروع للاطلاع عليها، وأنت مسؤول عن طريقة استخدامك للنتائج.",
+    },
+    {
       en: "Results, including from the scam checker, are guidance provided as is, without any guarantee. Always confirm with the company or your bank through an official channel before acting.",
       ar: "النتائج، ومنها نتائج فاحص رسائل الاحتيال، إرشادية وتُقدَّم كما هي دون أي ضمان. تحقّق دائمًا من الشركة أو البنك عبر قناة رسمية قبل اتخاذ أي إجراء.",
     },
     {
-      en: "We will keep as little as possible of what you submit and will never publish it.",
-      ar: "سنحتفظ بأقل قدر ممكن مما ترسله، ولن ننشره أبدًا.",
+      en: "We do not store the websites you check or publish any results.",
+      ar: "لا نحتفظ بالمواقع التي تفحصها ولا ننشر أي نتائج.",
     },
   ],
 } as const;
@@ -153,6 +152,10 @@ export default async function SiteScorePage({ params }: { params: Promise<{ loca
         <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">{C.intro[l]}</p>
       </header>
 
+      <div className="mt-10">
+        <SiteScoreChecker locale={l} />
+      </div>
+
       <section aria-labelledby="ss-checks" className="mt-12">
         <h2 id="ss-checks" className="font-display text-xl font-semibold text-text-primary">
           {C.checksHeading[l]}
@@ -187,15 +190,6 @@ export default async function SiteScorePage({ params }: { params: Promise<{ loca
         <p className="mt-2 text-text-secondary">{C.alsoBody[l]}</p>
       </section>
 
-      <section aria-labelledby="ss-notify" className="mt-10 rounded-lg border border-primary/40 bg-surface p-6">
-        <h2 id="ss-notify" className="font-display text-xl font-semibold text-text-primary">
-          {C.notifyHeading[l]}
-        </h2>
-        <p className="mt-2 text-text-secondary">{C.notifyBody[l]}</p>
-        <div className="mt-4 max-w-md">
-          <NewsletterForm locale={l} />
-        </div>
-      </section>
 
       <section aria-labelledby="ss-disclaimer" className="mt-10 rounded-lg border border-border bg-surface p-6">
         <h2 id="ss-disclaimer" className="flex items-center gap-2 font-semibold text-text-primary">
