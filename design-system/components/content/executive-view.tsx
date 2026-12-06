@@ -16,12 +16,12 @@ export function ExecutiveView({ summary, title }: ExecutiveViewProps) {
   if (!summary) return null;
 
   return (
-    <div className="not-prose mt-8 rounded-card border border-primary-200 bg-primary-50 p-5 tablet:p-6">
+    <div className="not-prose mt-8 rounded-card border border-primary-200 bg-surface-tint p-5 tablet:p-6">
       <div className="flex items-center gap-2">
-        <Briefcase className="h-5 w-5 text-primary-700" aria-hidden="true" />
-        <h2 className="font-display text-base font-semibold text-primary-900">{title}</h2>
+        <Briefcase className="h-5 w-5 text-primary-700 dark:text-primary-300" aria-hidden="true" />
+        <h2 className="font-display text-base font-semibold text-text-primary">{title}</h2>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-primary-900">{summary}</p>
+      <p className="mt-3 text-sm leading-relaxed text-text-secondary">{summary}</p>
     </div>
   );
 }

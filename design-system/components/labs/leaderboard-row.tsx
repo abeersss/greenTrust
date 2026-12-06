@@ -30,7 +30,7 @@ export function LeaderboardRow({ rank, name, avatarUrl, level, xp, isCurrentUser
     <div
       className={cn(
         "flex items-center gap-3 rounded-md px-3 py-2.5",
-        isCurrentUser && "bg-primary-50 ring-1 ring-primary-100"
+        isCurrentUser && "bg-surface-tint ring-1 ring-primary-100"
       )}
     >
       <span

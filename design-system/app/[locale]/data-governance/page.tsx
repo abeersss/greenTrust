@@ -170,10 +170,10 @@ export default async function DataGovernanceHubPage({
       </section>
 
       {/* Classification Companion announcement (2026-12-05) */}
-      <section data-brand="greentrust" aria-labelledby="dg-companion" className="border-b border-border bg-primary-50">
+      <section data-brand="greentrust" aria-labelledby="dg-companion" className="border-b border-border bg-surface-tint">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-6 tablet:flex-row tablet:items-center tablet:justify-between tablet:px-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-700 dark:text-primary-300">
               {l === "ar" ? "جديد" : "New"}
             </p>
             <h2 id="dg-companion" className="mt-1 font-display text-lg font-semibold text-text-primary">

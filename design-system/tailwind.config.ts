@@ -27,6 +27,7 @@ const config: Config = {
         bg: "var(--color-bg)",
         surface: "var(--color-surface)",
         "surface-raised": "var(--color-surface-raised)",
+        "surface-tint": "var(--color-surface-tint)",
         border: {
           DEFAULT: "var(--color-border)",
           strong: "var(--color-border-strong)",

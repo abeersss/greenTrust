@@ -304,6 +304,23 @@
   --color-text-muted: var(--neutral-300);
 }
 
+/* Tinted surface (2026-12-06, CEO report: GreenTrust banner on the home
+ * page had white text on a pale green panel in dark mode). bg-primary-50
+ * is a light brand tint in every theme, so it only suits chips that pair
+ * it with dark text-primary-700. Panels and sections that hold normal
+ * text-text-* copy use bg-surface-tint instead: the brand tint in light
+ * mode, a dark surface washed with the brand colour in dark mode.
+ * Declared on every [data-brand] element (not only :root) so the var()
+ * resolves to that element's own brand colours. */
+:root,
+[data-brand] {
+  --color-surface-tint: var(--color-primary-50);
+}
+.dark,
+.dark [data-brand] {
+  --color-surface-tint: color-mix(in srgb, var(--color-primary-300) 14%, var(--neutral-900));
+}
+
 .dark[data-brand="cyberabeer"],
 .dark [data-brand="cyberabeer"] {
   --color-primary: var(--color-primary-300);

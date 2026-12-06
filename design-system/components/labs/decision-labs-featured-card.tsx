@@ -35,7 +35,7 @@ export function DecisionLabsFeaturedCard({ locale, href, icon, kicker, title, bo
     <Link
       href={href}
       onClick={handleClick}
-      className="group block overflow-hidden rounded-2xl border border-primary-200 bg-gradient-to-br from-primary-50 to-surface p-8 shadow-sm transition-all duration-fast hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 tablet:p-12"
+      className="group block overflow-hidden rounded-2xl border border-primary-200 bg-gradient-to-br from-surface-tint to-surface p-8 shadow-sm transition-all duration-fast hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 tablet:p-12"
     >
       <Badge variant="primary" className="mb-4">
         {kicker}

@@ -240,7 +240,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
               a deterministic color scheme; the icon is the simplest
               correct representation of "this is a person's account". */}
           <span
-            className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary tablet:h-14 tablet:w-14"
+            className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-tint text-primary tablet:h-14 tablet:w-14"
             aria-hidden="true"
           >
             <User className="h-6 w-6 tablet:h-7 tablet:w-7" />

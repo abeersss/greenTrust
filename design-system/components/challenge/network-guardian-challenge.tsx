@@ -932,7 +932,7 @@ function WorkstationScreen({
                 onFocus={() => onHoverControl(control.id)}
                 onBlur={() => onHoverControl(null)}
                 className={`flex w-full items-start gap-3 rounded-md border p-3 text-start transition-colors ${
-                  active ? "border-primary bg-primary-50" : disabled ? "border-border bg-surface opacity-50 cursor-not-allowed" : "border-border bg-surface"
+                  active ? "border-primary bg-surface-tint" : disabled ? "border-border bg-surface opacity-50 cursor-not-allowed" : "border-border bg-surface"
                 }`}
               >
                 <div

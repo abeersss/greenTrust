@@ -130,7 +130,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section
         data-brand="greentrust"
         aria-labelledby="companion-announce"
-        className="border-b border-border bg-primary-50"
+        className="border-b border-border bg-surface-tint"
       >
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 py-8 text-center tablet:flex-row tablet:justify-between tablet:text-start">
           <div>

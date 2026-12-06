@@ -194,8 +194,8 @@ export default async function ClassificationCompanionPage({ params }: { params: 
       </section>
 
       <section className="mx-auto max-w-4xl px-4 tablet:px-6" aria-labelledby="companion-status">
-        <div className="rounded-lg border border-primary-300 bg-primary-50 p-5">
-          <h2 id="companion-status" className="font-semibold text-primary-700">
+        <div className="rounded-lg border border-primary-300 bg-surface-tint p-5">
+          <h2 id="companion-status" className="font-semibold text-primary-700 dark:text-primary-300">
             {c.statusTitle}
           </h2>
           <p className="mt-1 text-sm text-text-secondary">{c.statusBody}</p>

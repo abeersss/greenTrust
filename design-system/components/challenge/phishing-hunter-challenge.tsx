@@ -1016,7 +1016,7 @@ function VerdictScreen({
               <label
                 key={action}
                 className={`flex cursor-pointer items-center gap-2 rounded-md border p-2.5 text-sm ${
-                  responseActions.includes(action) ? "border-primary bg-primary-50" : "border-border"
+                  responseActions.includes(action) ? "border-primary bg-surface-tint" : "border-border"
                 }`}
               >
                 <input
