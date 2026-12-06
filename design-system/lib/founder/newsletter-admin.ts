@@ -82,3 +82,33 @@ export async function getCampaignsForFounder(): Promise<FounderCampaignRow[]> {
     return [];
   }
 }
+
+export interface FounderDraftRow {
+  id: string;
+  segment: string;
+  subject: string;
+  createdAt: string;
+}
+
+/** Agent-prepared campaigns (status 'draft') waiting for the founder to preview and approve. Oldest first. */
+export async function getDraftCampaignsForFounder(): Promise<FounderDraftRow[]> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("newsletter_campaigns")
+      .select("id, segment, subject, created_at")
+      .eq("status", "draft")
+      .order("created_at", { ascending: true })
+      .limit(20);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: row.id as string,
+      segment: row.segment as string,
+      subject: row.subject as string,
+      createdAt: row.created_at as string,
+    }));
+  } catch (err) {
+    console.error("getDraftCampaignsForFounder failed, returning empty list", err);
+    return [];
+  }
+}
