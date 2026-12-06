@@ -180,7 +180,10 @@ export type HeadResult = {
  * only https is followed (except the very first http:// probe, which
  * only checks whether the site sends visitors to https).
  */
-export async function visit(startUrl: string, opts: { maxRedirects?: number } = {}): Promise<HeadResult> {
+export async function visit(
+  startUrl: string,
+  opts: { maxRedirects?: number; allowHttp?: boolean } = {},
+): Promise<HeadResult> {
   const maxRedirects = opts.maxRedirects ?? 3;
   let url = new URL(startUrl);
   for (let i = 0; ; i++) {
@@ -188,10 +191,13 @@ export async function visit(startUrl: string, opts: { maxRedirects?: number } = 
     const loc = res.headers.location;
     if (res.status >= 300 && res.status < 400 && loc && i < maxRedirects) {
       const next = new URL(Array.isArray(loc) ? loc[0]! : loc, url);
-      if (next.protocol !== "https:") {
+      const httpHopAllowed = opts.allowHttp && next.protocol === "http:";
+      if (next.protocol !== "https:" && !httpHopAllowed) {
         return { status: res.status, headers: res.headers, finalUrl: next.toString(), redirects: i + 1 };
       }
-      if (next.port && next.port !== "443") throw new BlockedAddressError("blocked_port");
+      if (next.port && next.port !== (next.protocol === "https:" ? "443" : "80")) {
+        throw new BlockedAddressError("blocked_port");
+      }
       if (next.username || next.password) throw new BlockedAddressError("blocked_credentials");
       url = next;
       continue;

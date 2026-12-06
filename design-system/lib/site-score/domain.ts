@@ -55,7 +55,10 @@ export function normalizeDomain(raw: unknown): DomainResult {
   // Numeric-only hosts such as "2130706433" or "127.1" are IP tricks.
   if (/^[0-9.]+$/.test(ascii) || /^0x/i.test(ascii)) return { ok: false, reason: "ip_not_allowed" };
 
-  const labels = ascii.split(".");
+  let labels = ascii.split(".");
+  // "www.example.com" → "example.com": email and registry records live on
+  // the main name, and the page check tries www. on its own.
+  if (labels[0] === "www" && labels.length > 2) labels = labels.slice(1);
   if (labels.length < 2) return { ok: false, reason: "not_a_domain" };
   if (!labels.every((l) => LABEL.test(l))) return { ok: false, reason: "not_a_domain" };
   if (!TLD.test(labels[labels.length - 1]!)) return { ok: false, reason: "not_a_domain" };
@@ -66,5 +69,5 @@ export function normalizeDomain(raw: unknown): DomainResult {
     return { ok: false, reason: "internal_name" };
   }
 
-  return { ok: true, domain: ascii };
+  return { ok: true, domain: labels.join(".") };
 }

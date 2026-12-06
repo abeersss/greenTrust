@@ -165,7 +165,7 @@ export async function runSiteScore(domain: string): Promise<SiteScoreReport> {
       const host = reach?.host ?? domain;
       const [cert, httpProbe] = await Promise.all([
         reach ? readCertificate(host).catch(() => null) : Promise.resolve(null),
-        visit(`http://${host}/`, { maxRedirects: 3 }).catch((e) => {
+        visit(`http://${host}/`, { maxRedirects: 3, allowHttp: true }).catch((e) => {
           if (e instanceof BlockedAddressError) throw e;
           return "closed" as const;
         }),
