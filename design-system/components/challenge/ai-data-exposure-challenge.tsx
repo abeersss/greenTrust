@@ -11,13 +11,18 @@ import {
   computeExposure,
   resultTitle,
   isCertificatePass,
+  labsProgress,
+  AI_DATA_EXPOSURE_CHALLENGE_KEY,
   type ExposureResult,
   type SendMode,
 } from "@/lib/challenges/ai-data-exposure";
 import { trackEvent } from "@/lib/analytics/track";
 import { AiDataExposureCertificateClaim } from "./ai-data-exposure-certificate";
+import { InlineRegisterForm } from "./inline-register-form";
+import { getOrCreateAnonId } from "@/lib/challenges/anon-session";
+import { saveAnonymousChallengeProgress, claimChallengeForCurrentUser } from "@/lib/actions/challenge";
 import type { AppLocale } from "@/lib/i18n/config";
-import { Bot, Check, Copy, EyeOff, Send, ShieldAlert, ShieldCheck, Ban, RotateCcw, Share2, Clock } from "lucide-react";
+import { Bot, Check, Copy, EyeOff, Send, ShieldAlert, ShieldCheck, Ban, RotateCcw, Share2, Clock, Sparkles, Award } from "lucide-react";
 
 type Screen = "intro" | "edit" | "reveal";
 
@@ -84,6 +89,34 @@ const COPY = {
   ctaPrimary: { en: "Request a working session", ar: "اطلب جلسة عمل" },
   ctaSecondary: { en: "Check your AI governance in 3 minutes", ar: "افحص حوكمة الذكاء الاصطناعي في 3 دقائق" },
   again: { en: "Try again", ar: "حاول مرة أخرى" },
+  xpLabel: { en: "XP earned", ar: "نقاط الخبرة" },
+  badgeName: { en: "AI Prompt Guardian badge", ar: "شارة حارس أوامر الذكاء الاصطناعي" },
+  badgeEarned: {
+    en: "Unlocked: you sent a useful prompt with zero secrets leaked.",
+    ar: "حصلت عليها: أرسلت أمرًا مفيدًا دون تسريب أي سر.",
+  },
+  badgeLocked: {
+    en: "Send a useful prompt with zero leaks and a score of 80% or more to unlock it.",
+    ar: "أرسل أمرًا مفيدًا دون أي تسريب وبنتيجة 80% أو أكثر لتحصل عليها.",
+  },
+  saving: { en: "Saving to your account…", ar: "جارٍ الحفظ في حسابك…" },
+  saved: { en: "Saved to your account.", ar: "تم الحفظ في حسابك." },
+  savedBefore: {
+    en: "Your first result from this device is already saved to your account. Replays don't add XP.",
+    ar: "نتيجتك الأولى من هذا الجهاز محفوظة في حسابك، وإعادة اللعب لا تضيف نقاط خبرة.",
+  },
+  saveFailed: {
+    en: "We could not save this result to your account right now. Your result is still shown here.",
+    ar: "تعذّر حفظ هذه النتيجة في حسابك الآن، ونتيجتك ما زالت معروضة هنا.",
+  },
+  keepHeading: { en: "Keep your XP and badge", ar: "احتفظ بنقاطك وشارتك" },
+  keepBody: {
+    en: "Create a free account to add this result to your CyberAbeer Labs profile, next to your other labs.",
+    ar: "أنشئ حسابًا مجانيًا لإضافة هذه النتيجة إلى ملفك في معامل CyberAbeer بجانب بقية المعامل.",
+  },
+  keepOpen: { en: "Save my XP", ar: "احفظ نقاطي" },
+  keepCta: { en: "Create account and save", ar: "أنشئ الحساب واحفظ" },
+  keepLogin: { en: "Already have an account? Log in to save it.", ar: "لديك حساب؟ سجّل الدخول لحفظها." },
   moreLabs: { en: "More Decision Labs", ar: "المزيد من معامل القرار" },
 } as const;
 
@@ -104,6 +137,7 @@ function arLeakPhrase(n: number): string {
 }
 
 const LAST_RESULT_KEY = "cyberabeer:ai-data-exposure:last";
+const PENDING_CLAIM_KEY = "cyberabeer:ai-data-exposure:pending-claim";
 
 export function AiDataExposureChallenge({
   locale,
@@ -126,6 +160,36 @@ export function AiDataExposureChallenge({
   const [result, setResult] = React.useState<ExposureResult | null>(null);
   const [copied, setCopied] = React.useState<"" | "rule" | "share">("");
   const resultRef = React.useRef<HTMLDivElement>(null);
+  const [anonId, setAnonId] = React.useState("");
+  const [claim, setClaim] = React.useState<ClaimState>({ state: "idle" });
+  const [showRegister, setShowRegister] = React.useState(false);
+
+  React.useEffect(() => {
+    try {
+      setAnonId(getOrCreateAnonId());
+    } catch {
+      // storage unavailable: the lab still plays, the run just isn't saved
+    }
+  }, []);
+
+  // Signed-in players get the run attached to their account straight
+  // away (same claimForUser path as the other Decision Labs: idempotent,
+  // a replay never adds XP twice).
+  const claimForAccount = React.useCallback(
+    (id: string) => {
+      if (!signedIn || !id) return;
+      setClaim({ state: "saving" });
+      claimChallengeForCurrentUser({ anonId: id, challengeKey: AI_DATA_EXPOSURE_CHALLENGE_KEY })
+        .then((res) => {
+          if (res.status === "success" && res.data) {
+            setClaim({ state: "saved", ...res.data });
+            if (res.data.badgeAwarded) trackEvent("badge_awarded", { challenge: "ai-data-exposure", locale });
+          } else setClaim({ state: "error" });
+        })
+        .catch(() => setClaim({ state: "error" }));
+    },
+    [signedIn, locale]
+  );
 
   React.useEffect(() => {
     if (screen !== "edit") return;
@@ -158,9 +222,25 @@ export function AiDataExposureChallenge({
     }
   }, []);
 
+  // A guest who finished a run and then logged in: attach that saved run
+  // to their account on the next visit (the ?claim=1 certificate return
+  // lands here too). Runs after claimForAccount is defined.
+  React.useEffect(() => {
+    if (!signedIn) return;
+    try {
+      if (window.localStorage.getItem(PENDING_CLAIM_KEY) !== "1") return;
+      window.localStorage.removeItem(PENDING_CLAIM_KEY);
+      claimForAccount(getOrCreateAnonId());
+    } catch {
+      // storage unavailable; nothing to claim
+    }
+  }, [signedIn, claimForAccount]);
+
   const start = () => {
     setRedacted(new Set());
     setResult(null);
+    setClaim({ state: "idle" });
+    setShowRegister(false);
     setStartedAt(Date.now());
     setElapsed(0);
     setScreen("edit");
@@ -191,6 +271,37 @@ export function AiDataExposureChallenge({
     }
     setResult(r);
     setScreen("reveal");
+    // Best-effort server copy of the run (anonymous, no account needed);
+    // never blocks the reveal. Signed-in players then claim it.
+    if (anonId) {
+      const progress = labsProgress(r);
+      void saveAnonymousChallengeProgress({
+        anonId,
+        challengeKey: AI_DATA_EXPOSURE_CHALLENGE_KEY,
+        status: "completed",
+        currentStep: 1,
+        score: progress.score,
+        xpEarned: progress.xp,
+        hintsUsed: 0,
+        stepsState: { redacted: [...redacted], mode, seconds, leaked: r.leaked.length, overRedacted: r.overRedacted.length },
+        locale,
+      })
+        .then((res) => {
+          if (res.status !== "success") {
+            if (signedIn) setClaim({ state: "error" });
+          } else if (signedIn) claimForAccount(anonId);
+          else {
+            try {
+              window.localStorage.setItem(PENDING_CLAIM_KEY, "1");
+            } catch {
+              // storage unavailable; the inline sign-up below still works
+            }
+          }
+        })
+        .catch(() => {
+          if (signedIn) setClaim({ state: "error" });
+        });
+    }
     trackEvent("challenge_completed", {
       challenge: "ai-data-exposure",
       locale,
@@ -386,6 +497,25 @@ export function AiDataExposureChallenge({
             />
           )}
 
+          <XpPanel
+            locale={locale}
+            result={result}
+            signedIn={signedIn}
+            anonId={anonId}
+            claim={claim}
+            showRegister={showRegister}
+            onOpenRegister={() => setShowRegister(true)}
+            onRegistered={(data) => {
+              setClaim({ state: "saved", ...data });
+              try {
+                window.localStorage.removeItem(PENDING_CLAIM_KEY);
+              } catch {
+                // storage unavailable; nothing to clear
+              }
+              if (data.badgeAwarded) trackEvent("badge_awarded", { challenge: "ai-data-exposure", locale });
+            }}
+          />
+
           {result.mode === "withhold" ? (
             <p className="rounded-xl border border-warning-500 bg-warning-50 p-4 text-text-primary">{t(COPY.withholdBody)}</p>
           ) : (
@@ -481,6 +611,100 @@ export function AiDataExposureChallenge({
           </div>
         </section>
       )}
+    </div>
+  );
+}
+
+type ClaimState =
+  | { state: "idle" | "saving" | "error" }
+  | { state: "saved"; xpAwarded: number; badgeAwarded: boolean };
+
+function XpPanel({
+  locale,
+  result,
+  signedIn,
+  anonId,
+  claim,
+  showRegister,
+  onOpenRegister,
+  onRegistered,
+}: {
+  locale: AppLocale;
+  result: ExposureResult;
+  signedIn: boolean;
+  anonId: string;
+  claim: ClaimState;
+  showRegister: boolean;
+  onOpenRegister: () => void;
+  onRegistered: (data: { xpAwarded: number; badgeAwarded: boolean }) => void;
+}) {
+  const t = (b: { en: string; ar: string }) => pick(b, locale);
+  const { xp } = labsProgress(result);
+  const passed = isCertificatePass(result);
+  const saved = claim.state === "saved";
+
+  return (
+    <div className="rounded-2xl border border-border bg-surface-raised p-5" data-testid="xp-panel">
+      <div className="flex flex-col gap-4 tablet:flex-row tablet:items-center">
+        <div className="flex items-center gap-3">
+          <Sparkles className="h-7 w-7 shrink-0 text-xp" aria-hidden="true" />
+          <div>
+            <div className="font-display text-2xl font-bold tabular-nums text-text-primary" data-testid="xp-value">
+              +{xp}
+            </div>
+            <div className="text-sm text-text-muted">{t(COPY.xpLabel)}</div>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 tablet:ms-6 tablet:border-s tablet:border-border tablet:ps-6">
+          <Award
+            className={"h-7 w-7 shrink-0 " + (passed ? "text-[#c9a227]" : "text-text-muted opacity-60")}
+            aria-hidden="true"
+          />
+          <div>
+            <div className="font-semibold text-text-primary">{t(COPY.badgeName)}</div>
+            <div className="text-sm text-text-secondary" data-testid="badge-status">
+              {passed ? t(COPY.badgeEarned) : t(COPY.badgeLocked)}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {signedIn || saved ? (
+        <p className="mt-4 text-sm text-text-secondary" role="status" data-testid="xp-status">
+          {claim.state === "saving" && t(COPY.saving)}
+          {claim.state === "error" && t(COPY.saveFailed)}
+          {claim.state === "saved" && (claim.xpAwarded > 0 || claim.badgeAwarded ? t(COPY.saved) : t(COPY.savedBefore))}
+        </p>
+      ) : anonId ? (
+        <div className="mt-4 border-t border-border pt-4">
+          <h2 className="font-semibold text-text-primary">{t(COPY.keepHeading)}</h2>
+          <p className="mt-1 text-sm text-text-secondary">{t(COPY.keepBody)}</p>
+          {showRegister ? (
+            <div className="mt-3">
+              <InlineRegisterForm
+                locale={locale}
+                anonId={anonId}
+                challengeKey={AI_DATA_EXPOSURE_CHALLENGE_KEY}
+                registerCta={t(COPY.keepCta)}
+                onRegistered={onRegistered}
+              />
+            </div>
+          ) : (
+            <Button variant="outline" className="mt-3" onClick={onOpenRegister} data-testid="xp-save-open">
+              {t(COPY.keepOpen)}
+            </Button>
+          )}
+          <p className="mt-3 text-sm">
+            <a
+              href={`/${locale}/login?next=${encodeURIComponent(`/${locale}/challenge/ai-data-exposure${passed ? "?claim=1" : ""}`)}`}
+              className="font-medium text-primary hover:underline"
+              data-testid="xp-login"
+            >
+              {t(COPY.keepLogin)}
+            </a>
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }

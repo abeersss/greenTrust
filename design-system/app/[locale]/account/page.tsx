@@ -32,6 +32,7 @@ const BADGE_SHARE_SLUG: Record<string, string> = {
   network_guardian: "network-guardian",
   soc_responder: "soc-night-shift",
   data_guardian: "data-guardian",
+  ai_prompt_guardian: "ai-data-exposure",
 };
 
 // The `badges.key` value that shipped in migration 010 was
