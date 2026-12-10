@@ -63,6 +63,16 @@ const ROUTE_HINTS: Array<{ prefix: string; hint: MascotHint }> = [
     },
   },
   {
+    prefix: "/challenge/ai-data-exposure",
+    hint: {
+      title: { en: "AI Data Exposure", ar: "تسرّب البيانات إلى الذكاء الاصطناعي" },
+      body: {
+        en: "Even an approved AI tool keeps what you paste. Keep the business point, replace people with roles, and remove identifiers and credentials before you send.",
+        ar: "حتى أداة الذكاء الاصطناعي المعتمدة تحتفظ بما تلصقه فيها. أبقِ جوهر العمل، وضع الأدوار بدل الأشخاص، واحذف المعرّفات وبيانات الاعتماد قبل الإرسال.",
+      },
+    },
+  },
+  {
     prefix: "/challenge/data-guardian",
     hint: {
       title: { en: "Data Guardian", ar: "حارس البيانات" },

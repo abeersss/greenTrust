@@ -462,7 +462,7 @@ export function AiDataExposureChallenge({
               </Link>
               <Link
                 href="/free-tools/ai-governance-quick-check"
-                className="inline-flex h-12 items-center justify-center rounded-md border border-white/50 px-6 font-semibold text-white hover:bg-white/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/50 px-6 py-2 text-center font-semibold text-white hover:bg-white/10"
                 onClick={() => trackEvent("challenge_cta_clicked", { challenge: "ai-data-exposure", cta: "quick_check", locale })}
               >
                 {t(COPY.ctaSecondary)}
