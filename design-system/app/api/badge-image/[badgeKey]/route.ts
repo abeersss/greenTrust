@@ -35,9 +35,30 @@ function toBase64(s: string) {
   return btoa(bin);
 }
 
+// Pre-rendered share images (2026-12-10). The OG renderer cannot shape
+// Arabic (letters came out unjoined and words reversed), so every known
+// badge has a ready-made 1200x630 PNG per language in
+// public/badges/share/<key>-<locale>.png, drawn with proper Arabic
+// shaping and the CyberAbeer stamp. Unknown keys fall back to the
+// dynamic card below.
+const STATIC_BADGES = new Set([
+  "first_defender", "phishing_hunter", "network_guardian", "soc_responder", "data_guardian", "agent_zero",
+  "grc_strategist", "flag_hidden_in_plain_sight", "flag_broken_access_control", "flag_suspicious_log",
+  "flag_deleted_file", "flag_caesars_mistake", "flag_weak_key",
+]);
+
 export async function GET(request: Request, context: { params: Promise<{ badgeKey: string }> }) {
   const { badgeKey } = await context.params;
   const { searchParams } = new URL(request.url);
+  if (STATIC_BADGES.has(badgeKey)) {
+    const loc = searchParams.get("locale") === "ar" ? "ar" : "en";
+    const res = await fetch(new URL(`/badges/share/${badgeKey}-${loc}.png`, request.url));
+    if (res.ok) {
+      return new Response(res.body, {
+        headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" },
+      });
+    }
+  }
   const name = (searchParams.get("name")?.trim() || badgeKey).slice(0, 80);
   const number = (searchParams.get("number")?.trim() || "").slice(0, 8);
   const locale = searchParams.get("locale") === "ar" ? "ar" : "en";
