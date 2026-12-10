@@ -1,66 +1,92 @@
 import { ImageResponse } from "next/og";
 import * as React from "react";
+import { stampSvgString } from "@/lib/achievements/stamp-geometry";
 
 export const runtime = "edge";
 
 // Dynamic per-badge share image (founder instruction, 2026-08-04:
-// "the sharing will be with badge as image in the post"). Renders a
-// 1200x630 OG-ready card for any earned badge -- Labs or CTF -- from
-// just its name and medal number, so it needs no database access and
-// works for every badge key without a matching entry here. Consumed
-// two ways: (1) as the Open Graph/Twitter image on
-// /[locale]/badge/[badgeKey], so link-preview scrapers on X, LinkedIn,
-// and Facebook show the real badge; (2) fetched directly as a PNG
-// blob by BadgeTile's native Web Share (navigator.share with files)
-// on devices that support attaching an actual image to the share
-// sheet. Built with React.createElement rather than JSX since this
-// route needs no JSX transform beyond next/og's ImageResponse.
+// "the sharing will be with badge as image in the post"). Redesigned
+// 2026-12-10 so the shared picture carries the same CyberAbeer gold
+// stamp as the medal in the account page ("<TRACK> · VERIFIED ·
+// CYBERABEER.COM"). Consumed as the Open Graph image on
+// /[locale]/badge/[badgeKey] and fetched as a PNG by BadgeTile's
+// native share. Needs no database access.
+
+async function loadCairo(text: string): Promise<ArrayBuffer | null> {
+  // Arabic badge names need a font with Arabic glyphs; fetch a Cairo
+  // subset for just this text. Falls back to the default font on error.
+  try {
+    const css = await (
+      await fetch(`https://fonts.googleapis.com/css2?family=Cairo:wght@700&text=${encodeURIComponent(text)}`)
+    ).text();
+    const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
+    if (!url) return null;
+    const res = await fetch(url);
+    return res.ok ? await res.arrayBuffer() : null;
+  } catch {
+    return null;
+  }
+}
+
+function toBase64(s: string) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
 export async function GET(request: Request, context: { params: Promise<{ badgeKey: string }> }) {
   const { badgeKey } = await context.params;
   const { searchParams } = new URL(request.url);
-  const name = searchParams.get("name")?.trim() || badgeKey;
-  const number = searchParams.get("number")?.trim() || "";
+  const name = (searchParams.get("name")?.trim() || badgeKey).slice(0, 80);
+  const number = (searchParams.get("number")?.trim() || "").slice(0, 8);
   const locale = searchParams.get("locale") === "ar" ? "ar" : "en";
-  const brand = locale === "ar" ? "سايبر عبير" : "CyberAbeer";
-  const tagline = locale === "ar" ? "شارة مكتسبة" : "Badge earned";
+  const isCtf = /^ctf/i.test(number) || /ctf/i.test(badgeKey);
+  const tagline = locale === "ar" ? "إنجاز موثّق من CyberAbeer" : "Verified achievement";
+  const verify = locale === "ar" ? "تحقّق على cyberabeer.com" : "Verify at cyberabeer.com";
 
-  const medal = React.createElement(
+  const svg = stampSvgString({ number, arcText: isCtf ? "CYBERABEER CTF" : "CYBERABEER" });
+  const stamp = React.createElement("img", {
+    src: `data:image/svg+xml;base64,${toBase64(svg)}`,
+    width: 300,
+    height: 360,
+    style: { marginRight: locale === "ar" ? 0 : 70, marginLeft: locale === "ar" ? 70 : 0 },
+  });
+
+  const text = React.createElement(
     "div",
     {
       style: {
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: 168,
-        height: 168,
-        borderRadius: "50%",
-        background: "linear-gradient(135deg, #fde68a 0%, #eab308 55%, #b45309 100%)",
-        border: "6px solid #f8fafc",
-        fontSize: 34,
-        fontWeight: 700,
-        color: "#1c1305",
-        marginBottom: 40,
+        flexDirection: "column",
+        alignItems: locale === "ar" ? "flex-end" : "flex-start",
+        maxWidth: 640,
+        textAlign: locale === "ar" ? "right" : "left",
       },
     },
-    number || "★",
-  );
-
-  const nameLine = React.createElement(
-    "div",
-    { style: { display: "flex", fontSize: 56, fontWeight: 700, textAlign: "center", maxWidth: 980, lineHeight: 1.15 } },
-    name,
-  );
-
-  const taglineLine = React.createElement(
-    "div",
-    { style: { display: "flex", marginTop: 20, fontSize: 26, opacity: 0.8 } },
-    tagline,
-  );
-
-  const brandLine = React.createElement(
-    "div",
-    { style: { display: "flex", marginTop: 48, fontSize: 30, fontWeight: 600, letterSpacing: 1 } },
-    brand,
+    React.createElement(
+      "div",
+      { style: { display: "flex", fontSize: 26, fontWeight: 700, letterSpacing: 3, color: "#f4d675" } },
+      "CYBERABEER",
+    ),
+    React.createElement(
+      "div",
+      { style: { display: "flex", marginTop: 18, fontSize: 60, fontWeight: 700, lineHeight: 1.12, color: "#ffffff" } },
+      name,
+    ),
+    React.createElement(
+      "div",
+      { style: { display: "flex", marginTop: 22, fontSize: 28, color: "#dbe7ea" } },
+      tagline,
+    ),
+    React.createElement("div", {
+      style: { display: "flex", marginTop: 34, width: 120, height: 4, background: "#d4a52c", borderRadius: 2 },
+    }),
+    React.createElement(
+      "div",
+      { style: { display: "flex", marginTop: 24, fontSize: 26, fontWeight: 700, color: "#f4d675" } },
+      verify,
+    ),
   );
 
   const card = React.createElement(
@@ -70,19 +96,22 @@ export async function GET(request: Request, context: { params: Promise<{ badgeKe
         height: "100%",
         width: "100%",
         display: "flex",
-        flexDirection: "column",
+        flexDirection: locale === "ar" ? "row-reverse" : "row",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(135deg, #0b1220 0%, #14304f 55%, #1d4a73 100%)",
-        fontFamily: "sans-serif",
-        color: "#f8fafc",
+        background: "linear-gradient(135deg, #08141c 0%, #0f3440 55%, #154d5b 100%)",
+        border: "10px solid #d4a52c",
+        fontFamily: "Cairo, sans-serif",
       },
     },
-    medal,
-    nameLine,
-    taglineLine,
-    brandLine,
+    stamp,
+    text,
   );
 
-  return new ImageResponse(card, { width: 1200, height: 630 });
+  const font = await loadCairo(`${name}${tagline}${verify}CYBERABEER`);
+  return new ImageResponse(card, {
+    width: 1200,
+    height: 630,
+    ...(font ? { fonts: [{ name: "Cairo", data: font, weight: 700 as const, style: "normal" as const }] } : {}),
+  });
 }
