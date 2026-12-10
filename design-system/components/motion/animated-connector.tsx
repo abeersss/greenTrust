@@ -29,7 +29,10 @@ export function AnimatedConnector({ d, className, strokeWidth = 1.5, delay = 0 }
       className={className}
       fill="none"
       strokeWidth={strokeWidth}
+      // framer-motion's current types reject pathLength on m.path although it animates fine at runtime.
+      // @ts-expect-error pathLength is a valid SVG motion value
       initial={{ pathLength: 0, opacity: 0 }}
+      // @ts-expect-error pathLength is a valid SVG motion value
       whileInView={{ pathLength: 1, opacity: 1 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={
