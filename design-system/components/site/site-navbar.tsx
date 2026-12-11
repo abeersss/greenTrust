@@ -326,28 +326,35 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
         );
       }}
       actions={
-        <div className="flex items-center gap-1 tablet:gap-2">
-          <LocaleSwitcher locale={locale} />
-          <ThemeToggle />
-          {isAuthenticated ? (
-            <>
-              <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">
-                <Link href="/account">{t("account")}</Link>
-              </Button>
-              <Button variant="outline" size="sm" className="px-2 tablet:px-3" loading={loggingOut} onClick={handleLogout}>
-                {t("logout")}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">
-                <Link href="/login">{t("login")}</Link>
-              </Button>
-              <Button asChild variant="primary" size="sm" className="px-2 tablet:px-3">
-                <Link href="/register">{t("register")}</Link>
-              </Button>
-            </>
-          )}
+        // Two groups that wrap as units on very narrow phones (320px):
+        // language + theme on one line, account buttons on the other.
+        // From about 360px up everything stays on one line as before.
+        <div className="flex flex-wrap items-center justify-end gap-1 tablet:gap-2">
+          <div className="flex items-center gap-1 tablet:gap-2">
+            <LocaleSwitcher locale={locale} />
+            <ThemeToggle />
+          </div>
+          <div className="flex items-center gap-1 tablet:gap-2">
+            {isAuthenticated ? (
+              <>
+                <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">
+                  <Link href="/account">{t("account")}</Link>
+                </Button>
+                <Button variant="outline" size="sm" className="px-2 tablet:px-3" loading={loggingOut} onClick={handleLogout}>
+                  {t("logout")}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">
+                  <Link href="/login">{t("login")}</Link>
+                </Button>
+                <Button asChild variant="primary" size="sm" className="px-2 tablet:px-3">
+                  <Link href="/register">{t("register")}</Link>
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       }
     />

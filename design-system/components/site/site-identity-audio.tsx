@@ -74,8 +74,12 @@ export function SiteIdentityAudio({ locale }: { locale: AppLocale }) {
         className="fixed bottom-4 z-toast flex h-11 w-11 items-center justify-center rounded-full bg-primary text-text-on-primary shadow-lg transition-colors hover:bg-primary-hover [inset-inline-end:1rem]"
       >
         {muted && (
+          // 2026-12-11: was animate-ping (scales to 2x = 22px past the
+          // button, 6px past the screen edge), which made the Arabic home
+          // page scroll sideways on phones and pushed the header wordmark
+          // off screen. A pulsing ring stays inside the 16px margin.
           <span
-            className="absolute inset-0 -z-10 animate-ping rounded-full bg-primary opacity-40"
+            className="absolute -inset-1 -z-10 animate-pulse rounded-full ring-4 ring-primary-300 opacity-70"
             aria-hidden="true"
           />
         )}
