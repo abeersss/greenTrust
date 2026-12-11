@@ -160,6 +160,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <h2 className="text-center font-display text-2xl font-semibold text-text-primary">
           {t("journeysHeading")}
         </h2>
+        {/* 2026-12-11: the two buttons below may wrap; before, the Arabic
+         * label "استكشف مختبرات CyberAbeer" kept its card 10px wider than a
+         * 320px phone, so the whole Arabic home page scrolled sideways. */}
         <div className="mt-8 grid gap-6 tablet:grid-cols-2">
           <Card data-brand="greentrust" className="flex flex-col p-2">
             <CardHeader>
@@ -170,7 +173,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <CardDescription>{t("orgBody")}</CardDescription>
             </CardHeader>
             <CardFooter className="mt-auto">
-              <Button asChild>
+              <Button asChild className="h-auto min-h-10 whitespace-normal py-2 text-start">
                 <Link href="/greentrust">
                   {t("orgCta")}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -188,7 +191,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <CardDescription>{t("learnerBody")}</CardDescription>
             </CardHeader>
             <CardFooter className="mt-auto">
-              <Button asChild>
+              <Button asChild className="h-auto min-h-10 whitespace-normal py-2 text-start">
                 <Link href="/labs">
                   {t("learnerCta")}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

@@ -103,12 +103,12 @@ export function Navbar({
       {...props}
     >
       <div className="flex min-h-16 items-center justify-between gap-1 px-3 py-2 tablet:gap-4 tablet:px-6 desktop:h-16 desktop:py-0">
-        <div className="flex items-center gap-8">
+        <div className="flex shrink-0 items-center gap-8">
           {/* Phone/tablet: the menu button sits directly under the logo
            * (CEO request, 2026-12-04) instead of at the far end of the
            * actions row, where it was squeezed against the screen edge. */}
           <div className="flex flex-col items-start gap-0.5">
-            <div className="font-display text-lg font-semibold text-text-primary">{logo}</div>
+            <div className="whitespace-nowrap font-display text-lg font-semibold text-text-primary">{logo}</div>
             <button
               type="button"
               aria-expanded={mobileOpen}
@@ -148,7 +148,11 @@ export function Navbar({
             )}
           </nav>
         </div>
-        <div className="flex items-center gap-1 tablet:gap-2">
+        {/* min-w-0 (2026-12-11): on 320px phones the actions used to push the
+         * whole row wider than the screen, clipping the wordmark in Arabic
+         * ("CyberAb") and the Log out button in English. The actions may now
+         * wrap onto a second line next to the two-line logo/menu column. */}
+        <div className="flex min-w-0 items-center gap-1 tablet:gap-2">
           {actions}
         </div>
       </div>
