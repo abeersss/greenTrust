@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Playfair_Display, Dancing_Script } from "next/font/google";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
 import { pick } from "@/lib/challenges/bilingual";
@@ -9,13 +8,10 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { siteUrl } from "@/lib/seo/site";
 import CertificateShareButton from "@/components/certificate/certificate-share-button";
 import { ShieldCheck, ShieldX } from "lucide-react";
-import { CyberAbeerSeal } from "@/components/certificate/cyberabeer-seal";
 
 // Decorative fonts for the certificate artwork only (English name /
 // title styling). Arabic keeps the site's existing font-display
 // family, which already has proper Arabic glyph coverage.
-const displayFont = Playfair_Display({ subsets: ["latin"], weight: ["700", "800", "900"] });
-const scriptFont = Dancing_Script({ subsets: ["latin"], weight: ["600", "700"] });
 
 const copy = {
   title: { en: "CTF Completion Certificate", ar: "شهادة إتمام تحديات CTF" },
@@ -185,8 +181,6 @@ export default async function CertificatePage({
       })
     : "";
 
-  const nameFontClass = l === "en" ? scriptFont.className : "font-display italic";
-  const titleFontClass = l === "en" ? displayFont.className : "font-display";
   const imageUrl = result.found
     ? `${siteUrl}/api/certificate-image/${encodeURIComponent(referenceCode)}?${new URLSearchParams({
         name: result.fullName ?? "",
@@ -215,89 +209,45 @@ export default async function CertificatePage({
             {pick(copy.validBadge, l)}
           </div>
 
-          {/* Certificate artwork: green outer frame, gold inner
-              rule, dotted texture background -- matches the
-              founder-provided reference design. */}
-          <div className="rounded-xl bg-gradient-to-br from-green-800 via-green-700 to-green-800 p-[6px] shadow-xl">
-            <div className="rounded-[10px] border-2 border-yellow-500/80 p-[3px]">
-              <div
-                className="relative overflow-hidden rounded-lg bg-surface px-6 py-10 text-center tablet:px-14 tablet:py-14"
-                style={{
-                  backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                  color: "rgba(0,0,0,0.05)",
-                }}
-              >
-                {/* content wrapper resets text color since the dot
-                    pattern above uses `color` as its dot color */}
-                <div className="relative text-text-primary">
-                  {/* Ribbon medal seal removed (2026-08-04 founder
-                      feedback: after seeing it adjusted/enlarged,
-                      founder asked to just remove it from the
-                      certificate). */}
+          {/* Certificate artwork (redesigned 2026-12-10, founder
+              instruction): the Canva-designed frame, the recipient's
+              name, the unique reference code, the CyberAbeer gold
+              stamp and Dr. Abeer Alshammari's signature. The page shows
+              the very image that is shared, drawn by
+              app/api/certificate-image, so what people see here and in
+              a shared post is identical, Arabic included. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imageUrl}
+            width={1200}
+            height={928}
+            alt={`${tc.title}: ${result.fullName ?? ""}. ${pick(copy.reference, l)} ${result.referenceCode}. ${pick(copy.issuedOn, l)} ${issuedDate}.`}
+            className="h-auto w-full rounded-md shadow-xl"
+          />
 
-                  <p className={`${titleFontClass} text-3xl font-extrabold uppercase tracking-wide text-text-primary tablet:text-4xl`}>
-                    {pick(copy.certificateWord, l)}
-                  </p>
-                  <p className="mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-green-700">
-                    {pick(copy.ofAchievement, l)}
-                  </p>
-
-                  <p className="mx-auto mt-8 max-w-md text-xs font-medium uppercase tracking-wide text-text-muted">
-                    {pick(copy.issuedTo, l)}
-                  </p>
-
-                  <h1
-                    className={`${nameFontClass} mx-auto mt-3 max-w-lg text-4xl font-bold leading-tight text-green-700 tablet:text-5xl`}
-                  >
-                    {result.fullName}
-                  </h1>
-                  <div className="mx-auto mt-3 h-px w-64 bg-text-primary/30" />
-
-                  <p className="mx-auto mt-4 max-w-md text-sm text-text-secondary">{tc.body}</p>
-
-                  {/* CyberAbeer gold stamp (2026-12-05 founder
-                      instruction): cyberabeer.com and the achievement,
-                      on every certificate. */}
-                  <div className="mx-auto mt-6 flex w-fit justify-center">
-                    <CyberAbeerSeal achievement={tc.seal} />
-                  </div>
-
-                  {/* Fix (2026-08-04, founder feedback: "my signature
-                      i want it in one line"): the bottom strip used
-                      to be three equal grid columns, and "Dr. Abeer
-                      Alshammari" in the cursive signature font didn't
-                      fit the narrow third column, so it wrapped.
-                      Giving that column noticeably more of the row
-                      (and the QR column only as much as its own
-                      fixed pixel size needs) plus whitespace-nowrap
-                      on the name itself keeps it on one line. */}
-                  <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 items-end gap-4 border-t border-dashed border-border pt-6 text-start">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-text-muted">
-                        {pick(copy.issuedOn, l)}
-                      </p>
-                      <p className="text-xs font-semibold text-text-primary">{issuedDate}</p>
-                      <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-text-muted">
-                        {pick(copy.reference, l)}
-                      </p>
-                      <p className="font-mono text-[11px] text-text-primary">{result.referenceCode}</p>
-                    </div>
-
-                    <div className="min-w-0 text-end">
-                      <p className={`${nameFontClass} whitespace-nowrap text-base tablet:text-lg text-text-primary`}>
-                        {pick(copy.signature, l)}
-                      </p>
-                      <div className="mt-1 border-t border-text-primary/40 pt-1">
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-text-secondary">
-                          {pick(copy.signatureTitle, l)}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <dl className="mx-auto mt-5 grid max-w-xl grid-cols-1 gap-3 rounded-lg border border-border bg-surface p-4 text-sm tablet:grid-cols-3">
+            <div>
+              <dt className="text-xs text-text-muted">{l === "ar" ? "اسم الحاصل على الشهادة" : "Awarded to"}</dt>
+              <dd className="font-semibold text-text-primary">{result.fullName}</dd>
             </div>
+            <div>
+              <dt className="text-xs text-text-muted">{pick(copy.issuedOn, l)}</dt>
+              <dd className="font-semibold text-text-primary">{issuedDate}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-text-muted">{pick(copy.reference, l)}</dt>
+              <dd className="font-mono font-semibold text-text-primary" dir="ltr">{result.referenceCode}</dd>
+            </div>
+          </dl>
+
+          <div className="mt-4 flex justify-center">
+            <a
+              href={imageUrl}
+              download={`CyberAbeer-certificate-${result.referenceCode}.png`}
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              {l === "ar" ? "تنزيل الشهادة (صورة)" : "Download certificate (image)"}
+            </a>
           </div>
 
           {imageUrl && (

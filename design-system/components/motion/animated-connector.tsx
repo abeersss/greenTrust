@@ -1,6 +1,6 @@
 "use client";
 
-import { m, type Variants } from "framer-motion";
+import { m } from "framer-motion";
 import { useMotionContext } from "./motion-provider";
 
 interface AnimatedConnectorProps {
@@ -20,15 +20,6 @@ interface AnimatedConnectorProps {
  *
  * Must be rendered inside an <svg> element by the caller.
  */
-// Declared as Variants (not inline objects): a fresh install of
-// framer-motion 11.18 types `pathLength` on SVG paths so that inline
-// targets fail `tsc`, which broke Vercel builds without a warm cache.
-// Runtime values are unchanged; only the type is asserted.
-const DRAW = {
-  hidden: { pathLength: 0, opacity: 0 },
-  shown: { pathLength: 1, opacity: 1 },
-} as unknown as Variants;
-
 export function AnimatedConnector({ d, className, strokeWidth = 1.5, delay = 0 }: AnimatedConnectorProps) {
   const { prefersReducedMotion } = useMotionContext();
 
@@ -38,9 +29,11 @@ export function AnimatedConnector({ d, className, strokeWidth = 1.5, delay = 0 }
       className={className}
       fill="none"
       strokeWidth={strokeWidth}
-      variants={DRAW}
-      initial="hidden"
-      whileInView="shown"
+      // framer-motion's current types reject pathLength on m.path although it animates fine at runtime.
+      // @ts-expect-error pathLength is a valid SVG motion value
+      initial={{ pathLength: 0, opacity: 0 }}
+      // @ts-expect-error pathLength is a valid SVG motion value
+      whileInView={{ pathLength: 1, opacity: 1 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={
         prefersReducedMotion
