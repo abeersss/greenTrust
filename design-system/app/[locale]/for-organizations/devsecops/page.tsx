@@ -29,7 +29,7 @@ const TITLE: B = {
 };
 const DESC: B = {
   en: "What DevSecOps means, how a development company can build security into every stage of delivery, the first 90 days, the standards to follow, and how CyberAbeer can help. In English and Arabic.",
-  ar: "ما معنى DevSecOps، وكيف تدمج شركة البرمجيات الأمن في كل مرحلة من مراحل التطوير، وما الذي تفعله في أول 90 يومًا، والمعايير التي تتبعها، وكيف تساعدك سايبر عبير. بالعربية والإنجليزية.",
+  ar: "ما معنى DevSecOps، وكيف تدمج شركة البرمجيات الأمن في كل مرحلة من مراحل التطوير، وما الذي تفعله في أول 90 يومًا، والمعايير التي تتبعها، وكيف تساعدك CyberAbeer. بالعربية والإنجليزية.",
 };
 
 const WHAT: B = {
@@ -250,7 +250,7 @@ export default async function DevSecOpsPage({ params }: { params: Promise<{ loca
       </section>
 
       <section className="mt-12" aria-labelledby="dso-help">
-        <h2 id="dso-help" className={h2}>{l === "ar" ? "كيف تساعدك سايبر عبير" : "How CyberAbeer can help"}</h2>
+        <h2 id="dso-help" className={h2}>{l === "ar" ? "كيف تساعدك CyberAbeer" : "How CyberAbeer can help"}</h2>
         <div className="mt-5 grid gap-4 tablet:grid-cols-2">
           {HELP.map(({ icon: Icon, t, b }) => (
             <div key={t.en} className="rounded-lg border border-border bg-surface p-5">

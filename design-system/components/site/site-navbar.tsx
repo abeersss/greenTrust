@@ -106,7 +106,7 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
       href: "/labs",
       children: [
         {
-          label: locale === "ar" ? "مختبرات القرار من سايبر عبير" : "CyberAbeer Decision Labs",
+          label: locale === "ar" ? "مختبرات القرار من CyberAbeer" : "CyberAbeer Decision Labs",
           href: "/labs/decision-labs",
         },
         {

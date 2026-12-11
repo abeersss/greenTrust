@@ -33,10 +33,10 @@ function wrap(locale: AppLocale, bodyHtml: string): string {
 export function welcomeEmail(locale: AppLocale, name: string): { subject: string; html: string } {
     if (locale === "ar") {
           return {
-                  subject: "أهلًا بك في سايبر عبير",
+                  subject: "أهلًا بك في CyberAbeer",
                   html: wrap(
                             locale,
-                            `<p>مرحبًا ${name}،</p><p>تم إنشاء حسابك في سايبر عبير بنجاح. يمكنك الآن العودة في أي وقت لمتابعة تحدياتك وتقييمات GreenTrust ونتائجك المحفوظة.</p><p>فريق سايبر عبير</p>`
+                            `<p>مرحبًا ${name}،</p><p>تم إنشاء حسابك في CyberAbeer بنجاح. يمكنك الآن العودة في أي وقت لمتابعة تحدياتك وتقييمات GreenTrust ونتائجك المحفوظة.</p><p>فريق CyberAbeer</p>`
                           ),
           };
     }
@@ -55,7 +55,7 @@ export function enterpriseEnquiryConfirmationEmail(locale: AppLocale, name: stri
                   subject: "استلمنا استفسارك عن GreenTrust",
                   html: wrap(
                             locale,
-                            `<p>مرحبًا ${name}،</p><p>شكرًا لتواصلك مع GreenTrust AI. استلمنا استفسارك وسيتواصل معك فريقنا قريبًا.</p><p>فريق سايبر عبير</p>`
+                            `<p>مرحبًا ${name}،</p><p>شكرًا لتواصلك مع GreenTrust AI. استلمنا استفسارك وسيتواصل معك فريقنا قريبًا.</p><p>فريق CyberAbeer</p>`
                           ),
           };
     }

@@ -1,150 +1,160 @@
 import { ImageResponse } from "next/og";
 import * as React from "react";
+import { arabicVisual } from "@/lib/og/arabic-visual";
+import { stampSvgString } from "@/lib/achievements/stamp-geometry";
 
 export const runtime = "edge";
 
-// Dynamic certificate share image (founder instruction, 2026-08-04:
-// "make sharing for certificate as an image post with link to
-// site"). Mirrors app/api/badge-image/[badgeKey]/route.ts's approach
-// -- a 1200x630 OG-ready card built purely from query params, no
-// database access needed -- but themed to match the certificate
-// artwork's green/gold palette instead of the badge medal card's
-// dark blue. Consumed two ways: (1) as the Open Graph/Twitter image
-// on /[locale]/certificate/[referenceCode], so link-preview scrapers
-// on X, LinkedIn, and Facebook show the real certificate; (2)
-// fetched directly as a PNG blob by CertificateShareButton's native
-// Web Share (navigator.share with files) on devices that support
-// attaching an actual image to the share sheet. Lives under
-// app/api/ (not app/[locale]/) so next-intl's locale-prefix
-// middleware never intercepts it -- the same fix already applied to
-// app/api/badge-image/[badgeKey]/route.ts after it 404'd at
-// /[locale]/badge-image.
-export async function GET(request: Request) {
+// Certificate share image (redesigned 2026-12-10, founder instruction):
+// the Canva-designed navy-and-gold frame, the recipient's name, the
+// achievement, the issue date, the unique reference code, the
+// CyberAbeer gold stamp and Dr. Abeer Alshammari's own signature.
+// Arabic is drawn with real letter joining and right-to-left order
+// (lib/og/arabic-visual.ts + the Cairo build in public/fonts), which
+// the OG renderer cannot do on its own. Consumed as the Open Graph
+// image of /[locale]/certificate/[referenceCode] and as the PNG that
+// CertificateShareButton attaches to native shares.
+
+const W = 1200;
+const H = 928;
+
+function toBase64(s: string) {
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+async function asset(request: Request, path: string) {
+  const res = await fetch(new URL(path, request.url));
+  return res.ok ? res.arrayBuffer() : null;
+}
+
+function bufToDataUrl(buf: ArrayBuffer, mime: string) {
+  let bin = "";
+  const bytes = new Uint8Array(buf);
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return `data:${mime};base64,${btoa(bin)}`;
+}
+
+const h = React.createElement;
+
+export async function GET(request: Request, context: { params: Promise<{ referenceCode: string }> }) {
+  const { referenceCode } = await context.params;
   const { searchParams } = new URL(request.url);
-  const name = searchParams.get("name")?.trim() || "CyberAbeer Learner";
-  const locale = searchParams.get("locale") === "ar" ? "ar" : "en";
-  const issued = searchParams.get("issued")?.trim() || "";
+  const ar = searchParams.get("locale") === "ar";
+  const name = (searchParams.get("name")?.trim() || "").slice(0, 60);
+  const issued = (searchParams.get("issued")?.trim() || "").slice(0, 40);
+  const ref = referenceCode.slice(0, 24).toUpperCase();
+  const isAi = Boolean(searchParams.get("sub"));
+  const T = (en: string, arText: string) => (ar ? arabicVisual(arText) : en);
 
-  const brand = locale === "ar" ? "سايبر عبير" : "CyberAbeer";
-  const heading = locale === "ar" ? "شهادة إنجاز" : "Certificate of Achievement";
-  // 2026-12-05: other certificate types (AI Data Exposure) pass their
-  // own one-line achievement and seal label; the CTF wording stays the default.
-  const sub =
-    searchParams.get("sub")?.trim().slice(0, 160) ||
-    (locale === "ar"
-      ? "أتمّ جميع تحديات CyberAbeer الستة من نوع Capture the Flag"
-      : "Completed all six CyberAbeer Capture-the-Flag challenges");
-  const sealLabel = searchParams.get("seal")?.trim().slice(0, 24) || (locale === "ar" ? "تحديات CTF" : "CTF COMPLETE");
+  const heading = T("Certificate of Achievement", "شهادة إنجاز");
+  const presented = T("This certificate is proudly presented to", "تُمنح هذه الشهادة بكل فخر إلى");
+  const sub = isAi
+    ? T("for completing the AI Data Exposure Challenge with zero secrets leaked", "لإتمام تحدي تسرّب البيانات إلى الذكاء الاصطناعي دون تسريب أي سر")
+    : T("for completing all six CyberAbeer Capture-the-Flag challenges", "لإتمام جميع تحديات CyberAbeer الستة من نوع Capture the Flag");
+  const issuedLabel = T("Issued", "تاريخ الإصدار");
+  const refLabel = T("Reference", "الرقم المرجعي");
+  const signer = T("Dr. Abeer Alshammari", "د. عبير الشمري");
+  const signerTitle = T("Founder & CEO, CyberAbeer", "المؤسِّسة والرئيسة التنفيذية، CyberAbeer");
+  const verify = T("Verify at cyberabeer.com", "تحقّق على cyberabeer.com");
+  const nameShown = ar ? arabicVisual(name) : name;
+  const issuedShown = ar ? arabicVisual(issued) : issued;
 
-  // CyberAbeer gold stamp, drawn with plain boxes (no SVG textPath in
-  // the OG renderer): achievement in the centre, cyberabeer.com below.
-  const seal = React.createElement(
+  const [frame, signature, f700, f800] = await Promise.all([
+    asset(request, "/certificates/frame.jpg"),
+    asset(request, "/certificates/signature.png"),
+    asset(request, "/fonts/og-cairo-700.ttf"),
+    asset(request, "/fonts/og-cairo-800.ttf"),
+  ]);
+
+  const navy = "#0b2530";
+  const gold = "#b8891c";
+  const line = (text: string, style: React.CSSProperties) =>
+    h("div", { style: { display: "flex", whiteSpace: "nowrap", justifyContent: "center", ...style } }, text);
+
+  const stamp = h("img", {
+    src: `data:image/svg+xml;base64,${toBase64(stampSvgString({ number: isAi ? "AI" : "CTF", arcText: "CYBERABEER" }))}`,
+    width: 150,
+    height: 180,
+  });
+
+  const leftCol = h(
+    "div",
+    { style: { display: "flex", flexDirection: "column", alignItems: ar ? "flex-end" : "flex-start", width: 330 } },
+    line(issuedLabel, { fontSize: 17, color: "#5b6b72", justifyContent: "flex-start" }),
+    line(issuedShown, { fontSize: 22, fontWeight: 800, color: navy, justifyContent: "flex-start" }),
+    line(refLabel, { fontSize: 17, color: "#5b6b72", marginTop: 10, justifyContent: "flex-start" }),
+    line(ref, { fontSize: 24, fontWeight: 800, color: navy, letterSpacing: 2, justifyContent: "flex-start" }),
+  );
+  const rightCol = h(
+    "div",
+    { style: { display: "flex", flexDirection: "column", alignItems: "center", width: 330 } },
+    signature
+      ? h("img", { src: bufToDataUrl(signature, "image/png"), width: 150, height: 91 })
+      : h("div", { style: { display: "flex", height: 91 } }),
+    h("div", { style: { display: "flex", width: 240, height: 2, background: navy, opacity: 0.5, marginTop: 4 } }),
+    line(signer, { fontSize: 22, fontWeight: 800, color: navy, marginTop: 6 }),
+    line(signerTitle, { fontSize: 16, color: "#5b6b72" }),
+  );
+
+  const content = h(
     "div",
     {
       style: {
         position: "absolute",
-        right: 70,
-        bottom: 60,
-        width: 170,
-        height: 170,
-        borderRadius: 85,
+        top: 0,
+        left: 0,
+        width: W,
+        height: H,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
-        background: "radial-gradient(circle at 38% 32%, #fbe7a1 0%, #d4a52c 45%, #8a6212 100%)",
-        border: "6px solid #f5d77a",
-        color: "#3d2a05",
-        textAlign: "center",
+        padding: "110px 140px 92px",
+        fontFamily: "Cairo",
       },
     },
-    React.createElement("div", { style: { display: "flex", fontSize: 13, fontWeight: 700, letterSpacing: 2 } }, "CYBERABEER"),
-    React.createElement("div", { style: { display: "flex", fontSize: 19, fontWeight: 800, marginTop: 6, maxWidth: 140, justifyContent: "center" } }, sealLabel),
-    React.createElement("div", { style: { display: "flex", fontSize: 12, fontWeight: 700, marginTop: 6 } }, "cyberabeer.com"),
+    line("CYBERABEER", { fontSize: 22, fontWeight: 800, letterSpacing: 8, color: gold }),
+    line(heading, { fontSize: ar ? 58 : 52, fontWeight: 800, color: navy, marginTop: 6 }),
+    h("div", { style: { display: "flex", width: 160, height: 3, background: gold, marginTop: 6 } }),
+    line(presented, { fontSize: 22, color: "#4a5a61", marginTop: 26 }),
+    line(nameShown || T("CyberAbeer Learner", "متعلّم CyberAbeer"), {
+      fontSize: nameShown.length > 28 ? 46 : 60,
+      fontWeight: 800,
+      color: "#0f4c5c",
+      marginTop: 4,
+    }),
+    line(sub, { fontSize: 22, color: "#33444b", marginTop: 8 }),
+    h(
+      "div",
+      {
+        style: {
+          display: "flex",
+          flexDirection: ar ? "row-reverse" : "row",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          width: "100%",
+          marginTop: "auto",
+        },
+      },
+      leftCol,
+      stamp,
+      rightCol,
+    ),
+    line(verify, { fontSize: 16, fontWeight: 700, color: gold, marginTop: 8 }),
   );
 
-  const headingLine = React.createElement(
+  const card = h(
     "div",
-    {
-      style: {
-        display: "flex",
-        fontSize: 30,
-        fontWeight: 700,
-        textTransform: "uppercase",
-        letterSpacing: 3,
-        color: "#facc15",
-      },
-    },
-    heading,
+    { style: { position: "relative", width: W, height: H, display: "flex", background: "#fbf8ef" } },
+    frame ? h("img", { src: bufToDataUrl(frame, "image/jpeg"), width: W, height: H, style: { position: "absolute", top: 0, left: 0 } }) : null,
+    content,
   );
 
-  const nameLine = React.createElement(
-    "div",
-    {
-      style: {
-        display: "flex",
-        fontSize: 60,
-        fontWeight: 700,
-        marginTop: 22,
-        textAlign: "center",
-        maxWidth: 1000,
-      },
-    },
-    name,
-  );
-
-  const subLine = React.createElement(
-    "div",
-    {
-      style: {
-        display: "flex",
-        marginTop: 20,
-        fontSize: 22,
-        opacity: 0.85,
-        textAlign: "center",
-        maxWidth: 860,
-      },
-    },
-    sub,
-  );
-
-  const footerLine = React.createElement(
-    "div",
-    {
-      style: {
-        display: "flex",
-        marginTop: 44,
-        fontSize: 24,
-        fontWeight: 600,
-        letterSpacing: 1,
-        opacity: 0.9,
-      },
-    },
-    issued ? `${brand}  ·  ${issued}` : brand,
-  );
-
-  const card = React.createElement(
-    "div",
-    {
-      style: {
-        height: "100%",
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "linear-gradient(135deg, #052e1a 0%, #0d4429 55%, #0f5c33 100%)",
-        fontFamily: "sans-serif",
-        color: "#f8fafc",
-        position: "relative",
-      },
-    },
-    seal,
-    headingLine,
-    nameLine,
-    subLine,
-    footerLine,
-  );
-
-  return new ImageResponse(card, { width: 1200, height: 630 });
+  const fonts = [
+    ...(f700 ? [{ name: "Cairo", data: f700, weight: 700 as const, style: "normal" as const }] : []),
+    ...(f800 ? [{ name: "Cairo", data: f800, weight: 800 as const, style: "normal" as const }] : []),
+  ];
+  return new ImageResponse(card, { width: W, height: H, ...(fonts.length ? { fonts } : {}) });
 }
