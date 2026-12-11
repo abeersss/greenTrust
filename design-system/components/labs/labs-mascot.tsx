@@ -22,6 +22,14 @@ const MASCOT_SRC = `/mascot/${encodeURIComponent(
 // choice (2026-08-03).
 const MASCOT_ROUTE_PREFIXES = ["/labs", "/challenge", "/achievements", "/account"];
 
+// 2026-12-10: on phones the fixed mascot sat on top of controls inside
+// the challenge pages (for example the submit button of the inline
+// sign-up form), so it is hidden there below the `tablet` breakpoint
+// (640px in tailwind.config.ts). Labs listings, CTF, achievements and
+// account pages keep it at every width.
+const PHONE_HIDDEN_ROUTE_PREFIX = "/challenge";
+const PHONE_MEDIA_QUERY = "(max-width: 639.98px)";
+
 // 2026-08-22 (founder request: "the mascot show the lab book first to
 // direct user to buy"): localStorage guard so the auto-opening book
 // promo bubble (below) only ever interrupts a given browser once. Every
@@ -83,6 +91,11 @@ const BOOK_PROMO_SEEN_KEY = "cyberabeer_mascot_book_promo_seen_v1";
  * fires once per browser (BOOK_PROMO_SEEN_KEY) and never again;
  * everything below it (tap-to-explain hints) is unchanged.
  *
+ * 2026-12-10: hidden on /challenge/* below 640px, because the fixed
+ * avatar covered buttons on phones. The book promo does not open, play
+ * its sound or use up its one-time slot while the mascot is hidden; it
+ * waits for the next page where the mascot is actually on screen.
+ *
  * Rendered once in the root layout rather than per-page; new labs and
  * CTF challenges automatically get a working (if generic) explanation
  * the moment they're added to route-hints.ts, with zero per-page
@@ -92,6 +105,7 @@ export function LabsMascot({ book }: { book: Book | null }) {
   const pathname = usePathname();
   const locale = useLocale() as AppLocale;
   const inScope = MASCOT_ROUTE_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
+  const hiddenOnPhone = Boolean(pathname?.startsWith(PHONE_HIDDEN_ROUTE_PREFIX));
   const [bubbleOpen, setBubbleOpen] = useState(false);
   const [showingPromo, setShowingPromo] = useState(false);
   const liveHint = useMascotDisplayedHint();
@@ -102,8 +116,9 @@ export function LabsMascot({ book }: { book: Book | null }) {
   }, [pathname]);
 
   // Auto-open the book promo once per browser. Deliberately does not
-  // depend on `pathname` beyond the initial in-scope check -- the
-  // localStorage guard, not a route change, is what prevents repeats.
+  // depend on `pathname` beyond the in-scope and hidden-on-phone
+  // checks -- the localStorage guard, not a route change, is what
+  // prevents repeats.
   useEffect(() => {
     if (!inScope || !book) return;
     let seen = true;
@@ -115,6 +130,7 @@ export function LabsMascot({ book }: { book: Book | null }) {
     if (seen) return;
 
     const timer = window.setTimeout(() => {
+      if (hiddenOnPhone && window.matchMedia(PHONE_MEDIA_QUERY).matches) return;
       setShowingPromo(true);
       setBubbleOpen(true);
       playMascotBubbleSound();
@@ -128,7 +144,7 @@ export function LabsMascot({ book }: { book: Book | null }) {
 
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inScope, book]);
+  }, [inScope, hiddenOnPhone, book]);
 
   if (!inScope) return null;
 
@@ -151,7 +167,9 @@ export function LabsMascot({ book }: { book: Book | null }) {
   }
 
   return (
-    <div className="fixed bottom-20 z-toast [inset-inline-end:1rem]">
+    <div
+      className={`fixed bottom-20 z-toast [inset-inline-end:1rem] ${hiddenOnPhone ? "hidden tablet:block" : ""}`}
+    >
       {bubbleOpen && showingPromo && book ? (
         <div
           role="dialog"
