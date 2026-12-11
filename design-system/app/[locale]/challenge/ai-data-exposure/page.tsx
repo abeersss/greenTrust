@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 /**
  * AI Data Exposure Challenge (prototype, Dec 2026). Same routing/SEO
- * pattern as the other Decision Labs. No XP or badge yet; a passing
+ * pattern as the other Decision Labs. Runs are saved for XP and the AI Prompt Guardian badge (2026-12-09, needs migration 014); a passing
  * result can be claimed as a CyberAbeer certificate (2026-12-05).
  */
 export default async function AiDataExposurePage({ params }: { params: Promise<{ locale: string }> }) {
