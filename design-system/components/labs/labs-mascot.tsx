@@ -30,6 +30,26 @@ const MASCOT_ROUTE_PREFIXES = ["/labs", "/challenge", "/achievements", "/account
 const PHONE_HIDDEN_ROUTE_PREFIX = "/challenge";
 const PHONE_MEDIA_QUERY = "(max-width: 639.98px)";
 
+// 2026-12-13: `hidden` (display:none) does not stop a <video autoplay>
+// from downloading, so phones still fetched the ~655 KB mascot clip on
+// /challenge/* while it was invisible. On those routes the <video> is
+// now only mounted once matchMedia confirms the viewport is at least
+// 640px wide (and is unmounted again if it shrinks below that). The
+// server HTML for /challenge/* therefore has no <video>; desktops mount
+// it right after hydration. Other in-scope routes are unchanged.
+function useIsPhoneWidth(enabled: boolean): boolean | null {
+  const [isPhone, setIsPhone] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    const mql = window.matchMedia(PHONE_MEDIA_QUERY);
+    const update = () => setIsPhone(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, [enabled]);
+  return isPhone;
+}
+
 // 2026-08-22 (founder request: "the mascot show the lab book first to
 // direct user to buy"): localStorage guard so the auto-opening book
 // promo bubble (below) only ever interrupts a given browser once. Every
@@ -109,6 +129,9 @@ export function LabsMascot({ book }: { book: Book | null }) {
   const [bubbleOpen, setBubbleOpen] = useState(false);
   const [showingPromo, setShowingPromo] = useState(false);
   const liveHint = useMascotDisplayedHint();
+  const isPhoneWidth = useIsPhoneWidth(inScope && hiddenOnPhone);
+  // null = not measured yet (server render / first client render).
+  const mountVideo = !hiddenOnPhone || isPhoneWidth === false;
 
   useEffect(() => {
     setBubbleOpen(false);
@@ -244,19 +267,27 @@ export function LabsMascot({ book }: { book: Book | null }) {
         aria-expanded={bubbleOpen}
         className="block rounded-full shadow-lg transition-transform hover:scale-105"
       >
-        <video
-          src={MASCOT_SRC}
-          autoPlay
-          muted
-          loop
-          playsInline
-          disablePictureInPicture
-          disableRemotePlayback
-          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          title="CyberAbeer Labs mascot — created by Dr. Abeer Alshammari"
-          aria-hidden="true"
-          className="h-16 w-16 rounded-full border-2 border-border bg-surface object-cover shadow-lg tablet:h-20 tablet:w-20 [&::-webkit-media-controls-picture-in-picture-button]:hidden [&::-webkit-media-controls]:hidden"
-        />
+        {mountVideo ? (
+          <video
+            src={MASCOT_SRC}
+            autoPlay
+            muted
+            loop
+            playsInline
+            disablePictureInPicture
+            disableRemotePlayback
+            controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+            title="CyberAbeer Labs mascot — created by Dr. Abeer Alshammari"
+            aria-hidden="true"
+            className="h-16 w-16 rounded-full border-2 border-border bg-surface object-cover shadow-lg tablet:h-20 tablet:w-20 [&::-webkit-media-controls-picture-in-picture-button]:hidden [&::-webkit-media-controls]:hidden"
+          />
+        ) : (
+          // Same footprint as the video so the (hidden) button keeps its size.
+          <span
+            aria-hidden="true"
+            className="block h-16 w-16 rounded-full border-2 border-border bg-surface shadow-lg tablet:h-20 tablet:w-20"
+          />
+        )}
       </button>
     </div>
   );
