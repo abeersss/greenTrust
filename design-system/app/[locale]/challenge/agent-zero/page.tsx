@@ -11,6 +11,8 @@ import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
+import { LabCover } from "@/components/labs/lab-cover";
+import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "Agent Zero | CyberAbeer Decision Labs", ar: "العميل زيرو | معامل قرار CyberAbeer" };
 // PHASE 8 SEO pass (2026-08-01): trimmed from ~301/246 chars to match the
@@ -78,6 +80,7 @@ export default async function AgentZeroChallengePage({
           }),
         ]}
       />
+      <LabCover locale={l} {...DECISION_LAB_COVERS["agent-zero"]!} />
       <LabStorageScope userId={user?.id ?? null} />
       {user ? (
         <AgentZeroChallenge locale={l} shareUrl={shareUrl} isAuthenticated />

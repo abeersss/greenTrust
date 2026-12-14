@@ -11,6 +11,8 @@ import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
+import { LabCover } from "@/components/labs/lab-cover";
+import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "SOC Night Shift | CyberAbeer Decision Labs", ar: "مناوبة مركز العمليات الليلية | معامل قرار CyberAbeer" };
 const DESCRIPTION = {
@@ -72,6 +74,7 @@ export default async function SocNightShiftChallengePage({
           }),
         ]}
       />
+      <LabCover locale={l} {...DECISION_LAB_COVERS["soc-night-shift"]!} />
       <LabStorageScope userId={user?.id ?? null} />
       {user ? (
         <SocNightShiftChallenge locale={l} shareUrl={shareUrl} isAuthenticated />

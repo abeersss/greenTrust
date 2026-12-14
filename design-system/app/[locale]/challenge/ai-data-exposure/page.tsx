@@ -12,6 +12,8 @@ import { getCertificateAccountStatus } from "@/lib/actions/certificate";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
+import { LabCover } from "@/components/labs/lab-cover";
+import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = {
   en: "AI Data Exposure Challenge | CyberAbeer Decision Labs",
@@ -63,6 +65,7 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
           }),
         ]}
       />
+      <LabCover locale={l} {...DECISION_LAB_COVERS["ai-data-exposure"]!} />
       <LabStorageScope userId={user?.id ?? null} />
       {account.signedIn ? (
         <AiDataExposureChallenge

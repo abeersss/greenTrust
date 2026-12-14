@@ -133,9 +133,11 @@ export default function BadgeTile({
       <div ref={containerRef} className="relative flex flex-col items-center gap-1 text-center">
         <div className="flex flex-col items-center gap-1">
           <AchievementMedal number={achievement.number} symbol={achievement.symbol} locked={false} size="sm" />
-          <span className="line-clamp-2 max-w-[5.5rem] break-words text-xs font-medium text-text-primary">
-            {name}
-          </span>
+          <div className="flex min-h-[2rem] items-start justify-center">
+            <span className="line-clamp-2 max-w-[6.5rem] break-words text-xs font-medium leading-4 text-text-primary">
+              {name}
+            </span>
+          </div>
         </div>
         <button
           type="button"
