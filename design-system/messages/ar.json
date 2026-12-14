@@ -139,6 +139,7 @@
     "mediaHeading": "الإعلام",
     "mediaBody": "اطّلع على التغطيات الصحفية الموثقة عن د. عبير ومبادرة CyberAbeer.",
     "portraitAlt": "د. عبير الشمري تتحدث في فعالية عن الأمن السيبراني",
+    "labMomentsHeading": "في مختبر الأمن السيبراني",
     "momentsHeading": "محطات",
     "moments": [
       {
@@ -167,15 +168,18 @@
       },
       {
         "src": "/images/about/lab-1.webp",
-        "caption": "تدريس في مختبر الأمن السيبراني"
+        "caption": "شرح أجهزة الشبكة لأحد المتدربين",
+        "wide": true
       },
       {
         "src": "/images/about/lab-2.webp",
-        "caption": "شرح عملي على أجهزة الشبكة"
+        "caption": "جلسة عملية في المختبر",
+        "wide": true
       },
       {
         "src": "/images/about/lab-3.webp",
-        "caption": "نقاش مع المتدربين في المختبر"
+        "caption": "نقاش مع متدرب أثناء الدورة",
+        "wide": true
       }
     ]
   },

@@ -42,7 +42,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     summary: string;
   }[];
   const educationItems = t.raw("educationItems") as string[];
-  const moments = t.raw("moments") as { src: string; caption: string }[];
+  const moments = t.raw("moments") as { src: string; caption: string; wide?: boolean }[];
+  const squareMoments = moments.filter((m) => !m.wide);
+  const wideMoments = moments.filter((m) => m.wide);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 tablet:px-6">
@@ -149,7 +151,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {t("momentsHeading")}
         </h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 tablet:grid-cols-3">
-          {moments.map((m) => (
+          {squareMoments.map((m) => (
             <li key={m.src}>
               <figure>
                 <div className="relative aspect-square overflow-hidden rounded-card border border-border">
@@ -166,6 +168,29 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </li>
           ))}
         </ul>
+        {wideMoments.length > 0 && (
+          <>
+            <h3 className="mt-8 font-display text-lg font-semibold text-text-primary">{t("labMomentsHeading")}</h3>
+            <ul className="mt-3 grid gap-3 tablet:grid-cols-3">
+              {wideMoments.map((m) => (
+                <li key={m.src}>
+                  <figure>
+                    <div className="relative aspect-video overflow-hidden rounded-card border border-border">
+                      <Image
+                        src={m.src}
+                        alt={m.caption}
+                        fill
+                        sizes="(min-width: 768px) 240px, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-xs leading-snug text-text-secondary">{m.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
 
       {/* Media */}

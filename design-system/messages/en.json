@@ -139,6 +139,7 @@
 "mediaHeading": "Media",
 "mediaBody": "Read verified press coverage of Dr. Abeer and the CyberAbeer Initiative.",
 "portraitAlt": "Dr. Abeer Alshammari speaking at a cybersecurity event",
+"labMomentsHeading": "In the cybersecurity lab",
 "momentsHeading": "Moments",
 "moments": [
 {
@@ -167,15 +168,18 @@
 },
 {
 "src": "/images/about/lab-1.webp",
-"caption": "Teaching in the cybersecurity lab"
+"caption": "Explaining network equipment to a trainee",
+"wide": true
 },
 {
 "src": "/images/about/lab-2.webp",
-"caption": "Hands-on session on network equipment"
+"caption": "Hands-on session in the lab",
+"wide": true
 },
 {
 "src": "/images/about/lab-3.webp",
-"caption": "Discussion with trainees in the lab"
+"caption": "Discussion with a trainee during the course",
+"wide": true
 }
 ]
 },
