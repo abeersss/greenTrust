@@ -15,7 +15,7 @@ Every ig-* skill reads this file. Social tasks: copy it to `~/.claude/instagram/
 
 - **Reference reels:** "الرواتب" payroll reel (my voice, best performer: reach 113, 6 shares), "الصوت" (The Voice, family code word), "A Day in the Job: MFA fatigue".
 - **On camera I am:** calm, warm, confident, a teacher who protects people. Never scary, never preachy.
-- **Language:** Instagram about 70% Arabic. Arabic is clear, natural Gulf-friendly Modern Arabic (light Kuwaiti touches are fine in dialogue: «يمه»، «شنو»، «تبي»). English: simple international English.
+- **Language:** posts alternate on each channel: English, then Arabic, then English (Addendum 12). A reel in English with Arabic subtitles counts as English. Arabic is clear, natural Gulf-friendly Modern Arabic (light Kuwaiti touches are fine in dialogue: «يمه»، «شنو»، «تبي»). English: simple international English.
 - **Words I use:** احمِ، تحقّق، توقّف لحظة، كلمة سر عائلية، اتصل على الرقم المعروف، practical, verify, pause, approve.
 - **Words I never say:** «وش» (write «ماذا»). «سايبر عبير» (always "CyberAbeer" in Latin letters). Hype words: "insane", "game-changer", "you won't believe". No fear-mongering.
 - **Swearing:** no.
