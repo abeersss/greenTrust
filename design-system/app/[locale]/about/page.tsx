@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
 import { Link } from "@/lib/i18n/navigation";
@@ -8,7 +9,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { personSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
-import { ShieldCheck, GraduationCap, Briefcase, Users, Newspaper } from "lucide-react";
+import { ShieldCheck, GraduationCap, Briefcase, Users, Newspaper, Camera } from "lucide-react";
 
 export async function generateMetadata({
   params,
@@ -41,6 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     summary: string;
   }[];
   const educationItems = t.raw("educationItems") as string[];
+  const moments = t.raw("moments") as { src: string; caption: string }[];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 tablet:px-6">
@@ -48,11 +50,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       <SiteBreadcrumb items={[{ label: tNav("home"), href: "/" }, { label: tNav("about") }]} />
 
-      <Badge variant="primary" className="mt-6">
-        {t("kicker")}
-      </Badge>
-      <h1 className="mt-3 font-display text-3xl font-bold text-text-primary tablet:text-4xl">{t("title")}</h1>
-      <p className="mt-1 text-lg text-text-secondary">{t("roleLine")}</p>
+      <div className="mt-6 grid items-center gap-6 tablet:grid-cols-[1fr_220px]">
+        <div>
+          <Badge variant="primary">{t("kicker")}</Badge>
+          <h1 className="mt-3 font-display text-3xl font-bold text-text-primary tablet:text-4xl">{t("title")}</h1>
+          <p className="mt-1 text-lg text-text-secondary">{t("roleLine")}</p>
+        </div>
+        <div className="relative mx-auto aspect-[4/5] w-48 overflow-hidden rounded-card border border-border shadow-md tablet:w-full">
+          <Image
+            src="/images/about/portrait.webp"
+            alt={t("portraitAlt")}
+            fill
+            priority
+            sizes="(min-width: 768px) 220px, 192px"
+            className="object-cover"
+          />
+        </div>
+      </div>
 
       <div className="mt-8 space-y-4 text-text-secondary">
         <p>{t("introParagraph1")}</p>
@@ -126,6 +140,32 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {t("membershipsHeading")}
         </h2>
         <p className="mt-2 text-text-secondary">{t("membershipsBody")}</p>
+      </section>
+
+      {/* Moments */}
+      <section className="mt-12">
+        <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-text-primary">
+          <Camera className="h-5 w-5 text-primary" aria-hidden="true" />
+          {t("momentsHeading")}
+        </h2>
+        <ul className="mt-4 grid grid-cols-2 gap-3 tablet:grid-cols-3">
+          {moments.map((m) => (
+            <li key={m.src}>
+              <figure>
+                <div className="relative aspect-square overflow-hidden rounded-card border border-border">
+                  <Image
+                    src={m.src}
+                    alt={m.caption}
+                    fill
+                    sizes="(min-width: 768px) 240px, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs leading-snug text-text-secondary">{m.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Media */}

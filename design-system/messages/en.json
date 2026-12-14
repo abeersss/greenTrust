@@ -137,7 +137,35 @@
 "membershipsHeading": "Professional activity",
 "membershipsBody": "Member of ISACA, ISC2, IEEE, Women in Cybersecurity (WiCyS), the Australian Computer Society (ACS), Gartner, and Info-Tech Research Group, as well as the International Leadership Association (ILA), a global community of leaders, leadership scholars, educators, and development professionals who share a vision of leadership for a just and thriving future. Experience as a peer reviewer and recognized contributor in the field.",
 "mediaHeading": "Media",
-"mediaBody": "Read verified press coverage of Dr. Abeer and the CyberAbeer Initiative."
+"mediaBody": "Read verified press coverage of Dr. Abeer and the CyberAbeer Initiative.",
+"portraitAlt": "Dr. Abeer Alshammari speaking at a cybersecurity event",
+"momentsHeading": "Moments",
+"moments": [
+{
+"src": "/images/about/minister.webp",
+"caption": "With Abdulrahman Al-Mutairi, former Minister of Information, Kuwait"
+},
+{
+"src": "/images/about/podcast.webp",
+"caption": "Podcast interview on cybersecurity"
+},
+{
+"src": "/images/about/google-1.webp",
+"caption": "At Google"
+},
+{
+"src": "/images/about/google-2.webp",
+"caption": "At Google, with the founder of VirusTotal"
+},
+{
+"src": "/images/about/meeting.webp",
+"caption": "Meeting with industry leaders"
+},
+{
+"src": "/images/about/cloud-day.webp",
+"caption": "Google Cloud Day, Kuwait"
+}
+]
 },
 "greentrust": {
 "kicker": "GreenTrust AI",
