@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardDescription } from "@/components/ui/card";
 import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
@@ -13,7 +12,8 @@ import { breadcrumbSchema } from "@/lib/seo/schema";
 import { getVerifiedTestimonials } from "@/lib/content/social-proof";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
-import { FlaskConical, Flag, ListChecks, Flame } from "lucide-react";
+import Image from "next/image";
+import { FlaskConical, Flag, ListChecks, Flame, Trophy, Medal, Zap } from "lucide-react";
 
 /**
  * Production UX fix (2026-07-27): inline bilingual copy for the tracks
@@ -41,6 +41,14 @@ const featuredCopy = {
     ar: "تعلّم الأمن السيبراني بالممارسة.",
   },
   cta: { en: "Explore Decision Labs", ar: "استكشف معامل القرار" },
+} as const;
+
+/** Visual refresh (14 Dec 2026, CEO request): Canva artwork, alt text only (no page copy changed). */
+const labsArt = {
+  hero: { src: "/images/labs/hero.webp", alt: { en: "A glowing cyber shield in a digital cyber range", ar: "درع سيبراني مضيء داخل ميدان تدريب رقمي" } },
+  decision: { src: "/images/labs/decision.webp", alt: { en: "An analyst in a white hijab choosing between paths on a holographic decision tree", ar: "محللة بحجاب أبيض تختار بين مسارات على شجرة قرارات ثلاثية الأبعاد" } },
+  ctf: { src: "/images/labs/ctf.webp", alt: { en: "A flag planted on a server island in cyberspace, with locks breaking open", ar: "علم مغروس فوق جزيرة خوادم في الفضاء الرقمي وأقفال تنكسر" } },
+  quick: { src: "/images/labs/quick.webp", alt: { en: "A stopwatch with a check-mark shield, a phishing email and a password lock", ar: "ساعة توقيت مع درع علامة صح ورسالة تصيّد وقفل كلمة مرور" } },
 } as const;
 
 const secondaryHeading = { en: "Other ways to practice", ar: "طرق أخرى للتدرب" } as const;
@@ -121,19 +129,40 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: s
         <SiteBreadcrumb items={[{ label: tNav("home"), href: "/" }, { label: tNav("labs") }]} />
       </div>
 
-      {/* Hero */}
-      <section className="mx-auto max-w-4xl px-4 py-12 text-center tablet:py-16">
-        <Badge variant="primary" className="mb-4">
-          {t("kicker")}
-        </Badge>
-        <h1 className="font-display text-3xl font-bold text-text-primary tablet:text-5xl">
-          {t("heroTitle")}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">{t("heroSubtitle")}</p>
+      {/* Hero: cinematic artwork band (visual refresh, 14 Dec 2026). */}
+      <section className="relative isolate mx-auto mt-4 max-w-6xl overflow-hidden px-0 tablet:px-6">
+        <div className="relative overflow-hidden bg-[#050d1a] tablet:rounded-3xl">
+          <Image
+            src={labsArt.hero.src}
+            alt={labsArt.hero.alt[l]}
+            fill
+            priority
+            sizes="(min-width: 1152px) 1104px, 100vw"
+            className="object-cover opacity-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050d1a] via-[#050d1a]/70 to-[#050d1a]/20 tablet:bg-gradient-to-r tablet:from-[#050d1a] tablet:via-[#050d1a]/75 tablet:to-transparent rtl:tablet:bg-gradient-to-l" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(45,212,191,0.18),transparent_55%)]" aria-hidden="true" />
+          <div className="relative max-w-2xl px-6 py-16 text-start tablet:px-12 tablet:py-24">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-300/40 bg-teal-300/10 px-3 py-1 text-xs font-semibold text-teal-200">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-300 motion-reduce:animate-none" aria-hidden="true" />
+              {t("kicker")}
+            </span>
+            <h1 className="font-display text-4xl font-bold leading-tight text-white tablet:text-6xl">{t("heroTitle")}</h1>
+            <p className="mt-5 max-w-xl text-lg text-slate-300">{t("heroSubtitle")}</p>
+            <div className="mt-8 flex flex-col gap-3 tablet:flex-row">
+              <Button asChild size="lg" className="bg-gradient-to-r from-teal-500 to-cyan-500 text-white shadow-lg shadow-teal-500/30 hover:opacity-95">
+                <Link href="/labs/decision-labs">{journeyCopy.primaryCta[l]}</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-white/30 bg-white/5 text-white backdrop-blur hover:bg-white/10">
+                <Link href="/challenge/first-defender">{journeyCopy.secondaryCta[l]}</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* What it is */}
-      <section className="mx-auto max-w-3xl px-4 pb-4 text-center tablet:px-6">
+      <section className="mx-auto max-w-3xl px-4 pb-4 pt-14 text-center tablet:px-6">
         <h2 className="font-display text-2xl font-semibold text-text-primary">{t("whatHeading")}</h2>
         <p className="mt-3 text-text-secondary">{t("whatBody")}</p>
       </section>
@@ -151,6 +180,7 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: s
           title={featuredCopy.title[l]}
           body={featuredCopy.body[l]}
           ctaLabel={featuredCopy.cta[l]}
+          image={{ src: labsArt.decision.src, alt: labsArt.decision.alt[l] }}
         />
 
         <h3 className="mt-10 text-center text-sm font-semibold uppercase tracking-wide text-text-muted">
@@ -166,6 +196,7 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: s
             body={trackCopy.ctf.body[l]}
             ctaLabel={trackCopy.ctf.cta[l]}
             accent="accent"
+            image={{ src: labsArt.ctf.src, alt: labsArt.ctf.alt[l] }}
           />
           <LabsTrackCard
             locale={l}
@@ -176,18 +207,23 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: s
             body={trackCopy.quickCheck.body[l]}
             ctaLabel={trackCopy.quickCheck.cta[l]}
             accent="success"
+            image={{ src: labsArt.quick.src, alt: labsArt.quick.alt[l] }}
           />
         </div>
       </section>
 
-      {/* Gamification */}
-      <section className="border-y border-border bg-surface-raised">
-        <div className="mx-auto max-w-3xl px-4 py-12 text-center tablet:px-6">
-          <Flame className="mx-auto h-8 w-8 text-streak" aria-hidden="true" />
-          <h2 className="mt-3 font-display text-xl font-semibold text-text-primary">
-            {t("gamificationHeading")}
-          </h2>
-          <p className="mt-3 text-text-secondary">{t("gamificationBody")}</p>
+      {/* Gamification: dark band with XP, streak and medal icons (visual refresh, 14 Dec 2026). */}
+      <section className="relative overflow-hidden bg-[#06121f]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(212,165,44,0.16),transparent_60%)]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-3xl px-4 py-14 text-center tablet:px-6">
+          <div className="flex items-center justify-center gap-4" aria-hidden="true">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-400/15 text-teal-300 ring-1 ring-teal-300/30"><Zap className="h-6 w-6" /></span>
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-400/15 text-orange-300 ring-1 ring-orange-300/30"><Flame className="h-7 w-7" /></span>
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#d4a52c]/15 text-[#f1cf6b] ring-1 ring-[#d4a52c]/40"><Medal className="h-6 w-6" /></span>
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-400/15 text-violet-300 ring-1 ring-violet-300/30"><Trophy className="h-6 w-6" /></span>
+          </div>
+          <h2 className="mt-5 font-display text-2xl font-semibold text-white">{t("gamificationHeading")}</h2>
+          <p className="mt-3 text-slate-300">{t("gamificationBody")}</p>
         </div>
       </section>
 
