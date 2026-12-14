@@ -9,6 +9,9 @@ import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { getCertificateAccountStatus } from "@/lib/actions/certificate";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 
 const TITLE = {
   en: "AI Data Exposure Challenge | CyberAbeer Decision Labs",
@@ -42,6 +45,8 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
   const tNav = await getTranslations({ locale, namespace: "nav" });
   const shareUrl = `${siteUrl}/${l}/challenge/ai-data-exposure`;
   const account = await getCertificateAccountStatus();
+  const supabase = await createSupabaseServerClient();
+  const user = (await supabase.auth.getUser()).data.user;
 
   return (
     <div data-brand="labs" className="mx-auto max-w-6xl px-4 py-8 tablet:px-6 tablet:py-12">
@@ -58,12 +63,17 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
           }),
         ]}
       />
-      <AiDataExposureChallenge
-        locale={l}
-        shareUrl={shareUrl}
-        signedIn={account.signedIn}
-        accountFullName={account.accountFullName}
-      />
+      <LabStorageScope userId={user?.id ?? null} />
+      {account.signedIn ? (
+        <AiDataExposureChallenge
+          locale={l}
+          shareUrl={shareUrl}
+          signedIn={account.signedIn}
+          accountFullName={account.accountFullName}
+        />
+      ) : (
+        <LabLoginGate locale={l} next={`/${l}/challenge/ai-data-exposure`} />
+      )}
     </div>
   );
 }

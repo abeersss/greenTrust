@@ -9,6 +9,8 @@ import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 
 const TITLE = { en: "Data Guardian | CyberAbeer Decision Labs", ar: "حارس البيانات | معامل قرار CyberAbeer" };
 const DESCRIPTION = {
@@ -70,7 +72,12 @@ export default async function DataGuardianChallengePage({
           }),
         ]}
       />
-      <DataGuardianChallenge locale={l} shareUrl={shareUrl} isAuthenticated={Boolean(user)} />
+      <LabStorageScope userId={user?.id ?? null} />
+      {user ? (
+        <DataGuardianChallenge locale={l} shareUrl={shareUrl} isAuthenticated />
+      ) : (
+        <LabLoginGate locale={l} next={`/${l}/challenge/data-guardian`} />
+      )}
     </div>
   );
 }

@@ -49,6 +49,18 @@ export async function saveAnonymousChallengeProgress(input: SaveProgressInput): 
     return actionError("Invalid input", parsed.error.flatten().fieldErrors as Record<string, string[]>);
   }
 
+  // Labs require an account (Dr. Abeer's decision, 14 Dec 2026): every
+  // lab page now shows a login gate to signed-out visitors, so progress
+  // is only ever saved for a signed-in user. Refusing here as well stops
+  // anyone recording progress by calling this action directly.
+  const authClient = await createSupabaseServerClient();
+  const {
+    data: { user: signedInUser },
+  } = await authClient.auth.getUser();
+  if (!signedInUser) {
+    return actionError("Please log in to save lab progress.");
+  }
+
   const ip = await getClientIp();
   const rateLimit = await checkRateLimit(`challenge-progress:${ip}`);
   if (!rateLimit.success) {

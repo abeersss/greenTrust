@@ -9,6 +9,8 @@ import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 
 const TITLE = { en: "GRCL: Innovation Under Fire | CyberAbeer Decision Labs", ar: "GRCL: الابتكار تحت الضغط | معامل قرار CyberAbeer" };
 // PHASE 8 SEO pass (2026-08-01): trimmed from ~247/216 chars to match the
@@ -77,7 +79,12 @@ export default async function GRCLInnovationChallengePage({
           }),
         ]}
       />
-      <GRCLInnovationChallenge locale={l} shareUrl={shareUrl} isAuthenticated={Boolean(user)} />
+      <LabStorageScope userId={user?.id ?? null} />
+      {user ? (
+        <GRCLInnovationChallenge locale={l} shareUrl={shareUrl} isAuthenticated />
+      ) : (
+        <LabLoginGate locale={l} next={`/${l}/challenge/grcl-innovation`} />
+      )}
     </div>
   );
 }
