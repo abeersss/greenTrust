@@ -5,50 +5,16 @@
 @import "./tokens.css";
 
 /**
- * Fonts: loaded via next/font in app/layout.tsx for Latin (Inter,
- * Space Grotesk) so Next.js self-hosts and subset them with zero
- * layout-shift. Arabic fonts (Tajawal, Cairo) are not on next/font's
- * built-in Google list in every version, so they're declared here via
- * @font-face against self-hosted files in /public/fonts/ — see the
- * README in that folder for the exact files to add. Never load fonts
- * from a runtime Google Fonts <link> tag: it's a render-blocking
- * request per Phase 2's Core Web Vitals requirement.
+ * Fonts: ALL brand fonts are loaded via next/font in
+ * app/[locale]/layout.tsx (Inter and Space Grotesk for Latin, Tajawal
+ * and Cairo for Arabic), self-hosted and subset by Next.js, and exposed
+ * as CSS variables on <html>. (2026-12-14: removed the old @font-face
+ * blocks that pointed at /fonts/Tajawal-*.woff2 and /fonts/Cairo-*.woff2;
+ * those files never existed and nothing used those family names once
+ * next/font took over.) Never load fonts from a runtime Google Fonts
+ * <link> tag: it's a render-blocking request per Phase 2's Core Web
+ * Vitals requirement.
  */
-@font-face {
-  font-family: "Tajawal";
-  src: url("/fonts/Tajawal-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tajawal";
-  src: url("/fonts/Tajawal-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tajawal";
-  src: url("/fonts/Tajawal-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cairo";
-  src: url("/fonts/Cairo-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cairo";
-  src: url("/fonts/Cairo-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @layer base {
   * {
@@ -64,6 +30,14 @@
     @apply bg-bg text-text-primary font-sans text-base antialiased;
     transition: background-color var(--duration-base) var(--ease-standard),
       color var(--duration-base) var(--ease-standard);
+  }
+  /* 2026-12-14: on Arabic pages body text must use Tajawal. `font-sans`
+     above (Inter) used to win over the [lang="ar"] rule in tokens.css,
+     so Arabic paragraphs, links and buttons fell back to a system font.
+     --font-arabic-text (set on <html> in the layout) is Tajawal for
+     Arabic glyphs, then Inter for Latin words like "CyberAbeer". */
+  [lang="ar"] body {
+    font-family: var(--font-arabic-text, var(--font-arabic-body));
   }
 
   /* Visible focus ring everywhere, mouse users excluded via :focus-visible
