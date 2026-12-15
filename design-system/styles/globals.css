@@ -56,6 +56,11 @@
   }
   html {
     color-scheme: light;
+    /* Visually hidden helpers (skip link, form honeypots) sit at the
+       inline-start edge; in Arabic that edge is the right, and their
+       -1px margins pushed the page 1px wide, showing a sideways scrollbar.
+       clip (not hidden) keeps position: sticky working. */
+    overflow-x: clip;
   }
   html.dark {
     color-scheme: dark;
