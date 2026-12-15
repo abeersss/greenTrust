@@ -11,3 +11,9 @@ export const siteName = "CyberAbeer";
 
 /** Real social/profile URLs go here once they exist. Empty by design. */
 export const sameAsLinks: string[] = [];
+
+/** Founder name exactly as stored in authors and shown on bylines. */
+export const founderName = "Dr. Abeer Alshammari";
+
+/** 512x512 PNG of the site's shield mark (same artwork as app/icon.svg), used as the JSON-LD logo. */
+export const siteLogoPath = "/brand/cyberabeer-logo-512.png";
