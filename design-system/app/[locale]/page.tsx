@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { JsonLd } from "@/components/site/json-ld";
 import { SiteIdentityAudio } from "@/components/site/site-identity-audio";
 import { HomepageTicker } from "@/components/site/homepage-ticker";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
-import { Building2, GraduationCap, ArrowRight } from "lucide-react";
+import { Building2, GraduationCap, ArrowRight, Gauge, FlaskConical, BookOpen } from "lucide-react";
+import Image from "next/image";
+import { Reveal } from "@/components/motion";
+import { HeroOrbit } from "@/components/home/hero-orbit";
+import { GovernanceGraphic, SiteScoreDial, ClassificationGraphic, LabsPathGraphic } from "@/components/home/explainer-graphics";
 import { ArticleCard } from "@/components/content/article-card";
 import { IntelligenceCard } from "@/components/content/intelligence-card";
 import { getPublishedArticles, getLatestIntelligenceArticles, type IntelSeverity, type IntelStoryStatus } from "@/lib/content/articles";
@@ -44,6 +46,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tCommon = await getTranslations({ locale, namespace: "common" });
   const tInsights = await getTranslations({ locale, namespace: "insights" });
   const tIntel = await getTranslations({ locale, namespace: "intelligence" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const tAbout = await getTranslations({ locale, namespace: "about" });
+  // "Learn. Practice. Grow. Free with CyberAbeer." set as a typographic statement.
+  const promiseWords = t("brandPromise")
+    .split(".")
+    .map((w) => w.trim())
+    .filter(Boolean);
 
   const latestArticles = (await getPublishedArticles(l)).slice(0, 3);
   // Section 21 of the Cyber Intelligence directive: a restrained
@@ -85,169 +94,242 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         }}
       />
 
+      {/* Home redesign (15 Dec 2026, Dr. Abeer): cinematic, calm, Apple-like
+          rhythm with CyberAbeer's own navy, teal and gold. Every word below
+          is the existing copy; only the layout and the graphics are new. */}
+
       {/* Hero */}
-      <section className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center tablet:py-24">
-          <Badge variant="primary" className="mb-4">
-            {t("heroKicker")}
-          </Badge>
-          <h1 className="font-display text-3xl font-bold text-text-primary tablet:text-5xl">
-            {t("heroTitle")}
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">{t("heroSubtitle")}</p>
-          <p className="mt-4 text-sm font-medium text-text-muted">{t("brandPromise")}</p>
-          <div className="mt-6">
-            <Button asChild variant="outline">
-              <a href="/showcase" className="plausible-event-name=Home+Story">
-                {t("storyCta")}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* SiteScore announcement (2026-12-05, CEO instruction) */}
-      <section aria-labelledby="sitescore-announce" className="border-b border-border bg-surface-raised">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 py-8 text-center tablet:flex-row tablet:justify-between tablet:text-start">
-          <div>
-            <Badge variant="primary">{t("siteScoreKicker")}</Badge>
-            <h2 id="sitescore-announce" className="mt-2 font-display text-xl font-semibold text-text-primary">
-              {t("siteScoreTitle")}
-            </h2>
-            <p className="mt-1 text-text-secondary">{t("siteScoreBody")}</p>
-          </div>
-          <Button asChild className="shrink-0">
-            <Link href="/free-tools/site-score" className="plausible-event-name=Home+SiteScore">
-              {t("siteScoreCta")}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* Classification Companion announcement (2026-12-05, CEO request) */}
-      <section
-        data-brand="greentrust"
-        aria-labelledby="companion-announce"
-        className="border-b border-border bg-surface-tint"
-      >
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-4 py-8 text-center tablet:flex-row tablet:justify-between tablet:text-start">
-          <div>
-            <Badge variant="primary">{l === "ar" ? "جديد · حوكمة البيانات" : "New · Data Governance"}</Badge>
-            <h2 id="companion-announce" className="mt-2 font-display text-xl font-semibold text-text-primary">
-              {l === "ar"
-                ? "رفيق تصنيف البيانات من GreenTrust"
-                : "Introducing the GreenTrust Classification Companion"}
-            </h2>
-            <p className="mt-1 text-text-secondary">
-              {l === "ar"
-                ? "يحوّل سياسة التصنيف لديك إلى قواعد، ويقترح مستوى لكل ملف في Microsoft 365 مع البند الذي يدعمه، ويترك القرار لشخص مسؤول."
-                : "It turns your classification policy into rules, proposes a level for each Microsoft 365 file with the clause behind it, and leaves the decision to a person."}
+      <section className="relative isolate overflow-hidden bg-[#06141b] text-white">
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -top-40 start-1/2 -z-10 h-[640px] w-[640px] -translate-x-1/2 rounded-full bg-[#0f4c5c] opacity-50 blur-[120px] rtl:translate-x-1/2"
+          aria-hidden="true"
+        />
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-16 tablet:px-6 tablet:pb-24 tablet:pt-24 desktop:grid-cols-[1.05fr_1fr]">
+          <Reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#d4a52c]/40 bg-[#d4a52c]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#f2d27a]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#d4a52c]" aria-hidden="true" />
+              {t("heroKicker")}
             </p>
-          </div>
-          <Button asChild className="shrink-0">
-            <Link href="/data-governance/classification-companion" className="plausible-event-name=Home+Companion">
-              {l === "ar" ? "اطلب عرضًا توضيحيًا" : "Request a demo"}
-              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-            </Link>
-          </Button>
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight tablet:text-6xl">
+              {t("heroTitle")}
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{t("heroSubtitle")}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild size="lg" className="rounded-full bg-[#d4a52c] text-[#06141b] hover:bg-[#e6bb4a]">
+                <a href="/showcase" className="plausible-event-name=Home+Story">
+                  {t("storyCta")}
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-full border-white/25 bg-transparent text-white hover:bg-white/10">
+                <a href="#paths">{t("journeysHeading")}</a>
+              </Button>
+            </div>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <HeroOrbit labels={["GreenTrust AI", "CyberAbeer Labs", tNav("research")]} />
+          </Reveal>
         </div>
       </section>
 
-      {/* Two journeys */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-16 tablet:px-6">
-        <h2 className="text-center font-display text-2xl font-semibold text-text-primary">
-          {t("journeysHeading")}
-        </h2>
-        {/* 2026-12-11: the two buttons below may wrap; before, the Arabic
-         * label "استكشف مختبرات CyberAbeer" kept its card 10px wider than a
-         * 320px phone, so the whole Arabic home page scrolled sideways. */}
-        <div className="mt-8 grid gap-6 tablet:grid-cols-2">
-          <Card data-brand="greentrust" className="flex flex-col p-2">
-            <CardHeader>
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-md bg-primary-50 text-primary-700">
-                <Building2 className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <CardTitle className="font-display text-xl">{t("orgTitle")}</CardTitle>
-              <CardDescription>{t("orgBody")}</CardDescription>
-            </CardHeader>
-            <CardFooter className="mt-auto">
-              <Button asChild className="h-auto min-h-10 whitespace-normal py-2 text-start">
-                <Link href="/greentrust">
-                  {t("orgCta")}
-                  <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
+      {/* Brand promise, set big */}
+      <section className="bg-[#06141b] pb-20 text-white tablet:pb-28">
+        <Reveal className="mx-auto max-w-5xl px-4 text-center tablet:px-6">
+          <p className="font-display text-4xl font-bold tracking-tight tablet:text-7xl">
+            {promiseWords.slice(0, 3).map((word, i) => (
+              <span
+                key={word}
+                className={
+                  i === 2
+                    ? "bg-gradient-to-r from-[#f4d77f] to-[#d4a52c] bg-clip-text text-transparent"
+                    : "text-white"
+                }
+              >
+                {word}.{" "}
+              </span>
+            ))}
+          </p>
+          {promiseWords[3] && <p className="mt-4 text-lg text-white/60">{promiseWords[3]}.</p>}
+        </Reveal>
+      </section>
 
-          <Card data-brand="labs" className="flex flex-col p-2">
-            <CardHeader>
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-md bg-accent/10 text-accent">
-                <GraduationCap className="h-6 w-6" aria-hidden="true" />
+      {/* Two paths */}
+      <section id="paths" className="scroll-mt-20 bg-bg py-20 tablet:py-28">
+        <div className="mx-auto max-w-6xl px-4 tablet:px-6">
+          <Reveal>
+            <h2 className="text-center font-display text-3xl font-bold tracking-tight text-text-primary tablet:text-5xl">
+              {t("journeysHeading")}
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-6 desktop:grid-cols-2">
+            <Reveal className="h-full">
+              <div data-brand="greentrust" className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-[#0b2530] text-white shadow-xl">
+                <div className="p-8 tablet:p-10">
+                  <Building2 className="h-7 w-7 text-[#5fb3c2]" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-2xl font-bold tablet:text-3xl">{t("orgTitle")}</h3>
+                  <p className="mt-3 max-w-md text-white/70">{t("orgBody")}</p>
+                  <Link
+                    href="/greentrust"
+                    className="mt-6 inline-flex items-center gap-2 font-semibold text-[#f2d27a] hover:underline"
+                  >
+                    {t("orgCta")}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                  </Link>
+                </div>
+                <div className="mt-auto h-56 px-6 pb-6 tablet:h-64">
+                  <GovernanceGraphic />
+                </div>
               </div>
-              <CardTitle className="font-display text-xl">{t("learnerTitle")}</CardTitle>
-              <CardDescription>{t("learnerBody")}</CardDescription>
-            </CardHeader>
-            <CardFooter className="mt-auto">
-              <Button asChild className="h-auto min-h-10 whitespace-normal py-2 text-start">
-                <Link href="/labs">
-                  {t("learnerCta")}
-                  <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
+            </Reveal>
+            <Reveal className="h-full" delay={0.1}>
+              <div data-brand="labs" className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-surface-tint shadow-xl">
+                <div className="p-8 tablet:p-10">
+                  <GraduationCap className="h-7 w-7 text-accent" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-2xl font-bold text-text-primary tablet:text-3xl">{t("learnerTitle")}</h3>
+                  <p className="mt-3 max-w-md text-text-secondary">{t("learnerBody")}</p>
+                  <Link href="/labs" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+                    {t("learnerCta")}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                  </Link>
+                </div>
+                <div className="relative mt-auto h-56 overflow-hidden tablet:h-64">
+                  <Image
+                    src="/images/about/lab-1.webp"
+                    alt={l === "ar" ? "شرح أجهزة الشبكة لأحد المتدربين" : "Explaining network equipment to a trainee"}
+                    fill
+                    sizes="(min-width: 1024px) 560px, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
+                  <div className="absolute inset-x-6 bottom-3 h-16">
+                    <LabsPathGraphic />
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* New: SiteScore + Classification Companion */}
+      <section className="bg-bg pb-20 tablet:pb-28">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 tablet:px-6 desktop:grid-cols-2">
+          <Reveal className="h-full">
+            <section
+              aria-labelledby="sitescore-announce"
+              className="flex h-full flex-col overflow-hidden rounded-[28px] bg-gradient-to-b from-[#0f4c5c] to-[#0b2530] text-white shadow-xl"
+            >
+              <div className="p-8 tablet:p-10">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#f2d27a]">{t("siteScoreKicker")}</p>
+                <h2 id="sitescore-announce" className="mt-2 font-display text-2xl font-bold tablet:text-3xl">
+                  {t("siteScoreTitle")}
+                </h2>
+                <p className="mt-3 text-white/70">{t("siteScoreBody")}</p>
+                <Button asChild className="mt-6 rounded-full bg-white text-[#0b2530] hover:bg-white/90">
+                  <Link href="/free-tools/site-score" className="plausible-event-name=Home+SiteScore">
+                    {t("siteScoreCta")}
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+              <div className="mx-auto mt-auto h-48 w-full max-w-sm px-6 pb-6">
+                <SiteScoreDial />
+              </div>
+            </section>
+          </Reveal>
+          <Reveal className="h-full" delay={0.1}>
+            <section
+              data-brand="greentrust"
+              aria-labelledby="companion-announce"
+              className="flex h-full flex-col overflow-hidden rounded-[28px] border border-border bg-surface shadow-xl"
+            >
+              <div className="p-8 tablet:p-10">
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  {l === "ar" ? "جديد · حوكمة البيانات" : "New · Data Governance"}
+                </p>
+                <h2 id="companion-announce" className="mt-2 font-display text-2xl font-bold text-text-primary tablet:text-3xl">
+                  {l === "ar" ? "رفيق تصنيف البيانات من GreenTrust" : "Introducing the GreenTrust Classification Companion"}
+                </h2>
+                <p className="mt-3 text-text-secondary">
+                  {l === "ar"
+                    ? "يحوّل سياسة التصنيف لديك إلى قواعد، ويقترح مستوى لكل ملف في Microsoft 365 مع البند الذي يدعمه، ويترك القرار لشخص مسؤول."
+                    : "It turns your classification policy into rules, proposes a level for each Microsoft 365 file with the clause behind it, and leaves the decision to a person."}
+                </p>
+                <Button asChild className="mt-6 rounded-full">
+                  <Link href="/data-governance/classification-companion" className="plausible-event-name=Home+Companion">
+                    {l === "ar" ? "اطلب عرضًا توضيحيًا" : "Request a demo"}
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+              <div className="mx-auto mt-auto h-48 w-full max-w-sm px-6 pb-6">
+                <ClassificationGraphic />
+              </div>
+            </section>
+          </Reveal>
         </div>
       </section>
 
       {/* Founder */}
-      <section className="border-y border-border bg-surface-raised">
-        <div className="mx-auto max-w-3xl px-4 py-16 text-center tablet:px-6">
-          <h2 className="font-display text-2xl font-semibold text-text-primary">{t("founderHeading")}</h2>
-          <p className="mt-3 text-text-secondary">{t("founderBody")}</p>
-          <Button asChild variant="outline" className="mt-6">
-            <Link href="/about">{t("founderCta")}</Link>
-          </Button>
+      <section className="overflow-hidden bg-[#06141b] text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 tablet:px-6 tablet:py-24 desktop:grid-cols-[0.9fr_1.1fr]">
+          <Reveal direction="left">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[28px] ring-1 ring-[#d4a52c]/40">
+              <Image
+                src="/images/about/portrait.webp"
+                alt={tAbout("portraitAlt")}
+                fill
+                sizes="(min-width: 1024px) 384px, 80vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#06141b]/80 to-transparent" />
+            </div>
+          </Reveal>
+          <Reveal direction="right" delay={0.1}>
+            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight tablet:text-5xl">{t("founderHeading")}</h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{t("founderBody")}</p>
+            <Button asChild variant="outline" className="mt-8 rounded-full border-[#d4a52c]/60 bg-transparent text-[#f2d27a] hover:bg-[#d4a52c]/10">
+              <Link href="/about">{t("founderCta")}</Link>
+            </Button>
+          </Reveal>
         </div>
       </section>
 
-      {/* Free tools / Research / Insights teasers */}
-      <section className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-16 tablet:grid-cols-3 tablet:px-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("toolsHeading")}</CardTitle>
-            <CardDescription>{t("toolsBody")}</CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/free-tools">{tCommon("learnMore")}</Link>
-            </Button>
-          </CardFooter>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("researchHeading")}</CardTitle>
-            <CardDescription>{t("researchBody")}</CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/research">{tCommon("learnMore")}</Link>
-            </Button>
-          </CardFooter>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("insightsHeading")}</CardTitle>
-            <CardDescription>{t("insightsBody")}</CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/insights">{tCommon("learnMore")}</Link>
-            </Button>
-          </CardFooter>
-        </Card>
+      {/* Free tools / Research / Insights */}
+      <section className="bg-bg py-20 tablet:py-24">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 tablet:grid-cols-3 tablet:px-6">
+          {[
+            { icon: Gauge, title: t("toolsHeading"), body: t("toolsBody"), href: "/free-tools" as const },
+            { icon: FlaskConical, title: t("researchHeading"), body: t("researchBody"), href: "/research" as const },
+            { icon: BookOpen, title: t("insightsHeading"), body: t("insightsBody"), href: "/insights" as const },
+          ].map((item, i) => (
+            <Reveal key={item.href} delay={0.08 * i} className="h-full">
+              <Link
+                href={item.href}
+                className="group flex h-full flex-col rounded-[24px] border border-border bg-surface p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b2530] text-[#f2d27a]">
+                  <item.icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-bold text-text-primary">{item.title}</h3>
+                <p className="mt-2 text-text-secondary">{item.body}</p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-primary">
+                  {tCommon("learnMore")}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* Latest CyberAbeer Insights */}
