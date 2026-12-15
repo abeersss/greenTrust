@@ -47,7 +47,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tInsights = await getTranslations({ locale, namespace: "insights" });
   const tIntel = await getTranslations({ locale, namespace: "intelligence" });
   const tNav = await getTranslations({ locale, namespace: "nav" });
-  const tAbout = await getTranslations({ locale, namespace: "about" });
   // "Learn. Practice. Grow. Free with CyberAbeer." set as a typographic statement.
   const promiseWords = t("brandPromise")
     .split(".")
@@ -203,8 +202,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </div>
                 <div className="relative mt-auto h-56 overflow-hidden tablet:h-64">
                   <Image
-                    src="/images/about/lab-1.webp"
-                    alt={l === "ar" ? "شرح أجهزة الشبكة لأحد المتدربين" : "Explaining network equipment to a trainee"}
+                    src="/images/labs/decision.webp"
+                    alt={l === "ar" ? "محللة أمن أمام خريطة قرار تفاعلية لاكتشاف التهديدات والاستجابة لها" : "A security analyst at an interactive decision map for detecting and responding to threats"}
                     fill
                     sizes="(min-width: 1024px) 560px, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -283,12 +282,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="overflow-hidden bg-[#06141b] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 tablet:px-6 tablet:py-24 desktop:grid-cols-[0.9fr_1.1fr]">
           <Reveal direction="left">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[28px] ring-1 ring-[#d4a52c]/40">
+            <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-[28px] ring-1 ring-[#d4a52c]/40">
               <Image
-                src="/images/about/portrait.webp"
-                alt={tAbout("portraitAlt")}
+                src="/images/labs/covers/grcl-innovation.webp"
+                alt={l === "ar" ? "قاعة مجلس إدارة عند الغروب وعلى الشاشة خريطة مخاطر" : "A boardroom at dusk with a risk heat map on the screen"}
                 fill
-                sizes="(min-width: 1024px) 384px, 80vw"
+                sizes="(min-width: 1024px) 512px, 90vw"
                 className="object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#06141b]/80 to-transparent" />
