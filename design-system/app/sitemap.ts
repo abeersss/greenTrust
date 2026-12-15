@@ -76,6 +76,7 @@ const staticPaths = [
   "challenge/grcl-innovation",
   "challenge/agent-zero",
   "challenge/ai-data-exposure",
+  "challenge/agent-permission-auction",
   "free-tools/site-score",
   "for-organizations/devsecops",
   "for-organizations/tabletop-exercise",

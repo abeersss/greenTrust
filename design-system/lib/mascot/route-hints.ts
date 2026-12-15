@@ -63,6 +63,16 @@ const ROUTE_HINTS: Array<{ prefix: string; hint: MascotHint }> = [
     },
   },
   {
+    prefix: "/challenge/agent-permission-auction",
+    hint: {
+      title: { en: "Agent Permission Auction", ar: "مزاد صلاحيات الوكيل" },
+      body: {
+        en: "Grant an agent only what each job needs. One mailbox, not all; read, not write; draft, not release. A poisoned email can only use what you gave away.",
+        ar: "امنح الوكيل ما تحتاجه كل مهمة فقط: صندوق بريد واحد لا كل الصناديق، قراءة لا كتابة، مسودة لا تنفيذ. الرسالة المسمومة لا تستطيع استخدام إلا ما منحته.",
+      },
+    },
+  },
+  {
     prefix: "/challenge/ai-data-exposure",
     hint: {
       title: { en: "AI Data Exposure", ar: "تسرّب البيانات إلى الذكاء الاصطناعي" },

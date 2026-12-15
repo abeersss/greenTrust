@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
-import { Mail, ShieldCheck, Siren, Database, Scale, Bot, EyeOff } from "lucide-react";
+import { Mail, ShieldCheck, Siren, Database, Scale, Bot, EyeOff, Gavel } from "lucide-react";
 
 const copy = {
   title: { en: "Decision Labs", ar: "معامل القرار" },
@@ -135,6 +135,17 @@ const LABS: LabEntry[] = [
     },
     href: "/challenge/ai-data-exposure",
     accent: "bg-warning-50 text-warning-600",
+  },
+  {
+    key: "agent-permission-auction",
+    icon: Gavel,
+    title: { en: "Agent Permission Auction", ar: "مزاد صلاحيات الوكيل" },
+    body: {
+      en: "An AI agent bids for eight permissions. Spend a small risk budget, then watch a poisoned invoice test what you granted.",
+      ar: "وكيل ذكاء اصطناعي يزايد على ثماني صلاحيات. أنفق ميزانية مخاطر صغيرة، ثم شاهد فاتورة مسمومة تختبر ما منحته.",
+    },
+    href: "/challenge/agent-permission-auction",
+    accent: "bg-primary-50 text-primary-700",
   },
 ];
 
