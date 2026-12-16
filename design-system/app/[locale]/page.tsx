@@ -206,8 +206,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     alt={l === "ar" ? "محللة أمن أمام خريطة قرار تفاعلية لاكتشاف التهديدات والاستجابة لها" : "A security analyst at an interactive decision map for detecting and responding to threats"}
                     fill
                     sizes="(min-width: 1024px) 560px, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="home-drift object-cover"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-transparent via-[#5fb3c2]/15 to-transparent home-scan" aria-hidden="true" />
                   <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
                   <div className="absolute inset-x-6 bottom-3 h-16">
                     <LabsPathGraphic />
@@ -288,8 +289,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 alt={l === "ar" ? "قاعة مجلس إدارة عند الغروب وعلى الشاشة خريطة مخاطر" : "A boardroom at dusk with a risk heat map on the screen"}
                 fill
                 sizes="(min-width: 1024px) 512px, 90vw"
-                className="object-cover"
+                className="home-drift object-cover"
               />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-transparent via-[#d4a52c]/10 to-transparent home-scan" aria-hidden="true" />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#06141b]/80 to-transparent" />
             </div>
           </Reveal>
@@ -316,7 +318,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href={item.href}
                 className="group flex h-full flex-col rounded-[24px] border border-border bg-surface p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b2530] text-[#f2d27a]">
+                <span className="home-float flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0b2530] text-[#f2d27a]" style={{ animationDelay: `${i * 0.8}s` }}>
                   <item.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-bold text-text-primary">{item.title}</h3>

@@ -212,3 +212,36 @@
 :lang(ar) [class*="tracking-"] {
   letter-spacing: 0 !important;
 }
+
+/* ---------- Home page "living" motion (16 Dec 2026) ----------
+ * Slow, quiet loops that make the home graphics feel alive, in the
+ * spirit of the hero orbit. All stop under prefers-reduced-motion via
+ * the safety net above. */
+@keyframes home-drift {
+  0% { transform: scale(1.04) translate3d(0, 0, 0); }
+  100% { transform: scale(1.12) translate3d(-2%, -1.5%, 0); }
+}
+@keyframes home-scan {
+  0% { transform: translateY(-120%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(420%); opacity: 0; }
+}
+@keyframes home-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes home-dash {
+  to { stroke-dashoffset: -16; }
+}
+@keyframes home-breathe {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-drift { animation: home-drift 22s ease-in-out infinite alternate; will-change: transform; }
+  .home-scan { animation: home-scan 7s ease-in-out infinite; }
+  .home-float { animation: home-float 5s ease-in-out infinite; }
+  .home-dash { animation: home-dash 1.6s linear infinite; }
+  .home-breathe { animation: home-breathe 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
