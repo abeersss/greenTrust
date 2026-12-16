@@ -10,6 +10,7 @@ import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
@@ -37,9 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Agent Permission Auction (Decision Lab, prototype 15 Dec 2026, John).
  * Same page pattern as the AI Data Exposure Challenge: cover banner,
  * login gate for signed-out visitors (Dr. Abeer's 14 Dec decision: every
- * lab needs an account). Version 1 is play-only: no progress is stored
- * (browser or server) and no XP or badge is given until a challenges row
- * is approved and added by migration.
+ * lab needs an account). Finished runs are saved and claimed for XP and
+ * the Agent Permission Broker badge (16 Dec 2026, needs migration 016).
  */
 export default async function AgentPermissionAuctionPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -66,6 +66,7 @@ export default async function AgentPermissionAuctionPage({ params }: { params: P
         ]}
       />
       <LabCover locale={l} {...DECISION_LAB_COVERS["agent-permission-auction"]!} />
+      <LabStorageScope userId={user?.id ?? null} />
       {user ? (
         <AgentPermissionAuction locale={l} shareUrl={shareUrl} />
       ) : (

@@ -15,9 +15,13 @@ import {
   lotById,
   resultTitle,
   isPass,
+  AGENT_PERMISSION_AUCTION_CHALLENGE_KEY,
+  auctionXp,
   type AuctionResult,
 } from "@/lib/challenges/agent-permission-auction";
 import { trackEvent } from "@/lib/analytics/track";
+import { getOrCreateAnonId } from "@/lib/challenges/anon-session";
+import { saveAnonymousChallengeProgress, claimChallengeForCurrentUser } from "@/lib/actions/challenge";
 import type { AppLocale } from "@/lib/i18n/config";
 import {
   Bot,
@@ -50,9 +54,23 @@ const COPY = {
     ar: "امنح فالكون ما يحتاجه لمهامه الثلاث، ثم شغّله وشاهد كيف يمر الأسبوع. الوكلاء الحقيقيون يقرؤون بريدًا حقيقيًا، وليس كل بريد صادقًا.",
   },
   fictional: { en: "All companies, amounts and addresses are fictional.", ar: "جميع الشركات والمبالغ والعناوين وهمية." },
-  practice: {
-    en: "Practice lab: this run is not added to your XP or badges yet.",
-    ar: "معمل تدريبي: لا تُضاف هذه الجولة إلى نقاطك أو شاراتك حتى الآن.",
+  xpNote: {
+    en: "Your first finished run earns up to 150 XP. Score 80% or more with all three jobs done to win the Agent Permission Broker badge (+50 XP). Replays are welcome but don't add XP again.",
+    ar: "أول جولة تكملها تمنحك حتى 150 نقطة خبرة. احصل على 80% أو أكثر مع إنجاز المهام الثلاث لتفوز بشارة وسيط صلاحيات الوكلاء (+50 نقطة). يمكنك إعادة اللعب، لكن الإعادة لا تضيف نقاطًا.",
+  },
+  saving: { en: "Saving to your account…", ar: "جارٍ الحفظ في حسابك…" },
+  saved: { en: "Saved to your account.", ar: "تم الحفظ في حسابك." },
+  savedBadge: {
+    en: "Saved to your account. You won the Agent Permission Broker badge.",
+    ar: "تم الحفظ في حسابك، وفزت بشارة وسيط صلاحيات الوكلاء.",
+  },
+  savedBefore: {
+    en: "Result recorded. Replays don't add XP again.",
+    ar: "سُجّلت النتيجة. إعادة اللعب لا تضيف نقاط خبرة.",
+  },
+  saveFailed: {
+    en: "We could not save this result to your account right now. Your result is still shown here.",
+    ar: "تعذّر حفظ هذه النتيجة في حسابك الآن، ونتيجتك ما زالت معروضة هنا.",
   },
   start: { en: "Open the auction", ar: "افتح المزاد" },
   jobsHeading: { en: "Falcon's jobs this week", ar: "مهام فالكون هذا الأسبوع" },
@@ -148,6 +166,10 @@ function useHeaderOffset(): number {
   return offset;
 }
 
+type ClaimState =
+  | { state: "idle" | "saving" | "error" }
+  | { state: "saved"; xpAwarded: number; badgeAwarded: boolean };
+
 export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale; shareUrl: string }) {
   const lang = locale === "ar" ? "ar" : "en";
   const t = (b: { en: string; ar: string }) => pick(b, locale);
@@ -158,6 +180,16 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
   const [copied, setCopied] = React.useState<"" | "rule" | "share">("");
   const resultRef = React.useRef<HTMLElement>(null);
   const headerOffset = useHeaderOffset();
+  const [anonId, setAnonId] = React.useState("");
+  const [claim, setClaim] = React.useState<ClaimState>({ state: "idle" });
+
+  React.useEffect(() => {
+    try {
+      setAnonId(getOrCreateAnonId());
+    } catch {
+      // storage unavailable: the lab still plays, the run just isn't saved
+    }
+  }, []);
 
   const spent = spendOf(granted);
   const live = computeAuction(granted);
@@ -169,6 +201,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
   const start = () => {
     setGranted(new Set());
     setResult(null);
+    setClaim({ state: "idle" });
     setScreen("auction");
     trackEvent("challenge_started", { challenge: CHALLENGE, locale });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -187,6 +220,34 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
     const r = computeAuction(granted);
     setResult(r);
     setScreen("reveal");
+    // Save the run, then attach it to the signed-in account (labs are
+    // login-only). The server rescoring in lib/challenges/server-score.ts
+    // decides score and XP from `granted`; the numbers sent here are ignored.
+    if (anonId) {
+      setClaim({ state: "saving" });
+      void saveAnonymousChallengeProgress({
+        anonId,
+        challengeKey: AGENT_PERMISSION_AUCTION_CHALLENGE_KEY,
+        status: "completed",
+        currentStep: 1,
+        score: r.score,
+        xpEarned: auctionXp(r),
+        hintsUsed: 0,
+        stepsState: { granted: r.granted, deployed: true },
+        locale,
+      })
+        .then((res) => {
+          if (res.status !== "success") throw new Error("save failed");
+          return claimChallengeForCurrentUser({ anonId, challengeKey: AGENT_PERMISSION_AUCTION_CHALLENGE_KEY });
+        })
+        .then((res) => {
+          if (res.status === "success" && res.data) {
+            setClaim({ state: "saved", ...res.data });
+            if (res.data.badgeAwarded) trackEvent("badge_awarded", { challenge: CHALLENGE, locale });
+          } else setClaim({ state: "error" });
+        })
+        .catch(() => setClaim({ state: "error" }));
+    }
     trackEvent("challenge_completed", {
       challenge: CHALLENGE,
       locale,
@@ -242,9 +303,9 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
             </Button>
             <span className="text-sm text-text-muted">{t(COPY.fictional)}</span>
           </div>
-          <p className="flex items-center gap-2 text-sm text-text-muted">
-            <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {t(COPY.practice)}
+          <p className="flex items-start gap-2 text-sm text-text-muted">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            {t(COPY.xpNote)}
           </p>
         </section>
       )}
@@ -508,10 +569,15 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
             </Button>
           </div>
 
-          <p className="flex items-center gap-2 text-sm text-text-muted">
-            <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {t(COPY.practice)}
-          </p>
+          {claim.state !== "idle" && (
+            <p className="flex items-start gap-2 text-sm text-text-secondary" role="status" data-testid="xp-status">
+              <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              {claim.state === "saving" && t(COPY.saving)}
+              {claim.state === "error" && t(COPY.saveFailed)}
+              {claim.state === "saved" &&
+                (claim.badgeAwarded ? t(COPY.savedBadge) : claim.xpAwarded > 0 ? t(COPY.saved) : t(COPY.savedBefore))}
+            </p>
+          )}
 
           <div className="rounded-2xl bg-[#0a323c] p-6 text-white" data-testid="cta">
             <h2 className="text-xl font-bold">{t(COPY.ctaHeading)}</h2>

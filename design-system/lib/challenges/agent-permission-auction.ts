@@ -11,10 +11,11 @@ import type { Bilingual } from "./bilingual";
  * bank details, release a payment and send data out. Each malicious
  * action succeeds only if the player granted every permission it needs.
  *
- * Version 1 is play-only: no XP, badge or server save (that needs a
- * challenges row, i.e. a database migration, which Dr. Abeer has not
- * approved yet). The scoring lives here, pure and deterministic, so a
- * later server-side scorer (lib/challenges/server-score.ts) can reuse it.
+ * Runs are saved for XP and the Agent Permission Broker badge (16 Dec
+ * 2026, needs database/migrations/016_agent_permission_auction_xp_badge.sql).
+ * The scoring lives here, pure and deterministic, and the server-side
+ * scorer (lib/challenges/server-score.ts) reuses it through
+ * auctionRunFromSteps, so the browser's own numbers are never trusted.
  *
  * Every company, person, amount and address below is fictional.
  */
@@ -323,4 +324,27 @@ export function resultTitle(r: AuctionResult): Bilingual {
   if (r.jobsMissing.length > 0 && r.overGranted.length === 0)
     return { en: "Safe, but Falcon can't do its job", ar: "آمن، لكن فالكون عاجز عن أداء مهمته" };
   return { en: "Too much standing access", ar: "صلاحيات دائمة أكثر من اللازم" };
+}
+
+/** Challenge key in the `challenges` table (migration 016). */
+export const AGENT_PERMISSION_AUCTION_CHALLENGE_KEY = "agent_permission_auction_least_privilege" as const;
+
+/** XP for a run: same scale as the AI Data Exposure lab (max 150). */
+export function auctionXp(r: AuctionResult): number {
+  return Math.round(r.score * 1.5);
+}
+
+/**
+ * Server-side view of a saved run (steps_state = { granted, deployed }).
+ * Keeps only known lot ids and returns null when the grants exceed the
+ * risk budget, which the lab itself never allows.
+ */
+export function auctionRunFromSteps(
+  steps: Record<string, unknown>
+): { deployed: boolean; score: number; xp: number } | null {
+  const raw = Array.isArray(steps.granted) ? steps.granted : [];
+  const granted = [...new Set(raw.filter((x): x is string => typeof x === "string" && Boolean(lotById(x))))];
+  if (spendOf(granted) > RISK_BUDGET) return null;
+  const r = computeAuction(granted);
+  return { deployed: steps.deployed === true, score: r.score, xp: auctionXp(r) };
 }

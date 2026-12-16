@@ -7,6 +7,8 @@ export const CHALLENGE_KEYS = [
     "data_guardian_classify_and_protect",
     // Needs database/migrations/014_ai_data_exposure_xp_badge.sql (challenge + badge rows).
     "ai_data_exposure_redact_before_send",
+    // Needs database/migrations/016_agent_permission_auction_xp_badge.sql (challenge + badge rows).
+    "agent_permission_auction_least_privilege",
     "ctf_web_hidden_in_plain_sight",
     "ctf_web_broken_access_control",
     "ctf_forensics_suspicious_log",
@@ -23,6 +25,7 @@ export const CHALLENGE_BADGE_KEYS: Record<ChallengeKey, string> = {
     agent_zero_ai_trust_officer: "agent_zero",
     data_guardian_classify_and_protect: "data_guardian",
     ai_data_exposure_redact_before_send: "ai_prompt_guardian",
+    agent_permission_auction_least_privilege: "agent_permission_broker",
     ctf_web_hidden_in_plain_sight: "flag_hidden_in_plain_sight",
     ctf_web_broken_access_control: "flag_broken_access_control",
     ctf_forensics_suspicious_log: "flag_suspicious_log",

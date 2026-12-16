@@ -25,6 +25,7 @@ const BADGE_KEY_TO_CHALLENGE_SLUG: Record<string, string> = {
   soc_responder: "soc-night-shift",
   data_guardian: "data-guardian",
   ai_prompt_guardian: "ai-data-exposure",
+  agent_permission_broker: "agent-permission-auction",
 };
 
 interface AchievementInfo {
