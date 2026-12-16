@@ -66,6 +66,23 @@ function Travel({ d, color, dur, begin = 0, r = 3 }: { d: string; color: string;
   );
 }
 
+/**
+ * A ring that gently breathes around a point. Uses SVG's own animation
+ * (radius and opacity) instead of a CSS scale, because Safari on iPhone
+ * scales SVG circles from the wrong origin and the ring drifted away
+ * from its badge (16 Dec 2026). Nothing is drawn under reduced motion.
+ */
+function Breathe({ cx, cy, r, color, width = 2 }: { cx: number; cy: number; r: number; color: string; width?: number }) {
+  const { prefersReducedMotion } = useMotionContext();
+  if (prefersReducedMotion) return null;
+  return (
+    <circle cx={cx} cy={cy} r={r} fill="none" stroke={color} strokeWidth={width} opacity="0.25">
+      <animate attributeName="r" values={`${r};${r * 1.08};${r}`} dur="3.6s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.25;0.6;0.25" dur="3.6s" repeatCount="indefinite" />
+    </circle>
+  );
+}
+
 /** GreenTrust AI: AI agents and vendors flowing into one governed core. */
 export function GovernanceGraphic() {
   const draw = useDraw();
@@ -109,7 +126,7 @@ export function GovernanceGraphic() {
       <m.g {...pop(0.9)} style={{ transformOrigin: "200px 150px" }}>
         <circle cx="200" cy="150" r="46" fill="#0b2530" stroke={GOLD} strokeWidth="2" />
         <circle cx="200" cy="150" r="58" fill="none" stroke={GOLD} strokeOpacity="0.25" />
-        <circle cx="200" cy="150" r="66" fill="none" stroke={GOLD} strokeOpacity="0.5" className="home-breathe" />
+        <Breathe cx={200} cy={150} r={66} color={GOLD} width={1} />
         <path d="M200 124 L222 133 C222 133 223 156 216 166 C210 175 200 181 200 181 C200 181 190 175 184 166 C177 156 178 133 178 133 Z" fill="none" stroke={GOLD} strokeWidth="2.5" />
         <path d="M190 152 L198 160 L212 143" fill="none" stroke={TEAL_LIGHT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </m.g>
@@ -188,9 +205,9 @@ export function LabsPathGraphic() {
     <svg viewBox="0 0 340 120" className="h-full w-full" aria-hidden="true">
       <m.path d="M40 70 C 80 20, 100 120, 140 70 S 220 20, 280 70" fill="none" stroke={GOLD} strokeWidth="3" strokeLinecap="round" {...draw(0.1, 1.4)} />
       <Travel d="M40 70 C 80 20, 100 120, 140 70 S 220 20, 280 70" color="#fff5d6" dur={3.6} begin={1.8} r={4} />
-      <circle cx="280" cy="70" r="28" fill="none" stroke={GOLD} strokeWidth="2" className="home-breathe" />
       {steps.map((x, i) => (
         <m.g key={x} {...pop(0.3 + 0.25 * i)} style={{ transformOrigin: `${x}px 70px` }}>
+          {i === 3 && <Breathe cx={x} cy={70} r={27} color={GOLD} />}
           <circle cx={x} cy="70" r={i === 3 ? 20 : 13} fill={i === 3 ? GOLD : "#0b2530"} stroke={GOLD} strokeWidth="2" />
           {i === 3 ? (
             <path d={`M${x - 7} 70 L${x - 2} 75 L${x + 8} 63`} fill="none" stroke="#0b2530" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />

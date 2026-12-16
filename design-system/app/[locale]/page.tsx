@@ -202,8 +202,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </div>
                 <div className="relative mt-auto h-56 overflow-hidden tablet:h-64">
                   <Image
-                    src="/images/labs/decision.webp"
-                    alt={l === "ar" ? "محللة أمن أمام خريطة قرار تفاعلية لاكتشاف التهديدات والاستجابة لها" : "A security analyst at an interactive decision map for detecting and responding to threats"}
+                    src="/images/home/learner-analyst.webp"
+                    alt={l === "ar" ? "محلل أمن ببدلة رسمية أمام خريطة قرار تفاعلية لاكتشاف التهديدات والاستجابة لها" : "A security analyst in a suit at an interactive decision map for detecting and responding to threats"}
                     fill
                     sizes="(min-width: 1024px) 560px, 100vw"
                     className="home-drift object-cover"
