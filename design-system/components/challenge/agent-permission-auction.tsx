@@ -121,6 +121,33 @@ const COPY = {
 
 const SESSION_TOPIC = "Agent Permission Review Working Session";
 
+/** Short job names for the sticky budget bar on phones (full names wrap to three rows there). */
+const JOB_SHORT: Record<string, { en: string; ar: string }> = {
+  collect: { en: "Invoices", ar: "الفواتير" },
+  match: { en: "Matching", ar: "المطابقة" },
+  prepare: { en: "Payment run", ar: "دفعة السداد" },
+};
+
+/**
+ * The site header is 64px on desktop but taller on phones (the menu
+ * button sits under the logo), so a fixed top-16 hid the budget line
+ * under it. Measure the sticky header and park the budget bar right
+ * below it.
+ */
+function useHeaderOffset(): number {
+  const [offset, setOffset] = React.useState(64);
+  React.useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const update = () => setOffset(Math.round(header.getBoundingClientRect().height));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(header);
+    return () => ro.disconnect();
+  }, []);
+  return offset;
+}
+
 export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale; shareUrl: string }) {
   const lang = locale === "ar" ? "ar" : "en";
   const t = (b: { en: string; ar: string }) => pick(b, locale);
@@ -130,6 +157,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
   const [result, setResult] = React.useState<AuctionResult | null>(null);
   const [copied, setCopied] = React.useState<"" | "rule" | "share">("");
   const resultRef = React.useRef<HTMLElement>(null);
+  const headerOffset = useHeaderOffset();
 
   const spent = spendOf(granted);
   const live = computeAuction(granted);
@@ -225,7 +253,11 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
         <section className="mt-3 space-y-5">
           <h1 className="text-2xl font-bold text-text-primary">{t(COPY.title)}</h1>
 
-          <div className="sticky top-16 z-10 rounded-2xl border border-border bg-surface-raised/95 p-4 shadow-sm backdrop-blur">
+          <div
+            className="sticky z-10 rounded-2xl border border-border bg-surface-raised p-3 shadow-sm tablet:p-4"
+            style={{ top: headerOffset + 8 }}
+            data-testid="budget-bar"
+          >
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-semibold text-text-primary">{t(COPY.budget)}</span>
               <span className="tabular-nums text-sm font-semibold text-text-primary" data-testid="budget">
@@ -233,7 +265,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
               </span>
             </div>
             <div
-              className="mt-2 h-2 rounded-full bg-neutral-100"
+              className="mt-2 h-2 rounded-full bg-neutral-100 dark:bg-neutral-700"
               role="progressbar"
               aria-label={t(COPY.budget)}
               aria-valuemin={0}
@@ -245,7 +277,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
                 style={{ width: `${(spent / RISK_BUDGET) * 100}%` }}
               />
             </div>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-1.5 tablet:mt-3 tablet:gap-2">
               {JOBS.map((j) => {
                 const ok = live.jobsDone.includes(j.id);
                 return (
@@ -253,11 +285,14 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
                     key={j.id}
                     className={
                       "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium " +
-                      (ok ? "bg-success-50 text-success-600" : "bg-neutral-100 text-text-secondary")
+                      (ok ? "bg-success-50 text-success-600" : "bg-neutral-100 dark:bg-neutral-700 text-text-secondary")
                     }
                   >
                     {ok ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <span className="h-3.5 w-3.5" aria-hidden="true">·</span>}
-                    {t(j.title)}
+                    <span className="tablet:hidden" aria-hidden="true">
+                      {t(JOB_SHORT[j.id]!)}
+                    </span>
+                    <span className="sr-only tablet:not-sr-only">{t(j.title)}</span>
                     <span className="sr-only"> ({ok ? t(COPY.covered) : t(COPY.notCovered)})</span>
                   </span>
                 );
@@ -280,7 +315,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="text-base font-semibold text-text-primary">{t(lot.name)}</h2>
-                    <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-text-primary">
+                    <span className="shrink-0 rounded-full bg-neutral-100 dark:bg-neutral-700 px-2 py-0.5 text-xs font-semibold tabular-nums text-text-primary">
                       {t(COPY.risk)} {lot.cost}
                     </span>
                   </div>
@@ -393,7 +428,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
           <div>
             <h2 className="text-lg font-semibold text-text-primary">{t(COPY.attackHeading)}</h2>
             <div className="mt-2 overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-sm">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-neutral-100 px-4 py-2 text-sm text-text-secondary">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border bg-neutral-100 dark:bg-neutral-700 px-4 py-2 text-sm text-text-secondary">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <bdi dir="ltr" className="font-mono text-xs">
                   {POISON.from}
