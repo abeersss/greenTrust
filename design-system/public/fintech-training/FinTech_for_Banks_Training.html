@@ -30,6 +30,8 @@ body { margin: 0; font-family: Calibri, Arial, sans-serif; background: #F4F6FB; 
 header { background: var(--dk1); color: #fff; padding: 24px 24px 16px; text-align: center; }
 header h1 { margin: 0 0 6px; font-family: Cambria, Georgia, serif; font-size: 28px; }
 header p { margin: 0; color: var(--lt2); font-size: 14.5px; }
+.home-link { display: inline-block; margin: 0 0 10px; color: var(--lt2); font-size: 13px; letter-spacing: .04em; text-decoration: none; }
+.home-link:hover, .home-link:focus { color: #fff; text-decoration: underline; }
 #greetLine { margin-top: 8px; font-size: 13.5px; color: var(--gold); font-weight: bold; min-height: 18px; }
 
 /* progress bar */
@@ -171,6 +173,7 @@ footer { text-align: center; padding: 24px; color: #6b7694; font-size: 12.5px; }
 </div>
 
 <header>
+  <a class="home-link" href="/en/">&larr; CyberAbeer.com</a>
   <h1>FinTech for Banks Training</h1>
   <p>Interactive exercises and live simulations for ISO 20022 and CBPR plus practitioner training</p>
   <div id="greetLine"></div>
