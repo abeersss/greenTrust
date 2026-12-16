@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" width="300" height="360" class="cyberabeer-host">
+  <!-- CyberAbeer «يوم سيبراني» host: flat line-art heroine. Reuse this file every episode so she stays identical. -->
+  <!-- Expressions: show one of #mouth-smile, #mouth-o, #mouth-neutral (and #brows-up for surprise). -->
+  <g stroke="#0b2530" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- navy blazer -->
+    <path d="M22 360 C30 292 78 262 150 262 C222 262 270 292 278 360 Z" fill="#13314a"/>
+    <path d="M112 266 L150 340 L188 266" fill="none" stroke="#0b2530"/>
+    <path d="M102 270 L132 312 L118 322 M198 270 L168 312 L182 322" fill="none" stroke="#2a5671" stroke-width="3"/>
+    <!-- white hijab: covers hair, neck and under the chin, drapes onto the shoulders -->
+    <path d="M150 34 C92 34 64 82 66 140 C67 188 78 226 92 254 C104 280 122 300 150 304 C178 300 196 280 208 254 C222 226 233 188 234 140 C236 82 208 34 150 34 Z" fill="#ffffff"/>
+    <path d="M92 254 C110 286 190 286 208 254" fill="none" stroke="#c9d3d8" stroke-width="3"/>
+    <path d="M78 196 C88 236 108 262 132 272" fill="none" stroke="#dbe2e6" stroke-width="3"/>
+    <!-- face (sits inside the hijab opening; no hair is drawn) -->
+    <path d="M150 92 C120 92 104 116 104 150 C104 188 124 216 150 218 C176 216 196 188 196 150 C196 116 180 92 150 92 Z" fill="#a8704b"/>
+    <!-- hijab edge over the forehead -->
+    <path d="M100 140 C100 104 122 86 150 86 C178 86 200 104 200 140 C192 112 174 100 150 100 C126 100 108 112 100 140 Z" fill="#ffffff"/>
+  </g>
+  <!-- gold CyberAbeer pin on the hijab -->
+  <g transform="translate(196 236)">
+    <path d="M0 -12 L10 -7 L10 3 C10 9 5 13 0 15 C-5 13 -10 9 -10 3 L-10 -7 Z" fill="#d4a52c" stroke="#0b2530" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <!-- eyes -->
+  <g fill="#0b2530">
+    <ellipse cx="131" cy="152" rx="5.5" ry="7"/>
+    <ellipse cx="169" cy="152" rx="5.5" ry="7"/>
+  </g>
+  <circle cx="133" cy="149.5" r="1.8" fill="#fff"/><circle cx="171" cy="149.5" r="1.8" fill="#fff"/>
+  <!-- brows -->
+  <g id="brows-normal" fill="none" stroke="#3a2418" stroke-width="3.5" stroke-linecap="round">
+    <path d="M119 137 C125 132 135 132 141 136"/><path d="M159 136 C165 132 175 132 181 137"/>
+  </g>
+  <g id="brows-up" fill="none" stroke="#3a2418" stroke-width="3.5" stroke-linecap="round" style="display:none">
+    <path d="M119 130 C125 123 135 123 141 128"/><path d="M159 128 C165 123 175 123 181 130"/>
+  </g>
+  <!-- nose and cheeks -->
+  <path d="M150 160 C148 170 146 176 151 178" fill="none" stroke="#7a4a2e" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="122" cy="178" rx="9" ry="5" fill="#c9806a" opacity=".45"/>
+  <ellipse cx="178" cy="178" rx="9" ry="5" fill="#c9806a" opacity=".45"/>
+  <!-- mouths -->
+  <path id="mouth-smile" d="M134 190 C142 202 158 202 166 190 C158 195 142 195 134 190 Z" fill="#6e2f2a" stroke="#4a1f1b" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse id="mouth-o" cx="150" cy="194" rx="7" ry="9" fill="#6e2f2a" stroke="#4a1f1b" stroke-width="2.5" style="display:none"/>
+  <path id="mouth-neutral" d="M138 193 C146 197 154 197 162 193" fill="none" stroke="#4a1f1b" stroke-width="3" stroke-linecap="round" style="display:none"/>
+</svg>
