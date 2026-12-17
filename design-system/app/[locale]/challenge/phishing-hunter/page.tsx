@@ -17,10 +17,11 @@ import { isAppLocale } from "@/lib/i18n/config";
  * so every existing and future `/challenge/phishing-hunter` link
  * resolves correctly instead of 404ing.
  *
- * permanentRedirect (308) rather than redirect (307): the move is
- * permanent, and a permanent redirect tells Google to consolidate
- * ranking signals on /challenge/first-defender instead of treating
- * this URL as a temporary detour it should keep re-crawling.
+ * The real HTTP 308 now lives in next.config.mjs redirects(), which
+ * runs before this route renders. This page is only a fallback: a
+ * redirect from here is streamed after app/[locale]/loading.tsx and
+ * reaches crawlers as HTTP 200 plus a meta refresh. permanentRedirect
+ * keeps the fallback's intent (permanent move) consistent.
  */
 export default async function PhishingHunterRedirect({
   params,
