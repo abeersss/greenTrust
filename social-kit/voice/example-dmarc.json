@@ -1,0 +1,11 @@
+[
+  {"start": 0.15, "end": 5.4, "text": "An email from your own domain asks you to pay. Do you?"},
+  {"start": 5.75, "end": 8.6, "text": "It looks real. Same name, same domain."},
+  {"start": 8.9, "end": 11.0, "text": "But nobody inside sent it."},
+  {"start": 11.3, "end": 16.1, "text": "Why? Your DMARC policy is p equals none. It only reports."},
+  {"start": 16.4, "end": 19.2, "text": "So the fake email still lands in your inbox."},
+  {"start": 19.6, "end": 22.4, "text": "The fix: quarantine, or reject."},
+  {"start": 22.75, "end": 27.1, "text": "Check your domain for free, with CyberAbeer SiteScore."},
+  {"start": 27.5, "end": 30.3, "text": "Not every email is real."},
+  {"start": 30.6, "end": 32.4, "text": "Save this."}
+]

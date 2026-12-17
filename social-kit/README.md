@@ -27,3 +27,7 @@ Use in every social run:
 4. Before publishing any text: run `skills/ig-human` (`detect.py`, `humanize.py`) to strip AI-sounding phrasing.
 5. Comments on other posts: follow `skills/ig-comment/SKILL.md`.
 The skills never post anything; Buffer posting rules in the playbook still apply. Arabic rules (no «وش», "CyberAbeer" in Latin letters) win over anything in the pack.
+
+## Official video voice (17 Dec 2026, approved by Dr. Abeer)
+
+Every video voiceover in English uses Dr. Abeer's official voice: Kokoro TTS, voice `af_heart` (American English), plus the fixed `cyberabeer.com` watermark for the whole video. Setup, settings and the `voiceover.py` script are in `social-kit/voice/README.md`. Do not use another voice or a voice clone. Arabic voiceovers stay her own recorded voice or captions until she approves an Arabic voice.

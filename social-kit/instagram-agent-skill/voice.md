@@ -21,6 +21,7 @@ Every ig-* skill reads this file. Social tasks: copy it to `~/.claude/instagram/
 - **Swearing:** no.
 - **Emoji in captions:** a few, purposeful (🎓 🔐 ✅ 🔗), never strings of them.
 - **Face on camera:** sometimes; most reels are cinematic or cartoon scenes with my voice or captions.
+- **My video voice (from 17 Dec 2026):** every English voiceover uses my official voice: Kokoro TTS, voice `af_heart` (American English). Setup, script and rules: `social-kit/voice/README.md`. Every video shows the `cyberabeer.com` watermark the whole time. Arabic voiceovers: my own recorded voice or captions until I approve an Arabic voice.
 - **Pace:** about 150 words per minute in Arabic, 160 in English.
 
 ## My positions
