@@ -171,7 +171,7 @@ export default async function LocaleLayout({
                 <TooltipProvider>
                   <a
                     href="#main-content"
-                    className="sr-only start-0 top-0 focus:not-sr-only focus:absolute focus:top-4 focus:[inset-inline-start:1rem] focus:z-toast focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-text-on-primary"
+                    className="sr-only start-0 top-0 m-0 focus:not-sr-only focus:absolute focus:top-4 focus:[inset-inline-start:1rem] focus:z-toast focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-text-on-primary"
                   >
                     {t("skipToContent")}
                   </a>
