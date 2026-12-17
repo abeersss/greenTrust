@@ -3,7 +3,7 @@
  *
  * Google shows roughly 150-160 characters of a meta description and
  * cuts the rest mid-word. Many Insights and Cyber Intelligence rows
- * store longer descriptions (66 of 228 published translations were
+ * store longer descriptions (68 of 248 published translations were
  * over 155 characters on 17 Dec 2026), so the snippet people saw
  * ended in a broken word. This trims at a word boundary instead, so
  * every article gets a clean snippet without editing each row.
