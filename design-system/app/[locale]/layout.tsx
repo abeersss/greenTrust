@@ -44,6 +44,21 @@ const cairo = Cairo({
   display: "swap",
 });
 
+// Arabic body stack (2026-12-14): Tajawal is subset to Arabic glyphs only,
+// so Latin words on Arabic pages should go to Inter before any fallback.
+// next/font exposes each family as "'__Name_hash', '__Name_Fallback_hash'".
+const primaryFamily = (font: { style: { fontFamily: string } }) =>
+  (font.style.fontFamily.split(",")[0] ?? "").trim();
+const fallbackFamilies = (font: { style: { fontFamily: string } }) =>
+  font.style.fontFamily.split(",").slice(1).map((f) => f.trim());
+const arabicTextStack = [
+  primaryFamily(tajawal),
+  primaryFamily(inter),
+  ...fallbackFamilies(tajawal),
+  "system-ui",
+  "sans-serif",
+].join(", ");
+
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ar" }];
 }
@@ -145,6 +160,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       className={`${inter.variable} ${spaceGrotesk.variable} ${tajawal.variable} ${cairo.variable}`}
+      style={{ ["--font-arabic-text" as string]: arabicTextStack }}
       suppressHydrationWarning
     >
       <body>
