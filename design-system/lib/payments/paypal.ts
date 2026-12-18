@@ -204,3 +204,58 @@ export function capturePayPalOrder(cfg: PayPalConfig, orderId: string): Promise<
 export function isPayPalOrderId(value: unknown): value is string {
   return typeof value === "string" && /^[A-Z0-9]{10,30}$/.test(value);
 }
+
+/* ------------------------------------------------------------------ */
+/* Webhooks (refunds and disputes)                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The webhook is a THIRD switch on top of the checkout ones: it stays
+ * off (503) until PAYPAL_WEBHOOK_ID is set to the id PayPal shows for
+ * the webhook under developer.paypal.com > Apps & Credentials > (app)
+ * > Webhooks. Without that id PayPal's signature check cannot run.
+ */
+export function getPayPalWebhookId(): string | null {
+  const id = process.env.PAYPAL_WEBHOOK_ID?.trim();
+  return id && /^[A-Z0-9]{8,40}$/.test(id) ? id : null;
+}
+
+/** The 5 headers PayPal signs every webhook delivery with. */
+export const PAYPAL_SIGNATURE_HEADERS = [
+  "paypal-auth-algo",
+  "paypal-cert-url",
+  "paypal-transmission-id",
+  "paypal-transmission-sig",
+  "paypal-transmission-time",
+] as const;
+
+/**
+ * Asks PayPal whether a delivery really came from PayPal for OUR
+ * webhook id (POST /v1/notifications/verify-webhook-signature).
+ * Returns true only for verification_status "SUCCESS".
+ */
+export async function verifyPayPalWebhookSignature(
+  cfg: PayPalConfig,
+  webhookId: string,
+  headers: Headers,
+  event: unknown
+): Promise<boolean> {
+  const h = Object.fromEntries(PAYPAL_SIGNATURE_HEADERS.map((name) => [name, headers.get(name) ?? ""]));
+  const result = await paypalFetch<{ verification_status?: string }>(
+    cfg,
+    "/v1/notifications/verify-webhook-signature",
+    {
+      method: "POST",
+      body: {
+        auth_algo: h["paypal-auth-algo"],
+        cert_url: h["paypal-cert-url"],
+        transmission_id: h["paypal-transmission-id"],
+        transmission_sig: h["paypal-transmission-sig"],
+        transmission_time: h["paypal-transmission-time"],
+        webhook_id: webhookId,
+        webhook_event: event,
+      },
+    }
+  );
+  return result?.verification_status === "SUCCESS";
+}
