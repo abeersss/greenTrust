@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { MotionProvider, PageTransition } from "@/components/motion";
 import { JsonLd } from "@/components/site/json-ld";
 import { AnalyticsScript } from "@/components/site/analytics-script";
+import { Analytics } from "@vercel/analytics/react";
 import { RoutePageView } from "@/components/analytics/route-page-view";
 import { LabsMascot } from "@/components/labs/labs-mascot";
 import { MascotHintProvider } from "@/lib/mascot/mascot-context";
@@ -173,6 +174,7 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         <JsonLd data={[organizationSchema(), websiteSchema(locale as AppLocale)]} />
         <AnalyticsScript />
+        <Analytics />
         <RoutePageView />
       </body>
     </html>
