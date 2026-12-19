@@ -1,51 +1,46 @@
 import * as React from "react";
+import { STAMP_CX, STAMP_CY, ringPath, ringText, scallopPoints } from "@/lib/achievements/stamp-geometry";
 
 export interface AchievementMedalProps {
   /** Two-digit achievement number, e.g. "01", for Labs medals -- or a
-   * short CTF label like "CTF 1" for the CTF track. Printed on every
-   * state; font size shrinks automatically for longer strings (see
-   * numberFontSize below) so "CTF 1".."CTF 6" still fit the disc. */
+   * short CTF label like "CTF 1" for the CTF track. Font size shrinks
+   * automatically for longer strings. */
   number: string;
   /** Central symbol. Keep it a single simple glyph -- it renders at
-   * roughly 22x22 inside the medal disc. */
+   * roughly 22x22 inside the medal's navy centre. */
   symbol: React.ReactNode;
   locked: boolean;
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
-  /** Arc text along the top of the disc. Defaults to "CYBERABEER" for
-   * the Labs track; the CTF track passes "CYBERABEER CTF" so the two
-   * badge tracks read as visibly related but distinct at a glance,
-   * without changing the medal's shape, ribbon, or gold/locked states
-   * (founder spec: those stay the one consistent CyberAbeer medal). */
+  /** Track name printed first in the stamp's ring text. Defaults to
+   * "CYBERABEER" for the Labs track; the CTF track passes
+   * "CYBERABEER CTF". */
   arcText?: string;
 }
 
 const SIZE_PX: Record<NonNullable<AchievementMedalProps["size"]>, number> = {
-  sm: 56,
-  md: 88,
-  lg: 128,
-  xl: 176,
+  sm: 64,
+  md: 96,
+  lg: 136,
+  xl: 184,
 };
 
 /**
- * The one consistent CyberAbeer medal shape: a ribboned disc that only
- * ever changes its number, central symbol, arc text, and locked/gold
- * state. This consistency is intentional (founder spec) -- do not vary
- * the outer shape or ribbon per achievement or per badge track.
- *
- * Gold state uses a radial gradient across the brand accent gold
- * (#f4d675 -> #c9a227 -> #a9860f) for a metallic look; locked state
- * uses the neutral-300/400 scale plus a lock glyph overlay, matching
- * the desaturated-outline direction from the founder's reference
- * mockup and the existing <AchievementBadge> locked treatment.
+ * The CyberAbeer medal (redesigned 2026-12-10, founder instruction:
+ * badges and medals must carry the same professional gold stamp as the
+ * certificates). One consistent shape for every achievement: a
+ * scalloped gold seal whose ring reads "<TRACK> · VERIFIED ·
+ * CYBERABEER.COM", a navy centre with the achievement's symbol and
+ * number, and a navy-and-gold ribbon. Only the number, symbol, track
+ * text and locked/gold state change. The share image
+ * (app/api/badge-image) draws the same stamp from the same geometry.
  */
 export function AchievementMedal({ number, symbol, locked, size = "md", className, arcText = "CYBERABEER" }: AchievementMedalProps) {
   const px = SIZE_PX[size];
-  const gradientId = React.useId();
-  // "01".."12" (2 chars) keep the original 15px size; longer labels
-  // like "CTF 1".."CTF 6" (5 chars) step down so they never overflow
-  // the 26px-radius inner disc.
+  const uid = React.useId().replace(/:/g, "");
   const numberFontSize = number.length <= 2 ? 15 : number.length <= 4 ? 12 : 9.5;
+  const ink = locked ? "#3f4b57" : "#3d2a05";
+  const line = locked ? "#ffffff" : "#fff4c9";
 
   return (
     <svg
@@ -54,59 +49,74 @@ export function AchievementMedal({ number, symbol, locked, size = "md", classNam
       height={(px * 120) / 100}
       className={className}
       role="img"
-      aria-label={locked ? `Achievement ${number}, locked` : `Achievement ${number}, unlocked`}
+      aria-label={
+        locked
+          ? `CyberAbeer achievement ${number}, locked`
+          : `CyberAbeer verified achievement ${number}. cyberabeer.com`
+      }
     >
       <defs>
-        <radialGradient id={`${gradientId}-gold`} cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#f9e6a8" />
-          <stop offset="45%" stopColor="#e0bd4f" />
-          <stop offset="80%" stopColor="#c9a227" />
-          <stop offset="100%" stopColor="#a9860f" />
+        <radialGradient id={`${uid}-gold`} cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#fbe7a1" />
+          <stop offset="45%" stopColor="#d4a52c" />
+          <stop offset="100%" stopColor="#8a6212" />
         </radialGradient>
-        <radialGradient id={`${gradientId}-locked`} cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#dde1e6" />
+        <radialGradient id={`${uid}-locked`} cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#e4e8ec" />
           <stop offset="60%" stopColor="#c2c9d1" />
-          <stop offset="100%" stopColor="#98a2ae" />
+          <stop offset="100%" stopColor="#8f99a5" />
         </radialGradient>
+        <path id={`${uid}-ring`} d={ringPath()} fill="none" />
       </defs>
 
-      {/* Ribbon: gold tails with a black center stripe, matching the
-          founder's Canva reference medal rather than the flatter
-          single-tone tails used previously. */}
-      <path d="M33 76 L33 116 L50 106 L67 116 L67 76 Z" fill={locked ? "#98a2ae" : "#c9a227"} opacity={locked ? 0.5 : 1} />
-      <path d="M40 76 L40 111 L50 105 L50 76 Z" fill={locked ? "#71808f" : "#1a2027"} opacity={locked ? 0.6 : 0.92} />
-      <path d="M60 76 L60 111 L50 105 L50 76 Z" fill={locked ? "#71808f" : "#1a2027"} opacity={locked ? 0.6 : 0.92} />
-      <path d="M33 76 L33 116 L50 106 L67 116 L67 76 Z" fill="none" stroke={locked ? "#566573" : "#7a5f0d"} strokeWidth="1" opacity={locked ? 0.7 : 0.6} />
-
-      <circle cx="50" cy="50" r="44" fill={locked ? `url(#${gradientId}-locked)` : `url(#${gradientId}-gold)`} stroke={locked ? "#71808f" : "#7a5f0d"} strokeWidth="2" />
-      <circle cx="50" cy="50" r="36" fill="none" stroke={locked ? "#ffffff" : "#fdf3d0"} strokeOpacity={locked ? 0.6 : 0.5} strokeWidth="1.5" />
-
-      <circle cx="50" cy="50" r="26" fill={locked ? "#3f4b57" : "#0f4c5c"} />
-
+      {/* Ribbon: navy outer tails, gold centre tail */}
+      <path d="M30 74 L30 117 L42 109 L42 74 Z" fill={locked ? "#8f99a5" : "#0f4c5c"} opacity={locked ? 0.55 : 1} />
+      <path d="M70 74 L70 117 L58 109 L58 74 Z" fill={locked ? "#8f99a5" : "#0f4c5c"} opacity={locked ? 0.55 : 1} />
       <path
-        id={`${gradientId}-arc`}
-        d="M22 50 A28 28 0 0 1 78 50"
-        fill="none"
+        d="M36 74 L36 113 L50 104 L64 113 L64 74 Z"
+        fill={locked ? "#b6bec7" : "#c9a227"}
+        stroke={locked ? "#71808f" : "#7a5f0d"}
+        strokeWidth="0.8"
+        opacity={locked ? 0.6 : 1}
       />
-      <text fontSize={arcText.length > 12 ? "6" : "7.5"} fontWeight="700" letterSpacing="1.2" fill={locked ? "#dde1e6" : "#f4d675"}>
-        <textPath href={`#${gradientId}-arc`} startOffset="50%" textAnchor="middle">
-          {arcText}
+
+      {/* Scalloped seal */}
+      <polygon
+        points={scallopPoints()}
+        fill={locked ? `url(#${uid}-locked)` : `url(#${uid}-gold)`}
+        stroke={locked ? "#71808f" : "#7a5f0d"}
+        strokeWidth="0.8"
+      />
+      <circle cx={STAMP_CX} cy={STAMP_CY} r="40" fill="none" stroke={line} strokeOpacity="0.75" strokeWidth="0.8" />
+      <circle cx={STAMP_CX} cy={STAMP_CY} r="31" fill="none" stroke={line} strokeOpacity="0.75" strokeWidth="0.8" />
+      <text fill={ink} fontSize="5.6" fontWeight="700" fontFamily="Arial, Helvetica, sans-serif">
+        <textPath href={`#${uid}-ring`} startOffset="0" textLength={216} lengthAdjust="spacing">
+          {ringText(arcText)}
         </textPath>
       </text>
 
-      <g transform="translate(50 44)" color={locked ? "#c2c9d1" : "#f4d675"}>
+      {/* Navy centre with the achievement's symbol and number */}
+      <circle cx={STAMP_CX} cy={STAMP_CY} r="27" fill={locked ? "#3f4b57" : "#0f4c5c"} stroke={locked ? "#c2c9d1" : "#f4d675"} strokeWidth="1" />
+      <g transform={`translate(${STAMP_CX} ${STAMP_CY - 7})`} color={locked ? "#c2c9d1" : "#f4d675"}>
         <g transform="translate(-11 -11)" style={{ color: "inherit" }}>
           {symbol}
         </g>
       </g>
-
-      <text x="50" y="66" textAnchor="middle" fontSize={numberFontSize} fontWeight="800" fill={locked ? "#eef0f2" : "#ffffff"}>
+      <text
+        x={STAMP_CX}
+        y={STAMP_CY + 17}
+        textAnchor="middle"
+        fontSize={numberFontSize}
+        fontWeight="800"
+        fill={locked ? "#eef0f2" : "#ffffff"}
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
         {number}
       </text>
 
       {locked && (
-        <g transform="translate(50 50)">
-          <circle r="10" fill="#566573" opacity="0.9" />
+        <g transform={`translate(${STAMP_CX} ${STAMP_CY})`}>
+          <circle r="10" fill="#566573" opacity="0.92" />
           <rect x="-5" y="-1" width="10" height="8" rx="1.5" fill="#eef0f2" />
           <path d="M-3 -1 V-4 A3 3 0 0 1 3 -4 V-1" fill="none" stroke="#eef0f2" strokeWidth="1.5" />
         </g>

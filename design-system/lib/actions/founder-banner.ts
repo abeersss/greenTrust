@@ -31,7 +31,7 @@ export async function getHomepageBannerForFounder(locale: AppLocale): Promise<Ho
   return {
     enabled: (data?.enabled as boolean | undefined) ?? true,
     greetingEn: (data?.greeting_en as string | undefined) ?? "Hello! Welcome to CyberAbeer.",
-    greetingAr: (data?.greeting_ar as string | undefined) ?? "أهلاً بك في سايبر عبير!",
+    greetingAr: (data?.greeting_ar as string | undefined) ?? "أهلاً بك في CyberAbeer!",
   };
 }
 

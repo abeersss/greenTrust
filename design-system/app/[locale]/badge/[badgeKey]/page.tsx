@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
 import { isAppLocale } from "@/lib/i18n/config";
 import { siteUrl } from "@/lib/seo/site";
-import { Award } from "lucide-react";
+import { stampSvgString } from "@/lib/achievements/stamp-geometry";
 
 interface PageProps {
   params: Promise<{ locale: string; badgeKey: string }>;
@@ -73,12 +73,19 @@ export default async function BadgeSharePage({ params, searchParams }: PageProps
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-16 text-center">
-      <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-yellow-400 to-yellow-600 text-lg font-bold text-yellow-950 shadow-md">
-        {number ? number : <Award className="h-9 w-9" aria-hidden="true" />}
-      </div>
+      <div
+        className="h-[192px] w-[160px] drop-shadow-md [&>svg]:h-full [&>svg]:w-full"
+        // Our own generated SVG; the number is escaped inside stampSvgString.
+        dangerouslySetInnerHTML={{
+          __html: stampSvgString({
+            number: number.slice(0, 8),
+            arcText: /ctf/i.test(number) || /ctf/i.test(badgeKey) ? "CYBERABEER CTF" : "CYBERABEER",
+          }),
+        }}
+      />
       <h1 className="mt-6 font-display text-2xl font-bold text-text-primary">{name}</h1>
       <p className="mt-2 text-sm text-text-muted">
-        {locale === "ar" ? "شارة تم الحصول عليها على منصة CyberAbeer." : "A badge earned on CyberAbeer."}
+        {locale === "ar" ? "إنجاز موثّق من CyberAbeer · cyberabeer.com" : "A verified CyberAbeer achievement · cyberabeer.com"}
       </p>
       <Button asChild className="mt-8">
         <Link href={backHref}>{locale === "ar" ? "عرض التحدي" : "View the challenge"}</Link>

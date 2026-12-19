@@ -21,7 +21,7 @@ export async function GET(request: Request, context: { params: Promise<{ badgeKe
   const name = searchParams.get("name")?.trim() || badgeKey;
   const number = searchParams.get("number")?.trim() || "";
   const locale = searchParams.get("locale") === "ar" ? "ar" : "en";
-  const brand = locale === "ar" ? "سايبر عبير" : "CyberAbeer";
+  const brand = locale === "ar" ? "CyberAbeer" : "CyberAbeer";
   const tagline = locale === "ar" ? "شارة مكتسبة" : "Badge earned";
 
   const medal = React.createElement(
