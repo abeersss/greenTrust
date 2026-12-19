@@ -1,0 +1,10 @@
+data/
+__pycache__/
+*.pyc
+*.sqlite3*
+pilot/
+*.pem
+*.key
+*.pfx
+*.cer
+.env

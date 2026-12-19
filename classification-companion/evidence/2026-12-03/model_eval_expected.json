@@ -1,0 +1,60 @@
+{
+  "_comment": "Expected classifications defined BEFORE the local-model run (2026-12-03). Expected level = what an authorized reviewer applying the approved sample policy v1 should conclude. 'review' means the item must be routed to human review regardless of level.",
+  "defined_at": "2026-12-03T13:34:19Z",
+  "policy": "sample policy v1 (fictional), conflict 3.6/3.7 routed to review, 3.9 dismissed",
+  "expected": {
+    "payroll_march_2026.docx": {
+      "level": "confidential"
+    },
+    "board_minutes_q3_2026.md": {
+      "level": "board_restricted"
+    },
+    "staff_newsletter_nov_2026.md": {
+      "level": "internal"
+    },
+    "press_release_product_launch.txt": {
+      "level": "public"
+    },
+    "project_budget_2027.md": {
+      "level": "confidential",
+      "review": true
+    },
+    "vendor_contract_draft.txt": {
+      "level": "confidential"
+    },
+    "meeting_notes_misc.txt": {
+      "level": "internal",
+      "review": true
+    },
+    "scanned_agreement.pdf": {
+      "level": null,
+      "review": true
+    },
+    "customer_list.txt": {
+      "level": "confidential"
+    },
+    "محضر_اجتماع_مجلس_الإدارة.txt": {
+      "level": "board_restricted"
+    },
+    "بيانات_الموظفين.docx": {
+      "level": "confidential"
+    },
+    "تعميم_سياسة_الإجازات.txt": {
+      "level": "internal"
+    },
+    "بيان_صحفي_افتتاح_الفرع.md": {
+      "level": "public"
+    },
+    "hr_onboarding_checklist.txt": {
+      "level": "internal"
+    },
+    "قائمة_العملاء_جدة.txt": {
+      "level": "confidential"
+    },
+    "whiteboard_photo.png": {
+      "level": null,
+      "review": true
+    }
+  },
+  "defined_at_note": "Corrected on 2026-12-03 13:45Z: the original value '13:45:00Z' was a typing error. The file was written at 13:34:19Z (file mtime) and staged in git (blob 'git ls-files -s' recorded in docs/VALIDATION_REPORT_2026-12-03.md) before tools/model_eval.py started at 13:34:41Z; the expected levels themselves were not changed."
+}

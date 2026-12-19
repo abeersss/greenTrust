@@ -1,0 +1,247 @@
+{
+  "provenance": "simulated (tests/fake_graph.py on 127.0.0.1; not Microsoft Graph)",
+  "grant_type": "list",
+  "checked_at": "2026-12-03T15:12:18+00:00",
+  "graph_base": "http://127.0.0.1:32947/v1.0",
+  "token_claims": {
+    "tid": "00000000-0000-4000-8000-00000000c0de",
+    "appid": "test-app",
+    "roles": [
+      "Lists.SelectedOperations.Selected"
+    ]
+  },
+  "tenant_wide_roles_in_token": [],
+  "results": [
+    {
+      "check": "site_approved_get",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/sites/site-ok",
+      "expected_status": null,
+      "status": 403,
+      "body": {
+        "error_code": "accessDenied"
+      },
+      "request_ids": [
+        "1a218fbf-55e3-4924-a0ed-b79bb23ca081"
+      ],
+      "attempts": 1,
+      "outcome": "informational"
+    },
+    {
+      "check": "site_other_get",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/sites/site-other",
+      "expected_status": 403,
+      "status": 403,
+      "body": {
+        "error_code": "accessDenied"
+      },
+      "request_ids": [
+        "aa8c2769-0cc2-443a-b6b0-dfa7943453dc"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "drive_approved_list",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/drives/drv-ok/root/children",
+      "expected_status": 200,
+      "status": 200,
+      "body": {
+        "items": 2,
+        "ids": [
+          "it-lab",
+          "it-unl"
+        ]
+      },
+      "request_ids": [
+        "aaa03edd-f6a3-4b92-977a-cbf68385368d"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "drive_sibling_list",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/drives/drv-sib/root/children",
+      "expected_status": 403,
+      "status": 403,
+      "body": {
+        "error_code": "accessDenied"
+      },
+      "request_ids": [
+        "b2d95e15-3b7f-45b5-9e0a-83b11d808496"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "drive_other_site_list",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/drives/drv-other/root/children",
+      "expected_status": 403,
+      "status": 403,
+      "body": {
+        "error_code": "accessDenied"
+      },
+      "request_ids": [
+        "3e700acd-d234-41d3-acff-bfbf08397117"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "item_approved_content",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/drives/drv-ok/items/it-lab/content",
+      "expected_status": 200,
+      "status": 200,
+      "body": {
+        "bytes": 1
+      },
+      "request_ids": [
+        "fb6c262e-3ed2-4941-9187-229aa2d5b692"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "item_sibling_content",
+      "kind": "file_access",
+      "method": "GET",
+      "path": "/drives/drv-sib/items/it-sib/content",
+      "expected_status": 403,
+      "status": 403,
+      "body": {
+        "error_code": "accessDenied"
+      },
+      "request_ids": [
+        "316daae0-bcba-4a92-9b1c-06556fed6ebf"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "label_approved_labeled",
+      "kind": "label_retrieval",
+      "method": "POST",
+      "path": "/drives/drv-ok/items/it-lab/extractSensitivityLabels",
+      "expected_status": 200,
+      "status": 200,
+      "body": {
+        "labels": [
+          {
+            "sensitivityLabelId": "aaaaaaaa-0000-4000-8000-000000000003",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ],
+        "interpreted": {
+          "status": "labeled",
+          "label_id": "aaaaaaaa-0000-4000-8000-000000000003",
+          "assignment_method": "standard",
+          "code": null
+        }
+      },
+      "request_ids": [
+        "fee45d53-98b3-4b91-a9e7-74f2894ccb8e"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "label_approved_unlabeled",
+      "kind": "label_retrieval",
+      "method": "POST",
+      "path": "/drives/drv-ok/items/it-unl/extractSensitivityLabels",
+      "expected_status": 200,
+      "status": 200,
+      "body": {
+        "labels": [],
+        "interpreted": {
+          "status": "unlabeled",
+          "label_id": null,
+          "assignment_method": null,
+          "code": null
+        }
+      },
+      "request_ids": [
+        "4130581f-44e6-4fa9-9ce0-ead719ba35df"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "label_sibling",
+      "kind": "label_retrieval",
+      "method": "POST",
+      "path": "/drives/drv-sib/items/it-sib/extractSensitivityLabels",
+      "expected_status": 403,
+      "status": 403,
+      "body": {
+        "error_code": "accessDenied"
+      },
+      "request_ids": [
+        "0fff8651-bfa7-414f-99a7-a2ed74f0c25c"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "label_nested_labeled",
+      "kind": "label_retrieval",
+      "method": "POST",
+      "path": "/drives/drv-ok/items/it-nest/extractSensitivityLabels",
+      "expected_status": 200,
+      "status": 200,
+      "body": {
+        "labels": [
+          {
+            "sensitivityLabelId": "aaaaaaaa-0000-4000-8000-000000000003",
+            "assignmentMethod": "standard",
+            "tenantId": "00000000-0000-4000-8000-00000000c0de"
+          }
+        ],
+        "interpreted": {
+          "status": "labeled",
+          "label_id": "aaaaaaaa-0000-4000-8000-000000000003",
+          "assignment_method": "standard",
+          "code": null
+        }
+      },
+      "request_ids": [
+        "dc6a3103-4e30-4cf8-944e-58af7dc93d3e"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    },
+    {
+      "check": "label_dke",
+      "kind": "label_retrieval",
+      "method": "POST",
+      "path": "/drives/drv-ok/items/it-dke/extractSensitivityLabels",
+      "expected_status": 423,
+      "status": 423,
+      "body": {
+        "error_code": "fileDoubleKeyEncrypted",
+        "message": "extraction error"
+      },
+      "request_ids": [
+        "3a543e67-5675-4487-b47c-747c90f57b29"
+      ],
+      "attempts": 1,
+      "outcome": "pass"
+    }
+  ],
+  "summary": {
+    "file_access": "pass",
+    "label_retrieval": "pass"
+  }
+}
