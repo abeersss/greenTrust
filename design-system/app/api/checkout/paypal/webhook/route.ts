@@ -1,12 +1,19 @@
 import { getClientIp } from "@/lib/request-ip";
 import {
   getPayPalConfig,
+  getPayPalSubscription,
   getPayPalWebhookId,
   PAYPAL_SIGNATURE_HEADERS,
   PayPalError,
   verifyPayPalWebhookSignature,
 } from "@/lib/payments/paypal";
-import { handleVerifiedEvent, isPayPalWebhookEvent, summarizeEvent } from "@/lib/payments/webhook";
+import {
+  handleVerifiedEvent,
+  isPayPalWebhookEvent,
+  subscriptionIdFromEvent,
+  summarizeEvent,
+} from "@/lib/payments/webhook";
+import { applySubscriptionState } from "@/lib/payments/subscription-record";
 import { json, memoryLimit } from "@/lib/payments/guard";
 
 export const runtime = "nodejs";
@@ -28,6 +35,10 @@ const MAX_BODY_BYTES = 64_000;
  * PayPal URL to register: https://cyberabeer.com/api/checkout/paypal/webhook
  * Events: PAYMENT.CAPTURE.REFUNDED, PAYMENT.CAPTURE.REVERSED,
  *         CUSTOMER.DISPUTE.CREATED, CUSTOMER.DISPUTE.UPDATED, CUSTOMER.DISPUTE.RESOLVED
+ * Labs Premium (task 11): BILLING.SUBSCRIPTION.ACTIVATED, .RE-ACTIVATED,
+ *         .UPDATED, .CANCELLED, .SUSPENDED, .EXPIRED, .PAYMENT.FAILED and
+ *         PAYMENT.SALE.COMPLETED (renewals). For these the subscription is
+ *         re-read from PayPal; sandbox = "[subscriptions]" log lines only.
  */
 export async function POST(request: Request) {
   const cfg = getPayPalConfig();
@@ -66,6 +77,19 @@ export async function POST(request: Request) {
   if (!verified) {
     console.warn("[paypal-webhook] rejected: bad signature", event.event_type, event.id, ip);
     return json({ ok: false, error: "bad_signature" }, 400);
+  }
+
+  const subscriptionId = subscriptionIdFromEvent(event);
+  if (subscriptionId) {
+    try {
+      const sub = await getPayPalSubscription(cfg, subscriptionId);
+      const result = await applySubscriptionState(cfg.mode, sub, "webhook");
+      console.info("[paypal-webhook] subscription event", event.event_type, event.id, result);
+      return json({ ok: true, result });
+    } catch (err) {
+      console.error("[paypal-webhook] subscription event not applied; PayPal will retry", event.id, err);
+      return json({ ok: false, error: "not_saved" }, 500);
+    }
   }
 
   try {

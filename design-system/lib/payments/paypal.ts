@@ -259,3 +259,65 @@ export async function verifyPayPalWebhookSignature(
   );
   return result?.verification_status === "SUCCESS";
 }
+
+/* ------------------------------------------------------------------ */
+/* Subscriptions (Labs Premium, Billing Subscriptions API v1)          */
+/* ------------------------------------------------------------------ */
+
+export interface PayPalSubscription {
+  id: string;
+  plan_id?: string;
+  status?: string; // APPROVAL_PENDING | APPROVED | ACTIVE | SUSPENDED | CANCELLED | EXPIRED
+  custom_id?: string;
+  start_time?: string;
+  status_update_time?: string;
+  subscriber?: { email_address?: string };
+  billing_info?: {
+    next_billing_time?: string;
+    last_payment?: { amount?: PayPalMoney; time?: string };
+    failed_payments_count?: number;
+  };
+  links?: Array<{ href: string; rel: string }>;
+}
+
+/**
+ * Starts a subscription for a PayPal billing plan and returns PayPal's
+ * approval link. The plan id (and so the price) comes from server
+ * variables only; customId ties it to the signed-in account.
+ */
+export async function createPayPalSubscription(
+  cfg: PayPalConfig,
+  planId: string,
+  customId: string,
+  locale: "en" | "ar",
+  urls: { returnUrl: string; cancelUrl: string },
+  requestId: string
+): Promise<{ id: string; approveUrl: string }> {
+  const sub = await paypalFetch<PayPalSubscription>(cfg, "/v1/billing/subscriptions", {
+    method: "POST",
+    requestId,
+    body: {
+      plan_id: planId,
+      custom_id: customId,
+      application_context: {
+        brand_name: "CyberAbeer",
+        locale: locale === "ar" ? "ar-EG" : "en-US",
+        shipping_preference: "NO_SHIPPING",
+        user_action: "SUBSCRIBE_NOW",
+        return_url: urls.returnUrl,
+        cancel_url: urls.cancelUrl,
+      },
+    },
+  });
+  const approveUrl = sub.links?.find((l) => l.rel === "approve")?.href;
+  if (!sub.id || !approveUrl) throw new PayPalError("PayPal did not return an approval link", 502);
+  return { id: sub.id, approveUrl };
+}
+
+export function getPayPalSubscription(cfg: PayPalConfig, subscriptionId: string): Promise<PayPalSubscription> {
+  return paypalFetch<PayPalSubscription>(
+    cfg,
+    `/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}`,
+    { method: "GET" }
+  );
+}

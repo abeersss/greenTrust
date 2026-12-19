@@ -29,6 +29,33 @@ export const DISPUTE_EVENTS = [
   "CUSTOMER.DISPUTE.RESOLVED",
 ] as const;
 
+/**
+ * Labs Premium subscription events (backlog task 11). The route does not
+ * trust the event body for these: it takes only the subscription id,
+ * re-reads the subscription from PayPal and applies its CURRENT state
+ * (lib/payments/subscription-record.ts), so retries and out-of-order
+ * deliveries are harmless. PAYMENT.SALE.COMPLETED = a renewal payment;
+ * it moves "paid until" forward without an email.
+ */
+export const SUBSCRIPTION_EVENTS = [
+  "BILLING.SUBSCRIPTION.ACTIVATED",
+  "BILLING.SUBSCRIPTION.RE-ACTIVATED",
+  "BILLING.SUBSCRIPTION.UPDATED",
+  "BILLING.SUBSCRIPTION.CANCELLED",
+  "BILLING.SUBSCRIPTION.SUSPENDED",
+  "BILLING.SUBSCRIPTION.EXPIRED",
+  "BILLING.SUBSCRIPTION.PAYMENT.FAILED",
+  "PAYMENT.SALE.COMPLETED",
+] as const;
+
+/** The PayPal subscription id an event is about, or null (not a subscription event / not ours). */
+export function subscriptionIdFromEvent(event: PayPalWebhookEvent): string | null {
+  if (!(SUBSCRIPTION_EVENTS as readonly string[]).includes(event.event_type)) return null;
+  const r = (event.resource ?? {}) as Record<string, unknown>;
+  const id = event.event_type === "PAYMENT.SALE.COMPLETED" ? r.billing_agreement_id : r.id;
+  return typeof id === "string" && /^I-[A-Z0-9]{8,30}$/.test(id) ? id : null;
+}
+
 export interface PayPalWebhookEvent {
   id: string;
   event_type: string;
@@ -57,7 +84,7 @@ export function isPayPalWebhookEvent(value: unknown): value is PayPalWebhookEven
     typeof v.id === "string" &&
     /^WH-[A-Z0-9-]{8,80}$/.test(v.id) &&
     typeof v.event_type === "string" &&
-    /^[A-Z_.]{3,80}$/.test(v.event_type)
+    /^[A-Z_.-]{3,80}$/.test(v.event_type)
   );
 }
 

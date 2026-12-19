@@ -9,6 +9,8 @@ import { Link } from "@/lib/i18n/navigation";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { PAID_OFFERS, PAID_OFFER_KEYS, type Bilingual, type OfferKey } from "@/lib/payments/offers";
+import { getCheckoutStatus } from "@/lib/payments/paypal";
+import { getPayPalPlanId, SUBSCRIPTION_PLAN_KEYS } from "@/lib/payments/subscriptions";
 
 /**
  * Plans and prices (2026-12-08, John, backlog task 3).
@@ -23,7 +25,8 @@ import { PAID_OFFERS, PAID_OFFER_KEYS, type Bilingual, type OfferKey } from "@/l
  *
  * noindex and not in the menu, like /checkout, until Dr. Abeer decides
  * to publish prices. Labs Premium / Labs Team are shown as "opening
- * soon": their online subscription is backlog task 11.
+ * soon": Labs Premium links to /checkout/labs-premium (task 11) and its
+ * badge disappears once PayPal subscriptions are switched on.
  */
 
 type Item = {
@@ -35,8 +38,11 @@ type Item = {
   note?: Bilingual;
   /** Fixed-price offer with an online checkout page. */
   offer?: OfferKey;
+  /** Page of its own (e.g. the Labs Premium subscription page). */
+  href?: string;
   /** Otherwise: contact-form topic. */
   topic?: string;
+  /** "Opening soon" badge. For items with href it shows only while that page's payment is off. */
   soon?: boolean;
 };
 
@@ -123,7 +129,7 @@ const TIERS: Tier[] = [
         per: { en: "/ month", ar: "شهريًا" },
         kwd: "2.800",
         note: { en: "or $79 / year (about KWD 24.500)", ar: "أو 79 دولارًا سنويًا (نحو 24.500 د.ك)" },
-        topic: "Labs Premium",
+        href: "/checkout/labs-premium",
         soon: true,
       },
     ],
@@ -195,13 +201,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-function ItemRow({ item, l }: { item: Item; l: AppLocale }) {
+function ItemRow({ item, l, premiumOpen }: { item: Item; l: AppLocale; premiumOpen: boolean }) {
   const isFree = item.usd === "$0";
   return (
     <li className="border-t border-border pt-4 first:border-t-0 first:pt-0" data-testid="pricing-item">
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
         <span className="min-w-0 font-medium text-text-primary">{item.name[l]}</span>
-        {item.soon && <Badge variant="info">{C.soon[l]}</Badge>}
+        {item.soon && !(item.href && premiumOpen) && <Badge variant="info">{C.soon[l]}</Badge>}
       </div>
       {isFree ? (
         <p className="mt-1 font-display text-lg font-bold text-text-primary">{C.free[l]}</p>
@@ -219,7 +225,16 @@ function ItemRow({ item, l }: { item: Item; l: AppLocale }) {
       {item.note && <p className="mt-1 text-xs text-text-secondary">{item.note[l]}</p>}
       {!isFree && (
         <div className="mt-2">
-          {item.offer ? (
+          {item.href ? (
+            <Link
+              href={item.href}
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+              data-testid="labs-premium-link"
+            >
+              {C.details[l]}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          ) : item.offer ? (
             <Link
               href={`/checkout/${item.offer}`}
               className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
@@ -249,6 +264,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
   const tNav = await getTranslations({ locale, namespace: "nav" });
+  const premiumOpen = getCheckoutStatus().enabled && SUBSCRIPTION_PLAN_KEYS.some((k) => getPayPalPlanId(k) !== null);
 
   return (
     <div data-testid="pricing-page">
@@ -291,7 +307,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               )}
               <ul className="mt-4 flex-1 space-y-4">
                 {tier.items.map((item) => (
-                  <ItemRow key={item.name.en} item={item} l={l} />
+                  <ItemRow key={item.name.en} item={item} l={l} premiumOpen={premiumOpen} />
                 ))}
               </ul>
               {tier.freeLink && (
