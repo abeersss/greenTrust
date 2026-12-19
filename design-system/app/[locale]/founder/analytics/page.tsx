@@ -39,7 +39,9 @@ export default async function FounderAnalyticsPage({
   await requireFounder(l);
 
   const overview = await getAnalyticsOverview();
-  const { growth, content, labs, tools } = overview;
+  const { growth, content, labs, tools, siteViews } = overview;
+  const sv = (n: number) => (siteViews.available ? n.toLocaleString("en-US") : "--");
+  const maxDaily = Math.max(1, ...siteViews.daily.map((d) => d.views));
 
   return (
     <div>
@@ -47,12 +49,117 @@ export default async function FounderAnalyticsPage({
         Analytics Dashboard
       </h1>
       <p className="mt-1 text-sm text-text-muted">
-        Live platform-engagement data: account growth, content reach, Labs/CTF play activity, and Free
-        Tools/lead capture. No traffic-analytics API is configured for this project, so visit and session
-        counts are intentionally not shown here.
+        Live data: site views, account growth, content reach, Labs/CTF play activity, and Free Tools/lead
+        capture.
       </p>
 
-      <div className="mt-6 grid grid-cols-2 gap-4 tablet:grid-cols-4">
+      <h2 className="mt-6 font-display text-lg font-bold text-text-primary">Site views</h2>
+      <p className="mt-1 text-sm text-text-muted">
+        Page views on the public site, counted first-party (no cookies, no IPs). Bots and this admin area are
+        excluded.
+        {!siteViews.available && " Not active yet: run database migration 016_page_views.sql in Supabase."}
+      </p>
+      <div className="mt-3 grid grid-cols-2 gap-4 tablet:grid-cols-4">
+        {[
+          { label: "Today (UTC)", value: siteViews.viewsToday },
+          { label: "Last 7 days", value: siteViews.views7d },
+          { label: "Last 30 days", value: siteViews.views30d },
+          { label: "All time", value: siteViews.viewsAllTime },
+        ].map((tile) => (
+          <Card key={tile.label}>
+            <CardContent className="p-4">
+              <p className="text-xs text-text-muted">{tile.label}</p>
+              <p className="mt-1 text-2xl font-bold text-text-primary">{sv(tile.value)}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {siteViews.available && (
+        <>
+          <Card className="mt-4">
+            <CardContent className="p-4">
+              <p className="text-xs text-text-muted">Views per day, last 14 days</p>
+              {siteViews.daily.length === 0 ? (
+                <p className="mt-3 text-sm text-text-muted">No views recorded yet.</p>
+              ) : (
+                <div className="mt-3 flex h-32 items-end gap-1" role="img" aria-label="Daily site views, last 14 days">
+                  {siteViews.daily.map((d) => (
+                    <div key={d.day} className="flex flex-1 flex-col items-center gap-1" title={`${d.day}: ${d.views} views`}>
+                      <span className="text-[10px] text-text-muted">{d.views}</span>
+                      <div
+                        className="w-full rounded-t bg-primary"
+                        style={{ height: `${Math.max(4, Math.round((d.views / maxDaily) * 96))}px` }}
+                      />
+                      <span className="text-[10px] text-text-muted">{d.day.slice(5)}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <div className="mt-4 grid gap-4 tablet:grid-cols-2">
+            <Card>
+              <CardContent className="p-0">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Top pages (30 days)</TableHead>
+                      <TableHead>Views</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {siteViews.topPages.map((row) => (
+                      <TableRow key={row.path}>
+                        <TableCell className="font-medium text-text-primary">{row.path}</TableCell>
+                        <TableCell>{row.views}</TableCell>
+                      </TableRow>
+                    ))}
+                    {siteViews.topPages.length === 0 && (
+                      <TableRow>
+                        <TableCell colSpan={2} className="text-center text-text-muted">
+                          No views yet.
+                        </TableCell>
+                      </TableRow>
+                    )}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-0">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Where visitors came from (30 days)</TableHead>
+                      <TableHead>Views</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {siteViews.topReferrers.map((row) => (
+                      <TableRow key={row.referrerHost}>
+                        <TableCell className="font-medium text-text-primary">{row.referrerHost}</TableCell>
+                        <TableCell>{row.views}</TableCell>
+                      </TableRow>
+                    ))}
+                    {siteViews.topReferrers.length === 0 && (
+                      <TableRow>
+                        <TableCell colSpan={2} className="text-center text-text-muted">
+                          No views yet.
+                        </TableCell>
+                      </TableRow>
+                    )}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </div>
+        </>
+      )}
+
+      <h2 className="mt-8 font-display text-lg font-bold text-text-primary">Platform engagement</h2>
+      <div className="mt-3 grid grid-cols-2 gap-4 tablet:grid-cols-4">
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-text-muted">Registered users</p>

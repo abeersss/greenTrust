@@ -32,6 +32,7 @@ const BADGE_SHARE_SLUG: Record<string, string> = {
   network_guardian: "network-guardian",
   soc_responder: "soc-night-shift",
   data_guardian: "data-guardian",
+  ai_prompt_guardian: "ai-data-exposure",
 };
 
 // The `badges.key` value that shipped in migration 010 was
@@ -199,8 +200,19 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   // doesn't match any key in BADGE_KEY_TO_ACHIEVEMENT above, so this
   // split partitions the one query result into two render lists rather
   // than requiring a second database round-trip.
-  const labsBadges = badges.filter((b) => !getCtfAchievementByBadgeKey(b.badges?.key ?? ""));
-  const ctfBadges = badges.filter((b) => getCtfAchievementByBadgeKey(b.badges?.key ?? ""));
+  // Shown in medal-number order (01, 02, 03 ... / CTF 1, CTF 2 ...), not
+  // in the order they happened to be earned (Dr. Abeer, 14 Dec 2026).
+  const medalOrder = (n: string | undefined) => Number((n ?? "").replace(/\D/g, "")) || 999;
+  const labsBadges = badges
+    .filter((b) => !getCtfAchievementByBadgeKey(b.badges?.key ?? ""))
+    .sort((a, b) => medalOrder(achievementForBadgeKey(a.badges?.key)?.number) - medalOrder(achievementForBadgeKey(b.badges?.key)?.number));
+  const ctfBadges = badges
+    .filter((b) => getCtfAchievementByBadgeKey(b.badges?.key ?? ""))
+    .sort(
+      (a, b) =>
+        medalOrder(getCtfAchievementByBadgeKey(a.badges?.key ?? "")?.number) -
+        medalOrder(getCtfAchievementByBadgeKey(b.badges?.key ?? "")?.number)
+    );
   const academyOrder = ["cyberDefense", "governance", "aiTrust", "dataTrust", "futureTrust"] as const;
   const earnedAchievementKeys = new Set(
     badges
@@ -292,7 +304,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         {labsBadges.length === 0 ? (
           <p className="mt-2 text-sm text-text-muted">{t("noBadges")}</p>
         ) : (
-          <div className="mt-3 flex flex-wrap gap-4">
+          <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-6 tablet:grid-cols-6">
             {labsBadges.map((b) => {
               const translation = b.badges?.badge_translations.find((tr) => tr.locale === locale);
               const achievement = achievementForBadgeKey(b.badges?.key);
@@ -347,7 +359,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           <h2 className="font-display text-lg font-semibold text-text-primary">
             {locale === "ar" ? "شارات CTF" : "CTF Badges"}
           </h2>
-          <div className="mt-3 flex flex-wrap gap-4">
+          <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-6 tablet:grid-cols-6">
             {ctfBadges.map((b) => {
               const translation = b.badges?.badge_translations.find((tr) => tr.locale === locale);
               const badgeKey = b.badges?.key ?? "";
@@ -414,31 +426,6 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       </Link>
           ))}
         </div>
-      </section>
-      <section className="mt-8">
-        <h2 className="font-display text-lg font-semibold text-text-primary">{t("challengesHeading")}</h2>
-        {attempts.length === 0 ? (
-          <div className="mt-2 space-y-3">
-            <p className="text-sm text-text-muted">{t("noChallenges")}</p>
-            <Button asChild size="sm">
-              <Link href="/challenge/first-defender">{t("startChallengeCta")}</Link>
-            </Button>
-          </div>
-        ) : (
-          <div className="mt-3 space-y-2">
-            {attempts.map((attempt) => {
-              const translation = attempt.challenges?.challenge_translations.find((tr) => tr.locale === locale);
-              return (
-                <Card key={attempt.id}>
-                  <CardHeader className="py-4">
-                    <CardTitle className="text-base">{translation?.title ?? attempt.challenges?.key}</CardTitle>
-                    <CardDescription>{t("challengeScoreLabel", { score: attempt.score })}</CardDescription>
-                  </CardHeader>
-                </Card>
-              );
-            })}
-          </div>
-        )}
       </section>
 
       <section className="mt-8">

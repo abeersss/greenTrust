@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { MotionProvider, PageTransition } from "@/components/motion";
 import { JsonLd } from "@/components/site/json-ld";
 import { AnalyticsScript } from "@/components/site/analytics-script";
+import { Analytics } from "@vercel/analytics/react";
 import { RoutePageView } from "@/components/analytics/route-page-view";
 import { LabsMascot } from "@/components/labs/labs-mascot";
 import { MascotHintProvider } from "@/lib/mascot/mascot-context";
@@ -155,7 +156,7 @@ export default async function LocaleLayout({
                 <TooltipProvider>
                   <a
                     href="#main-content"
-                    className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:[inset-inline-start:1rem] focus:z-toast focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-text-on-primary"
+                    className="sr-only start-0 top-0 focus:not-sr-only focus:absolute focus:top-4 focus:[inset-inline-start:1rem] focus:z-toast focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-text-on-primary"
                   >
                     {t("skipToContent")}
                   </a>
@@ -173,6 +174,7 @@ export default async function LocaleLayout({
         </NextIntlClientProvider>
         <JsonLd data={[organizationSchema(), websiteSchema(locale as AppLocale)]} />
         <AnalyticsScript />
+        <Analytics />
         <RoutePageView />
       </body>
     </html>

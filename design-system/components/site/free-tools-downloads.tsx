@@ -100,7 +100,7 @@ export function FreeToolsDownloads({ items, labels }: FreeToolsDownloadsProps) {
                   )}
                 </Button>
                 <Button asChild size="sm">
-                  <a href={`/downloads/${item.file}`} download>
+                  <a href={`/api/download?file=${encodeURIComponent(item.file)}`}>
                     <Download className="h-4 w-4" aria-hidden="true" />
                     {labels.download}
                   </a>

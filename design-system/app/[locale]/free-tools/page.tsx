@@ -13,6 +13,7 @@ import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { ShieldCheck, Atom, Award } from "lucide-react";
 import { getPublishedToolResources } from "@/lib/tools/tool-resources";
 import { ToolResourcesGrid } from "@/components/site/tool-resources-grid";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function generateMetadata({
   params,
@@ -53,6 +54,10 @@ export default async function FreeToolsPage({ params }: { params: Promise<{ loca
   const tChallenge = await getTranslations({ locale, namespace: "challenge.firstDefender" });
 
   const toolResources = await getPublishedToolResources(l);
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   const moreLabel = l === "ar" ? "المزيد" : "More";
   const shareLabels = {
     share: t("shareCta"),
@@ -81,6 +86,7 @@ export default async function FreeToolsPage({ params }: { params: Promise<{ loca
         downloadLabel={t("downloadCta")}
         moreLabel={moreLabel}
         shareLabels={shareLabels}
+        signedIn={!!user}
       />
 
       <div className="mt-16">

@@ -137,7 +137,51 @@
 "membershipsHeading": "Professional activity",
 "membershipsBody": "Member of ISACA, ISC2, IEEE, Women in Cybersecurity (WiCyS), the Australian Computer Society (ACS), Gartner, and Info-Tech Research Group, as well as the International Leadership Association (ILA), a global community of leaders, leadership scholars, educators, and development professionals who share a vision of leadership for a just and thriving future. Experience as a peer reviewer and recognized contributor in the field.",
 "mediaHeading": "Media",
-"mediaBody": "Read verified press coverage of Dr. Abeer and the CyberAbeer Initiative."
+"mediaBody": "Read verified press coverage of Dr. Abeer and the CyberAbeer Initiative.",
+"portraitAlt": "Dr. Abeer Alshammari speaking at a cybersecurity event",
+"labMomentsHeading": "Teaching and labs",
+"momentsHeading": "Moments",
+"moments": [
+{
+"src": "/images/about/minister.webp",
+"caption": "With Abdulrahman Al-Mutairi, former Minister of Information, Kuwait"
+},
+{
+"src": "/images/about/podcast.webp",
+"caption": "TV interview with Dr. Salem Al-Waqayan"
+},
+{
+"src": "/images/about/google-1.webp",
+"caption": "With Noor Al-Sulaiti in Spain"
+},
+{
+"src": "/images/about/google-2.webp",
+"caption": "With the founder of VirusTotal in Málaga, Spain"
+},
+{
+"src": "/images/about/meeting.webp",
+"caption": "With Al-Turkait, Director of Google Kuwait"
+},
+{
+"src": "/images/about/cloud-day.webp",
+"caption": "With May Al-Owaish, CEO of CINET, at Google Cloud Day Kuwait"
+},
+{
+"src": "/images/about/lab-1.webp",
+"caption": "Explaining network equipment to a trainee",
+"wide": true
+},
+{
+"src": "/images/about/lab-2.webp",
+"caption": "Hands-on network training with trainees",
+"wide": true
+},
+{
+"src": "/images/about/lab-3.webp",
+"caption": "Training workshop with trainees",
+"wide": true
+}
+]
 },
 "greentrust": {
 "kicker": "GreenTrust AI",

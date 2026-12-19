@@ -11,14 +11,14 @@ import { WinCelebration } from "@/components/shared/win-celebration";
 import { InlineRegisterForm } from "@/components/challenge/inline-register-form";
 import { Link } from "@/lib/i18n/navigation";
 import { pick } from "@/lib/challenges/bilingual";
-import { getCtfChallengeBySlug } from "@/lib/ctf/challenges";
+import { unlockCtfStages, checkCtfFlag } from "@/lib/actions/ctf";
 import type {
   Bilingual,
   CtfCategory,
-  CtfChallenge as CtfChallengeData,
+  PublicCtfChallenge as CtfChallengeData,
+  CtfArtifact,
   CtfDifficulty,
   CtfHint,
-  CtfStage,
   CtfStepsState,
   CtfWorkstationState,
   CryptoArtifact,
@@ -247,17 +247,36 @@ function scopedOnWorkstationChange(
 // ---------------------------------------------------------------------------
 
 export function CtfChallenge({
-  challengeSlug,
+  challenge: publicChallenge,
   locale,
   shareUrl,
   isAuthenticated,
 }: {
-  challengeSlug: string;
+  /** Browser-safe challenge data (no flag, no answers, no locked artifacts). */
+  challenge: CtfChallengeData;
   locale: AppLocale;
   shareUrl: string;
   isAuthenticated: boolean;
 }) {
-  const challenge = getCtfChallengeBySlug(challengeSlug);
+  // Artifacts for stages after the first arrive from the server only once
+  // the previous stage's answer has been checked there (anti-cheat).
+  const [extraArtifacts, setExtraArtifacts] = React.useState<Record<number, CtfArtifact>>({});
+  const [checking, setChecking] = React.useState(false);
+  const stageAnswersRef = React.useRef<string[]>([]);
+  const submittedFlagRef = React.useRef<string | undefined>(undefined);
+  const challenge = React.useMemo<CtfChallengeData | undefined>(
+    () =>
+      publicChallenge
+        ? {
+            ...publicChallenge,
+            stages: publicChallenge.stages.map((stage, index) => ({
+              ...stage,
+              artifact: stage.artifact ?? extraArtifacts[index],
+            })),
+          }
+        : undefined,
+    [publicChallenge, extraArtifacts]
+  );
 
   const [screen, setScreen] = React.useState<Screen>("briefing");
   const [anonId, setAnonId] = React.useState("");
@@ -293,9 +312,18 @@ export function CtfChallenge({
       setHintsUsed(saved.stepsState.hintsUsed ?? []);
       setSolved(Boolean(saved.stepsState.solved));
       setWorkstationState(saved.stepsState.workstationState ?? {});
-      setUnlockedStageIndex(
-        Math.min(saved.stepsState.unlockedStageIndex ?? 0, challenge.stages.length - 1)
-      );
+      const savedAnswers = saved.stepsState.stageAnswers ?? [];
+      stageAnswersRef.current = savedAnswers;
+      submittedFlagRef.current = saved.stepsState.submittedFlag;
+      if (savedAnswers.length > 0) {
+        void unlockCtfStages({ slug: challenge.slug, answers: savedAnswers }).then((res) => {
+          if (res.status === "success" && res.data) {
+            setExtraArtifacts(res.data.artifacts);
+            setUnlockedStageIndex(res.data.unlockedStageIndex);
+            stageAnswersRef.current = savedAnswers.slice(0, res.data.unlockedStageIndex);
+          }
+        });
+      }
       setStartedAt(saved.startedAt);
       setClaimed(Boolean(saved.claimed));
       setClaimedXp(saved.claimedXp);
@@ -342,6 +370,8 @@ export function CtfChallenge({
       solved: nextSolved,
       workstationState: nextWorkstationState,
       unlockedStageIndex: nextUnlockedStageIndex,
+      stageAnswers: stageAnswersRef.current,
+      submittedFlag: submittedFlagRef.current,
     };
     saveChallengeProgress<CtfStepsState>(challenge!.challengeKey, {
       currentStepIndex: nextSolved ? 1 : 0,
@@ -365,6 +395,8 @@ export function CtfChallenge({
       solved: nextSolved,
       workstationState: nextWorkstationState,
       unlockedStageIndex: nextUnlockedStageIndex,
+      stageAnswers: stageAnswersRef.current,
+      submittedFlag: submittedFlagRef.current,
     };
     const score = computeScore(nextHintsUsed, challenge!);
     const xp = computeXp(score, challenge!);
@@ -404,13 +436,19 @@ export function CtfChallenge({
     if (stageUnlockFeedback !== "idle") setStageUnlockFeedback("idle");
   }
 
-  function handleUnlockStage() {
+  async function handleUnlockStage() {
     const stage = challenge!.stages[unlockedStageIndex];
-    if (!stage || !stage.unlockAnswer) return;
-    if (normalizeStageAnswer(stageUnlockInput) !== stage.unlockAnswer) {
+    if (!stage || !stage.hasUnlock || checking) return;
+    const answers = [...stageAnswersRef.current.slice(0, unlockedStageIndex), normalizeStageAnswer(stageUnlockInput)];
+    setChecking(true);
+    const res = await unlockCtfStages({ slug: challenge!.slug, answers });
+    setChecking(false);
+    if (res.status !== "success" || !res.data || res.data.unlockedStageIndex <= unlockedStageIndex) {
       setStageUnlockFeedback("incorrect");
       return;
     }
+    stageAnswersRef.current = answers;
+    setExtraArtifacts((prev) => ({ ...prev, ...res.data!.artifacts }));
     const nextIndex = Math.min(unlockedStageIndex + 1, challenge!.stages.length - 1);
     setUnlockedStageIndex(nextIndex);
     setStageUnlockInput("");
@@ -435,11 +473,16 @@ export function CtfChallenge({
     if (flagFeedback !== "idle") setFlagFeedback("idle");
   }
 
-  function handleSubmitFlag() {
-    if (normalizeFlag(flagInput) !== challenge!.flag.toUpperCase()) {
+  async function handleSubmitFlag() {
+    if (checking) return;
+    setChecking(true);
+    const res = await checkCtfFlag({ slug: challenge!.slug, flag: normalizeFlag(flagInput) });
+    setChecking(false);
+    if (res.status !== "success" || !res.data?.correct) {
       setFlagFeedback("incorrect");
       return;
     }
+    submittedFlagRef.current = normalizeFlag(flagInput);
     setSolved(true);
     persistLocal(hintsUsed, true, workstationState, unlockedStageIndex);
     persistServer(hintsUsed, true, workstationState, unlockedStageIndex);
@@ -497,6 +540,9 @@ export function CtfChallenge({
   }
 
   function handleRestart() {
+    stageAnswersRef.current = [];
+    submittedFlagRef.current = undefined;
+    setExtraArtifacts({});
     setHintsUsed([]);
     setSolved(false);
     setWorkstationState({});
@@ -705,7 +751,7 @@ function WorkstationScreen({
       {visibleStages.map((stage, index) => {
         const stageState = scopedWorkstationState(workstationState, stage.id);
         const stageOnChange = scopedOnWorkstationChange(onWorkstationChange, stage.id);
-        const isActiveUnlockStage = index === unlockedStageIndex && Boolean(stage.unlockAnswer);
+        const isActiveUnlockStage = index === unlockedStageIndex && stage.hasUnlock;
 
         return (
           <Card key={stage.id}>
@@ -720,7 +766,7 @@ function WorkstationScreen({
             <CardContent className="space-y-4">
               <p className="text-sm text-text-secondary">{pick(stage.instruction, locale)}</p>
 
-              {challenge.category === "web" && (
+              {stage.artifact && challenge.category === "web" && (
                 <WebArtifactPanel
                   artifact={stage.artifact as WebArtifact}
                   locale={locale}
@@ -728,7 +774,7 @@ function WorkstationScreen({
                   onWorkstationChange={stageOnChange}
                 />
               )}
-              {challenge.category === "forensics" && (
+              {stage.artifact && challenge.category === "forensics" && (
                 <ForensicsArtifactPanel
                   artifact={stage.artifact as ForensicsArtifact}
                   locale={locale}
@@ -736,7 +782,7 @@ function WorkstationScreen({
                   onWorkstationChange={stageOnChange}
                 />
               )}
-              {challenge.category === "crypto" && (
+              {stage.artifact && challenge.category === "crypto" && (
                 <CryptoArtifactPanel
                   artifact={stage.artifact as CryptoArtifact | WebSourceArtifact}
                   locale={locale}

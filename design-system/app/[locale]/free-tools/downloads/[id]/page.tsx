@@ -12,6 +12,8 @@ import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { getToolResourceById } from "@/lib/tools/tool-resources";
 import { ImageCarousel } from "@/components/site/image-carousel";
 import { ShareToolButton } from "@/components/site/share-tool-button";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { downloadHref } from "@/lib/downloads";
 
 export async function generateMetadata({
   params,
@@ -52,6 +54,11 @@ export default async function ToolDownloadPage({
 
   const tool = await getToolResourceById(l, id);
   if (!tool) notFound();
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const t = await getTranslations({ locale, namespace: "freeTools" });
   const tNav = await getTranslations({ locale, namespace: "nav" });
@@ -102,9 +109,9 @@ export default async function ToolDownloadPage({
 
       {tool.fileUrl && (
         <Button asChild className="mt-6">
-          <a href={tool.fileUrl} download>
+          <a href={downloadHref({ id }, l, `/${l}/free-tools/downloads/${id}`)}>
             <Download className="me-2 h-4 w-4" aria-hidden="true" />
-            {t("downloadCta")}
+            {user ? t("downloadCta") : l === "ar" ? "سجّل دخولك للتحميل" : "Log in to download"}
           </a>
         </Button>
       )}

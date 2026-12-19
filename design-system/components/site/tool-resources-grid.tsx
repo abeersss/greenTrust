@@ -9,6 +9,7 @@ import { ImageCarousel } from "@/components/site/image-carousel";
 import { ShareToolButton } from "@/components/site/share-tool-button";
 import type { ToolResource } from "@/lib/tools/tool-resources";
 import type { AppLocale } from "@/lib/i18n/config";
+import { downloadHref } from "@/lib/downloads";
 
 /**
  * Founder-managed Free Tools "Downloads" grid (CyberAbeer Platform,
@@ -80,11 +81,14 @@ export function ToolResourcesGrid({
   downloadLabel,
   moreLabel = "More",
   shareLabels,
+  signedIn,
 }: {
   items: ToolResource[];
   locale: AppLocale;
   downloadLabel: string;
   moreLabel?: string;
+  /** Downloads are members only (16 Dec 2026); guests are sent to log in. */
+  signedIn: boolean;
   shareLabels: {
     share: string;
     copyLink: string;
@@ -118,9 +122,9 @@ export function ToolResourcesGrid({
             <ToolDescription name={item.name} description={item.description} moreLabel={moreLabel} />
             {item.fileUrl && (
               <Button asChild className="mt-4 self-start">
-                <a href={item.fileUrl} download>
+                <a href={downloadHref({ id: item.id }, locale, `/${locale}/free-tools`)}>
                   <Download className="me-2 h-4 w-4" aria-hidden="true" />
-                  {downloadLabel}
+                  {signedIn ? downloadLabel : locale === "ar" ? "سجّل دخولك للتحميل" : "Log in to download"}
                 </a>
               </Button>
             )}

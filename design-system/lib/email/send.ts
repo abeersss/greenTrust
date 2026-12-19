@@ -30,6 +30,8 @@ export interface SendEmailInput {
   from?: string;
     /** Optional reply-to address (used by owner alerts so a reply goes to the visitor). */
   replyTo?: string;
+    /** Optional extra headers, e.g. List-Unsubscribe / List-Unsubscribe-Post for newsletter campaigns. */
+  headers?: Record<string, string>;
 }
 
 export interface SendEmailResult {
@@ -62,6 +64,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
                           subject: input.subject,
                           html: input.html,
                           ...(input.replyTo ? { reply_to: input.replyTo } : {}),
+                          ...(input.headers ? { headers: input.headers } : {}),
                 }),
         });
 

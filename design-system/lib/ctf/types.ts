@@ -218,4 +218,32 @@ export interface CtfStepsState {
    * first stage is always visible. Reaching stages.length - 1 means the
    * final stage (and therefore flag submission) is unlocked. */
   unlockedStageIndex: number;
+  /** Stage-unlock answers the player entered, in order; re-checked by the
+   * server to restore unlocked artifacts on a return visit. */
+  stageAnswers?: string[];
+  /** The flag the player submitted; checked again on the server before the
+   * run counts as completed. */
+  submittedFlag?: string;
 }
+
+// ---------------------------------------------------------------------------
+// Public (browser-safe) view of a challenge
+// ---------------------------------------------------------------------------
+
+/**
+ * What the browser is allowed to see (anti-cheat, 14 Dec 2026): no flag,
+ * no stage-unlock answers, and no artifact for any stage after the first.
+ * Later artifacts are returned by the server only after the previous
+ * stage's answer is checked there (lib/actions/ctf.ts). The full data in
+ * lib/ctf/challenges.ts is server-only.
+ */
+export type PublicCtfStage = Omit<CtfStage, "artifact" | "unlockAnswer"> & {
+  /** Present for the first stage; later stages get theirs from the server. */
+  artifact?: CtfArtifact;
+  /** True when this stage needs an answer to unlock the next one. */
+  hasUnlock: boolean;
+};
+
+export type PublicCtfChallenge = Omit<CtfChallenge, "flag" | "stages"> & {
+  stages: PublicCtfStage[];
+};

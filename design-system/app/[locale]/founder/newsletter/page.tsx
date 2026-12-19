@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { requireFounder } from "@/lib/auth/founder";
-import { getSegmentSubscriberCounts, getCampaignsForFounder } from "@/lib/founder/newsletter-admin";
+import {
+  getSegmentSubscriberCounts,
+  getCampaignsForFounder,
+  getDraftCampaignsForFounder,
+} from "@/lib/founder/newsletter-admin";
+import { NewsletterDraftCard } from "@/components/founder/newsletter-draft-card";
 import { NewsletterComposeForm } from "@/components/founder/newsletter-compose-form";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +19,9 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
+
+// Sends loop subscribers at ~2/s (Resend's API limit), so allow the action time to finish.
+export const maxDuration = 60;
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -66,9 +74,10 @@ export default async function FounderNewsletterPage({
 
   await requireFounder(l);
 
-  const [subscriberCounts, campaigns] = await Promise.all([
+  const [subscriberCounts, campaigns, drafts] = await Promise.all([
     getSegmentSubscriberCounts(),
     getCampaignsForFounder(),
+    getDraftCampaignsForFounder(),
   ]);
 
   return (
@@ -78,6 +87,33 @@ export default async function FounderNewsletterPage({
         Compose an update and send it to real subscribers. Sending requires RESEND_API_KEY to be set in
         Vercel -- without it, sends are logged but no email actually goes out.
       </p>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="text-base">Drafts awaiting your approval ({drafts.length})</CardTitle>
+          <p className="text-sm text-text-muted">
+            Prepared by the team as full emails with working links and images. Preview, send yourself a test, then
+            approve. Every email carries a personal unsubscribe link and one-click unsubscribe headers.
+          </p>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          {drafts.length === 0 ? (
+            <p className="text-sm text-text-muted">No drafts waiting.</p>
+          ) : (
+            drafts.map((d) => (
+              <NewsletterDraftCard
+                key={d.id}
+                locale={l}
+                id={d.id}
+                subject={d.subject}
+                segmentLabel={SEGMENT_LABELS[d.segment] ?? d.segment}
+                recipientCount={subscriberCounts[d.segment] ?? 0}
+                createdAt={d.createdAt}
+              />
+            ))
+          )}
+        </CardContent>
+      </Card>
 
       <Card className="mt-6">
         <CardHeader>
@@ -91,7 +127,7 @@ export default async function FounderNewsletterPage({
       <Card className="mt-6">
         <CardContent className="p-0">
           {campaigns.length === 0 ? (
-            <p className="p-6 text-sm text-text-muted">No campaigns sent yet.</p>
+            <p className="p-6 text-sm text-text-muted">No campaigns yet.</p>
           ) : (
             <Table>
               <TableHeader>

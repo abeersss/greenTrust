@@ -1,0 +1,139 @@
+{
+ "image": "social-kit/metaphor/example-kuwaiti-house.jpg",
+ "out_dir": ".",
+ "langs": {
+  "en": {
+   "kicker": "CYBERSECURITY, THE KUWAITI WAY",
+   "title": "Your network is<br>a Kuwaiti house",
+   "sub": "Guests are welcomed in the diwaniya.<br><b>They never walk into the family rooms.</b>",
+   "labels": [
+    [
+     "SOC",
+     "the watch on the roof sees every visitor",
+     [
+      968,
+      292
+     ]
+    ],
+    [
+     "Privileged access",
+     "family rooms: only the household",
+     [
+      640,
+      395
+     ]
+    ],
+    [
+     "Crown-jewel data",
+     "locked chest, one key holder",
+     [
+      915,
+      455
+     ]
+    ],
+    [
+     "Internal network",
+     "the courtyard: open inside, so segment it",
+     [
+      640,
+      640
+     ]
+    ],
+    [
+     "Backups",
+     "the well keeps the house alive in a siege",
+     [
+      795,
+      742
+     ]
+    ],
+    [
+     "DMZ",
+     "the diwaniya: guests are served here, never inside",
+     [
+      405,
+      805
+     ]
+    ],
+    [
+     "Perimeter firewall",
+     "one heavy gate, one way in",
+     [
+      540,
+      975
+     ]
+    ]
+   ],
+   "hl": 5,
+   "foot": "Dr. Abeer Alshammari · CyberAbeer",
+   "handle": "cyberabeer.com"
+  },
+  "ar": {
+   "dir": "rtl",
+   "kicker": "الأمن السيبراني على الطريقة الكويتية",
+   "title": "شبكتك<br>بيت كويتي قديم",
+   "sub": "الضيف يُستقبل في الديوانية،<br><b>وما يدخل غرف العائلة أبداً.</b>",
+   "labels": [
+    [
+     "مركز العمليات SOC",
+     "الحارس على السطح يشوف كل زائر",
+     [
+      968,
+      292
+     ]
+    ],
+    [
+     "الصلاحيات المميزة",
+     "غرف العائلة: لأهل البيت فقط",
+     [
+      640,
+      395
+     ]
+    ],
+    [
+     "البيانات الأثمن",
+     "صندوق مقفل ومفتاحه عند شخص واحد",
+     [
+      915,
+      455
+     ]
+    ],
+    [
+     "الشبكة الداخلية",
+     "الحوش مفتوح من الداخل، فقسّمه",
+     [
+      640,
+      640
+     ]
+    ],
+    [
+     "النسخ الاحتياطية",
+     "البئر يبقي البيت حياً وقت الحصار",
+     [
+      795,
+      742
+     ]
+    ],
+    [
+     "منطقة DMZ",
+     "الديوانية: الضيف يُخدم هنا، وما يدخل",
+     [
+      405,
+      805
+     ]
+    ],
+    [
+     "جدار الحماية",
+     "باب ثقيل واحد، ومدخل واحد",
+     [
+      540,
+      975
+     ]
+    ]
+   ],
+   "hl": 5,
+   "foot": "د. عبير الشمري · CyberAbeer",
+   "handle": "cyberabeer.com"
+  }
+ }
+}

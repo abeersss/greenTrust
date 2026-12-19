@@ -1,4 +1,5 @@
-import type { CtfChallenge } from "./types";
+import "server-only";
+import type { CtfChallenge, PublicCtfChallenge } from "./types";
 
 /**
  * The 6 CyberAbeer CTF challenges: 3 categories (web, forensics, crypto),
@@ -724,4 +725,28 @@ export function getCtfChallengesByCategory(category: CtfChallenge["category"]): 
 export function getCtfBadgeName(badgeKey: string, locale: "en" | "ar"): string | undefined {
     const challenge = CTF_CHALLENGES.find((c) => c.badge.key === badgeKey);
     return challenge?.badge.name[locale];
+}
+
+/** Strips everything a player could use to skip the work: the flag, the
+ * stage-unlock answers, and every artifact after the first stage. */
+export function toPublicCtfChallenge(challenge: CtfChallenge): PublicCtfChallenge {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { flag: _flag, stages, ...rest } = challenge;
+  return {
+    ...rest,
+    stages: stages.map((stage, index) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { unlockAnswer, artifact, ...stageRest } = stage;
+      return { ...stageRest, hasUnlock: Boolean(unlockAnswer), ...(index === 0 ? { artifact } : {}) };
+    }),
+  };
+}
+
+export function normalizeCtfFlag(value: string): string {
+  return value.trim().toUpperCase();
+}
+
+/** Case-insensitive, whitespace-normalized; accepts a 0x prefix on hex. */
+export function normalizeCtfStageAnswer(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, " ").replace(/^0x/, "");
 }

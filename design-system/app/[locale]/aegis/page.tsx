@@ -179,7 +179,7 @@ export default async function AegisPage({ params }: { params: Promise<{ locale: 
             </a>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <a href="/downloads/CyberAbeer_Aegis_GRC_Platform.zip" download>
+            <a href={`/api/download?file=CyberAbeer_Aegis_GRC_Platform.zip&l=${l}&next=${encodeURIComponent(`/${l}/aegis`)}`}>
               <Download className="h-4 w-4" aria-hidden="true" />
               {c.ctaDownload}
             </a>

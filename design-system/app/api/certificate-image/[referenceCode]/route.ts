@@ -57,7 +57,7 @@ export async function GET(request: Request, context: { params: Promise<{ referen
   const issuedLabel = T("Issued", "تاريخ الإصدار");
   const refLabel = T("Reference", "الرقم المرجعي");
   const signer = T("Dr. Abeer Alshammari", "د. عبير الشمري");
-  const signerTitle = T("Founder & CEO, CyberAbeer", "المؤسِّسة والرئيسة التنفيذية، CyberAbeer");
+  const signerTitle = T("Founder & Lead Instructor, CyberAbeer", "المؤسِّسة والمدرّبة الرئيسية، CyberAbeer");
   const verify = T("Verify at cyberabeer.com", "تحقّق على cyberabeer.com");
   const nameShown = ar ? arabicVisual(name) : name;
   const issuedShown = ar ? arabicVisual(issued) : issued;

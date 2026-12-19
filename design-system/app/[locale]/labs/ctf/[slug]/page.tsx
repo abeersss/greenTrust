@@ -10,8 +10,12 @@ import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getCtfChallengeBySlug, CTF_CHALLENGES } from "@/lib/ctf/challenges";
+import { getCtfChallengeBySlug, CTF_CHALLENGES, toPublicCtfChallenge } from "@/lib/ctf/challenges";
 import { pick } from "@/lib/challenges/bilingual";
+import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LabStorageScope } from "@/components/labs/lab-storage-scope";
+import { LabCover } from "@/components/labs/lab-cover";
+import { ctfCover } from "@/lib/labs/covers";
 
 const copy = {
   breadcrumbCtf: { en: "CTF Challenges", ar: "تحديات CTF" },
@@ -66,6 +70,7 @@ export default async function CtfChallengePage({
   const user = authResult.data.user;
 
   const title = pick(challenge.title, l);
+  const cover = ctfCover(challenge.category, challenge.title, challenge.shortDescription);
   const description = pick(challenge.shortDescription, l);
 
   return (
@@ -96,7 +101,13 @@ export default async function CtfChallengePage({
         ]}
       />
       <div className="mt-6">
-        <CtfChallenge challengeSlug={slug} locale={l} shareUrl={shareUrl} isAuthenticated={Boolean(user)} />
+        {cover && <LabCover locale={l} {...cover} />}
+        <LabStorageScope userId={user?.id ?? null} />
+        {user ? (
+          <CtfChallenge challenge={toPublicCtfChallenge(challenge)} locale={l} shareUrl={shareUrl} isAuthenticated />
+        ) : (
+          <LabLoginGate locale={l} next={`/${l}/labs/ctf/${slug}`} />
+        )}
       </div>
     </div>
   );

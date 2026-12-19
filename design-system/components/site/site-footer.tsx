@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import type { AppLocale } from "@/lib/i18n/config";
+import { LEGAL_DOCS } from "@/lib/legal/content";
 
 /**
  * Site-wide footer. Server Component: only the newsletter form inside
@@ -78,6 +79,17 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
           © {year} CyberAbeer. {tFooter("rights")}
         </p>
         <p className="mt-1">{creatorCredit}</p>
+        <nav aria-label={locale === "ar" ? "الصفحات القانونية" : "Legal"} className="mt-3">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {Object.values(LEGAL_DOCS).map((d) => (
+              <li key={d.slug}>
+                <Link href={`/${d.slug}`} className="text-text-secondary hover:text-text-primary hover:underline" data-testid={`footer-${d.slug}`}>
+                  {d.title[locale]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

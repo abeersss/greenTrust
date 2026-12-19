@@ -57,6 +57,7 @@ export interface AnalyticsOverview {
   content: ContentReachStats;
   labs: LabsEngagementStats;
   tools: ToolsEngagementStats;
+  siteViews: SiteViewStats;
 }
 
 async function getGrowthStats(): Promise<GrowthStats> {
@@ -257,13 +258,98 @@ async function getToolsEngagementStats(): Promise<ToolsEngagementStats> {
   }
 }
 
+/**
+ * Site views from the first-party page_views table
+ * (database/migrations/016_page_views.sql, filled by /api/pv). When the
+ * migration has not been run yet, `available` is false and the page
+ * shows "--" instead of zeros.
+ */
+export interface SiteViewStats {
+  available: boolean;
+  viewsToday: number;
+  views7d: number;
+  views30d: number;
+  viewsAllTime: number;
+  daily: { day: string; views: number }[];
+  topPages: { path: string; views: number }[];
+  topReferrers: { referrerHost: string; views: number }[];
+}
+
+async function getSiteViewStats(): Promise<SiteViewStats> {
+  const empty: SiteViewStats = {
+    available: false,
+    viewsToday: 0,
+    views7d: 0,
+    views30d: 0,
+    viewsAllTime: 0,
+    daily: [],
+    topPages: [],
+    topReferrers: [],
+  };
+
+  try {
+    const supabase = createSupabaseServiceRoleClient();
+    const now = Date.now();
+    const startOfToday = new Date();
+    startOfToday.setUTCHours(0, 0, 0, 0);
+    const since7 = new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const since30 = new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const since14 = new Date(now - 14 * 24 * 60 * 60 * 1000).toISOString();
+
+    const countSince = (since?: string) => {
+      let q = supabase.from("page_views").select("id", { count: "exact", head: true });
+      if (since) q = q.gte("created_at", since);
+      return q;
+    };
+
+    const [today, d7, d30, all, daily, pages, refs] = await Promise.all([
+      countSince(startOfToday.toISOString()),
+      countSince(since7),
+      countSince(since30),
+      countSince(),
+      supabase.rpc("page_view_daily", { since: since14 }),
+      supabase.rpc("page_view_top_paths", { since: since30, max_rows: 15 }),
+      supabase.rpc("page_view_top_referrers", { since: since30, max_rows: 10 }),
+    ]);
+
+    if (all.error) {
+      console.error("getSiteViewStats: page_views not readable (migration 016 not run?)", all.error);
+      return empty;
+    }
+
+    return {
+      available: true,
+      viewsToday: today.count ?? 0,
+      views7d: d7.count ?? 0,
+      views30d: d30.count ?? 0,
+      viewsAllTime: all.count ?? 0,
+      daily: ((daily.data ?? []) as { day: string; views: number | string }[]).map((r) => ({
+        day: String(r.day),
+        views: Number(r.views),
+      })),
+      topPages: ((pages.data ?? []) as { path: string; views: number | string }[]).map((r) => ({
+        path: r.path,
+        views: Number(r.views),
+      })),
+      topReferrers: ((refs.data ?? []) as { referrer_host: string; views: number | string }[]).map((r) => ({
+        referrerHost: r.referrer_host,
+        views: Number(r.views),
+      })),
+    };
+  } catch (err) {
+    console.error("getSiteViewStats failed", err);
+    return empty;
+  }
+}
+
 export async function getAnalyticsOverview(): Promise<AnalyticsOverview> {
-  const [growth, content, labs, tools] = await Promise.all([
+  const [growth, content, labs, tools, siteViews] = await Promise.all([
     getGrowthStats(),
     getContentReachStats(),
     getLabsEngagementStats(),
     getToolsEngagementStats(),
+    getSiteViewStats(),
   ]);
 
-  return { growth, content, labs, tools };
+  return { growth, content, labs, tools, siteViews };
 }

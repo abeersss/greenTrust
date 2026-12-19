@@ -9,6 +9,10 @@ import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LabStorageScope } from "@/components/labs/lab-storage-scope";
+import { LabCover } from "@/components/labs/lab-cover";
+import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "Network Guardian | CyberAbeer Decision Labs", ar: "حارس الشبكة | معامل قرار CyberAbeer" };
 const DESCRIPTION = {
@@ -70,7 +74,13 @@ export default async function NetworkGuardianChallengePage({
           }),
         ]}
       />
-      <NetworkGuardianChallenge locale={l} shareUrl={shareUrl} isAuthenticated={Boolean(user)} />
+      <LabCover locale={l} {...DECISION_LAB_COVERS["network-guardian"]!} />
+      <LabStorageScope userId={user?.id ?? null} />
+      {user ? (
+        <NetworkGuardianChallenge locale={l} shareUrl={shareUrl} isAuthenticated />
+      ) : (
+        <LabLoginGate locale={l} next={`/${l}/challenge/network-guardian`} />
+      )}
     </div>
   );
 }

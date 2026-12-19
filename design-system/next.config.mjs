@@ -5,6 +5,11 @@ const withNextIntl = createNextIntlPlugin("./i18n.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // 16 Dec 2026: members-only downloads are read from disk by
+  // app/api/download, so ship that folder with the function.
+  experimental: {
+    outputFileTracingIncludes: { "/api/download": ["./private-downloads/**"] },
+  },
   // Security baseline (Phase 2, hardened Phase 7): a conservative
   // header set applied to every response. CSP is intentionally
   // permissive on `img-src`/`connect-src` for Supabase Storage/API and

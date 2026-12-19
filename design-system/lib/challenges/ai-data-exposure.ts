@@ -227,3 +227,21 @@ export const CERTIFICATE_PASS_SCORE = 80;
 export function isCertificatePass(r: ExposureResult): boolean {
   return r.mode === "send" && r.leaked.length === 0 && r.score >= CERTIFICATE_PASS_SCORE;
 }
+
+/** Labs key for saving runs and awarding XP + the "AI Prompt Guardian"
+ * badge (see lib/challenges/keys.ts and database migration 014). */
+export const AI_DATA_EXPOSURE_CHALLENGE_KEY = "ai_data_exposure_redact_before_send" as const;
+
+/**
+ * Score and XP saved to anonymous_challenge_sessions. The badge is
+ * awarded server-side at score >= BADGE_PASS_SCORE (80), but this lab's
+ * own pass mark also requires the message to be sent with zero leaks
+ * (isCertificatePass). So a run that is not a certificate pass is saved
+ * with its score capped at 79: the attempt and XP are still recorded,
+ * but the badge and the certificate can never disagree.
+ * XP follows the other Decision Labs: 1.5 x score, max 150.
+ */
+export function labsProgress(r: ExposureResult): { score: number; xp: number } {
+  const score = isCertificatePass(r) ? r.score : Math.min(r.score, CERTIFICATE_PASS_SCORE - 1);
+  return { score, xp: Math.round(score * 1.5) };
+}

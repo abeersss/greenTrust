@@ -12,6 +12,7 @@ import { sendEmail } from "@/lib/email/send";
 import { welcomeEmail } from "@/lib/email/templates";
 import { safeAuthErrorMessage, buildEmailRedirectTo } from "./auth-helpers";
 import { getTranslations } from "next-intl/server";
+import { scoreLabRunOnServer } from "@/lib/challenges/server-score";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const saveProgressSchema = z.object({
@@ -49,26 +50,61 @@ export async function saveAnonymousChallengeProgress(input: SaveProgressInput): 
     return actionError("Invalid input", parsed.error.flatten().fieldErrors as Record<string, string[]>);
   }
 
-  const ip = await getClientIp();
-  const rateLimit = await checkRateLimit(`challenge-progress:${ip}`);
-  if (!rateLimit.success) {
-    return actionError("Too many attempts. Please try again in a minute.");
+  // Labs require an account (Dr. Abeer's decision, 14 Dec 2026): every
+  // lab page now shows a login gate to signed-out visitors, so progress
+  // is only ever saved for a signed-in user. Refusing here as well stops
+  // anyone recording progress by calling this action directly.
+  const authClient = await createSupabaseServerClient();
+  const {
+    data: { user: signedInUser },
+  } = await authClient.auth.getUser();
+  if (!signedInUser) {
+    return actionError("Please log in to save lab progress.");
   }
+
+  // No per-IP rate limit here any more: saving now needs a signed-in
+  // account, and the 5-per-minute form limit was dropping saves for
+  // players moving quickly through a lab (so the finished run was lost).
+
+  // Anti-cheat (14 Dec 2026): score, XP and completion come from the
+  // server's own scoring of what the player did, never from the numbers
+  // the browser sends (see lib/challenges/server-score.ts).
+  const serverScore = scoreLabRunOnServer(parsed.data.challengeKey, parsed.data.stepsState);
+  const completed = parsed.data.status === "completed" && serverScore.completed;
 
   try {
     const supabase = createSupabaseServiceRoleClient();
+
+    // Replays (14 Dec 2026): a finished lab can be played again. When a
+    // new run finishes, the saved session is reopened for claiming so the
+    // new result is recorded too; claimForUser makes sure XP is only ever
+    // given once per lab, while the badge can still be won on a later run.
+    let reopenForClaim = false;
+    if (completed) {
+      const { data: existing } = await supabase
+        .from("anonymous_challenge_sessions")
+        .select("claimed_by, steps_state")
+        .eq("anon_id", parsed.data.anonId)
+        .eq("challenge_key", parsed.data.challengeKey)
+        .maybeSingle();
+      reopenForClaim =
+        Boolean(existing?.claimed_by) &&
+        JSON.stringify(existing?.steps_state ?? null) !== JSON.stringify(parsed.data.stepsState);
+    }
+
     const { error } = await supabase.from("anonymous_challenge_sessions").upsert(
       {
         anon_id: parsed.data.anonId,
         challenge_key: parsed.data.challengeKey,
-        status: parsed.data.status,
+        status: completed ? "completed" : "in_progress",
         current_step: parsed.data.currentStep,
-        score: parsed.data.score,
-        xp_earned: parsed.data.xpEarned,
+        score: serverScore.score,
+        xp_earned: serverScore.xp,
         hints_used: parsed.data.hintsUsed,
         steps_state: parsed.data.stepsState,
         locale: parsed.data.locale,
-        completed_at: parsed.data.status === "completed" ? new Date().toISOString() : null,
+        completed_at: completed ? new Date().toISOString() : null,
+        ...(reopenForClaim ? { claimed_by: null, claimed_at: null } : {}),
       },
       { onConflict: "anon_id,challenge_key" }
     );
@@ -156,6 +192,18 @@ async function claimForUser(
     .single();
   if (badgeError) throw badgeError;
 
+  // XP for finishing a lab is given once per lab (first completed run).
+  // Replays are recorded as attempts so the best score shows on the
+  // account page, but they don't add XP again.
+  const { count: previousAttempts, error: previousError } = await admin
+    .from("attempts")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("challenge_id", challenge.id)
+    .eq("status", "completed");
+  if (previousError) throw previousError;
+  const completionXp = (previousAttempts ?? 0) === 0 ? session.xp_earned : 0;
+
   const { error: attemptError } = await admin.from("attempts").insert({
     user_id: userId,
     challenge_id: challenge.id,
@@ -165,14 +213,16 @@ async function claimForUser(
   });
   if (attemptError) throw attemptError;
 
-  const { error: xpError } = await admin.from("xp_events").insert({
-    user_id: userId,
-    event_type: "challenge_completed",
-    points: session.xp_earned,
-    related_entity_type: "challenge",
-    related_entity_id: challenge.id,
-  });
-  if (xpError) throw xpError;
+  if (completionXp > 0) {
+    const { error: xpError } = await admin.from("xp_events").insert({
+      user_id: userId,
+      event_type: "challenge_completed",
+      points: completionXp,
+      related_entity_type: "challenge",
+      related_entity_id: challenge.id,
+    });
+    if (xpError) throw xpError;
+  }
 
   // Strict evaluation: below the pass threshold, the run is recorded
   // (attempt + XP above) but does not "win" -- no badge, no bonus XP.
@@ -199,7 +249,7 @@ async function claimForUser(
   }
 
   return {
-    xpAwarded: session.xp_earned + (badgeNewlyAwarded ? badge.xp_bonus : 0),
+    xpAwarded: completionXp + (badgeNewlyAwarded ? badge.xp_bonus : 0),
     badgeAwarded: badgeNewlyAwarded,
   };
 }

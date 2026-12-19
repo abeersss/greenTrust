@@ -21,11 +21,10 @@ export type MediaFile = {
  * an asset is genuinely reachable and how large it is, not just that
  * a row exists in a list.
  */
+// The four tool downloads moved to private-downloads/ on 16 Dec 2026
+// (members only, served by app/api/download), so they are no longer
+// public files to HEAD-check here.
 const MEDIA_CATALOG: { label: string; path: string; category: MediaFile["category"] }[] = [
-  { label: "Aegis GRC Platform (ZIP)", path: "/downloads/CyberAbeer_Aegis_GRC_Platform.zip", category: "Downloads" },
-  { label: "ISO 27001:2022 SoA Tracker", path: "/downloads/CyberAbeer_ISO27001_2022_SoA_Tracker.xlsx", category: "Downloads" },
-  { label: "Incident Response Log + MTTR", path: "/downloads/CyberAbeer_Incident_Response_Log_MTTR.xlsx", category: "Downloads" },
-  { label: "Risk Register + Heat Map", path: "/downloads/CyberAbeer_Risk_Register_Heat_Map.xlsx", category: "Downloads" },
   { label: "Labs Mascot Video", path: "/mascot/A cute green agile character with robot-like features but more organic and playful, funny looking with cybersecurity theme, animated movement, friendly and approachable design, tech-inspired but not fully robotic.mp4", category: "Video" },
   { label: "Mascot Tap Sound", path: "/sounds/WhatsApp Audio 2026-08-02 at 9.11.23 PM.mp4", category: "Audio" },
   { label: "Site Identity Song", path: "/audio/uri_ifs___A_pHanf2va3pU-rTK-eBqwKzDc-_TdCjTv3o-EAmx2pNk (1).m4a", category: "Audio" },
