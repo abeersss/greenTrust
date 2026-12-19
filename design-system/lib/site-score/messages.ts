@@ -23,11 +23,11 @@ export const ERRORS: Record<string, T> = {
   ip_not_allowed: { en: "Please type a website name, not a number address.", ar: "يرجى كتابة اسم موقع، وليس عنوانًا رقميًا." },
   internal_name: {
     en: "That looks like a private or test name. SiteScore only checks public websites.",
-    ar: "يبدو هذا اسمًا داخليًا أو تجريبيًا. يفحص سايت سكور المواقع العامة فقط.",
+    ar: "يبدو هذا اسمًا داخليًا أو تجريبيًا. يفحص SiteScore المواقع العامة فقط.",
   },
   blocked: {
     en: "This website points to a private network address, so SiteScore won't check it.",
-    ar: "يشير هذا الموقع إلى عنوان شبكة خاصة، لذلك لن يفحصه سايت سكور.",
+    ar: "يشير هذا الموقع إلى عنوان شبكة خاصة، لذلك لن يفحصه SiteScore.",
   },
   rate_limited: {
     en: "Too many checks in a short time. Please wait a minute and try again.",

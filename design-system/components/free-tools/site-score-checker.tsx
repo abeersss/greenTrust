@@ -15,7 +15,7 @@ const UI = {
   checking: { en: "Checking public information…", ar: "جارٍ فحص المعلومات العامة…" },
   consent: {
     en: "SiteScore only reads public information, the same as any visitor. Nothing you type is stored.",
-    ar: "يقرأ سايت سكور المعلومات العامة فقط، كأي زائر. لا نحفظ أي شيء تكتبه.",
+    ar: "يقرأ SiteScore المعلومات العامة فقط، كأي زائر. لا نحفظ أي شيء تكتبه.",
   },
   scoreFor: { en: "Security grade for", ar: "التقييم الأمني لـ" },
   outOf: { en: "out of 100", ar: "من 100" },

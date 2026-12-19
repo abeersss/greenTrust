@@ -21,6 +21,17 @@ export interface BuildMetadataParams {
    * locale not listed falls back to `path`.
    */
   alternatePaths?: Partial<Record<AppLocale, string>>;
+  /**
+   * Article pages (Insights, Cyber Intelligence) set this so OpenGraph
+   * declares og:type "article" with its published/modified times,
+   * instead of the site-wide "website" default. Search engines and
+   * social previews use these to understand freshness.
+   */
+  article?: {
+    publishedTime?: string | null;
+    modifiedTime?: string | null;
+    authorName?: string | null;
+  };
 }
 
 /**
@@ -38,6 +49,7 @@ export function buildMetadata({
   ogImagePath,
   noIndex,
   alternatePaths,
+  article,
 }: BuildMetadataParams): Metadata {
   const cleanPath = path.replace(/^\/+|\/+$/g, "");
   const pathFor = (l: AppLocale) => (alternatePaths?.[l] ?? cleanPath).replace(/^\/+|\/+$/g, "");
@@ -63,8 +75,18 @@ export function buildMetadata({
       url: canonical,
       siteName,
       locale: locale === "ar" ? "ar_AR" : "en_US",
-      type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      ...(article
+        ? {
+            type: "article" as const,
+            publishedTime: article.publishedTime ?? undefined,
+            modifiedTime:
+              article.modifiedTime && article.modifiedTime !== article.publishedTime
+                ? article.modifiedTime
+                : undefined,
+            authors: article.authorName ? [article.authorName] : undefined,
+          }
+        : { type: "website" as const }),
     },
     twitter: {
       card: "summary_large_image",

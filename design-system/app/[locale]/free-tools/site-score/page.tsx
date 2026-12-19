@@ -18,13 +18,13 @@ import { Mail, Lock, ShieldCheck, Globe, MessageSquareWarning, Info } from "luci
  * password testing, guidance not a guarantee.
  */
 const C = {
-  title: { en: "SiteScore: a free security grade for any website", ar: "سايت سكور: تقييم أمني مجاني لأي موقع" },
+  title: { en: "SiteScore: a free security grade for any website", ar: "SiteScore: تقييم أمني مجاني لأي موقع" },
   kicker: { en: "Free for everyone · New", ar: "مجاني للجميع · جديد" },
   intro: {
     en: "Type any company's website and get a one-page grade in seconds, in English or Arabic, with plain advice on what to fix first.",
     ar: "اكتب موقع أي شركة واحصل خلال ثوانٍ على تقييم من صفحة واحدة، بالعربية أو الإنجليزية، مع نصائح واضحة بما يجب إصلاحه أولًا.",
   },
-  checksHeading: { en: "What SiteScore checks", ar: "ما الذي يفحصه سايت سكور" },
+  checksHeading: { en: "What SiteScore checks", ar: "ما الذي يفحصه SiteScore" },
   checks: [
     {
       icon: Mail,
@@ -59,7 +59,7 @@ const C = {
       },
     },
   ],
-  sourcesHeading: { en: "What SiteScore uses, and why it is legal", ar: "ما الذي يستخدمه سايت سكور، ولماذا هو قانوني" },
+  sourcesHeading: { en: "What SiteScore uses, and why it is legal", ar: "ما الذي يستخدمه SiteScore، ولماذا هو قانوني" },
   sourcesIntro: {
     en: "Only open, public sources that anyone can check themselves:",
     ar: "مصادر عامة ومفتوحة فقط، يمكن لأي شخص التحقق منها بنفسه:",
@@ -90,13 +90,13 @@ const C = {
   notifyHeading: { en: "Be the first to try it", ar: "كن أول من يجرّبه" },
   notifyBody: {
     en: "Leave your email and we will tell you when SiteScore opens.",
-    ar: "اترك بريدك الإلكتروني وسنخبرك عند إطلاق سايت سكور.",
+    ar: "اترك بريدك الإلكتروني وسنخبرك عند إطلاق SiteScore.",
   },
   disclaimerHeading: { en: "Disclaimer", ar: "إخلاء مسؤولية" },
   disclaimer: [
     {
       en: "SiteScore only reads information that a website already makes public to every visitor. It does not scan ports, test passwords, or try to break into or disrupt any system.",
-      ar: "يقرأ سايت سكور فقط المعلومات التي يعرضها الموقع علنًا لكل زائر، ولا يفحص المنافذ ولا يجرّب كلمات المرور ولا يحاول اختراق أي نظام أو تعطيله.",
+      ar: "يقرأ SiteScore فقط المعلومات التي يعرضها الموقع علنًا لكل زائر، ولا يفحص المنافذ ولا يجرّب كلمات المرور ولا يحاول اختراق أي نظام أو تعطيله.",
     },
     {
       en: "A score covers only what is visible from outside. It is not a full security assessment, an audit or a certification, and a good grade does not mean a company is secure.",
