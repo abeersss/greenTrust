@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Minimal web app manifest. No icon files exist yet in this build
- * (see the TODO in app/opengraph-image.tsx for the same reason: no
- * logo asset has been supplied), so `icons` is left empty rather than
- * pointing at files that don't exist. Add a real icon set here once
- * one is designed.
+ * Minimal web app manifest. The icon is a 512x512 PNG of the existing
+ * shield favicon (app/icon.svg), the same file the Organization JSON-LD
+ * uses as its logo. Replace both with a designed icon set when one exists.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -16,6 +14,6 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#0f4c5c",
-    icons: [],
+    icons: [{ src: "/brand/cyberabeer-logo-512.png", sizes: "512x512", type: "image/png" }],
   };
 }
