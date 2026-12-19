@@ -6,6 +6,8 @@ import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
 import { Link } from "@/lib/i18n/navigation";
 import { JsonLd } from "@/components/site/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { clampMetaDescription } from "@/lib/seo/text";
+import { addHeadingIds } from "@/lib/content/heading-anchors";
 import { breadcrumbSchema, articleSchema } from "@/lib/seo/schema";
 import { getArticleBySlug, getArticleLocaleSlugs, getLatestIntelligenceArticles } from "@/lib/content/articles";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
@@ -38,7 +40,7 @@ export async function generateMetadata({
       locale,
       path: `data-governance/${dgMeta.category}/${encodeURIComponent(dgMeta.slug)}`,
       title: article.metaTitle ?? article.title,
-      description: article.metaDescription ?? article.excerpt ?? "",
+      description: clampMetaDescription(article.metaDescription ?? article.excerpt),
       noIndex: true,
     });
   }
@@ -51,7 +53,7 @@ export async function generateMetadata({
       locale,
       path: `intelligence/${intelMeta.slug}`,
       title: article.metaTitle ?? article.title,
-      description: article.metaDescription ?? article.excerpt ?? "",
+      description: clampMetaDescription(article.metaDescription ?? article.excerpt),
       noIndex: true,
     });
   }
@@ -67,7 +69,7 @@ export async function generateMetadata({
     locale,
     path: `insights/${slug}`,
     title: article.metaTitle ?? article.title,
-    description: article.metaDescription ?? article.excerpt ?? "",
+    description: clampMetaDescription(article.metaDescription ?? article.excerpt),
     ogImagePath: article.ogImageUrl ?? undefined,
     alternatePaths: Object.fromEntries(
       Object.entries(localeSlugs).map(([l, s]) => [l, `insights/${s}`])
@@ -159,7 +161,7 @@ export default async function ArticlePage({
         audienceLabels={audienceLabels}
       />
 
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24">
         {/* `article.body` is authored content stored as HTML in the
             database by the (future) admin CMS, not user input, so
             rendering it directly here is safe from the same-origin
@@ -167,7 +169,7 @@ export default async function ArticlePage({
             .content-callout / .content-checklist / .content-comparison-table
             classes (styles/globals.css) for any visual pattern beyond
             plain prose. */}
-        <div dangerouslySetInnerHTML={{ __html: article.body }} />
+        <div dangerouslySetInnerHTML={{ __html: addHeadingIds(article.body) }} />
       </div>
 
       <SourcesList

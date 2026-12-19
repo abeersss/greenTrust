@@ -1,4 +1,4 @@
-import { redirect, notFound } from "next/navigation";
+import { permanentRedirect, notFound } from "next/navigation";
 import { isAppLocale } from "@/lib/i18n/config";
 
 /**
@@ -16,6 +16,12 @@ import { isAppLocale } from "@/lib/i18n/config";
  * fragile bugs in this project -- this is a thin, permanent redirect
  * so every existing and future `/challenge/phishing-hunter` link
  * resolves correctly instead of 404ing.
+ *
+ * The real HTTP 308 now lives in next.config.mjs redirects(), which
+ * runs before this route renders. This page is only a fallback: a
+ * redirect from here is streamed after app/[locale]/loading.tsx and
+ * reaches crawlers as HTTP 200 plus a meta refresh. permanentRedirect
+ * keeps the fallback's intent (permanent move) consistent.
  */
 export default async function PhishingHunterRedirect({
   params,
@@ -24,5 +30,5 @@ export default async function PhishingHunterRedirect({
 }) {
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
-  redirect(`/${locale}/challenge/first-defender`);
+  permanentRedirect(`/${locale}/challenge/first-defender`);
 }

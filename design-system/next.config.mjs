@@ -73,6 +73,15 @@ const nextConfig = {
       // 2026-11-04: Gallery page removed; send old links to Media & Press.
       { source: "/:locale(en|ar)/gallery", destination: "/:locale/media", permanent: true },
       { source: "/gallery", destination: "/media", permanent: true },
+      // 2026-12-17: Phishing Hunter's live route is /challenge/first-defender.
+      // A redirect inside the page component is streamed after
+      // app/[locale]/loading.tsx, so it reaches crawlers as HTTP 200 plus a
+      // meta refresh (a "soft" redirect). Redirecting here sends a real 308.
+      {
+        source: "/:locale(en|ar)/challenge/phishing-hunter",
+        destination: "/:locale/challenge/first-defender",
+        permanent: true,
+      },
       // 2026-12-05: TrustCheck AI (/trustlab) and the USA microsite built on it
       // (/usa) are taken offline until Dr. Abeer's final decision. The files stay
       // in public/ so they can be restored by deleting these four entries.
