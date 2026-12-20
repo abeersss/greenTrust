@@ -15,6 +15,15 @@ export interface ComingSoonCtaProps {
 }
 
 /**
+ * Lab keys whose live route has a different folder name. Linking the
+ * real route directly avoids sending readers and crawlers through a
+ * redirect hop on every article (see app/[locale]/challenge/phishing-hunter).
+ */
+const CHALLENGE_ROUTE_BY_KEY: Record<string, string> = {
+  "phishing-hunter": "first-defender",
+};
+
+/**
  * "Article -> interaction" CTA (Section 20 of the content spec). The
  * rule this exists to enforce is absolute: an article must never link
  * to an interactive CyberAbeer experience that doesn't exist yet. When
@@ -37,7 +46,7 @@ export function ComingSoonCta({
         <>
           <p className="mt-2 text-sm text-text-secondary">{liveDescription}</p>
           <Button asChild className="mt-4">
-            <Link href={`/challenge/${relatedLabKey}`}>{liveLinkLabel}</Link>
+            <Link href={`/challenge/${CHALLENGE_ROUTE_BY_KEY[relatedLabKey] ?? relatedLabKey}`}>{liveLinkLabel}</Link>
           </Button>
         </>
       ) : (

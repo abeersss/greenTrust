@@ -7,6 +7,8 @@ import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
 import { Link } from "@/lib/i18n/navigation";
 import { JsonLd } from "@/components/site/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { clampMetaDescription } from "@/lib/seo/text";
+import { addHeadingIds } from "@/lib/content/heading-anchors";
 import { breadcrumbSchema, articleSchema } from "@/lib/seo/schema";
 import { getArticleBySlug, getArticleLocaleSlugs, findCanonicalSlugByTokenPermutation } from "@/lib/content/articles";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
@@ -40,7 +42,7 @@ export async function generateMetadata({
     locale,
     path: `intelligence/${slug}`,
     title: article.metaTitle ?? article.title,
-    description: article.metaDescription ?? article.excerpt ?? "",
+    description: clampMetaDescription(article.metaDescription ?? article.excerpt),
     ogImagePath: article.ogImageUrl ?? undefined,
     alternatePaths: Object.fromEntries(
       Object.entries(localeSlugs).map(([l, s]) => [l, `intelligence/${s}`])
@@ -198,12 +200,12 @@ export default async function IntelligenceArticlePage({
         }}
       />
 
-      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24">
         {/* article.body is authored HTML from the (future) admin CMS /
             this migration pipeline, not user input -- same trust model
             as /insights/[slug]. Uses the shared .content-callout /
             .content-checklist / .content-comparison-table classes. */}
-        <div dangerouslySetInnerHTML={{ __html: article.body }} />
+        <div dangerouslySetInnerHTML={{ __html: addHeadingIds(article.body) }} />
       </div>
 
       <SourcesList sources={article.sources} locale={l} title={t("sourcesTitle")} accessedLabel={t("accessedLabel")} />
