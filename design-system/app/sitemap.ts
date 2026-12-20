@@ -133,6 +133,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // Bilingual article URLs need hreflang alternates in the sitemap too
+  // (static pages already have them). The EN and AR slugs for the same
+  // article differ (e.g. "x" and "ar-x"), so the pairing has to be by
+  // article id, collected across every locale before entries are built.
+  const insightUrlsById = new Map<string, Record<string, string>>();
+  const intelUrlsById = new Map<string, Record<string, string>>();
+  for (const locale of locales) {
+    const intel = await getLatestIntelligenceArticles(locale, 500);
+    const intelIds = new Set(intel.map((a) => a.id));
+    for (const a of intel) {
+      const m = intelUrlsById.get(a.id) ?? {};
+      m[locale] = `${siteUrl}/${locale}/intelligence/${a.slug}`;
+      intelUrlsById.set(a.id, m);
+    }
+    for (const a of await getPublishedArticles(locale)) {
+      if (intelIds.has(a.id)) continue;
+      const m = insightUrlsById.get(a.id) ?? {};
+      m[locale] = `${siteUrl}/${locale}/insights/${a.slug}`;
+      insightUrlsById.set(a.id, m);
+    }
+  }
+  // Only emit alternates when the article really exists in 2+ locales,
+  // plus x-default pointing at English, matching the per-page tags.
+  const alternatesFor = (urls: Record<string, string> | undefined) =>
+    urls && Object.keys(urls).length > 1
+      ? { languages: { ...urls, ...(urls.en ? { "x-default": urls.en } : {}) } }
+      : undefined;
+
   for (const locale of locales) {
     const dgSlugs = new Set((await getDgResources(locale)).map((r) => r.slug));
     // Cyber Intelligence items live at /intelligence/[slug]; listing the same
@@ -144,9 +172,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const article of articles) {
       entries.push({
         url: `${siteUrl}/${locale}/insights/${article.slug}`,
-        lastModified: article.publishedAt ? new Date(article.publishedAt) : new Date(),
+        lastModified: article.updatedAt
+          ? new Date(article.updatedAt)
+          : article.publishedAt
+            ? new Date(article.publishedAt)
+            : new Date(),
         changeFrequency: "monthly",
         priority: 0.6,
+        alternates: alternatesFor(insightUrlsById.get(article.id)),
       });
     }
 
@@ -164,6 +197,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             : new Date(),
         changeFrequency: "weekly",
         priority: 0.65,
+        alternates: alternatesFor(intelUrlsById.get(article.id)),
       });
     }
 

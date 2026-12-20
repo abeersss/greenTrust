@@ -72,6 +72,11 @@ export async function generateMetadata({
     alternatePaths: Object.fromEntries(
       Object.entries(localeSlugs).map(([l, s]) => [l, `insights/${s}`])
     ),
+    article: {
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
+      authorName: article.authorName,
+    },
   });
 }
 
