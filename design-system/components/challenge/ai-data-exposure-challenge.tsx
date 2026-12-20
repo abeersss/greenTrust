@@ -389,7 +389,7 @@ export function AiDataExposureChallenge({
 
       {screen === "intro" && (
         <section className="mt-3 space-y-5">
-          <h1 className="text-3xl font-bold text-text-primary tablet:text-4xl">{t(COPY.title)}</h1>
+          <h2 className="text-3xl font-bold text-text-primary tablet:text-4xl">{t(COPY.title)}</h2>
           <p className="text-lg text-text-secondary">{t(COPY.intro)}</p>
           <p className="text-base text-text-secondary">{t(COPY.rules)}</p>
           <div className="flex flex-wrap items-center gap-3">
@@ -405,7 +405,7 @@ export function AiDataExposureChallenge({
       {screen === "edit" && (
         <section className="mt-3 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-2xl font-bold text-text-primary">{t(COPY.title)}</h1>
+            <h2 className="text-2xl font-bold text-text-primary">{t(COPY.title)}</h2>
             <span
               className={"tabular-nums rounded-full px-3 py-1 text-sm font-semibold " + (elapsed >= 60 ? "bg-danger-50 text-danger-600" : "bg-neutral-100 text-text-primary")}
               aria-live="off"
@@ -451,7 +451,7 @@ export function AiDataExposureChallenge({
               ) : (
                 <ShieldAlert className="h-8 w-8 text-[#ffb4a8]" aria-hidden="true" />
               )}
-              <h1 className="text-2xl font-bold tablet:text-3xl">{t(resultTitle(result))}</h1>
+              <h2 className="text-2xl font-bold tablet:text-3xl">{t(resultTitle(result))}</h2>
             </div>
             <p className="mt-3 text-lg" data-testid="headline">
               {result.mode === "withhold"

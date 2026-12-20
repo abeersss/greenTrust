@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { AppLocale } from "@/lib/i18n/config";
 import { DG_CATEGORIES, routeForDbKey, type DgCategoryRoute, type DgResourceType } from "./config";
@@ -57,7 +58,7 @@ function firstMeta(meta: MetaRow | MetaRow[] | null | undefined): MetaRow | null
  * Fails soft: any error returns an empty list so the hub still renders
  * its honest "being published" state instead of crashing the route.
  */
-export async function getDgResources(locale: AppLocale): Promise<DgResourceCard[]> {
+async function getDgResourcesUncached(locale: AppLocale): Promise<DgResourceCard[]> {
   try {
     const supabase = await createSupabaseServerClient();
 
@@ -126,3 +127,10 @@ export async function getDgResources(locale: AppLocale): Promise<DgResourceCard[
     return [];
   }
 }
+
+/**
+ * Request-scoped memoization (React `cache`): /insights/[slug] calls this in
+ * both generateMetadata and the page, and the sitemap calls it twice per
+ * locale. One Supabase round trip per request instead.
+ */
+export const getDgResources = cache(getDgResourcesUncached);

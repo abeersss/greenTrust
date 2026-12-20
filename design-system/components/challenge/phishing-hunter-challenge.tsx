@@ -590,7 +590,7 @@ function WorkstationScreen({
       )}
 
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-lg font-semibold text-text-primary">{pick(COPY.workstationTitle, locale)}</h1>
+        <h2 className="font-display text-lg font-semibold text-text-primary">{pick(COPY.workstationTitle, locale)}</h2>
         <Badge variant="outline">
           {pick(COPY.evidenceProgress, locale)}: {state.investigatedEvidenceIds.length}/{TOTAL_EVIDENCE_COUNT}
         </Badge>
