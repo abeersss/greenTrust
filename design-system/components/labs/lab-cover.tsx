@@ -37,7 +37,7 @@ export function LabCover({ locale, src, alt, track, title, tagline }: LabCoverPr
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500 motion-reduce:animate-none" aria-hidden />
             {track[locale]}
           </p>
-          <p className="font-display text-2xl font-bold text-white drop-shadow tablet:text-4xl">{title[locale]}</p>
+          <h1 className="font-display text-2xl font-bold text-white drop-shadow tablet:text-4xl">{title[locale]}</h1>
           <p className="mt-1 max-w-2xl text-sm text-white/80 tablet:text-base">{tagline[locale]}</p>
         </div>
       </div>

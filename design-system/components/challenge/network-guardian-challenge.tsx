@@ -865,7 +865,7 @@ function WorkstationScreen({
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">{fmt(COPY.missionOf, locale, missionNumber)}</p>
-          <h1 className="font-display text-lg font-semibold text-text-primary">{pick(mission.title, locale)}</h1>
+          <h2 className="font-display text-lg font-semibold text-text-primary">{pick(mission.title, locale)}</h2>
         </div>
         <Badge variant={budgetFull ? "warning" : "outline"}>
           {pick(COPY.controlsPlaced, locale)}: {placedControls.length}/{mission.controlBudget}

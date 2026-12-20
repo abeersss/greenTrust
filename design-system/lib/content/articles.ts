@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { locales, type AppLocale } from "@/lib/i18n/config";
 
@@ -405,7 +406,7 @@ export async function getArticlesByCategoryIds(locale: AppLocale, categoryIds: s
  * Intelligence" section (Section 21 of the spec, capped at 3-5 items)
  * and by the /intelligence hub's "Today's Cyber Brief" strip.
  */
-export async function getLatestIntelligenceArticles(locale: AppLocale, limit = 5): Promise<ArticleSummary[]> {
+async function getLatestIntelligenceArticlesUncached(locale: AppLocale, limit = 5): Promise<ArticleSummary[]> {
   try {
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase
@@ -429,6 +430,15 @@ export async function getLatestIntelligenceArticles(locale: AppLocale, limit = 5
     return [];
   }
 }
+
+/**
+ * Request-scoped memoization (React `cache`). An article page calls the
+ * same lookups twice per request, once in generateMetadata and once in
+ * the page, and the sitemap repeats them per locale. Wrapping them means
+ * each distinct (args) call hits Supabase once per request; results are
+ * never shared between requests or users.
+ */
+export const getLatestIntelligenceArticles = cache(getLatestIntelligenceArticlesUncached);
 
 /**
  * Articles carrying a specific cross-cutting tag (e.g. the founder's own
@@ -558,7 +568,7 @@ export async function getCategoryBySlug(locale: AppLocale, slug: string): Promis
  * for a given article id in one query, for `buildMetadata`'s
  * `alternatePaths` param.
  */
-export async function getArticleLocaleSlugs(articleId: string): Promise<Partial<Record<AppLocale, string>>> {
+async function getArticleLocaleSlugsUncached(articleId: string): Promise<Partial<Record<AppLocale, string>>> {
   try {
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase
@@ -580,6 +590,9 @@ export async function getArticleLocaleSlugs(articleId: string): Promise<Partial<
     return {};
   }
 }
+
+/** Request-scoped memoization; see getLatestIntelligenceArticles. */
+export const getArticleLocaleSlugs = cache(getArticleLocaleSlugsUncached);
 
 /**
  * Same cross-locale slug problem as `getArticleLocaleSlugs`, for
@@ -649,7 +662,7 @@ async function findCanonicalSlugByNormalizedMatch(locale: AppLocale, slug: strin
   }
 }
 
-export async function getArticleBySlug(locale: AppLocale, slug: string): Promise<ArticleDetail | null> {
+async function getArticleBySlugUncached(locale: AppLocale, slug: string): Promise<ArticleDetail | null> {
   try {
     slug = decodeSlugParam(slug);
     const supabase = await createSupabaseServerClient();
@@ -749,6 +762,9 @@ export async function getArticleBySlug(locale: AppLocale, slug: string): Promise
     return null;
   }
 }
+
+/** Request-scoped memoization; see getLatestIntelligenceArticles. */
+export const getArticleBySlug = cache(getArticleBySlugUncached);
 
 /**
  * Word-order-tolerant slug fallback. Article slugs are hyphen-joined
