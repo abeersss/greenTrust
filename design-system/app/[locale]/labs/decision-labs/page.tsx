@@ -9,7 +9,8 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
-import { Mail, ShieldCheck, Siren, Database, Scale, Bot, EyeOff } from "lucide-react";
+import { Mail, ShieldCheck, Siren, Database, Scale, Bot, EyeOff, Castle } from "lucide-react";
+import { PremiumBadge } from "@/components/labs/premium-badge";
 
 const copy = {
   title: { en: "Decision Labs", ar: "معامل القرار" },
@@ -46,6 +47,8 @@ interface LabEntry {
   body: { en: string; ar: string };
   href: string | null;
   accent: string;
+  /** Labs Premium lab (page wrapped in PremiumLabGate); shows a "Premium" pill. */
+  premium?: boolean;
 }
 
 /**
@@ -136,6 +139,21 @@ const LABS: LabEntry[] = [
     href: "/challenge/ai-data-exposure",
     accent: "bg-warning-50 text-warning-600",
   },
+  // First Labs Premium lab (Dr. Abeer, 19 Dec 2026). Shown as "Coming
+  // soon" until Fadi's build lands; then set href and wrap the page in
+  // PremiumLabGate. The free Network Guardian above stays free.
+  {
+    key: "network-castle",
+    icon: Castle,
+    title: { en: "Network Guardian: CISSP Castle", ar: "حارس الشبكة: قلعة CISSP" },
+    body: {
+      en: "An exam-level network defense mission: design the castle's DMZ, firewalls and segments, then hold it against a multi-stage attack.",
+      ar: "مهمة دفاع شبكي بمستوى الاختبارات المهنية: صمّم المنطقة المنزوعة السلاح وجدران الحماية والتقسيم في القلعة، ثم اصمد أمام هجوم متعدد المراحل.",
+    },
+    href: null,
+    accent: "bg-primary-50 text-primary-700",
+    premium: true,
+  },
 ];
 
 export async function generateMetadata({
@@ -196,8 +214,9 @@ export default async function DecisionLabsPage({ params }: { params: Promise<{ l
                 <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-md ${lab.accent}`}>
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <CardTitle>{lab.title[l]}</CardTitle>
+                  {lab.premium && <PremiumBadge locale={l} />}
                   {!isLive && (
                     <Badge variant="neutral" className="shrink-0">
                       {copy.comingSoon[l]}
