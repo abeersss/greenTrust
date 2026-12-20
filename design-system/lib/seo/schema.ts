@@ -1,4 +1,4 @@
-import { siteUrl, siteName, sameAsLinks } from "./site";
+import { siteUrl, siteName, sameAsLinks, siteLogoPath, founderName } from "./site";
 import type { AppLocale } from "@/lib/i18n/config";
 
 /**
@@ -10,16 +10,35 @@ import type { AppLocale } from "@/lib/i18n/config";
  * Review types are deliberately not implemented here for that reason.
  */
 
+/** Stable @id so Article.publisher and WebSite.publisher can reference the one Organization node. */
+export const organizationId = `${siteUrl}/#organization`;
+
+/**
+ * The publisher logo is the site's existing shield mark (app/icon.svg),
+ * rendered as a 512x512 PNG because Google's Organization and Article
+ * guidance asks for a crawlable raster logo of at least 112x112.
+ */
+function logoObject() {
+  return {
+    "@type": "ImageObject",
+    url: `${siteUrl}${siteLogoPath}`,
+    width: 512,
+    height: 512,
+  };
+}
+
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: siteName,
     url: siteUrl,
+    logo: logoObject(),
     sameAs: sameAsLinks,
     founder: {
       "@type": "Person",
-      name: "Dr. Abeer Alshammari",
+      name: founderName,
     },
   };
 }
@@ -86,6 +105,7 @@ export function websiteSchema(locale: AppLocale) {
     name: siteName,
     url: `${siteUrl}/${locale}`,
     inLanguage: locale,
+    publisher: { "@id": organizationId },
   };
 }
 
@@ -154,18 +174,35 @@ export function learningResourceSchema(input: LearningResourceSchemaInput) {
 
 export function articleSchema(input: ArticleSchemaInput) {
   const basePath = input.basePath ?? "insights";
+  const url = `${siteUrl}/${input.locale}/${basePath}/${input.slug}`;
+  // Google's Article rich result needs an image. Articles without their
+  // own og_image_url fall back to the same site-wide OG image the page's
+  // og:image tag already uses (lib/seo/metadata.ts), so the two agree.
+  const image = input.imageUrl
+    ? input.imageUrl.startsWith("http")
+      ? input.imageUrl
+      : `${siteUrl}${input.imageUrl.startsWith("/") ? "" : "/"}${input.imageUrl}`
+    : `${siteUrl}/opengraph-image`;
+  // Link the founder byline to her About page (a real, existing route);
+  // any other author name is emitted as a plain Person, as before.
+  const author = input.authorName
+    ? input.authorName === founderName
+      ? { "@type": "Person", name: input.authorName, url: `${siteUrl}/${input.locale}/about` }
+      : { "@type": "Person", name: input.authorName }
+    : undefined;
   return {
     "@context": "https://schema.org",
     "@type": input.schemaType ?? "Article",
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: input.title,
     description: input.description ?? undefined,
     datePublished: input.datePublished ?? undefined,
     dateModified:
       input.dateModified && input.dateModified !== input.datePublished ? input.dateModified : undefined,
     inLanguage: input.locale,
-    url: `${siteUrl}/${input.locale}/${basePath}/${input.slug}`,
-    image: input.imageUrl ?? undefined,
-    author: input.authorName ? { "@type": "Person", name: input.authorName } : undefined,
-    publisher: { "@type": "Organization", name: siteName },
+    url,
+    image,
+    author,
+    publisher: { "@type": "Organization", "@id": organizationId, name: siteName, logo: logoObject() },
   };
 }

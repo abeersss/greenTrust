@@ -93,6 +93,30 @@ const staticPaths = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
+  // Topic (pillar and hub) URLs for every locale, keyed by category id,
+  // so each topic entry below can list its language alternates.
+  const topicUrl = (locale: string, slug: string) => `${siteUrl}/${locale}/topics/${encodeURIComponent(slug)}`;
+  const topicUrlsById = new Map<string, Record<string, string>>();
+  for (const locale of locales) {
+    for (const pillar of await getTopLevelPillars(locale)) {
+      const p = topicUrlsById.get(pillar.id) ?? {};
+      p[locale] = topicUrl(locale, pillar.slug);
+      topicUrlsById.set(pillar.id, p);
+      const category = await getCategoryBySlug(locale, pillar.slug);
+      for (const hub of category?.hubs ?? []) {
+        const h = topicUrlsById.get(hub.id) ?? {};
+        h[locale] = topicUrl(locale, hub.slug);
+        topicUrlsById.set(hub.id, h);
+      }
+    }
+  }
+  const topicAlternates = (id: string) => {
+    const urls = topicUrlsById.get(id);
+    return urls && Object.keys(urls).length > 1
+      ? { languages: { ...urls, ...(urls.en ? { "x-default": urls.en } : {}) } }
+      : undefined;
+  };
+
   for (const path of staticPaths) {
     const urlByLocale = new Map<string, string>();
     for (const locale of locales) {
@@ -125,7 +149,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of locales) {
       entries.push({
         url: urlByLocale.get(locale) ?? `${siteUrl}/${locale}`,
-        lastModified: new Date(),
+        // No lastModified for static routes: stamping them with "now" on
+        // every request told Google that ~80 pages changed every time it
+        // fetched the sitemap, which teaches it to ignore our lastmod
+        // values altogether (including the real ones on articles).
         changeFrequency: path === "" ? "weekly" : "monthly",
         priority,
         alternates: { languages },
@@ -168,7 +195,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const intelligenceArticles = await getLatestIntelligenceArticles(locale, 500);
     const intelSlugs = new Set(intelligenceArticles.map((a) => a.slug));
     const articles = (await getPublishedArticles(locale)).filter((a) => !dgSlugs.has(a.slug) && !intelSlugs.has(a.slug));
-    for (const r of await getDgResources(locale)) entries.push({ url: siteUrl + "/" + locale + "/data-governance/" + r.category + "/" + encodeURIComponent(r.slug), lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 });
+    for (const r of await getDgResources(locale)) entries.push({ url: siteUrl + "/" + locale + "/data-governance/" + r.category + "/" + encodeURIComponent(r.slug), lastModified: r.date ? new Date(r.date) : undefined, changeFrequency: "monthly", priority: 0.7 });
     for (const article of articles) {
       entries.push({
         url: `${siteUrl}/${locale}/insights/${article.slug}`,
@@ -206,21 +233,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // exist independent of any single article's publish state, so they
     // list unconditionally per locale rather than being derived from
     // the article set.
+    // Arabic topic slugs are percent-encoded like the Data Governance
+    // URLs above, and each topic URL carries its en/ar/x-default pair
+    // (matched by category id), the same alternates the page itself emits.
     const pillars = await getTopLevelPillars(locale);
     for (const pillar of pillars) {
       entries.push({
-        url: `${siteUrl}/${locale}/topics/${pillar.slug}`,
-        lastModified: new Date(),
+        url: topicUrl(locale, pillar.slug),
         changeFrequency: "weekly",
         priority: 0.65,
+        alternates: topicAlternates(pillar.id),
       });
       const category = await getCategoryBySlug(locale, pillar.slug);
       for (const hub of category?.hubs ?? []) {
         entries.push({
-          url: `${siteUrl}/${locale}/topics/${hub.slug}`,
-          lastModified: new Date(),
+          url: topicUrl(locale, hub.slug),
           changeFrequency: "weekly",
           priority: 0.6,
+          alternates: topicAlternates(hub.id),
         });
       }
     }
@@ -234,7 +264,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const tool of toolResources) {
       entries.push({
         url: `${siteUrl}/${locale}/free-tools/downloads/${tool.id}`,
-        lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.55,
       });
