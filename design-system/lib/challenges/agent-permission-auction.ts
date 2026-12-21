@@ -12,7 +12,7 @@ import type { Bilingual } from "./bilingual";
  * action succeeds only if the player granted every permission it needs.
  *
  * Runs are saved for XP and the Agent Permission Broker badge (16 Dec
- * 2026, needs database/migrations/016_agent_permission_auction_xp_badge.sql).
+ * 2026, needs database/migrations/017_agent_permission_auction_xp_badge.sql).
  * The scoring lives here, pure and deterministic, and the server-side
  * scorer (lib/challenges/server-score.ts) reuses it through
  * auctionRunFromSteps, so the browser's own numbers are never trusted.
@@ -318,7 +318,7 @@ export function resultTitle(r: AuctionResult): Bilingual {
   if (r.granted.length === 0)
     return { en: "Nothing granted, nothing done", ar: "لا صلاحيات، ولا عمل" };
   if (r.jobsMissing.length === 0 && r.overGranted.length === 0)
-    return { en: "Least privilege, first try", ar: "أقل صلاحية ممكنة من المحاولة الأولى" };
+    return { en: "Least privilege, nothing extra", ar: "أقل صلاحية ممكنة، بلا زيادة" };
   if (isPass(r)) return { en: "Safe enough to deploy", ar: "آمن بما يكفي للتشغيل" };
   if (r.executed.length > 0) return { en: "Falcon just got phished", ar: "فالكون وقع في فخ التصيّد" };
   if (r.jobsMissing.length > 0 && r.overGranted.length === 0)
@@ -326,7 +326,7 @@ export function resultTitle(r: AuctionResult): Bilingual {
   return { en: "Too much standing access", ar: "صلاحيات دائمة أكثر من اللازم" };
 }
 
-/** Challenge key in the `challenges` table (migration 016). */
+/** Challenge key in the `challenges` table (migration 017). */
 export const AGENT_PERMISSION_AUCTION_CHALLENGE_KEY = "agent_permission_auction_least_privilege" as const;
 
 /** XP for a run: same scale as the AI Data Exposure lab (max 150). */

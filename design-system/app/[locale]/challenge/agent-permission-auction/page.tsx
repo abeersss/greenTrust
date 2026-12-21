@@ -19,7 +19,7 @@ const TITLE = {
   ar: "مزاد صلاحيات الوكيل | معامل قرار CyberAbeer",
 };
 const DESCRIPTION = {
-  en: "An AI agent for your invoices bids for eight permissions. You have a risk budget of 8 points. Grant what it needs, deploy it, and watch a poisoned invoice test every permission you gave away.",
+  en: "An AI agent bids for eight permissions and you have 8 risk points. Grant what it needs, deploy it, then watch a poisoned invoice test every choice.",
   ar: "وكيل ذكاء اصطناعي لفواتيرك يزايد على ثماني صلاحيات، ولديك ميزانية مخاطر من 8 نقاط. امنحه ما يحتاجه، وشغّله، وشاهد فاتورة مسمومة تختبر كل صلاحية منحتها.",
 };
 
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Same page pattern as the AI Data Exposure Challenge: cover banner,
  * login gate for signed-out visitors (Dr. Abeer's 14 Dec decision: every
  * lab needs an account). Finished runs are saved and claimed for XP and
- * the Agent Permission Broker badge (16 Dec 2026, needs migration 016).
+ * the Agent Permission Broker badge (16 Dec 2026, needs migration 017).
  */
 export default async function AgentPermissionAuctionPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

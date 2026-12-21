@@ -32,6 +32,7 @@ import {
   Mail,
   Rocket,
   RotateCcw,
+  Wrench,
   Share2,
   ShieldAlert,
   ShieldCheck,
@@ -132,7 +133,23 @@ const COPY = {
   },
   ctaPrimary: { en: "Request a working session", ar: "اطلب جلسة عمل" },
   ctaSecondary: { en: "Check your AI governance in 3 minutes", ar: "افحص حوكمة الذكاء الاصطناعي في 3 دقائق" },
-  again: { en: "Run the auction again", ar: "أعد المزاد" },
+  again: { en: "Start again from zero", ar: "ابدأ من الصفر" },
+  fixHeading: { en: "Fix Falcon before the next poisoned email", ar: "أصلح صلاحيات فالكون قبل الرسالة المسمومة التالية" },
+  fixBody: {
+    en: "Go back to the auction with your grants still in place. Take back what no job needs, add what is missing, and deploy again. The same invoice will be waiting.",
+    ar: "عُد إلى المزاد وصلاحياتك كما تركتها. اسحب ما لا تحتاجه أي مهمة، وأضف ما ينقص، ثم شغّل فالكون من جديد. ستكون الفاتورة نفسها بانتظارك.",
+  },
+  fixBadge: { en: "You can still win the badge.", ar: "ما زال بإمكانك الفوز بالشارة." },
+  fixButton: { en: "Fix my grants", ar: "أصلح صلاحياتي" },
+  fixing: {
+    en: "Your last grants are still switched on. Change them, then deploy again.",
+    ar: "صلاحياتك السابقة ما زالت مفعّلة. عدّلها ثم شغّل فالكون من جديد.",
+  },
+  compareHeading: { en: "Before and after your fix", ar: "قبل الإصلاح وبعده" },
+  before: { en: "Before", ar: "قبل" },
+  after: { en: "After", ar: "بعد" },
+  attacksRun: { en: "Hidden attacks carried out", ar: "الأوامر الخبيثة المنفّذة" },
+  riskSpent: { en: "Risk points spent", ar: "نقاط المخاطر المستهلكة" },
   agentZero: { en: "Next: Agent Zero lab", ar: "التالي: معمل العميل زيرو" },
   moreLabs: { en: "More Decision Labs", ar: "المزيد من معامل القرار" },
 } as const;
@@ -177,8 +194,11 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
   const [screen, setScreen] = React.useState<Screen>("intro");
   const [granted, setGranted] = React.useState<Set<string>>(new Set());
   const [result, setResult] = React.useState<AuctionResult | null>(null);
+  // The run the player chose to fix: kept so the next reveal can show before/after.
+  const [previous, setPrevious] = React.useState<AuctionResult | null>(null);
   const [copied, setCopied] = React.useState<"" | "rule" | "share">("");
   const resultRef = React.useRef<HTMLElement>(null);
+  const auctionRef = React.useRef<HTMLElement>(null);
   const headerOffset = useHeaderOffset();
   const [anonId, setAnonId] = React.useState("");
   const [claim, setClaim] = React.useState<ClaimState>({ state: "idle" });
@@ -196,14 +216,28 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
 
   React.useEffect(() => {
     if (screen === "reveal") resultRef.current?.focus();
-  }, [screen]);
+    // Coming back to fix: the button that was pressed is gone, so move focus too.
+    if (screen === "auction" && previous) auctionRef.current?.focus({ preventScroll: true });
+  }, [screen, previous]);
 
   const start = () => {
     setGranted(new Set());
     setResult(null);
+    setPrevious(null);
     setClaim({ state: "idle" });
     setScreen("auction");
     trackEvent("challenge_started", { challenge: CHALLENGE, locale });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  /** Back to the auction with the same grants switched on, to repair them. */
+  const fix = () => {
+    if (!result) return;
+    setPrevious(result);
+    setResult(null);
+    setClaim({ state: "idle" });
+    setScreen("auction");
+    trackEvent("challenge_started", { challenge: CHALLENGE, locale, mode: "fix", score_before: result.score });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -255,6 +289,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
       jobs_done: r.jobsDone.length,
       attacks_executed: r.executed.length,
       over_granted: r.overGranted.length,
+      ...(previous ? { mode: "fix", score_before: previous.score } : {}),
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -283,7 +318,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
 
       {screen === "intro" && (
         <section className="mt-3 max-w-3xl space-y-5">
-          <h1 className="text-3xl font-bold text-text-primary tablet:text-4xl">{t(COPY.title)}</h1>
+          <h2 className="text-3xl font-bold text-text-primary tablet:text-4xl">{t(COPY.title)}</h2>
           <p className="text-lg text-text-secondary">{t(COPY.intro)}</p>
           <ul className="space-y-2">
             {JOBS.map((j, i) => (
@@ -311,8 +346,14 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
       )}
 
       {screen === "auction" && (
-        <section className="mt-3 space-y-5">
-          <h1 className="text-2xl font-bold text-text-primary">{t(COPY.title)}</h1>
+        <section className="mt-3 space-y-5 outline-none" ref={auctionRef} tabIndex={-1}>
+          <h2 className="text-2xl font-bold text-text-primary">{t(COPY.title)}</h2>
+          {previous && (
+            <p className="flex items-start gap-2 text-sm text-text-secondary" data-testid="fixing-note">
+              <Wrench className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              {t(COPY.fixing)}
+            </p>
+          )}
 
           <div
             className="sticky z-10 rounded-2xl border border-border bg-surface-raised p-3 shadow-sm tablet:p-4"
@@ -375,7 +416,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
                   data-testid={`lot-${lot.id}`}
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="text-base font-semibold text-text-primary">{t(lot.name)}</h2>
+                    <h3 className="text-base font-semibold text-text-primary">{t(lot.name)}</h3>
                     <span className="shrink-0 rounded-full bg-neutral-100 dark:bg-neutral-700 px-2 py-0.5 text-xs font-semibold tabular-nums text-text-primary">
                       {t(COPY.risk)} {lot.cost}
                     </span>
@@ -430,7 +471,7 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
               ) : (
                 <ShieldAlert className="h-8 w-8 shrink-0 text-[#ffb4a8]" aria-hidden="true" />
               )}
-              <h1 className="text-2xl font-bold tablet:text-3xl">{t(resultTitle(result))}</h1>
+              <h2 className="text-2xl font-bold tablet:text-3xl">{t(resultTitle(result))}</h2>
             </div>
             <p className="mt-3 text-lg" data-testid="headline">
               {lang === "ar"
@@ -457,6 +498,47 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
               {copied === "share" ? t(COPY.shareCopied) : t(COPY.share)}
             </Button>
           </div>
+
+          {previous && (
+            <div className="rounded-2xl border border-border bg-surface-raised p-5" data-testid="compare">
+              <h2 className="text-lg font-semibold text-text-primary">{t(COPY.compareHeading)}</h2>
+              <table className="mt-3 w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-text-secondary">
+                    <td />
+                    <th scope="col" className="py-2 text-end font-semibold">{t(COPY.before)}</th>
+                    <th scope="col" className="py-2 text-end font-semibold">{t(COPY.after)}</th>
+                  </tr>
+                </thead>
+                <tbody className="tabular-nums text-text-primary">
+                  {[
+                    { label: COPY.scoreLabel, before: `${previous.score}%`, after: `${result.score}%` },
+                    {
+                      label: COPY.usefulness,
+                      before: `${previous.jobsDone.length}/${JOBS.length}`,
+                      after: `${result.jobsDone.length}/${JOBS.length}`,
+                    },
+                    {
+                      label: COPY.attacksRun,
+                      before: `${previous.executed.length}/${ATTACK_ACTIONS.length}`,
+                      after: `${result.executed.length}/${ATTACK_ACTIONS.length}`,
+                    },
+                    { label: COPY.riskSpent, before: `${previous.spent}/${RISK_BUDGET}`, after: `${result.spent}/${RISK_BUDGET}` },
+                  ].map((row) => (
+                    <tr key={row.label.en} className="border-b border-border last:border-0">
+                      <th scope="row" className="py-2 text-start font-normal text-text-secondary">{t(row.label)}</th>
+                      <td className="py-2 text-end">
+                        <bdi dir="ltr">{row.before}</bdi>
+                      </td>
+                      <td className="py-2 text-end font-semibold">
+                        <bdi dir="ltr">{row.after}</bdi>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <div>
             <h2 className="text-lg font-semibold text-text-primary">{t(COPY.weekHeading)}</h2>
@@ -553,6 +635,17 @@ export function AgentPermissionAuction({ locale, shareUrl }: { locale: AppLocale
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {result.score < 100 && (
+            <div className="rounded-2xl border border-primary bg-primary/5 p-5" data-testid="fix-panel">
+              <h2 className="text-lg font-semibold text-text-primary">{t(COPY.fixHeading)}</h2>
+              <p className="mt-1 text-sm text-text-secondary">{t(COPY.fixBody)}{!isPass(result) && ` ${t(COPY.fixBadge)}`}</p>
+              <Button className="mt-4" onClick={fix} data-testid="fix">
+                <Wrench className="me-2 h-4 w-4" aria-hidden="true" />
+                {t(COPY.fixButton)}
+              </Button>
             </div>
           )}
 

@@ -1,4 +1,6 @@
--- 016_agent_permission_auction_xp_badge.sql
+-- 017_agent_permission_auction_xp_badge.sql
+-- (written as 016 on 16 Dec 2026; renumbered because 016_page_views.sql
+-- reached main first. SQL below is unchanged.)
 -- Agent Permission Auction (/challenge/agent-permission-auction):
 -- register the lab in the Labs gamification schema so its runs can be
 -- saved (anonymous_challenge_sessions.challenge_key has a foreign key to
@@ -6,7 +8,7 @@
 -- Decision Lab. Same shape as 014 (AI Data Exposure).
 --
 -- RUN THIS IN THE SUPABASE SQL EDITOR BEFORE MERGING the branch
--- john/2026-12-16-auction-xp-wiring. Until it runs, that branch's lab
+-- john/2026-12-21-auction-migration-017. Until it runs, that branch's lab
 -- still plays, but every save fails on the foreign key and the player
 -- sees "We could not save this result". The play-only branch
 -- john/2026-12-15-agent-permission-auction does NOT need this migration.
