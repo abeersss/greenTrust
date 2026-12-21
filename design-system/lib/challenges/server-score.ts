@@ -17,6 +17,7 @@ import {
   type MissionId,
 } from "./network-guardian";
 import { TOKENS, computeExposure, labsProgress } from "./ai-data-exposure";
+import { auctionRunFromSteps } from "./agent-permission-auction";
 import { getCtfChallengeBySlug, CTF_CHALLENGES, normalizeCtfFlag } from "@/lib/ctf/challenges";
 
 /**
@@ -164,6 +165,13 @@ export function scoreLabRunOnServer(challengeKey: ChallengeKey, rawSteps: unknow
       const mode = steps.mode === "withhold" ? "withhold" : "send";
       const { score, xp } = labsProgress(computeExposure(redacted, mode));
       return { completed: true, score, xp };
+    }
+
+    case "agent_permission_auction_least_privilege": {
+      // Unknown lot ids are dropped; a run over the 8-point risk budget
+      // (impossible in the lab UI) is rejected outright.
+      const run = auctionRunFromSteps(steps);
+      return run ? { completed: run.deployed, score: run.score, xp: run.xp } : NONE;
     }
 
     default: {

@@ -39,6 +39,7 @@ const LAB_DISPLAY_NAMES: Record<string, string> = {
   agent_zero_ai_trust_officer: "Agent Zero -- AI Trust Officer",
   data_guardian_classify_and_protect: "Data Guardian -- Classify and Protect",
   ai_data_exposure_redact_before_send: "AI Data Exposure -- Would You Hit Send?",
+  agent_permission_auction_least_privilege: "Agent Permission Auction -- Least Privilege",
   ctf_web_hidden_in_plain_sight: "CTF: Hidden in Plain Sight (Web)",
   ctf_web_broken_access_control: "CTF: Broken Access Control (Web)",
   ctf_forensics_suspicious_log: "CTF: Suspicious Log (Forensics)",
