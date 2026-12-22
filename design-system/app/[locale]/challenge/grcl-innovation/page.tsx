@@ -22,8 +22,8 @@ const TITLE = { en: "GRCL: Innovation Under Fire | CyberAbeer Decision Labs", ar
 // copy is preserved verbatim as on-page body copy in
 // grcl-innovation-challenge.tsx, only the <meta name="description"> is shorter.
 const DESCRIPTION = {
-  en: "Sit on an Innovation Review Board and defend five realistic governance decisions using Dr. Abeer Alshammari's GRCL framework. Free, no signup required to play.",
-  ar: "اجلس في مجلس مراجعة الابتكار ودافع عن خمسة قرارات حوكمة واقعية باستخدام إطار GRCL للدكتورة عبير الشمري. مجاني ولا يتطلب تسجيلاً للعب.",
+  en: "Sit on an Innovation Review Board and defend five governance decisions with Dr. Abeer Alshammari's GRCL framework. Free with a CyberAbeer account.",
+  ar: "اجلس في مجلس مراجعة الابتكار ودافع عن خمسة قرارات حوكمة واقعية باستخدام إطار GRCL للدكتورة عبير الشمري. مجاني بحساب CyberAbeer.",
 };
 
 export async function generateMetadata({

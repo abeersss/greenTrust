@@ -22,8 +22,8 @@ const TITLE = { en: "Agent Zero | CyberAbeer Decision Labs", ar: "العميل �
 // fuller copy is preserved verbatim as on-page body copy in
 // agent-zero-challenge.tsx, only the <meta name="description"> is shorter.
 const DESCRIPTION = {
-  en: "Contain a rogue AI agent before it escalates its own permissions. Investigate five realistic signals and decide: allow, add approval, revoke, or terminate. Free, no signup required to play.",
-  ar: "احتوِ وكيل ذكاء اصطناعي مارقًا قبل أن يصعّد صلاحياته الخاصة. افحص خمس إشارات واقعية وقرري: سماح، موافقة بشرية، سحب صلاحية، أو إنهاء الجلسة. مجاني ولا يتطلب تسجيلاً للعب.",
+  en: "Stop a rogue AI agent before it escalates its access. Check five signals, then allow, add approval, revoke, or terminate. Free with a CyberAbeer account.",
+  ar: "احتوِ وكيل ذكاء اصطناعي مارقًا قبل أن يصعّد صلاحياته. افحص خمس إشارات وقرر: سماح، موافقة بشرية، سحب صلاحية، أو إنهاء الجلسة. مجاني بحساب CyberAbeer.",
 };
 
 export async function generateMetadata({
