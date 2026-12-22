@@ -5,6 +5,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { getPillarIcon } from "@/lib/content/pillar-icons";
 import { cn } from "@/lib/utils";
 import type { ArticleSummary } from "@/lib/content/articles";
+import { articleHref } from "@/lib/content/format";
 
 export interface ArticleCardProps {
   article: ArticleSummary;
@@ -31,7 +32,7 @@ export function ArticleCard({ article, dateLabel, readingTimeLabel, featured = f
   const Icon = getPillarIcon(article.pillarKey ?? "");
 
   return (
-    <Link href={`/insights/${article.slug}`} className="group block h-full">
+    <Link href={articleHref(article)} className="group block h-full">
       <Card
         className={cn(
           "h-full transition-all duration-200 hover:-translate-y-1 hover:shadow-lg",

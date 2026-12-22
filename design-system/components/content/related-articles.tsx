@@ -2,6 +2,7 @@ import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/lib/i18n/navigation";
 import type { ArticleSummary } from "@/lib/content/articles";
+import { articleHref } from "@/lib/content/format";
 
 export interface RelatedArticlesProps {
   articles: ArticleSummary[];
@@ -22,7 +23,7 @@ export function RelatedArticles({ articles, title }: RelatedArticlesProps) {
       <h2 className="font-display text-lg font-semibold text-text-primary">{title}</h2>
       <div className="mt-4 grid gap-4 tablet:grid-cols-2">
         {articles.map((article) => (
-          <Link key={article.id} href={`/insights/${article.slug}`}>
+          <Link key={article.id} href={articleHref(article)}>
             <Card className="h-full transition-shadow hover:shadow-md">
               <CardHeader>
                 {article.categoryName && (
