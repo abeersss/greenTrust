@@ -19,7 +19,9 @@ import { getCtfBadgeName } from "@/lib/ctf/challenges";
 import BadgeTile from "@/components/account/badge-tile";
 import { siteUrl } from "@/lib/seo/site";
 import { getCtfCompletionStatus } from "@/lib/actions/certificate";
-import { User, Award, ChevronRight } from "lucide-react";
+import { User, Award, ChevronRight, Crown } from "lucide-react";
+import { getLabsPremiumAccess } from "@/lib/labs/premium";
+import { PremiumBadge } from "@/components/labs/premium-badge";
 /**
  * Mirrors BadgeTile's own slug map so the share URL points at the
  * live challenge page (public, real OG content) rather than the
@@ -242,6 +244,14 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   // certificate exists yet.
   const ctfCertStatus = await getCtfCompletionStatus();
 
+  // Labs Premium state (backlog task 27). Read from user_entitlements
+  // through the same RLS-scoped client; any error = shown as Free.
+  const premium = await getLabsPremiumAccess(user.id);
+  const premiumUntil =
+    premium.active && premium.expiresAt
+      ? new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" }).format(new Date(premium.expiresAt))
+      : "";
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 tablet:px-6">
       <div className="flex items-start justify-between gap-4">
@@ -297,6 +307,40 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
         <CardContent className="flex items-center justify-between py-6">
           <span className="text-sm text-text-secondary">{t("xpLabel")}</span>
           <span className="font-display text-3xl font-bold text-primary">{xpTotal?.total_xp ?? 0}</span>
+        </CardContent>
+      </Card>
+
+      <Card className="mt-4" data-testid="account-premium">
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 py-5">
+          <span className="flex items-center gap-2 text-sm text-text-secondary">
+            <Crown className="h-4 w-4 text-primary" aria-hidden="true" />
+            {locale === "ar" ? "المختبرات المميزة" : "Labs Premium"}
+          </span>
+          {premium.active ? (
+            <span className="flex flex-wrap items-center gap-2 text-sm">
+              <PremiumBadge locale={l} />
+              <span className="text-text-secondary">
+                {premium.via === "founder"
+                  ? locale === "ar"
+                    ? "وصول المؤسِّسة"
+                    : "Founder access"
+                  : premiumUntil
+                    ? locale === "ar"
+                      ? `فعّال حتى ${premiumUntil}`
+                      : `Active until ${premiumUntil}`
+                    : locale === "ar"
+                      ? "فعّال"
+                      : "Active"}
+              </span>
+            </span>
+          ) : (
+            <span className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="text-text-secondary">{locale === "ar" ? "الخطة المجانية" : "Free plan"}</span>
+              <Link href="/checkout/labs-premium" className="font-semibold text-primary hover:underline">
+                {locale === "ar" ? "اعرف المزيد ←" : "Learn more →"}
+              </Link>
+            </span>
+          )}
         </CardContent>
       </Card>
 

@@ -11,6 +11,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { getCheckoutStatus } from "@/lib/payments/paypal";
 import { getPayPalPlanId, SUBSCRIPTION_PLAN_KEYS, SUBSCRIPTION_PLANS } from "@/lib/payments/subscriptions";
+import { getLabsPremiumAccess } from "@/lib/labs/premium";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -87,6 +88,11 @@ const C = {
     ar: "تشتري لفريق من 10 أشخاص أو أكثر؟ مختبرات الفريق بسعر 60 دولارًا لكل مستخدم سنويًا.",
   },
   teamsCta: { en: "Ask about Labs Team", ar: "استفسر عن مختبرات الفريق" },
+  already: {
+    en: "You already have Labs Premium on this account. Premium labs are open to you.",
+    ar: "لديك اشتراك المختبرات المميزة على هذا الحساب. المختبرات المميزة متاحة لك.",
+  },
+  account: { en: "Go to my account", ar: "اذهب إلى حسابي" },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -120,6 +126,10 @@ export default async function LabsPremiumPage({
   const open = openPlans.length > 0;
 
   let signedIn = false;
+  // A current subscriber sees "You already have Labs Premium" instead of
+  // a second subscribe button (task 27). Founder access does not count,
+  // so Dr. Abeer can still test the subscribe flow in sandbox.
+  let alreadyPremium = false;
   if (open) {
     try {
       const supabase = await createSupabaseServerClient();
@@ -127,6 +137,10 @@ export default async function LabsPremiumPage({
         data: { user },
       } = await supabase.auth.getUser();
       signedIn = Boolean(user);
+      if (user) {
+        const access = await getLabsPremiumAccess(user.id);
+        alreadyPremium = access.active && access.via !== "founder";
+      }
     } catch {
       signedIn = false;
     }
@@ -221,6 +235,15 @@ export default async function LabsPremiumPage({
                 </Button>
                 <Button asChild variant="outline">
                   <Link href="/register">{C.register[l]}</Link>
+                </Button>
+              </div>
+            </div>
+          ) : alreadyPremium ? (
+            <div data-testid="subscriptions-already">
+              <p className="text-sm text-text-primary">{C.already[l]}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Button asChild>
+                  <Link href="/account">{C.account[l]}</Link>
                 </Button>
               </div>
             </div>
