@@ -56,6 +56,14 @@ export const DECISION_LAB_COVERS: Record<string, Cover> = {
     title: { en: "Would you hit Send?", ar: "هل كنت ستضغط إرسال؟" },
     tagline: { en: "4:52 pm. A board summary, an AI assistant, and secrets in the notes.", ar: "الساعة ٤:٥٢ مساءً. ملخص لمجلس الإدارة ومساعد ذكاء اصطناعي وأسرار في الملاحظات." },
   },
+  "agent-permission-auction": {
+    // Reuses the Decision Labs track artwork until a dedicated cover is made.
+    src: "/images/labs/decision.webp",
+    alt: { en: "A security lead touching a glowing permission map where some links turn from gold to red", ar: "مسؤولة أمن تلمس خريطة صلاحيات مضيئة تتحول فيها بعض الروابط من الذهبي إلى الأحمر" },
+    track: DECISION,
+    title: { en: "Agent Permission Auction", ar: "مزاد صلاحيات الوكيل" },
+    tagline: { en: "Eight permissions, a budget of 8 risk points, and one poisoned invoice.", ar: "ثماني صلاحيات، وميزانية من ٨ نقاط مخاطر، وفاتورة مسمومة واحدة." },
+  },
 };
 
 const CTF_COVER_BY_CATEGORY: Record<string, Pick<Cover, "src" | "alt">> = {
