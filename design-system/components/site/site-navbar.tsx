@@ -172,7 +172,7 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
       renderLink={(item) => {
         const children = item.children;
         const linkClassName =
-          "flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary" +
+          "flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium min-[1366px]:px-3 text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary" +
           (item.active ? " bg-neutral-100 text-text-primary" : "");
 
         if (!children || children.length === 0) {
@@ -330,12 +330,14 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
         // Two groups that wrap as units on very narrow phones (320px):
         // language + theme on one line, account buttons on the other.
         // From about 360px up everything stays on one line as before.
-        <div className="flex flex-wrap items-center justify-end gap-1 tablet:gap-2">
-          <div className="flex items-center gap-1 tablet:gap-2">
+        // From 1280px (full menu row) the groups never wrap: wrapping there
+        // pushed the language/theme line above the top of the screen.
+        <div className="flex flex-wrap items-center justify-end gap-1 tablet:gap-2 laptop:flex-nowrap laptop:gap-1.5 min-[1366px]:gap-2">
+          <div className="flex items-center gap-1 tablet:gap-2 laptop:gap-1.5 min-[1366px]:gap-2">
             <LocaleSwitcher locale={locale} />
             <ThemeToggle />
           </div>
-          <div className="flex items-center gap-1 tablet:gap-2">
+          <div className="flex items-center gap-1 whitespace-nowrap tablet:gap-2 laptop:gap-1.5 min-[1366px]:gap-2">
             {isAuthenticated ? (
               <>
                 <Button asChild variant="ghost" size="sm" className="px-2 tablet:px-3">

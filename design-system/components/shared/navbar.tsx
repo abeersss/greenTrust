@@ -102,8 +102,15 @@ export function Navbar({
       )}
       {...props}
     >
-      <div className="flex min-h-16 items-center justify-between gap-1 px-3 py-2 tablet:gap-4 tablet:px-6 desktop:h-16 desktop:py-0">
-        <div className="flex shrink-0 items-center gap-8">
+      {/* Header-wrap fix (2026-12-24): the full menu row used to start at
+       * 1024px, but menu + language + theme + account buttons need about
+       * 1,250px, so from 1024px to 1365px (incl. the common 1280px laptop)
+       * the action buttons wrapped onto a second line and the top line sat
+       * 8px above the screen. Now the Menu button stays up to 1279px, and
+       * from 1280px to 1365px the row uses tighter gaps so it fits on one
+       * line; from 1366px it looks exactly as before. */}
+      <div className="flex min-h-16 items-center justify-between gap-1 px-3 py-2 tablet:gap-4 tablet:px-6 laptop:h-16 laptop:gap-3 laptop:px-4 laptop:py-0 min-[1366px]:gap-4 min-[1366px]:px-6">
+        <div className="flex shrink-0 items-center gap-8 laptop:gap-4 min-[1366px]:gap-8">
           {/* Phone/tablet: the menu button sits directly under the logo
            * (CEO request, 2026-12-04) instead of at the far end of the
            * actions row, where it was squeezed against the screen edge. */}
@@ -114,7 +121,7 @@ export function Navbar({
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-panel"
               onClick={() => setMobileOpen((open) => !open)}
-              className="-ms-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary desktop:hidden"
+              className="-ms-2 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-text-secondary transition-colors hover:bg-neutral-100 hover:text-text-primary laptop:hidden"
             >
               {mobileOpen ? (
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -128,7 +135,7 @@ export function Navbar({
               <span>{mobileMenuLabel}</span>
             </button>
           </div>
-          <nav aria-label="Primary" className="hidden desktop:flex items-center gap-1">
+          <nav aria-label="Primary" className="hidden laptop:flex items-center gap-0.5 min-[1366px]:gap-1">
             {items.map((item) =>
               renderLink ? (
                 <React.Fragment key={item.href}>{renderLink(item)}</React.Fragment>
@@ -161,7 +168,7 @@ export function Navbar({
         <div
           id="mobile-nav-panel"
           onClick={() => setMobileOpen(false)}
-          className="max-h-[70vh] overflow-y-auto border-t border-border bg-surface px-4 py-3 desktop:hidden"
+          className="max-h-[70vh] overflow-y-auto border-t border-border bg-surface px-4 py-3 laptop:hidden"
         >
           <nav aria-label="Primary mobile" className="flex flex-col gap-0.5">
             {items.map((item) =>
