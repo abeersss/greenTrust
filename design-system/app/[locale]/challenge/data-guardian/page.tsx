@@ -16,7 +16,7 @@ import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "Data Guardian | CyberAbeer Decision Labs", ar: "حارس البيانات | معامل قرار CyberAbeer" };
 const DESCRIPTION = {
-  en: "Audit five realistic data assets with a limited investigation budget, then decide whether to restrict, monitor, or leave each one as-is. Free, no signup required to play.",
+  en: "Audit five realistic data assets on a limited investigation budget, then decide whether to restrict, monitor or leave each one as-is. Free, no signup.",
   ar: "دقّق خمسة أصول بيانات واقعية بميزانية تحقيق محدودة، ثم قرر ما إذا كنت ستقيّد كل أصل أو تراقبه أو تتركه كما هو. مجاني ولا يتطلب تسجيلاً للعب.",
 };
 

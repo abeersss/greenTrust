@@ -16,8 +16,8 @@ import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "SOC Night Shift | CyberAbeer Decision Labs", ar: "مناوبة مركز العمليات الليلية | معامل قرار CyberAbeer" };
 const DESCRIPTION = {
-  en: "You're the only analyst on shift. Investigate a queue of five real-looking alerts with a limited investigation budget, then decide what to escalate, monitor, or close. Free, no signup required to play.",
-  ar: "أنت المحلل الوحيد في المناوبة. تحقق في قائمة من خمسة تنبيهات واقعية بميزانية تحقيق محدودة، ثم قرر ما الذي يجب تصعيده أو مراقبته أو إغلاقه. مجاني ولا يتطلب تسجيلاً للعب.",
+  en: "You're the only SOC analyst on shift. Investigate five realistic alerts on a tight budget, then decide what to escalate, monitor or close. Free, no signup.",
+  ar: "أنت المحلل الوحيد في مناوبة مركز العمليات. تحقق في خمسة تنبيهات واقعية بميزانية محدودة، ثم قرر ما تصعّده أو تراقبه أو تغلقه. مجاني ودون تسجيل.",
 };
 
 export async function generateMetadata({

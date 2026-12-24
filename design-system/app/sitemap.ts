@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { locales } from "@/lib/i18n/config";
+import { locales, type AppLocale } from "@/lib/i18n/config";
 import { siteUrl } from "@/lib/seo/site";
 import { getPublishedArticles, getLatestIntelligenceArticles, getTopLevelPillars, getCategoryBySlug } from "@/lib/content/articles";
 import { getPublishedToolResources } from "@/lib/tools/tool-resources";
@@ -90,25 +90,51 @@ const staticPaths = [
   "labs/ctf/crypto-weak-key",
 ];
 
+/**
+ * Everything the sitemap needs for one locale, fetched once.
+ *
+ * The sitemap used to await ~100 Supabase round trips one after another
+ * (pillars, then every pillar's hubs, twice; the published-article and
+ * intelligence lists twice per locale; Data Governance resources twice),
+ * and the live /sitemap.xml took 23-35 s to start responding. Crawlers
+ * time out on responses that slow, so new articles were slow to be found.
+ * React `cache` cannot be relied on to dedupe inside this metadata route, so
+ * each list is now loaded exactly once per locale, independent lookups run
+ * in parallel, and both locales load at the same time. The URLs, order,
+ * priorities and alternates emitted are unchanged.
+ */
+async function loadLocaleData(locale: AppLocale) {
+  const [pillars, intelligenceArticles, publishedArticles, dgResources, toolResources] = await Promise.all([
+    getTopLevelPillars(locale),
+    getLatestIntelligenceArticles(locale, 500),
+    getPublishedArticles(locale),
+    getDgResources(locale),
+    getPublishedToolResources(locale),
+  ]);
+  const pillarCategories = await Promise.all(pillars.map((pillar) => getCategoryBySlug(locale, pillar.slug)));
+  const hubsByPillar = pillarCategories.map((category) => category?.hubs ?? []);
+  return { locale, pillars, hubsByPillar, intelligenceArticles, publishedArticles, dgResources, toolResources };
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
+  const localeData = await Promise.all(locales.map((locale) => loadLocaleData(locale)));
 
   // Topic (pillar and hub) URLs for every locale, keyed by category id,
   // so each topic entry below can list its language alternates.
   const topicUrl = (locale: string, slug: string) => `${siteUrl}/${locale}/topics/${encodeURIComponent(slug)}`;
   const topicUrlsById = new Map<string, Record<string, string>>();
-  for (const locale of locales) {
-    for (const pillar of await getTopLevelPillars(locale)) {
+  for (const { locale, pillars, hubsByPillar } of localeData) {
+    pillars.forEach((pillar, i) => {
       const p = topicUrlsById.get(pillar.id) ?? {};
       p[locale] = topicUrl(locale, pillar.slug);
       topicUrlsById.set(pillar.id, p);
-      const category = await getCategoryBySlug(locale, pillar.slug);
-      for (const hub of category?.hubs ?? []) {
+      for (const hub of hubsByPillar[i] ?? []) {
         const h = topicUrlsById.get(hub.id) ?? {};
         h[locale] = topicUrl(locale, hub.slug);
         topicUrlsById.set(hub.id, h);
       }
-    }
+    });
   }
   const topicAlternates = (id: string) => {
     const urls = topicUrlsById.get(id);
@@ -166,15 +192,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // article id, collected across every locale before entries are built.
   const insightUrlsById = new Map<string, Record<string, string>>();
   const intelUrlsById = new Map<string, Record<string, string>>();
-  for (const locale of locales) {
-    const intel = await getLatestIntelligenceArticles(locale, 500);
-    const intelIds = new Set(intel.map((a) => a.id));
-    for (const a of intel) {
+  for (const { locale, intelligenceArticles, publishedArticles } of localeData) {
+    const intelIds = new Set(intelligenceArticles.map((a) => a.id));
+    for (const a of intelligenceArticles) {
       const m = intelUrlsById.get(a.id) ?? {};
       m[locale] = `${siteUrl}/${locale}/intelligence/${a.slug}`;
       intelUrlsById.set(a.id, m);
     }
-    for (const a of await getPublishedArticles(locale)) {
+    for (const a of publishedArticles) {
       if (intelIds.has(a.id)) continue;
       const m = insightUrlsById.get(a.id) ?? {};
       m[locale] = `${siteUrl}/${locale}/insights/${a.slug}`;
@@ -188,14 +213,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? { languages: { ...urls, ...(urls.en ? { "x-default": urls.en } : {}) } }
       : undefined;
 
-  for (const locale of locales) {
-    const dgSlugs = new Set((await getDgResources(locale)).map((r) => r.slug));
+  for (const { locale, pillars, hubsByPillar, intelligenceArticles, publishedArticles, dgResources, toolResources } of localeData) {
+    const dgSlugs = new Set(dgResources.map((r) => r.slug));
     // Cyber Intelligence items live at /intelligence/[slug]; listing the same
     // article under /insights as well would publish duplicate URLs.
-    const intelligenceArticles = await getLatestIntelligenceArticles(locale, 500);
     const intelSlugs = new Set(intelligenceArticles.map((a) => a.slug));
-    const articles = (await getPublishedArticles(locale)).filter((a) => !dgSlugs.has(a.slug) && !intelSlugs.has(a.slug));
-    for (const r of await getDgResources(locale)) entries.push({ url: siteUrl + "/" + locale + "/data-governance/" + r.category + "/" + encodeURIComponent(r.slug), lastModified: r.date ? new Date(r.date) : undefined, changeFrequency: "monthly", priority: 0.7 });
+    const articles = publishedArticles.filter((a) => !dgSlugs.has(a.slug) && !intelSlugs.has(a.slug));
+    for (const r of dgResources) entries.push({ url: siteUrl + "/" + locale + "/data-governance/" + r.category + "/" + encodeURIComponent(r.slug), lastModified: r.date ? new Date(r.date) : undefined, changeFrequency: "monthly", priority: 0.7 });
     for (const article of articles) {
       entries.push({
         url: `${siteUrl}/${locale}/insights/${article.slug}`,
@@ -236,16 +260,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Arabic topic slugs are percent-encoded like the Data Governance
     // URLs above, and each topic URL carries its en/ar/x-default pair
     // (matched by category id), the same alternates the page itself emits.
-    const pillars = await getTopLevelPillars(locale);
-    for (const pillar of pillars) {
+    pillars.forEach((pillar, i) => {
       entries.push({
         url: topicUrl(locale, pillar.slug),
         changeFrequency: "weekly",
         priority: 0.65,
         alternates: topicAlternates(pillar.id),
       });
-      const category = await getCategoryBySlug(locale, pillar.slug);
-      for (const hub of category?.hubs ?? []) {
+      for (const hub of hubsByPillar[i] ?? []) {
         entries.push({
           url: topicUrl(locale, hub.slug),
           changeFrequency: "weekly",
@@ -253,14 +275,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           alternates: topicAlternates(hub.id),
         });
       }
-    }
+    });
 
     // Founder-managed Free Tools downloads (migration 030): each
     // published tool_resources row gets its own shareable
     // /free-tools/downloads/[id] URL so the per-tool OpenGraph-image
     // page built for LinkedIn/X sharing is also independently
     // indexable, not just reachable via the /free-tools hub grid.
-    const toolResources = await getPublishedToolResources(locale);
     for (const tool of toolResources) {
       entries.push({
         url: `${siteUrl}/${locale}/free-tools/downloads/${tool.id}`,

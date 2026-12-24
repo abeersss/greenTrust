@@ -20,7 +20,7 @@ const TITLE = {
   ar: "تحدي تسرّب البيانات إلى الذكاء الاصطناعي | معامل قرار CyberAbeer",
 };
 const DESCRIPTION = {
-  en: "An employee is about to paste sensitive notes into a public AI chatbot. You have one minute to decide what to redact. See what leaks, and take away a rule your team can use tomorrow. Free, no signup.",
+  en: "An employee is about to paste sensitive notes into a public AI chatbot. You have one minute to decide what to redact, and see what leaks. Free, no signup.",
   ar: "موظفة على وشك لصق ملاحظات حساسة في روبوت محادثة عام. أمامك دقيقة واحدة لتقرر ما تحجبه. اكتشف ما الذي تسرّب، واخرج بقاعدة يطبقها فريقك غدًا. مجاني ودون تسجيل.",
 };
 
