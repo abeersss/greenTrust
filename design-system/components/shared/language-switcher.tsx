@@ -49,7 +49,8 @@ export function LanguageSwitcher({ locale, onLocaleChange }: LanguageSwitcherPro
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
       )}
     >
-      <Languages className="hidden h-4 w-4 opacity-60 tablet:block" aria-hidden="true" />
+      {/* Icon hidden from 1280px to 1365px only, where the one-row header is tight. */}
+      <Languages className="hidden h-4 w-4 opacity-60 tablet:block laptop:hidden min-[1366px]:block" aria-hidden="true" />
       {/* 2026-12-05: short label on phones so the Arabic header fits 390px */}
       <span className="hidden tablet:inline">{labels[target]}</span>
       <span className="tablet:hidden">{target === "ar" ? "ع" : "EN"}</span>

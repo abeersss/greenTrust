@@ -158,6 +158,11 @@ const config: Config = {
         // explicitly so component code reads as intent, not magic numbers.
         tablet: "640px",
         desktop: "1024px",
+        // laptop (2026-12-24): the full public-site header (7 menu items +
+        // language + theme + 2 account buttons) needs about 1,250px, so the
+        // site header keeps the Menu button up to 1279px and shows the
+        // full row from 1280px (see components/shared/navbar.tsx).
+        laptop: "1280px",
         wide: "1536px", // GreenTrust executive dashboards, dense tables
       },
       ringColor: {
