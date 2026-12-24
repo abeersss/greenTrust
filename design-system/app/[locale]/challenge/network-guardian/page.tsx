@@ -17,7 +17,7 @@ import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 const TITLE = { en: "Network Guardian | CyberAbeer Decision Labs", ar: "حارس الشبكة | معامل قرار CyberAbeer" };
 const DESCRIPTION = {
   en: "Defend a customer database from a simulated network intrusion. Place your security controls, then watch the attack unfold. Free, no signup.",
-  ar: "دافع عن قاعدة بيانات العملاء ضد اختراق شبكي محاكى. اختر الضوابط الأمنية التي ستضعها، ثم شاهد كيف تتطور الهجمة بناءً على قراراتك. مجاني ولا يتطلب تسجيلاً للعب.",
+  ar: "دافع عن قاعدة بيانات العملاء ضد اختراق شبكي محاكى. اختر ضوابطك الأمنية، ثم شاهد كيف تتطور الهجمة بناءً على قراراتك. مجاني ودون تسجيل.",
 };
 
 export async function generateMetadata({
