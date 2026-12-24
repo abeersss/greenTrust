@@ -107,6 +107,11 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
       href: "/labs",
       children: [
         {
+          // First course of CyberAbeer Professional Training (Dec 2026).
+          label: locale === "ar" ? "الأمن السيبراني وحماية الأصول الرقمية" : "Cybersecurity and Digital Asset Protection",
+          href: "/labs/digital-asset-protection",
+        },
+        {
           label: locale === "ar" ? "مختبرات القرار من CyberAbeer" : "CyberAbeer Decision Labs",
           href: "/labs/decision-labs",
         },

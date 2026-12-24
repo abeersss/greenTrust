@@ -126,7 +126,7 @@ export const BOARD_CASES: BoardCase[] = [
         action: { en: "Check who approved the data-sharing exception", ar: "تحقق من الجهة التي وافقت على استثناء مشاركة البيانات" },
         reveal: {
           en: "GOVERNANCE — The growth VP approved the exception directly to hit this quarter's campaign date. Company policy requires the Chief Privacy Officer to sign off on any third-party sharing of customer PII, and that sign-off was never requested.",
-          ar: "الحوكمة — وافق نائب رئيس النمو على هذا الاستثناء مباشرة لإدراك موعد حملة هذا الربع. تشترط سياسة الشركة حصول موافقة كبير مسؤولي الخصوصية على أي مشاركة لبيانات تعريف العملاء الشخصية مع طرف ثالث، ولم يُطلب هذا الاعتماد إطلاقًا.",
+          ar: "الحوكمة — وافق نائب رئيس النمو على هذا الاستثناء مباشرة لإدراك موعد حملة هذا الربع. تشترط سياسة الشركة الحصول على موافقة كبير مسؤولي الخصوصية على أي مشاركة لبيانات تعريف العملاء الشخصية مع طرف ثالث، ولم يُطلب هذا الاعتماد إطلاقًا.",
         },
       },
     ],
@@ -401,7 +401,7 @@ export function getGRCLConsequenceCopy(result: GRCLResult): GRCLConsequenceCopy 
           },
     whyItMattered: {
       en: "Both errors cost the company something real: waving through what should have been stopped creates liability, and stopping what should have gone through trains good-faith teams to stop asking for the board's blessing at all. Neither failure mode is the safe one.",
-      ar: "كلا الخطأين يكلّف الشركة شيئًا حقيقيًا: فالموافقة على ما كان ينبغي إيقافه يخلق مسؤولية قانونية، وإيقاف ما كان ينبغي الموافقة عليه يدرّب الفرق ذات النية الحسنة على التوقف عن طلب مباركة المجلس من الأساس. لا يوجد نمط فشل آمن هنا.",
+      ar: "كلا الخطأين يكلّف الشركة شيئًا حقيقيًا: فالموافقة على ما كان ينبغي إيقافه تخلق مسؤولية قانونية، وإيقاف ما كان ينبغي الموافقة عليه يدرّب الفرق ذات النية الحسنة على التوقف عن طلب مباركة المجلس من الأساس. لا يوجد نمط فشل آمن هنا.",
     },
     keyDecision: {
       en: "On a board weighing governance, risk, and compliance together, 'send it back for more controls' is a legitimate call when the evidence is genuinely mixed, but it stops being governance and starts being reflexive caution the moment it becomes the answer to every case regardless of what the evidence showed.",

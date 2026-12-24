@@ -96,7 +96,7 @@ export const NETWORK_GUARDIAN_NODES: NetworkNode[] = [
     label: { en: "Application Server", ar: "خادم التطبيقات" },
     description: {
       en: "Runs your internal business logic. Should only ever be reached through the web tier, never directly.",
-      ar: "يشغّل منطق الأعمال الداخلي. يجب ألا يُصل إليه إلا عبر طبقة الويب، أبدًا بشكل مباشر.",
+      ar: "يشغّل منطق الأعمال الداخلي. يجب ألا يُوصَل إليه إلا عبر طبقة الويب، وليس مباشرةً أبدًا.",
     },
   },
   {

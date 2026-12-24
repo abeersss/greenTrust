@@ -373,7 +373,7 @@ export const HINTS: HintLevel[] = [
     penalty: 10,
     text: {
       en: "Start with the sender. Compare the sending address and the Reply-To address to Microsoft's real domains.",
-      ar: "ابدأ بالمُرسل. قارن عنوان الإرسال وعنوان الرد إلى بنطاقات Microsoft الحقيقية.",
+      ar: "ابدأ بالمُرسل. قارن عنوان الإرسال وعنوان الرد بنطاقات Microsoft الحقيقية.",
     },
   },
   {
@@ -381,7 +381,7 @@ export const HINTS: HintLevel[] = [
     penalty: 20,
     text: {
       en: "Open Authentication Check. SPF, DKIM, and DMARC results — and the account's recent sign-in activity — tell you more than the employee's memory does.",
-      ar: "افتح فحص التوثيق. نتائج SPF وDKIM وDMARC — ونشاط تسجيل الدخول الأخير للحساب — تخبرك أكثر مما تتذكره ذاكرة الموظف.",
+      ar: "افتح فحص التوثيق. نتائج SPF وDKIM وDMARC — ونشاط تسجيل الدخول الأخير للحساب — تخبرك بأكثر مما يتذكره الموظف.",
     },
   },
 ];
@@ -390,7 +390,7 @@ export const REVEAL_PENALTY = 40;
 
 export const REVEAL_TEXT: Bilingual = {
   en: "This is a phishing email sent from a lookalike domain. Authentication fails across the board, and the sign-in log shows the employee's credentials were entered and the account was accessed by an attacker, who then created a persistent inbox rule. Full containment requires resetting credentials, revoking active sessions, and notifying the SOC — not just deleting the email.",
-  ar: "هذا بريد تصيّد أُرسل من نطاق مُقلِّد. يفشل التوثيق بالكامل، ويُظهر سجل تسجيل الدخول أن بيانات اعتماد الموظف قد أُدخلت وتم الوصول إلى الحساب من قِبل مهاجم، الذي أنشأ بعدها قاعدة صندوق وارد لضمان الاستمرارية. الاحتواء الكامل يتطلب إعادة تعيين بيانات الاعتماد، وإلغاء الجلسات النشطة، وإخطار مركز العمليات الأمنية (SOC) — وليس مجرد حذف البريد.",
+  ar: "هذا بريد تصيّد أُرسل من نطاق مُقلِّد. يفشل التوثيق بالكامل، ويُظهر سجل تسجيل الدخول أن بيانات اعتماد الموظف قد أُدخلت وتم الوصول إلى الحساب من قِبل مهاجم أنشأ بعدها قاعدة صندوق وارد لضمان الاستمرارية. الاحتواء الكامل يتطلب إعادة تعيين بيانات الاعتماد، وإلغاء الجلسات النشطة، وإخطار مركز العمليات الأمنية (SOC) — وليس مجرد حذف البريد.",
 };
 
 // ---------------------------------------------------------------------------

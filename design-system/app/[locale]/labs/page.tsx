@@ -13,6 +13,7 @@ import { getVerifiedTestimonials } from "@/lib/content/social-proof";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Link } from "@/lib/i18n/navigation";
 import Image from "next/image";
+import { COURSE_SERIES, COURSE_TITLE } from "@/lib/course/dap-course";
 import { FlaskConical, Flag, ListChecks, Flame, Trophy, Medal, Zap } from "lucide-react";
 
 /**
@@ -165,6 +166,18 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: s
       <section className="mx-auto max-w-3xl px-4 pb-4 pt-14 text-center tablet:px-6">
         <h2 className="font-display text-2xl font-semibold text-text-primary">{t("whatHeading")}</h2>
         <p className="mt-3 text-text-secondary">{t("whatBody")}</p>
+      </section>
+
+      {/* Current course (Dec 2026): first of CyberAbeer Professional Training. */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 tablet:px-6">
+        <Link href="/labs/digital-asset-protection" className="group flex flex-col gap-5 rounded-3xl bg-[#071426] p-7 text-white tablet:flex-row tablet:items-center tablet:justify-between tablet:p-9">
+          <span>
+            <span className="block font-semibold text-[#22c7e6]">{COURSE_SERIES[l]}</span>
+            <span className="mt-1 block font-display text-2xl font-bold group-hover:underline tablet:text-3xl">{COURSE_TITLE[l]}</span>
+            <span className="mt-2 block text-slate-300">{l === "ar" ? "5 أيام، 20 ساعة، كراسات بالعربية والإنجليزية ومختبرات عملية" : "5 days, 20 hours, Arabic and English workbooks and hands-on labs"}</span>
+          </span>
+          <span className="inline-flex h-12 shrink-0 items-center justify-center rounded-control bg-[#22c7e6] px-6 font-semibold text-[#071426]">{l === "ar" ? "افتح الدورة" : "Open the course"}</span>
+        </Link>
       </section>
 
       {/* Tracks: Decision Labs is the flagship and must dominate this
