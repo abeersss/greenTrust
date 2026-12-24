@@ -311,7 +311,7 @@ export function getSocConsequenceCopy(result: SocNightShiftResult): SocConsequen
     outcomeLabel: { en: "Contained, with cost", ar: "تم الاحتواء، بتكلفة" },
     headline: {
       en: "No real intrusion got through, but the shift wasn't clean.",
-      ar: "لم تنجح أي اختراق حقيقي، لكن المناوبة لم تكن مثالية.",
+      ar: "لم ينجح أي اختراق حقيقي، لكن المناوبة لم تكن مثالية.",
     },
     whatHappened: {
       en: result.fatigueCount > 0

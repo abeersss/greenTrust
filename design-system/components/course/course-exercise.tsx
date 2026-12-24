@@ -1,0 +1,158 @@
+"use client";
+
+import * as React from "react";
+import { CheckCircle2, Clock, Download, FlaskConical, Medal, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/lib/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics/track";
+import { downloadHref } from "@/lib/downloads";
+import { readProgress, saveProgress } from "@/lib/course/progress";
+import { COURSE_PATH } from "@/lib/course/dap-course";
+import { exerciseSlug, type Exercise } from "@/lib/course/exercises";
+
+/**
+ * One workbook exercise as a page: same goal, case material, steps,
+ * worksheet and discussion questions as the printed book. Entries stay in
+ * this browser and are never sent anywhere. The trainer holds the model
+ * answers; none are on this page.
+ */
+type L = "en" | "ar";
+const T = {
+  goal: { en: "Goal", ar: "الهدف" },
+  material: { en: "Case material", ar: "مادة الحالة" },
+  steps: { en: "Instructions", ar: "التعليمات" },
+  sheet: { en: "Worksheet", ar: "ورقة العمل" },
+  saved: { en: "Your entries are kept in this browser only. Your trainer reviews the answers with you.", ar: "تُحفظ إجاباتك في هذا المتصفح فقط، ويراجعها معك المدرب." },
+  discuss: { en: "Discuss with your team", ar: "ناقش مع مجموعتك" },
+  notes: { en: "My observations", ar: "ملاحظاتي" },
+  lab: { en: "Open the lab", ar: "افتح المختبر" },
+  pdf: { en: "Print version (PDF)", ar: "نسخة للطباعة (PDF)" },
+  done: { en: "Mark as done", ar: "أنهيت التمرين" },
+  isDone: { en: "Exercise done", ar: "التمرين مكتمل" },
+  points: { en: "points", ar: "نقطة" },
+  row: { en: "Row", ar: "الصف" },
+  nokeep: { en: "This browser is not keeping your entries. Copy them before you leave the page.", ar: "لا يحفظ هذا المتصفح إجاباتك. انسخها قبل مغادرة الصفحة." },
+} as const;
+
+export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; locale: L }) {
+  // The prefix is one that LabStorageScope clears when the account changes.
+  const key = `cyberabeer_challenge_course_dap_${exerciseSlug(x.id)}`;
+  const [v, setV] = React.useState<Record<string, string>>({});
+  const [done, setDone] = React.useState(false);
+  const [keeps, setKeeps] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      const s: unknown = JSON.parse(window.localStorage.getItem(key) ?? "{}");
+      if (s && typeof s === "object") setV(s as Record<string, string>);
+    } catch {
+      setKeeps(false);
+    }
+    setDone(Boolean(readProgress()[`done-${x.id}`]));
+  }, [key, x.id]);
+  function set(cell: string, text: string) {
+    const next = { ...v, [cell]: text };
+    setV(next);
+    try {
+      window.localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      setKeeps(false);
+    }
+  }
+  const field = "block w-full resize-y rounded-md border border-border-strong bg-surface px-3 py-2 text-base text-text-primary outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 tablet:text-sm";
+  const wide = x.columns.length > 5;
+  return (
+    <div className="space-y-9">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-text-secondary">
+        <span className="flex items-center gap-2"><Users className="h-4 w-4 text-primary" aria-hidden="true" />{x.kind[locale]}</span>
+        <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-primary" aria-hidden="true" />{x.duration[locale]}</span>
+        <span className="flex items-center gap-2"><Medal className="h-4 w-4 text-primary" aria-hidden="true" />{x.points} {T.points[locale]}</span>
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        {x.lab && (
+          <Button asChild size="lg">
+            <Link href={x.lab} onClick={() => trackEvent("course_lab_opened", { lab: x.lab!, day: x.day, locale })}>
+              <FlaskConical className="h-4 w-4" aria-hidden="true" />{T.lab[locale]}
+            </Link>
+          </Button>
+        )}
+        <Button asChild size="lg" variant="outline">
+          <a href={downloadHref({ file: `CyberAbeer_Day${x.day}_Exercises_${locale.toUpperCase()}_v1.0.pdf` }, locale, `/${locale}${COURSE_PATH}/${exerciseSlug(x.id)}`)}>
+            <Download className="h-4 w-4" aria-hidden="true" />{T.pdf[locale]}
+          </a>
+        </Button>
+      </div>
+
+      <div className={cn("grid gap-6", x.material && "desktop:grid-cols-2")}>
+        <section>
+          <h2 className="font-display text-xl font-semibold">{T.steps[locale]}</h2>
+          <ol className="mt-3 space-y-3">
+            {x.steps.map((s, i) => (
+              <li key={s.en} className="flex gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-text-on-primary" aria-hidden="true">{i + 1}</span>
+                <span className="pt-0.5">{s[locale]}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+        {x.material && (
+          <section className="rounded-card bg-surface-tint p-6">
+            <h2 className="font-display text-xl font-semibold">{T.material[locale]}</h2>
+            <p className="mt-3 whitespace-pre-line leading-loose text-text-primary">{x.material[locale]}</p>
+          </section>
+        )}
+      </div>
+
+      <section>
+        <h2 className="font-display text-xl font-semibold">{T.sheet[locale]}</h2>
+        <p className="mb-4 mt-1 text-sm text-text-muted">{T.saved[locale]}</p>
+        {!keeps && <p role="alert" className="mb-4 text-sm font-medium text-danger-600">{T.nokeep[locale]}</p>}
+        <div className="tablet:overflow-x-auto tablet:rounded-card tablet:border tablet:border-border">
+          <table className={cn("block w-full text-start tablet:table", wide && "tablet:min-w-[60rem]")}>
+            <thead className="hidden bg-[#071426] text-white tablet:table-header-group">
+              <tr>{x.columns.map((c) => <th key={c.en} scope="col" className="px-3 py-3 text-start text-sm font-semibold">{c[locale]}</th>)}</tr>
+            </thead>
+            <tbody className="block space-y-4 tablet:table-row-group tablet:space-y-0">
+              {x.rows.map((r, i) => (
+                <tr key={i} className="block space-y-3 rounded-card border border-border p-4 align-top tablet:table-row tablet:border-0 tablet:border-t tablet:p-0">
+                  {r.map((cell, j) => {
+                    const col = x.columns[j]![locale];
+                    return (
+                      <td key={j} className={cn("block tablet:table-cell tablet:p-2 tablet:align-top", cell && "tablet:min-w-[12rem] tablet:max-w-[22rem] tablet:px-3 tablet:py-3")}>
+                        {cell ? (
+                          <span className={cn("block text-sm font-semibold", j > 0 && "break-all font-mono text-xs font-normal")} dir={j > 0 ? "ltr" : undefined}>{cell[locale]}</span>
+                        ) : (
+                          <label className="block">
+                            <span className="mb-1 block text-xs font-medium text-text-muted tablet:sr-only">{col}<span className="sr-only"> · {T.row[locale]} {i + 1}</span></span>
+                            <textarea rows={wide || x.rows.length > 9 ? 1 : 2} dir="auto" maxLength={2000} value={v[`${i}-${j}`] ?? ""} onChange={(e) => set(`${i}-${j}`, e.target.value)} className={field} />
+                          </label>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="max-w-3xl">
+        <h2 className="font-display text-xl font-semibold">{T.discuss[locale]}</h2>
+        <ul className="mt-3 list-disc space-y-2 ps-5">{x.discuss.map((q) => <li key={q.en}>{q[locale]}</li>)}</ul>
+        <label className="mt-5 block">
+          <span className="mb-1.5 block text-sm font-semibold">{T.notes[locale]}</span>
+          <textarea rows={3} dir="auto" maxLength={4000} value={v.notes ?? ""} onChange={(e) => set("notes", e.target.value)} className={field} />
+        </label>
+        {done ? (
+          <p role="status" className="mt-6 flex items-center gap-2 font-semibold text-success-600"><CheckCircle2 className="h-5 w-5" aria-hidden="true" />{T.isDone[locale]}</p>
+        ) : (
+          <Button type="button" size="lg" className="mt-6" onClick={() => { saveProgress(`done-${x.id}`, 1); setDone(true); trackEvent("course_exercise_done", { exercise: x.id, locale }); }}>
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />{T.done[locale]}
+          </Button>
+        )}
+      </section>
+    </div>
+  );
+}

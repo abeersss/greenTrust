@@ -47,25 +47,25 @@ export const DATA_ASSETS: DataAsset[] = [
     title: { en: "Quarterly customer feedback export flagged for review", ar: "تصدير ربع سنوي لآراء العملاء تم تمييزه للمراجعة" },
     summary: {
       en: "A CSV of open-ended product feedback comments was exported from the support platform and dropped into a shared marketing drive that the whole company can view.",
-      ar: "تم تصدير ملف CSV يحتوي على تعليقات مفتوحة حول المنتج من منصة الدعم، ووُضع في مجلد تسويقي مشترك يمكن ليملعع موظفي الشركة الطلاظ عليه.",
+      ar: "صُدِّر ملف CSV يحتوي على تعليقات مفتوحة حول المنتج من منصة الدعم، ووُضع في مجلد تسويقي مشترك يمكن لجميع موظفي الشركة الاطلاع عليه.",
     },
     apparentSensitivity: "internal",
     groundTruth: "needs_lockdown",
     clues: [
       {
         id: "feedback_export_access",
-        action: { en: "Check who can access the drive", ar: "تحقق من صلاحيات الوصول إلى المجلد" },
+        action: { en: "Check who can access the drive", ar: "تحقق ممن يستطيع الوصول إلى المجلد" },
         reveal: {
           en: "The folder inherits 'view' access for every employee in the company, including contractors, with no expiration.",
-          ar: "يرث المجلد صلاحية 'عرض' لمجلع موظفي الشركة، بمن فيهم المتعاقدون، دون أي تاريخ انتهاء.",
+          ar: "يمنح المجلد صلاحية 'عرض' موروثة لجميع موظفي الشركة، بمن فيهم المتعاقدون، دون أي تاريخ انتهاء.",
         },
       },
       {
         id: "feedback_export_content",
-        action: { en: "Sample the file's free-text fields", ar: "تحقق من عيّنة من حقول النص الحر في الملف" },
+        action: { en: "Sample the file's free-text fields", ar: "افحص عيّنة من حقول النص الحر في الملف" },
         reveal: {
           en: "Row 482 is a forwarded support transcript in which a customer pasted their full card number and CVV while describing a failed charge.",
-          ar: "يحتوي السطر 482 على نسخة من محادثة دعم أعاد فيها أحد العملاء لصق رقم بطاقته الكامل ورمز التحقق (CVV) أثناء وصف عملية دفع فاشلة.",
+          ar: "يحتوي السطر 482 على محادثة دعم مُعاد توجيهها، لصق فيها أحد العملاء رقم بطاقته الكامل ورمز التحقق (CVV) أثناء وصف عملية دفع فاشلة.",
         },
       },
     ],
@@ -94,7 +94,7 @@ export const DATA_ASSETS: DataAsset[] = [
         action: { en: "Check the storage's encryption status", ar: "تحقق من حالة تشفير وحدة التخزين" },
         reveal: {
           en: "Volume-level encryption was independently verified during last year's SOC 2 audit, with keys held by a separate custodian team.",
-          ar: "تم التحقق بشكل مستقل من التشفير على مستوى وحدة التخزين خلال تدقيق SOC 2 للعام الماضي، وتُدار مفاتيحه من قبل فريق أمين منفصل.",
+          ar: "تحقق مدقق مستقل من التشفير على مستوى وحدة التخزين خلال تدقيق SOC 2 العام الماضي، ويحتفظ بالمفاتيح فريق منفصل مختص بحفظها.",
         },
       },
     ],
@@ -123,7 +123,7 @@ export const DATA_ASSETS: DataAsset[] = [
         action: { en: "Sample the largest file in the bucket", ar: "افحص عيّنة من أكبر ملف في الحاوية" },
         reveal: {
           en: "The file is an unredacted nightly copy of the production customer table, including national ID numbers, matching last month's live export.",
-          ar: "الملف نسخة ليلية غير مُنقّحة من جدول عملاء الإنتاج، وتطابق تصدير الإنتاج الفعلي للشهر الماضي.",
+          ar: "الملف نسخة ليلية غير منقّحة من جدول عملاء بيئة الإنتاج، تتضمن أرقام الهويات الوطنية، وتطابق التصدير الفعلي للشهر الماضي.",
         },
       },
     ],
@@ -134,7 +134,7 @@ export const DATA_ASSETS: DataAsset[] = [
     title: { en: "New-hire onboarding folder shared with all people managers", ar: "مجلد إعداد الموظفين الجدد مشارك مع جميع مديري الفرق" },
     summary: {
       en: "The folder holds signed offer letters and government ID copies collected during onboarding, shared with everyone on a manager distribution list.",
-      ar: "يحتوي المجلد على خطابات العرض الموقّعة ونسخ من الهويات الحكومية التي تُجمع أثناء الإعدادون، وهب مشارك مع الجميع ضمن قائمة توزيع المديرين.",
+      ar: "يحتوي المجلد على خطابات العرض الموقّعة ونسخ من الهويات الحكومية التي تُجمع أثناء إعداد الموظفين الجدد، وهو مشارك مع كل من في قائمة توزيع المديرين.",
     },
     apparentSensitivity: "confidential",
     groundTruth: "needs_lockdown",
@@ -144,7 +144,7 @@ export const DATA_ASSETS: DataAsset[] = [
         action: { en: "Check how the sharing list is maintained", ar: "تحقق من كيفية إدارة قائمة المشاركة" },
         reveal: {
           en: "Access is granted through a static distribution group named 'All-Managers-2019' that has never been reviewed since it was created.",
-          ar: "يُم٠ح الوصول عبر مجموعة توزيع ثابتة باسم 'All-Managers-2019' لم تُراج٘�e منذ إنشائها.",
+          ar: "يُمنح الوصول عبر مجموعة توزيع ثابتة باسم 'All-Managers-2019' لم تُراجَع منذ إنشائها.",
         },
       },
       {
@@ -160,7 +160,7 @@ export const DATA_ASSETS: DataAsset[] = [
   {
     id: "survey_export",
     source: { en: "Marketing - discontinued product survey", ar: "التسويق - استبيان منتج متوقف" },
-    title: { en: "Three-year-old customer satisfaction survey results", ar: "نتائج استبيان رضا العملاء منذ ثلاث سنوات" },
+    title: { en: "Three-year-old customer satisfaction survey results", ar: "نتائج استبيان رضا العملاء قبل ثلاث سنوات" },
     summary: {
       en: "A spreadsheet of survey results from a product line that was discontinued two years ago is still sitting in a shared drive.",
       ar: "لا يزال جدول بيانات لنتائج استبيان من خط منتج تم إيقافه قبل عامين موجودًا في مجلد مشترك.",
@@ -173,7 +173,7 @@ export const DATA_ASSETS: DataAsset[] = [
         action: { en: "Check the vendor data processing agreement", ar: "تحقق من اتفاقية معالجة البيانات مع المزوّد" },
         reveal: {
           en: "The agreement on file states individual responses are deleted after 90 days; only regional aggregates are delivered to the company.",
-          ar: "تنص الاتفاقية المسجَّلة على حذف الردود الفردية بعف 90 يومًا، ولا تُسلَّم للشركة سوى مجاميع إقليمية.",
+          ar: "تنص الاتفاقية المسجَّلة على حذف الردود الفردية بعد 90 يومًا، ولا تُسلَّم للشركة سوى مجاميع إقليمية.",
         },
       },
       {
@@ -278,7 +278,7 @@ export function getDataGuardianConsequenceCopy(result: DataGuardianResult): Data
       },
       whyItMattered: {
         en: "An unrestricted asset holding real personal or payment data is a live liability the moment anyone with access decides to misuse it, or the moment a breach elsewhere gives an attacker a path to it.",
-        ar: "الأصل غير المقيَّد الذي يحمل بيانات شخصية أو مالية حقيقية هو مسؤولية قائمة فور أن يقرر أي شخص لديه صلاحية وصول إساءة استخدامها، أو فور أن يمنح اختراق آخر مهاجمًا طريقًا إليه.",
+        ar: "الأصل غير المقيَّد الذي يحمل بيانات شخصية أو بيانات دفع حقيقية خطر قائم منذ اللحظة التي يقرر فيها أي شخص لديه صلاحية وصول إساءة استخدامه، أو التي يمنح فيها اختراق آخر مهاجمًا طريقًا إليه.",
       },
       keyDecision: {
         en: "The assets worth spending audit time on were the ones whose name or folder made them sound boring, not the ones whose label already said 'legal' or 'HR'.",
@@ -303,7 +303,7 @@ export function getDataGuardianConsequenceCopy(result: DataGuardianResult): Data
       },
       keyDecision: {
         en: "Spending the limited audit budget on the assets whose surface label was the most misleading, rather than the ones that simply sounded the most alarming, is what separated this audit.",
-        ar: "إنفاق ميزانية التدقيق المحدودة على الأصول التي كان تصنيفها الظاهري الأكثر تضليلًا، بدلًا من تلك التي يحمل تصنيفها بالفعل كلمة 'قانوني' أو 'موارد بشرية'.",
+        ar: "ما ميّز هذا التدقيق هو إنفاق ميزانيته المحدودة على الأصول ذات التصنيف الظاهري الأكثر تضليلًا، لا على الأصول التي بدت الأكثر إثارة للقلق.",
       },
     };
   }
@@ -311,20 +311,20 @@ export function getDataGuardianConsequenceCopy(result: DataGuardianResult): Data
     outcomeLabel: { en: "Protected, with friction", ar: "محمي، مع بعض الاحتكاك" },
     headline: {
       en: "No genuinely sensitive data was left exposed, but the audit wasn't clean.",
-      ar: "لم تُترك أي بيانات حساسة فعليًا مكشوفة لكن التدقيق لم يكن مثاليًا.",
+      ar: "لم تُترك أي بيانات حساسة فعليًا مكشوفة، لكن التدقيق لم يكن مثاليًا.",
     },
     whatHappened: result.frictionCount > 0
       ? {
           en: "At least one already-safe asset was restricted anyway, adding unnecessary access friction for the team that legitimately needed it.",
-          ar: "تم تقييد أصل واحد كان آمنًا بالفعل على أية حالة آخرى، مص ظوة اصلياٍ محليا.",
+          ar: "قُيّد أصل واحد على الأقل رغم أنه كان آمنًا بالفعل، مما أضاف عائقًا غير ضروري أمام الفريق الذي يحتاج إلى الوصول إليه بشكل مشروع.",
         }
       : {
           en: "At least one asset was left on 'monitor access' instead of being resolved with a clear decision.",
-          ar: "تم ترك أصل واحد على أقل في وضع 'مراقبة الوصول' بدلًا من حسمه بقرار واضح.",
+          ar: "تُرك أصل واحد على الأقل في وضع 'مراقبة الوصول' بدلًا من حسمه بقرار واضح.",
         },
     whyItMattered: {
       en: "Nobody's data was exposed tonight, but repeated unnecessary lockdowns or repeated indecision both erode the same thing: how much the rest of the company trusts the data classification process.",
-      ar: "لم تتعرض بيانات أي شخص للكشف الليلة، لكن التقييد غير الضروري المتكرر أي التردد المتكرر كلاهما يُضعف الشيء نفسه: مدى ثقة بقية الشركة بعملية تصنيف البيانات.",
+      ar: "لم تتعرض بيانات أي شخص للكشف الليلة، لكن تكرار التقييد غير الضروري وتكرار التردد يُضعفان الشيء نفسه: مدى ثقة بقية الشركة بعملية تصنيف البيانات.",
     },
     keyDecision: {
       en: "A 'monitor access' call is a legitimate response under real uncertainty, but it should be the exception used when audit budget ran out, not the default for every ambiguous asset.",
