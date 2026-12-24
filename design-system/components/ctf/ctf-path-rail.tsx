@@ -79,16 +79,22 @@ export function CtfPathRail({
       <h2 className="text-center font-display text-lg font-bold text-text-primary">{pick(copy.heading, locale)}</h2>
       <p className="mx-auto mt-1 max-w-md text-center text-sm text-text-secondary">{pick(copy.subheading, locale)}</p>
 
-      <ol className="mt-8 flex flex-col gap-0 tablet:flex-row tablet:items-start tablet:justify-between">
+      {/* Layout fix (2026-12-24, CEO screenshot): on phones each step used
+          to be a flex ROW, so the connector stroke floated beside the
+          circle instead of joining it to the next one. Phones now get a
+          vertical timeline (circle + title side by side, a stroke under
+          each circle's centre); from 1024px the horizontal rail (at
+          tablet widths it was too narrow for its connector strokes). */}
+      <ol className="mx-auto mt-8 flex w-full max-w-xs flex-col desktop:max-w-none desktop:flex-row desktop:items-start desktop:justify-between">
         {nodes.map((node, i) => {
           const CategoryIcon = CATEGORY_ICON[node.category];
           const isLastChallenge = i === nodes.length - 1;
           return (
-            <li key={node.key} className="flex flex-1 tablet:flex-col tablet:items-center">
-              <div className="flex flex-col items-center tablet:contents">
+            <li key={node.key} className="flex flex-col desktop:flex-1 desktop:flex-row desktop:items-start">
+              <div className="desktop:w-[5.5rem] desktop:shrink-0">
                 <Link
                   href={`/labs/ctf/${node.slug}`}
-                  className="group flex flex-col items-center gap-1.5 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="group flex items-center gap-3 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary desktop:flex-col desktop:gap-1.5"
                   title={node.title}
                 >
                   <span
@@ -104,7 +110,11 @@ export function CtfPathRail({
                       <CategoryIcon className="h-4 w-4" aria-hidden="true" />
                     )}
                   </span>
-                  <span className="max-w-[5.5rem] text-center text-[11px] font-medium leading-tight text-text-secondary group-hover:text-primary">
+                  <span
+                    className={`text-start text-sm font-semibold leading-snug text-text-primary group-hover:text-primary desktop:max-w-[5.5rem] desktop:text-center desktop:text-[11px] desktop:font-medium desktop:leading-tight desktop:text-text-secondary ${
+                      locale === "ar" ? "font-display" : ""
+                    }`}
+                  >
                     {node.title}
                   </span>
                 </Link>
@@ -114,11 +124,11 @@ export function CtfPathRail({
                   grows to fill the gap between nodes on tablet+ (row
                   layout). Pure Tailwind, deliberately no inline style:
                   an earlier version set width/height via inline style,
-                  which always wins the cascade over the tablet:h-0.5/
-                  tablet:flex-1 utilities below and silently broke the
+                  which always wins the cascade over the desktop:h-0.5/
+                  desktop:flex-1 utilities below and silently broke the
                   horizontal line at desktop widths. */}
               <div
-                className={`mx-auto my-1 h-6 w-0.5 shrink-0 tablet:mx-0 tablet:mb-6 tablet:mt-5 tablet:h-0.5 tablet:w-auto tablet:flex-1 ${
+                className={`my-0.5 ms-[23px] h-5 w-0.5 shrink-0 rounded-full desktop:mx-1 desktop:my-0 desktop:mt-[23px] desktop:h-0.5 desktop:w-auto desktop:flex-1 ${
                   node.complete ? "bg-success-500" : "bg-border"
                 }`}
                 aria-hidden="true"
@@ -128,28 +138,28 @@ export function CtfPathRail({
         })}
 
         {/* Certificate node -- the 7th stop on the path */}
-        <li className="flex flex-col items-center">
+        <li className="flex flex-col desktop:w-[5.5rem] desktop:shrink-0 desktop:items-center">
           {allComplete && certificateReference ? (
             <Link
               href={`/certificate/${certificateReference}`}
-              className="group flex flex-col items-center gap-1.5 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group flex items-center gap-3 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary desktop:flex-col desktop:gap-1.5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-yellow-500 bg-gradient-to-br from-yellow-300 via-yellow-500 to-yellow-600 text-yellow-900 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 desktop:h-11 desktop:w-11 items-center justify-center rounded-full border-2 border-yellow-500 bg-gradient-to-br from-yellow-300 via-yellow-500 to-yellow-600 text-yellow-900 shadow-sm">
                 <Award className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="max-w-[6rem] text-center text-[11px] font-semibold leading-tight text-primary">
+              <span className="text-start text-sm font-bold leading-snug text-primary desktop:max-w-[6rem] desktop:text-center desktop:text-[11px] desktop:font-semibold desktop:leading-tight">
                 {pick(copy.certificateNode, locale)}
               </span>
             </Link>
           ) : allComplete ? (
             <Link
               href="/labs/ctf/certificate"
-              className="group flex flex-col items-center gap-1.5 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group flex items-center gap-3 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary desktop:flex-col desktop:gap-1.5"
             >
-              <span className="flex h-11 w-11 shrink-0 animate-pulse items-center justify-center rounded-full border-2 border-yellow-500 bg-gradient-to-br from-yellow-300 via-yellow-500 to-yellow-600 text-yellow-900 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 desktop:h-11 desktop:w-11 animate-pulse items-center justify-center rounded-full border-2 border-yellow-500 bg-gradient-to-br from-yellow-300 via-yellow-500 to-yellow-600 text-yellow-900 shadow-sm">
                 <Award className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="max-w-[6rem] text-center text-[11px] font-semibold leading-tight text-primary">
+              <span className="text-start text-sm font-bold leading-snug text-primary desktop:max-w-[6rem] desktop:text-center desktop:text-[11px] desktop:font-semibold desktop:leading-tight">
                 {pick(copy.certificateNode, locale)}
               </span>
             </Link>
@@ -166,13 +176,13 @@ export function CtfPathRail({
                is never a dead end. */
             <Link
               href="/labs/ctf/certificate"
-              className="group flex flex-col items-center gap-1.5 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group flex items-center gap-3 rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary desktop:flex-col desktop:gap-1.5"
               title={pick(copy.certificateLockedHint, locale)}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-border-strong bg-surface text-text-muted transition-colors group-hover:border-primary group-hover:text-primary">
+              <span className="flex h-10 w-10 shrink-0 desktop:h-11 desktop:w-11 items-center justify-center rounded-full border-2 border-dashed border-border-strong bg-surface text-text-muted transition-colors group-hover:border-primary group-hover:text-primary">
                 <Lock className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="max-w-[6rem] text-center text-[11px] font-medium leading-tight text-text-muted group-hover:text-primary">
+              <span className="text-start text-sm font-semibold leading-snug text-text-muted group-hover:text-primary desktop:max-w-[6rem] desktop:text-center desktop:text-[11px] desktop:font-medium desktop:leading-tight">
                 {pick(copy.certificateNode, locale)}
               </span>
             </Link>

@@ -38,8 +38,11 @@ const tajawal = Tajawal({
   variable: "--font-arabic-body",
   display: "swap",
 });
+// Cairo also loads its Latin glyphs (2026-12-24) so Latin words inside
+// Arabic titles ("CTF", "CyberAbeer", "AI") match the Arabic letters
+// instead of falling back to Arial.
 const cairo = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["600", "700", "800"],
   variable: "--font-arabic-display",
   display: "swap",

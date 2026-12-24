@@ -71,6 +71,13 @@
       color var(--duration-base) var(--ease-standard);
   }
 
+  /* 2026-12-24 (CEO request): every Arabic heading uses the brand title
+     font Cairo, not only the ones that carry the font-display class.
+     Code-style headings (font-mono) keep their monospace font. */
+  [lang="ar"] :is(h1, h2, h3, h4, h5, h6):not(.font-mono) {
+    font-family: var(--font-arabic-display);
+  }
+
   /* Visible focus ring everywhere, mouse users excluded via :focus-visible
      — WCAG 2.2 SC 2.4.11/2.4.13 (focus not obscured / focus appearance). */
   :focus-visible {
