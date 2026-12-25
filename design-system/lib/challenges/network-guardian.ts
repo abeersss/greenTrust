@@ -71,8 +71,8 @@ export const NETWORK_GUARDIAN_NODES: NetworkNode[] = [
     isOrigin: true,
     label: { en: "Internet", ar: "الإنترنت" },
     description: {
-      en: "The public internet. Anyone, anywhere — including attackers — starts here.",
-      ar: "الإنترنت العام. أي شخص، من أي مكان — بما في ذلك المهاجمون — يبدأ من هنا.",
+      en: "The public internet. Anyone, anywhere, including attackers, starts here.",
+      ar: "الإنترنت العام. أي شخص، من أي مكان، بما في ذلك المهاجمون، يبدأ من هنا.",
     },
   },
   {
@@ -87,8 +87,8 @@ export const NETWORK_GUARDIAN_NODES: NetworkNode[] = [
     id: "web_server",
     label: { en: "Public Web Server", ar: "خادم الويب العام" },
     description: {
-      en: "Hosts your public website. One of two independent routes into the network — must stay reachable by design.",
-      ar: "يستضيف موقعك العام. أحد مسارين مستقلين إلى الشبكة — يجب أن يبقى متاحًا وفقًا للتصميم.",
+      en: "Hosts your public website. One of two independent routes into the network, must stay reachable by design.",
+      ar: "يستضيف موقعك العام. أحد مسارين مستقلين إلى الشبكة، يجب أن يبقى متاحًا وفقًا للتصميم.",
     },
   },
   {
@@ -112,8 +112,8 @@ export const NETWORK_GUARDIAN_NODES: NetworkNode[] = [
     id: "workstations",
     label: { en: "Employee Workstations", ar: "أجهزة الموظفين" },
     description: {
-      en: "Everyday laptops and desktops used by staff. The other independent route in — usually via phishing.",
-      ar: "أجهزة الكمبيوتر المحمولة والمكتبية اليومية التي يستخدمها الموظفون. المسار المستقل الآخر — عادةً عبر التصيد.",
+      en: "Everyday laptops and desktops used by staff. The other independent route in, usually via phishing.",
+      ar: "أجهزة الكمبيوتر المحمولة والمكتبية اليومية التي يستخدمها الموظفون. المسار المستقل الآخر، عادةً عبر التصيد.",
     },
   },
   {
@@ -144,8 +144,8 @@ export const NETWORK_GUARDIAN_NODES: NetworkNode[] = [
     id: "remote_users",
     label: { en: "Remote Employees", ar: "الموظفون عن بُعد" },
     description: {
-      en: "Staff working from home or on the road. Reachable from the internet the same as anyone — that part can't be blocked.",
-      ar: "موظفون يعملون من المنزل أو أثناء التنقل. يمكن الوصول إليهم من الإنترنت مثل أي شخص — هذا الجزء لا يمكن حظره.",
+      en: "Staff working from home or on the road. Reachable from the internet the same as anyone, that part can't be blocked.",
+      ar: "موظفون يعملون من المنزل أو أثناء التنقل. يمكن الوصول إليهم من الإنترنت مثل أي شخص، هذا الجزء لا يمكن حظره.",
     },
   },
   {
@@ -316,8 +316,8 @@ export const NETWORK_GUARDIAN_MISSIONS: MissionDefinition[] = [
     order: 1,
     title: { en: "Mission 1: Basic Perimeter Defense", ar: "المهمة 1: الدفاع الأساسي عن المحيط" },
     briefing: {
-      en: "A red-team penetration test begins in ten minutes. Your public web server and employee workstations are both reachable from the open internet, and both lead to the customer database. You only have two control slots — not enough to place every option below. Study the network, then decide which two controls actually close both routes in.",
-      ar: "يبدأ اختبار اختراق من فريق أحمر خلال عشر دقائق. خادم الويب العام وأجهزة الموظفين كلاهما متاح من الإنترنت المفتوح، وكلاهما يقود إلى قاعدة بيانات العملاء. لديك فتحتا ضوابط فقط — لا تكفيان لوضع كل الخيارات أدناه. ادرس الشبكة، ثم قرّر أي ضابطين يُغلقان المسارين فعليًا.",
+      en: "A red-team penetration test begins in ten minutes. Your public web server and employee workstations are both reachable from the open internet, and both lead to the customer database. You only have two control slots, not enough to place every option below. Study the network, then decide which two controls actually close both routes in.",
+      ar: "يبدأ اختبار اختراق من فريق أحمر خلال عشر دقائق. خادم الويب العام وأجهزة الموظفين كلاهما متاح من الإنترنت المفتوح، وكلاهما يقود إلى قاعدة بيانات العملاء. لديك فتحتا ضوابط فقط، لا تكفيان لوضع كل الخيارات أدناه. ادرس الشبكة، ثم قرّر أي ضابطين يُغلقان المسارين فعليًا.",
     },
     nodeIds: ["internet", "web_server", "workstations", "database_server"],
     edges: [
@@ -330,12 +330,12 @@ export const NETWORK_GUARDIAN_MISSIONS: MissionDefinition[] = [
     controlBudget: 2,
     crownJewel: "database_server",
     hint1: {
-      en: "This network has two separate ways in: through the public website, and through an employee's workstation. Each route needs its own control — one from each.",
-      ar: "لهذه الشبكة طريقان منفصلان للدخول: عبر الموقع العام، وعبر جهاز أحد الموظفين. كل مسار يحتاج ضابطه الخاص — واحد من كل مسار.",
+      en: "This network has two separate ways in: through the public website, and through an employee's workstation. Each route needs its own control, one from each.",
+      ar: "لهذه الشبكة طريقان منفصلان للدخول: عبر الموقع العام، وعبر جهاز أحد الموظفين. كل مسار يحتاج ضابطه الخاص، واحد من كل مسار.",
     },
     hint2: {
-      en: "You only have two slots and there are two routes — so you cannot afford to place two controls on the same route. Placing a control at the very first hop of a route protects more than placing it right before the database.",
-      ar: "لديك فتحتان فقط وهناك مساران — فلا يمكنك تحمّل وضع ضابطين على نفس المسار. وضع الضابط عند أول نقطة في المسار يحمي أكثر من وضعه مباشرة قبل قاعدة البيانات.",
+      en: "You only have two slots and there are two routes, so you cannot afford to place two controls on the same route. Placing a control at the very first hop of a route protects more than placing it right before the database.",
+      ar: "لديك فتحتان فقط وهناك مساران، فلا يمكنك تحمّل وضع ضابطين على نفس المسار. وضع الضابط عند أول نقطة في المسار يحمي أكثر من وضعه مباشرة قبل قاعدة البيانات.",
     },
   },
   {
@@ -343,8 +343,8 @@ export const NETWORK_GUARDIAN_MISSIONS: MissionDefinition[] = [
     order: 2,
     title: { en: "Mission 2: Segment the Internal Network", ar: "المهمة 2: تقسيم الشبكة الداخلية" },
     briefing: {
-      en: "The perimeter held, but the network behind it has two more independent routes to the same database: one through the web application tier, and one through employee workstations and the identity server that controls every login. A phishing email is about to land. You have three control slots for six available controls — trace both routes before you commit them.",
-      ar: "صمد المحيط، لكن الشبكة خلفه فيها مساران مستقلان آخران إلى نفس قاعدة البيانات: أحدهما عبر طبقة تطبيق الويب، والآخر عبر أجهزة الموظفين وخادم الهوية الذي يتحكم بكل تسجيل دخول. رسالة تصيد على وشك الوصول. لديك ثلاث فتحات ضوابط من أصل ستة خيارات متاحة — تتبّع المسارين قبل أن تلتزم بها.",
+      en: "The perimeter held, but the network behind it has two more independent routes to the same database: one through the web application tier, and one through employee workstations and the identity server that controls every login. A phishing email is about to land. You have three control slots for six available controls, trace both routes before you commit them.",
+      ar: "صمد المحيط، لكن الشبكة خلفه فيها مساران مستقلان آخران إلى نفس قاعدة البيانات: أحدهما عبر طبقة تطبيق الويب، والآخر عبر أجهزة الموظفين وخادم الهوية الذي يتحكم بكل تسجيل دخول. رسالة تصيد على وشك الوصول. لديك ثلاث فتحات ضوابط من أصل ستة خيارات متاحة، تتبّع المسارين قبل أن تلتزم بها.",
     },
     nodeIds: ["internet", "web_server", "app_server", "database_server", "workstations", "file_server", "identity_server"],
     edges: [
@@ -364,8 +364,8 @@ export const NETWORK_GUARDIAN_MISSIONS: MissionDefinition[] = [
       ar: "لهذه الشبكة مساران مستقلان إلى قاعدة البيانات: عبر تطبيق الويب (خادم الويب ← خادم التطبيقات ← قاعدة البيانات)، وعبر أجهزة الموظفين (الأجهزة ← خادم الهوية ← قاعدة البيانات). تتبّع كلًّا منهما على حدة.",
     },
     hint2: {
-      en: "The shared file server is not on either route to the database — it's a real system worth protecting if you have a spare slot, but never spend your only coverage for a route on it.",
-      ar: "خادم الملفات المشترك ليس على أي من المسارين إلى قاعدة البيانات — إنه نظام حقيقي يستحق الحماية إن توفرت فتحة إضافية، لكن لا تُنفق تغطيتك الوحيدة لأحد المسارين عليه أبدًا.",
+      en: "The shared file server is not on either route to the database, it's a real system worth protecting if you have a spare slot, but never spend your only coverage for a route on it.",
+      ar: "خادم الملفات المشترك ليس على أي من المسارين إلى قاعدة البيانات، إنه نظام حقيقي يستحق الحماية إن توفرت فتحة إضافية، لكن لا تُنفق تغطيتك الوحيدة لأحد المسارين عليه أبدًا.",
     },
   },
   {
@@ -393,8 +393,8 @@ export const NETWORK_GUARDIAN_MISSIONS: MissionDefinition[] = [
       ar: "الموظفون عن بُعد وحِمل العمل السحابي مساران منفصلان إلى قاعدة البيانات. تأمين سلسلة VPN لا يحمي الاتصال السحابي إطلاقًا، والعكس صحيح.",
     },
     hint2: {
-      en: "The remote-access route has three points where a control could sit before the database. Blocking the earliest one — right where the remote worker's connection first arrives — protects the most.",
-      ar: "لمسار الوصول عن بُعد ثلاث نقاط يمكن أن يقف فيها ضابط قبل قاعدة البيانات. حظر أقربها — عند وصول اتصال الموظف عن بُعد لأول مرة — يحمي أكثر ما يمكن.",
+      en: "The remote-access route has three points where a control could sit before the database. Blocking the earliest one, right where the remote worker's connection first arrives, protects the most.",
+      ar: "لمسار الوصول عن بُعد ثلاث نقاط يمكن أن يقف فيها ضابط قبل قاعدة البيانات. حظر أقربها، عند وصول اتصال الموظف عن بُعد لأول مرة، يحمي أكثر ما يمكن.",
     },
   },
 ];
@@ -570,12 +570,12 @@ const MISSION_CONSEQUENCE_COPY: Record<MissionId, Record<MissionOutcome, Omit<Ne
     secured: {
       headline: { en: "The pentest found nothing.", ar: "لم يجد اختبار الاختراق شيئًا." },
       whatHappened: {
-        en: "The red team tried both routes in — through the public website, and through an employee's workstation. Your two controls closed both, so neither route ever reached the database.",
-        ar: "جرّب الفريق الأحمر كلا المسارين — عبر الموقع العام، وعبر جهاز أحد الموظفين. أغلق ضابطاك كليهما، فلم يصل أي مسار إلى قاعدة البيانات.",
+        en: "The red team tried both routes in, through the public website, and through an employee's workstation. Your two controls closed both, so neither route ever reached the database.",
+        ar: "جرّب الفريق الأحمر كلا المسارين، عبر الموقع العام، وعبر جهاز أحد الموظفين. أغلق ضابطاك كليهما، فلم يصل أي مسار إلى قاعدة البيانات.",
       },
       whyItMattered: {
-        en: "You didn't have enough slots to defend everything — only enough to make two good choices. Covering both routes into the database, instead of reinforcing just one, is what kept it safe. Where you placed each control mattered too: blocking a route at its very first hop protects the node there as well, not just the database further down — that's part of why a clean solve scores higher than one that merely kept the database safe.",
-        ar: "لم يكن لديك فتحات كافية للدفاع عن كل شيء — فقط ما يكفي لاتخاذ قرارين جيدين. تغطية كلا المسارين إلى قاعدة البيانات، بدل تعزيز مسار واحد فقط، هي ما حافظ على أمانها. مكان وضع كل ضابط كان مهمًا أيضًا: حظر المسار عند أول نقطة فيه يحمي تلك النقطة أيضًا، لا قاعدة البيانات فقط في الأسفل — لهذا يحصل الحل النظيف على نتيجة أعلى من حل اكتفى بحماية قاعدة البيانات فقط.",
+        en: "You didn't have enough slots to defend everything, only enough to make two good choices. Covering both routes into the database, instead of reinforcing just one, is what kept it safe. Where you placed each control mattered too: blocking a route at its very first hop protects the node there as well, not just the database further down, that's part of why a clean solve scores higher than one that merely kept the database safe.",
+        ar: "لم يكن لديك فتحات كافية للدفاع عن كل شيء، فقط ما يكفي لاتخاذ قرارين جيدين. تغطية كلا المسارين إلى قاعدة البيانات، بدل تعزيز مسار واحد فقط، هي ما حافظ على أمانها. مكان وضع كل ضابط كان مهمًا أيضًا: حظر المسار عند أول نقطة فيه يحمي تلك النقطة أيضًا، لا قاعدة البيانات فقط في الأسفل، لهذا يحصل الحل النظيف على نتيجة أعلى من حل اكتفى بحماية قاعدة البيانات فقط.",
       },
       keyDecision: {
         en: "Two slots, two independent routes in: one control per route beats two controls stacked on the same route, every time.",
@@ -589,8 +589,8 @@ const MISSION_CONSEQUENCE_COPY: Record<MissionId, Record<MissionOutcome, Omit<Ne
         ar: "بقي مسار كامل واحد على الأقل إلى قاعدة البيانات دون أي تغطية. وجده الفريق الأحمر، وبمجرد تجاوزه لم يقف شيء آخر بينهم وبين قاعدة البيانات.",
       },
       whyItMattered: {
-        en: "A budget of two slots for two routes means each route needs exactly one control. Leaving a whole route unguarded — even while stacking both controls on the other — leaves the database exposed.",
-        ar: "ميزانية فتحتين لمسارين تعني أن كل مسار يحتاج ضابطًا واحدًا بالضبط. ترك مسار كامل بلا حماية — حتى مع وضع كلا الضابطين على المسار الآخر — يترك قاعدة البيانات مكشوفة.",
+        en: "A budget of two slots for two routes means each route needs exactly one control. Leaving a whole route unguarded, even while stacking both controls on the other, leaves the database exposed.",
+        ar: "ميزانية فتحتين لمسارين تعني أن كل مسار يحتاج ضابطًا واحدًا بالضبط. ترك مسار كامل بلا حماية، حتى مع وضع كلا الضابطين على المسار الآخر، يترك قاعدة البيانات مكشوفة.",
       },
       keyDecision: {
         en: "Check both routes into the database before you commit your two slots: the public website's route, and the employee workstation's route.",
@@ -600,25 +600,25 @@ const MISSION_CONSEQUENCE_COPY: Record<MissionId, Record<MissionOutcome, Omit<Ne
   },
   internal_segmentation: {
     secured: {
-      headline: { en: "The phishing email landed — and went nowhere.", ar: "وصلت رسالة التصيد — ولم تذهب لأي مكان." },
+      headline: { en: "The phishing email landed, and went nowhere.", ar: "وصلت رسالة التصيد، ولم تذهب لأي مكان." },
       whatHappened: {
-        en: "An employee clicked the link, exactly as planned — but every route from that click to the database was already closed. The web-tier route was covered, and so was the workstation-and-identity-server route.",
-        ar: "ضغط أحد الموظفين على الرابط، تمامًا كما هو مخطط — لكن كل مسار من تلك الضغطة إلى قاعدة البيانات كان مغلقًا بالفعل. مسار طبقة الويب كان مُغطّى، وكذلك مسار الأجهزة وخادم الهوية.",
+        en: "An employee clicked the link, exactly as planned, but every route from that click to the database was already closed. The web-tier route was covered, and so was the workstation-and-identity-server route.",
+        ar: "ضغط أحد الموظفين على الرابط، تمامًا كما هو مخطط، لكن كل مسار من تلك الضغطة إلى قاعدة البيانات كان مغلقًا بالفعل. مسار طبقة الويب كان مُغطّى، وكذلك مسار الأجهزة وخادم الهوية.",
       },
       whyItMattered: {
-        en: "This network has two independent routes to the database — through the web application, and through employee logins. Three slots was enough to cover both, with one to spare for extra depth.",
-        ar: "لهذه الشبكة مساران مستقلان إلى قاعدة البيانات — عبر تطبيق الويب، وعبر تسجيلات دخول الموظفين. كانت الفتحات الثلاث كافية لتغطية كليهما، مع فتحة إضافية لعمق أكبر.",
+        en: "This network has two independent routes to the database, through the web application, and through employee logins. Three slots was enough to cover both, with one to spare for extra depth.",
+        ar: "لهذه الشبكة مساران مستقلان إلى قاعدة البيانات، عبر تطبيق الويب، وعبر تسجيلات دخول الموظفين. كانت الفتحات الثلاث كافية لتغطية كليهما، مع فتحة إضافية لعمق أكبر.",
       },
       keyDecision: {
-        en: "Covering both routes into the database mattered more than exactly which control you used on each — several combinations work, as long as neither route is left open.",
-        ar: "تغطية كلا المسارين إلى قاعدة البيانات كانت أهم من الضابط المحدد المستخدم على كل منهما — عدة تركيبات تنجح، طالما لم يُترك أي مسار مفتوحًا.",
+        en: "Covering both routes into the database mattered more than exactly which control you used on each, several combinations work, as long as neither route is left open.",
+        ar: "تغطية كلا المسارين إلى قاعدة البيانات كانت أهم من الضابط المحدد المستخدم على كل منهما، عدة تركيبات تنجح، طالما لم يُترك أي مسار مفتوحًا.",
       },
     },
     breached: {
       headline: { en: "A route to the database was left wide open.", ar: "بقي مسار إلى قاعدة البيانات مفتوحًا على مصراعيه." },
       whatHappened: {
-        en: "One of the two routes into the database — either through the web application, or through the phished workstation and the identity server — was never covered. Nothing stopped the attacker once they were on it.",
-        ar: "أحد المسارين إلى قاعدة البيانات — إما عبر تطبيق الويب، أو عبر الجهاز المصاب بالتصيد وخادم الهوية — لم يُغطَّ أبدًا. لم يوقف شيء المهاجم بمجرد دخوله فيه.",
+        en: "One of the two routes into the database, either through the web application, or through the phished workstation and the identity server, was never covered. Nothing stopped the attacker once they were on it.",
+        ar: "أحد المسارين إلى قاعدة البيانات، إما عبر تطبيق الويب، أو عبر الجهاز المصاب بالتصيد وخادم الهوية، لم يُغطَّ أبدًا. لم يوقف شيء المهاجم بمجرد دخوله فيه.",
       },
       whyItMattered: {
         en: "With three slots for two independent routes, spending all of them reinforcing one route while leaving the other completely open is the fastest way to lose the database.",
@@ -632,33 +632,33 @@ const MISSION_CONSEQUENCE_COPY: Record<MissionId, Record<MissionOutcome, Omit<Ne
   },
   hybrid_cloud: {
     secured: {
-      headline: { en: "No perimeter — and still no breach.", ar: "لا محيط — ومع ذلك لا اختراق." },
+      headline: { en: "No perimeter, and still no breach.", ar: "لا محيط، ومع ذلك لا اختراق." },
       whatHappened: {
         en: "Both routes stayed closed: the remote-access chain through the VPN, and the cloud workload's connection back to the database. Neither offered a way through.",
         ar: "بقي المساران مغلقين: سلسلة الوصول عن بُعد عبر VPN، واتصال حِمل العمل السحابي إلى قاعدة البيانات. لم يوفّر أي منهما طريقًا للعبور.",
       },
       whyItMattered: {
-        en: "A hybrid network still has the same shape as any other in this arc: independent routes in that each need their own coverage. Remote access and cloud traffic don't get to share a control — each is its own route.",
-        ar: "الشبكة الهجينة لا تزال بنفس شكل أي شبكة أخرى في هذه السلسلة: مسارات مستقلة للدخول يحتاج كل منها تغطيته الخاصة. لا يمكن للوصول عن بُعد وحركة السحابة مشاركة ضابط واحد — كل منهما مساره الخاص.",
+        en: "A hybrid network still has the same shape as any other in this arc: independent routes in that each need their own coverage. Remote access and cloud traffic don't get to share a control, each is its own route.",
+        ar: "الشبكة الهجينة لا تزال بنفس شكل أي شبكة أخرى في هذه السلسلة: مسارات مستقلة للدخول يحتاج كل منها تغطيته الخاصة. لا يمكن للوصول عن بُعد وحركة السحابة مشاركة ضابط واحد، كل منهما مساره الخاص.",
       },
       keyDecision: {
-        en: "Treating VPN access and cloud traffic as two separate routes — not one — is what closed the network completely.",
-        ar: "التعامل مع الوصول عبر VPN وحركة السحابة كمسارين منفصلين — لا مسار واحد — هو ما أغلق الشبكة بالكامل.",
+        en: "Treating VPN access and cloud traffic as two separate routes, not one, is what closed the network completely.",
+        ar: "التعامل مع الوصول عبر VPN وحركة السحابة كمسارين منفصلين، لا مسار واحد، هو ما أغلق الشبكة بالكامل.",
       },
     },
     breached: {
       headline: { en: "The database was reachable from outside the office entirely.", ar: "قاعدة البيانات كانت متاحة بالكامل من خارج المكتب." },
       whatHappened: {
-        en: "One of the two routes — the remote-access chain, or the cloud workload's path back to the database — was left completely open. Whichever one it was, it led straight through to the database.",
-        ar: "أحد المسارين — سلسلة الوصول عن بُعد، أو مسار حِمل العمل السحابي إلى قاعدة البيانات — بقي مفتوحًا تمامًا. أيًّا كان، قاد مباشرة إلى قاعدة البيانات.",
+        en: "One of the two routes, the remote-access chain, or the cloud workload's path back to the database, was left completely open. Whichever one it was, it led straight through to the database.",
+        ar: "أحد المسارين، سلسلة الوصول عن بُعد، أو مسار حِمل العمل السحابي إلى قاعدة البيانات، بقي مفتوحًا تمامًا. أيًّا كان، قاد مباشرة إلى قاعدة البيانات.",
       },
       whyItMattered: {
         en: "Remote workers and cloud workloads look like separate problems, but they behave the same way here: each is an independent route to the database that needs its own dedicated control.",
         ar: "الموظفون عن بُعد والأحمال السحابية يبدوان مشكلتين منفصلتين، لكنهما يتصرفان بنفس الطريقة هنا: كل منهما مسار مستقل إلى قاعدة البيانات يحتاج ضابطه المخصص.",
       },
       keyDecision: {
-        en: "Check the VPN chain and the cloud connection separately — securing one gives you no protection on the other.",
-        ar: "افحص سلسلة VPN والاتصال السحابي بشكل منفصل — تأمين أحدهما لا يمنحك أي حماية على الآخر.",
+        en: "Check the VPN chain and the cloud connection separately, securing one gives you no protection on the other.",
+        ar: "افحص سلسلة VPN والاتصال السحابي بشكل منفصل، تأمين أحدهما لا يمنحك أي حماية على الآخر.",
       },
     },
   },

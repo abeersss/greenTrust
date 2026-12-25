@@ -199,7 +199,7 @@ export function LabsMascot({ book }: { book: Book | null }) {
           <p className="mt-1 text-xs leading-relaxed text-text-secondary">
             {locale === "ar"
               ? "رفيقك الورقي لمختبرات CyberAbeer، بتمارين عملية خطوة بخطوة."
-              : "The hands-on companion to these labs — work the exercises on paper too."}
+              : "The hands-on companion to these labs, work the exercises on paper too."}
           </p>
           <a
             href={book.amazonUrl}
@@ -253,7 +253,7 @@ export function LabsMascot({ book }: { book: Book | null }) {
           disablePictureInPicture
           disableRemotePlayback
           controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
-          title="CyberAbeer Labs mascot — created by Dr. Abeer Alshammari"
+          title="CyberAbeer Labs mascot, created by Dr. Abeer Alshammari"
           aria-hidden="true"
           className="h-16 w-16 rounded-full border-2 border-border bg-surface object-cover shadow-lg tablet:h-20 tablet:w-20 [&::-webkit-media-controls-picture-in-picture-button]:hidden [&::-webkit-media-controls]:hidden"
         />

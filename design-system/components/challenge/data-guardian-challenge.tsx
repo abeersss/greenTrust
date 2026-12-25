@@ -41,9 +41,9 @@ const DECISION_ICON: Record<Decision, React.ReactNode> = {
 const COPY = {
   caseIdLabel: { en: "SCENARIO", ar: "السيناريو" },
   beginShift: { en: "BEGIN AUDIT", ar: "ابدأ التدقيق" },
-  missionTitle: { en: "CyberAbeer Decision Labs™ — Data Guardian™", ar: "CyberAbeer Decision Labs™ — حارس البيانات™" },
+  missionTitle: { en: "CyberAbeer Decision Labs™: Data Guardian™", ar: "CyberAbeer Decision Labs™: حارس البيانات™" },
   briefingBody: {
-    en: "You've been asked to audit five data assets flagged in this week's routine review. You only have enough time to fully investigate some of them — the rest you'll have to classify with whatever you already know. Restrict what's genuinely exposed, leave well-protected data alone, and don't lock down access that people legitimately need.",
+    en: "You've been asked to audit five data assets flagged in this week's routine review. You only have enough time to fully investigate some of them, the rest you'll have to classify with whatever you already know. Restrict what's genuinely exposed, leave well-protected data alone, and don't lock down access that people legitimately need.",
     ar: "طُلب منك تدقيق خمسة أصول بيانات تم تمييزها في المراجعة الروتينية لهذا الأسبوع. لديك وقت يكفي للتحقيق الكامل في بعضها فقط، أما البقية فعليك تصنيفها بما تعرفه بالفعل. قيّد ما هو مكشوف فعليًا، واترك البيانات المحمية جيدًا كما هي، ولا تُقفل وصولًا يحتاجه الأشخاص فعليًا.",
   },
   shiftClockLabel: { en: "Audit budget", ar: "ميزانية التدقيق" },
@@ -257,8 +257,8 @@ export function DataGuardianChallenge({
     const result = computeDataGuardianScore({ decisions, investigatedClueIds });
     const shareText =
       locale === "ar"
-        ? `أكملت CyberAbeer Decision Labs™ حارس البيانات — النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
-        : `I completed CyberAbeer Decision Labs™ Data Guardian™ — Score: ${result.score}% | XP: ${result.xp}`;
+        ? `أكملت CyberAbeer Decision Labs™ حارس البيانات، النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
+        : `I completed CyberAbeer Decision Labs™ Data Guardian™: Score: ${result.score}% | XP: ${result.xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: DATA_GUARDIAN_CHALLENGE_KEY, score: result.score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

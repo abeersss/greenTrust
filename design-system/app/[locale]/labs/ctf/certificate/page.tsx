@@ -27,8 +27,8 @@ const copy = {
   },
   logIn: { en: "Log in", ar: "تسجيل الدخول" },
   keepGoing: {
-    en: "Keep going — capture every flag at 80% or higher to unlock your certificate.",
-    ar: "واصل التقدم — اجمع كل علم بنسبة 80% أو أكثر لفتح شهادتك.",
+    en: "Keep going, capture every flag at 80% or higher to unlock your certificate.",
+    ar: "واصل التقدم، اجمع كل علم بنسبة 80% أو أكثر لفتح شهادتك.",
   },
   browseCtf: { en: "Browse CTF Challenges", ar: "تصفح تحديات CTF" },
   allDone: {

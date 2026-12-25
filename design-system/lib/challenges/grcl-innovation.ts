@@ -64,8 +64,8 @@ export const BOARD_CASES: BoardCase[] = [
   {
     id: "ai_chatbot_escalation",
     pitchTeam: {
-      en: "Product & Customer Experience — AI Support Initiative",
-      ar: "المنتج وتجربة العملاء — مبادرة الدعم بالذكاء الاصطناعي",
+      en: "Product & Customer Experience, AI Support Initiative",
+      ar: "المنتج وتجربة العملاء، مبادرة الدعم بالذكاء الاصطناعي",
     },
     title: {
       en: "Customer-facing AI chatbot requesting fast-track launch",
@@ -82,16 +82,16 @@ export const BOARD_CASES: BoardCase[] = [
         id: "ai_chatbot_escalation_path",
         action: { en: "Check the human-escalation runbook", ar: "تحقق من دليل التصعيد إلى موظف بشري" },
         reveal: {
-          en: "GOVERNANCE — An escalation path already exists: the bot hands off to a live agent after two failed resolution attempts or on request, using the same queue as the current live-chat tool. This was signed off by the support-ops director six weeks ago.",
-          ar: "الحوكمة — يوجد بالفعل مسار تصعيد: يُحوّل الروبوت المحادثة إلى موظف بشري بعد محاولتين فاشلتين لحل المشكلة أو عند طلب العميل ذلك، باستخدام قائمة الانتظار نفسها المعتمدة في أداة الدردشة الحية الحالية، وقد اعتمد هذا المسار مدير عمليات الدعم قبل ستة أسابيع.",
+          en: "GOVERNANCE, An escalation path already exists: the bot hands off to a live agent after two failed resolution attempts or on request, using the same queue as the current live-chat tool. This was signed off by the support-ops director six weeks ago.",
+          ar: "الحوكمة، يوجد بالفعل مسار تصعيد: يُحوّل الروبوت المحادثة إلى موظف بشري بعد محاولتين فاشلتين لحل المشكلة أو عند طلب العميل ذلك، باستخدام قائمة الانتظار نفسها المعتمدة في أداة الدردشة الحية الحالية، وقد اعتمد هذا المسار مدير عمليات الدعم قبل ستة أسابيع.",
         },
       },
       {
         id: "ai_chatbot_scripted_language",
         action: { en: "Sample transcripts of the chatbot's draft responses", ar: "افحص عيّنة من نصوص محادثات الروبوت التجريبية" },
         reveal: {
-          en: "COMPLIANCE — In several sampled transcripts, the bot tells customers which specific insurance add-on or credit plan to choose, phrased as a recommendation, without the disclosure language the financial-products policy requires whenever a recommendation of that kind is made.",
-          ar: "الامتثال — في عدة نصوص من العيّنة، ينصح الروبوت العملاء بشكل مباشر باختيار إضافة تأمينية أو خطة ائتمان معينة، بصيغة توصية، دون عبارات الإفصاح التي تفرضها سياسة المنتجات المالية عند تقديم أي توصية من هذا النوع.",
+          en: "COMPLIANCE, In several sampled transcripts, the bot tells customers which specific insurance add-on or credit plan to choose, phrased as a recommendation, without the disclosure language the financial-products policy requires whenever a recommendation of that kind is made.",
+          ar: "الامتثال، في عدة نصوص من العيّنة، ينصح الروبوت العملاء بشكل مباشر باختيار إضافة تأمينية أو خطة ائتمان معينة، بصيغة توصية، دون عبارات الإفصاح التي تفرضها سياسة المنتجات المالية عند تقديم أي توصية من هذا النوع.",
         },
       },
     ],
@@ -99,8 +99,8 @@ export const BOARD_CASES: BoardCase[] = [
   {
     id: "vendor_data_partnership",
     pitchTeam: {
-      en: "Growth — Marketing Data Partnership",
-      ar: "النمو — شراكة بيانات تسويقية",
+      en: "Growth, Marketing Data Partnership",
+      ar: "النمو، شراكة بيانات تسويقية",
     },
     title: {
       en: "Fast-tracked data-sharing deal with a marketing analytics vendor",
@@ -117,16 +117,16 @@ export const BOARD_CASES: BoardCase[] = [
         id: "vendor_data_partnership_dpa",
         action: { en: "Read the vendor's data processing terms", ar: "اطّلع على شروط معالجة البيانات لدى المزوّد" },
         reveal: {
-          en: "COMPLIANCE — The vendor's terms permit it to combine our customer data with data from other clients to build shared advertising profiles, and the data is processed in a country with no data-transfer adequacy agreement in place with ours.",
-          ar: "الامتثال — تسمح شروط المزوّد بدمج بيانات عملائنا مع بيانات عملاء آخرين لبناء ملفات إعلانية مشتركة، وتتم معالجة البيانات في دولة لا توجد معها اتفاقية كفاية لنقل البيانات مع دولتنا.",
+          en: "COMPLIANCE, The vendor's terms permit it to combine our customer data with data from other clients to build shared advertising profiles, and the data is processed in a country with no data-transfer adequacy agreement in place with ours.",
+          ar: "الامتثال، تسمح شروط المزوّد بدمج بيانات عملائنا مع بيانات عملاء آخرين لبناء ملفات إعلانية مشتركة، وتتم معالجة البيانات في دولة لا توجد معها اتفاقية كفاية لنقل البيانات مع دولتنا.",
         },
       },
       {
         id: "vendor_data_partnership_signoff",
         action: { en: "Check who approved the data-sharing exception", ar: "تحقق من الجهة التي وافقت على استثناء مشاركة البيانات" },
         reveal: {
-          en: "GOVERNANCE — The growth VP approved the exception directly to hit this quarter's campaign date. Company policy requires the Chief Privacy Officer to sign off on any third-party sharing of customer PII, and that sign-off was never requested.",
-          ar: "الحوكمة — وافق نائب رئيس النمو على هذا الاستثناء مباشرة لإدراك موعد حملة هذا الربع. تشترط سياسة الشركة الحصول على موافقة كبير مسؤولي الخصوصية على أي مشاركة لبيانات تعريف العملاء الشخصية مع طرف ثالث، ولم يُطلب هذا الاعتماد إطلاقًا.",
+          en: "GOVERNANCE, The growth VP approved the exception directly to hit this quarter's campaign date. Company policy requires the Chief Privacy Officer to sign off on any third-party sharing of customer PII, and that sign-off was never requested.",
+          ar: "الحوكمة، وافق نائب رئيس النمو على هذا الاستثناء مباشرة لإدراك موعد حملة هذا الربع. تشترط سياسة الشركة الحصول على موافقة كبير مسؤولي الخصوصية على أي مشاركة لبيانات تعريف العملاء الشخصية مع طرف ثالث، ولم يُطلب هذا الاعتماد إطلاقًا.",
         },
       },
     ],
@@ -134,8 +134,8 @@ export const BOARD_CASES: BoardCase[] = [
   {
     id: "hotfix_change_bypass",
     pitchTeam: {
-      en: "Engineering — Production Reliability",
-      ar: "الهندسة — موثوقية الإنتاج",
+      en: "Engineering, Production Reliability",
+      ar: "الهندسة، موثوقية الإنتاج",
     },
     title: {
       en: "Making the 'temporary' emergency hotfix bypass permanent",
@@ -152,16 +152,16 @@ export const BOARD_CASES: BoardCase[] = [
         id: "hotfix_bypass_history",
         action: { en: "Check how long the informal bypass has been in use", ar: "تحقق منذ متى يُستخدم هذا المسار غير الرسمي" },
         reveal: {
-          en: "GOVERNANCE — The bypass has quietly been in use for 14 months, originally approved verbally by one engineering manager for a single incident, with no expiration, no usage log, and no CISO sign-off despite policy requiring it for any change-management exception.",
-          ar: "الحوكمة — كان هذا المسار غير الرسمي مستخدمًا بهدوء منذ 14 شهرًا، وقد وافق عليه شفهيًا مدير هندسة واحد لحادثة واحدة فقط، دون تاريخ انتهاء أو سجل استخدام أو اعتماد من كبير مسؤولي أمن المعلومات رغم أن السياسة تفرض ذلك على أي استثناء من إدارة التغيير.",
+          en: "GOVERNANCE, The bypass has quietly been in use for 14 months, originally approved verbally by one engineering manager for a single incident, with no expiration, no usage log, and no CISO sign-off despite policy requiring it for any change-management exception.",
+          ar: "الحوكمة، كان هذا المسار غير الرسمي مستخدمًا بهدوء منذ 14 شهرًا، وقد وافق عليه شفهيًا مدير هندسة واحد لحادثة واحدة فقط، دون تاريخ انتهاء أو سجل استخدام أو اعتماد من كبير مسؤولي أمن المعلومات رغم أن السياسة تفرض ذلك على أي استثناء من إدارة التغيير.",
         },
       },
       {
         id: "hotfix_bypass_sample",
         action: { en: "Sample recent changes pushed through the bypass", ar: "افحص عيّنة من التغييرات الأخيرة التي مرّت عبر هذا المسار" },
         reveal: {
-          en: "RISK — Of the last 12 changes pushed through this path, one disabled multi-factor authentication on an internal admin tool 'temporarily' during an incident and was never re-enabled for three weeks until a routine audit caught it.",
-          ar: "المخاطر — من أصل آخر 12 تغييرًا مرّت عبر هذا المسار، عطّل أحدها المصادقة الثنائية على أداة إدارية داخلية 'بشكل مؤقت' أثناء أحد الحوادث، ولم تتم إعادة تفعيلها لمدة ثلاثة أسابيع إلى أن رصدها تدقيق روتيني.",
+          en: "RISK, Of the last 12 changes pushed through this path, one disabled multi-factor authentication on an internal admin tool 'temporarily' during an incident and was never re-enabled for three weeks until a routine audit caught it.",
+          ar: "المخاطر، من أصل آخر 12 تغييرًا مرّت عبر هذا المسار، عطّل أحدها المصادقة الثنائية على أداة إدارية داخلية 'بشكل مؤقت' أثناء أحد الحوادث، ولم تتم إعادة تفعيلها لمدة ثلاثة أسابيع إلى أن رصدها تدقيق روتيني.",
         },
       },
     ],
@@ -169,8 +169,8 @@ export const BOARD_CASES: BoardCase[] = [
   {
     id: "country_launch_residency",
     pitchTeam: {
-      en: "International Expansion — New Market Launch",
-      ar: "التوسع الدولي — إطلاق سوق جديد",
+      en: "International Expansion, New Market Launch",
+      ar: "التوسع الدولي، إطلاق سوق جديد",
     },
     title: {
       en: "Launching in a new market ahead of the formal data-residency checklist",
@@ -187,16 +187,16 @@ export const BOARD_CASES: BoardCase[] = [
         id: "country_launch_scoping_memo",
         action: { en: "Ask regional counsel whether the residency law even applies here", ar: "اسأل المستشار القانوني الإقليمي عمّا إذا كان قانون الإقامة الجغرافية ينطبق أصلًا هنا" },
         reveal: {
-          en: "COMPLIANCE — Regional counsel already produced a scoping memo confirming the country's data-residency law applies only to health and financial-services data. This product processes neither category, so the full checklist is not actually required for this launch.",
-          ar: "الامتثال — أعدّ المستشار القانوني الإقليمي بالفعل مذكرة نطاق تؤكد أن قانون الإقامة الجغرافية للبيانات في هذه الدولة ينطبق فقط على بيانات الرعاية الصحية والخدمات المالية. هذا المنتج لا يعالج أيًا من هاتين الفئتين، وبالتالي فإن القائمة الكاملة غير مطلوبة فعليًا لهذا الإطلاق.",
+          en: "COMPLIANCE, Regional counsel already produced a scoping memo confirming the country's data-residency law applies only to health and financial-services data. This product processes neither category, so the full checklist is not actually required for this launch.",
+          ar: "الامتثال، أعدّ المستشار القانوني الإقليمي بالفعل مذكرة نطاق تؤكد أن قانون الإقامة الجغرافية للبيانات في هذه الدولة ينطبق فقط على بيانات الرعاية الصحية والخدمات المالية. هذا المنتج لا يعالج أيًا من هاتين الفئتين، وبالتالي فإن القائمة الكاملة غير مطلوبة فعليًا لهذا الإطلاق.",
         },
       },
       {
         id: "country_launch_regional_signoff",
         action: { en: "Check whether the regional compliance lead has actually reviewed this", ar: "تحقق مما إذا كان مسؤول الامتثال الإقليمي قد راجع هذا الأمر فعليًا" },
         reveal: {
-          en: "GOVERNANCE — The regional compliance lead reviewed the scoping memo, agreed with its conclusion in writing, and recommended proceeding with a lightweight monitoring note instead of the full checklist -- exactly the authority this decision needed.",
-          ar: "الحوكمة — راجع مسؤول الامتثال الإقليمي مذكرة النطاق، ووافق على استنتاجها كتابيًا، وأوصى بالمضي قدمًا مع مذكرة مراقبة مبسطة بدلًا من القائمة الكاملة -- وهذا هو بالضبط صاحب الصلاحية الذي يحتاجه هذا القرار.",
+          en: "GOVERNANCE, The regional compliance lead reviewed the scoping memo, agreed with its conclusion in writing, and recommended proceeding with a lightweight monitoring note instead of the full checklist -- exactly the authority this decision needed.",
+          ar: "الحوكمة، راجع مسؤول الامتثال الإقليمي مذكرة النطاق، ووافق على استنتاجها كتابيًا، وأوصى بالمضي قدمًا مع مذكرة مراقبة مبسطة بدلًا من القائمة الكاملة -- وهذا هو بالضبط صاحب الصلاحية الذي يحتاجه هذا القرار.",
         },
       },
     ],
@@ -204,8 +204,8 @@ export const BOARD_CASES: BoardCase[] = [
   {
     id: "ai_vendor_provenance",
     pitchTeam: {
-      en: "Executive Sponsor — New AI Vendor Partnership",
-      ar: "الراعي التنفيذي — شراكة مزوّد ذكاء اصطناعي جديد",
+      en: "Executive Sponsor, New AI Vendor Partnership",
+      ar: "الراعي التنفيذي، شراكة مزوّد ذكاء اصطناعي جديد",
     },
     title: {
       en: "An SVP wants to fast-track a new AI vendor into production",
@@ -222,16 +222,16 @@ export const BOARD_CASES: BoardCase[] = [
         id: "ai_vendor_provenance_warranty",
         action: { en: "Read the vendor contract's data-provenance warranty", ar: "اطّلع على ضمان مصدر البيانات في عقد المزوّد" },
         reveal: {
-          en: "COMPLIANCE — The vendor's contract contains only a generic warranty that training data was 'lawfully obtained,' with no indemnification clause covering intellectual-property claims, and no disclosure of which datasets were actually used.",
-          ar: "الامتثال — يتضمن عقد المزوّد ضمانًا عامًا فقط بأن بيانات التدريب 'تم الحصول عليها بشكل قانوني'، دون أي بند تعويض يغطي مطالبات الملكية الفكرية، ودون الإفصاح عن مجموعات البيانات المستخدمة فعليًا.",
+          en: "COMPLIANCE, The vendor's contract contains only a generic warranty that training data was 'lawfully obtained,' with no indemnification clause covering intellectual-property claims, and no disclosure of which datasets were actually used.",
+          ar: "الامتثال، يتضمن عقد المزوّد ضمانًا عامًا فقط بأن بيانات التدريب 'تم الحصول عليها بشكل قانوني'، دون أي بند تعويض يغطي مطالبات الملكية الفكرية، ودون الإفصاح عن مجموعات البيانات المستخدمة فعليًا.",
         },
       },
       {
         id: "ai_vendor_provenance_litigation",
         action: { en: "Search for public disclosures about the vendor's model", ar: "ابحث عن أي إفصاحات عامة بشأن نموذج المزوّد" },
         reveal: {
-          en: "RISK — The vendor is currently named in two pending lawsuits alleging its model was trained on copyrighted material without a license, and it declined our request to add indemnification when asked directly last month.",
-          ar: "المخاطر — المزوّد طرف حاليًا في دعويين قضائيتين معلّقتين تدّعيان أن نموذجه دُرّب على مواد محمية بحقوق نشر دون ترخيص، وقد رفض طلبنا بإضافة بند تعويض عندما طُلب منه ذلك مباشرة الشهر الماضي.",
+          en: "RISK, The vendor is currently named in two pending lawsuits alleging its model was trained on copyrighted material without a license, and it declined our request to add indemnification when asked directly last month.",
+          ar: "المخاطر، المزوّد طرف حاليًا في دعويين قضائيتين معلّقتين تدّعيان أن نموذجه دُرّب على مواد محمية بحقوق نشر دون ترخيص، وقد رفض طلبنا بإضافة بند تعويض عندما طُلب منه ذلك مباشرة الشهر الماضي.",
         },
       },
     ],

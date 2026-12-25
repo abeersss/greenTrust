@@ -155,10 +155,10 @@ type Bilingual = { en: string; ar: string };
 const COPY = {
   caseIdLabel: { en: "SCENARIO", ar: "السيناريو" },
   beginDefense: { en: "BEGIN MISSION", ar: "ابدأ المهمة" },
-  seriesTitle: { en: "CyberAbeer Decision Labs™ — Network Guardian™", ar: "CyberAbeer Decision Labs™ — حارس الشبكة™" },
+  seriesTitle: { en: "CyberAbeer Decision Labs™: Network Guardian™", ar: "CyberAbeer Decision Labs™: حارس الشبكة™" },
   seriesIntro: {
-    en: "Three connected missions, one growing network. Defend the same customer database as it expands from a simple website to a segmented enterprise to a hybrid cloud with remote workers — each mission builds on what the last one taught you.",
-    ar: "ثلاث مهام مترابطة، وشبكة واحدة تكبر. دافع عن نفس قاعدة بيانات العملاء وهي تتوسع من موقع بسيط إلى مؤسسة مقسّمة إلى سحابة هجينة بموظفين عن بُعد — كل مهمة تبني على ما علّمتك إياه سابقتها.",
+    en: "Three connected missions, one growing network. Defend the same customer database as it expands from a simple website to a segmented enterprise to a hybrid cloud with remote workers, each mission builds on what the last one taught you.",
+    ar: "ثلاث مهام مترابطة، وشبكة واحدة تكبر. دافع عن نفس قاعدة بيانات العملاء وهي تتوسع من موقع بسيط إلى مؤسسة مقسّمة إلى سحابة هجينة بموظفين عن بُعد، كل مهمة تبني على ما علّمتك إياه سابقتها.",
   },
   missionOf: { en: "Mission {n} of 3", ar: "المهمة {n} من 3" },
   startSeries: { en: "START MISSION 1", ar: "ابدأ المهمة 1" },
@@ -171,12 +171,12 @@ const COPY = {
   controlsPlaced: { en: "Slots used", ar: "الفتحات المستخدمة" },
   inspectHint: { en: "Tap a system to read its brief. Hover a control to see what it protects.", ar: "اضغط على أي نظام لقراءة موجزه. مرّر فوق ضابط لترى ما يحميه." },
   budgetIntro: {
-    en: "You have {n} control slots — not enough to place every option. Trace every route into the database, then spend your slots covering each route rather than doubling up on one.",
-    ar: "لديك {n} فتحات ضوابط — لا تكفي لوضع كل الخيارات. تتبّع كل مسار إلى قاعدة البيانات، ثم أنفق فتحاتك على تغطية كل مسار بدل تكرارها على مسار واحد.",
+    en: "You have {n} control slots, not enough to place every option. Trace every route into the database, then spend your slots covering each route rather than doubling up on one.",
+    ar: "لديك {n} فتحات ضوابط، لا تكفي لوضع كل الخيارات. تتبّع كل مسار إلى قاعدة البيانات، ثم أنفق فتحاتك على تغطية كل مسار بدل تكرارها على مسار واحد.",
   },
   budgetFull: {
-    en: "Slots full — remove a control before adding another.",
-    ar: "الفتحات ممتلئة — أزل ضابطًا قبل إضافة آخر.",
+    en: "Slots full, remove a control before adding another.",
+    ar: "الفتحات ممتلئة، أزل ضابطًا قبل إضافة آخر.",
   },
   hint1: { en: "Hint 1", ar: "تلميح 1" },
   hint2: { en: "Hint 2", ar: "تلميح 2" },
@@ -195,8 +195,8 @@ const COPY = {
   badgeUnlocked: { en: "Badge Unlocked", ar: "تم فتح الشارة" },
   badgeName: { en: "Network Guardian", ar: "حارس الشبكة" },
   badgeDescription: {
-    en: "Defended a growing network — perimeter, internal segmentation, and hybrid cloud — across three missions.",
-    ar: "دافع عن شبكة متنامية — المحيط والتقسيم الداخلي والسحابة الهجينة — عبر ثلاث مهام.",
+    en: "Defended a growing network, perimeter, internal segmentation, and hybrid cloud, across three missions.",
+    ar: "دافع عن شبكة متنامية، المحيط والتقسيم الداخلي والسحابة الهجينة، عبر ثلاث مهام.",
   },
   perMissionHeading: { en: "Mission Results", ar: "نتائج المهام" },
   controlsPlacedStat: { en: "Controls Placed", ar: "الضوابط الموضوعة" },
@@ -231,7 +231,7 @@ const COPY = {
     en: `This is a strictly evaluated, three-mission series. You need an average score of ${BADGE_PASS_SCORE}% or higher across all three missions to earn the badge and trigger the win celebration.`,
     ar: `هذه سلسلة من ثلاث مهام تُقيَّم بصرامة. تحتاج إلى متوسط نتيجة ${BADGE_PASS_SCORE}% أو أعلى عبر المهام الثلاث للحصول على الشارة وتفعيل احتفال الفوز.`,
   },
-  passedHeading: { en: "ALL MISSIONS COMPLETE — PASSED", ar: "اكتملت جميع المهام — نجاح" },
+  passedHeading: { en: "ALL MISSIONS COMPLETE: PASSED", ar: "اكتملت جميع المهام: نجاح" },
   notPassedHeading: { en: "Below passing average", ar: "أقل من متوسط النجاح" },
   notPassedBody: {
     en: `Your average across the three missions was below the ${BADGE_PASS_SCORE}% threshold required for the badge. Defend again with a stronger control loadout to raise your score.`,
@@ -241,7 +241,7 @@ const COPY = {
     en: `Average ${BADGE_PASS_SCORE}%+ to unlock`,
     ar: `احصل على متوسط ${BADGE_PASS_SCORE}%+ لفتحها`,
   },
-  always_open: { en: "Always reachable — not blockable", ar: "قابل للوصول دائمًا — لا يمكن حظره" },
+  always_open: { en: "Always reachable, not blockable", ar: "قابل للوصول دائمًا، لا يمكن حظره" },
 } as const;
 
 const OUTCOME_ICON_LABEL: Record<MissionResult["outcome"], Bilingual> = {
@@ -479,8 +479,8 @@ export function NetworkGuardianChallenge({ locale, shareUrl, isAuthenticated }: 
     const overall = computeOverallResult(missionResults);
     const shareText =
       locale === "ar"
-        ? `أكملت CyberAbeer Decision Labs™ حارس الشبكة (3 مهام) — النتيجة: ${overall.score}% | نقاط الخبرة: ${overall.xp}`
-        : `I completed CyberAbeer Decision Labs™ Network Guardian™ (3 missions) — Score: ${overall.score}% | XP: ${overall.xp}`;
+        ? `أكملت CyberAbeer Decision Labs™ حارس الشبكة (3 مهام)، النتيجة: ${overall.score}% | نقاط الخبرة: ${overall.xp}`
+        : `I completed CyberAbeer Decision Labs™ Network Guardian™ (3 missions), Score: ${overall.score}% | XP: ${overall.xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: NETWORK_GUARDIAN_CHALLENGE_KEY, score: overall.score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

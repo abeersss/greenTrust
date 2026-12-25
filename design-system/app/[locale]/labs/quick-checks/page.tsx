@@ -19,8 +19,8 @@ const copy = {
   },
   breadcrumb: { en: "Quick Checks", ar: "اختبارات سريعة" },
   intro: {
-    en: "Quick Checks are short, single-scenario exercises for a spare few minutes, lighter than a full Decision Lab. Six are live below — pick any one and go.",
-    ar: "الاختبارات السريعة تمارين قصيرة أحادية السيناريو لبضع دقائق فارغة، وهي أخف من معمل قرار كامل. ستة اختبارات متاحة الآن أدناه — اختر أيًا منها وابدأ.",
+    en: "Quick Checks are short, single-scenario exercises for a spare few minutes, lighter than a full Decision Lab. Six are live below, pick any one and go.",
+    ar: "الاختبارات السريعة تمارين قصيرة أحادية السيناريو لبضع دقائق فارغة، وهي أخف من معمل قرار كامل. ستة اختبارات متاحة الآن أدناه، اختر أيًا منها وابدأ.",
   },
 } as const;
 

@@ -48,7 +48,7 @@ export function AchievementBadge({ name, description, icon, unlocked, size = "md
       </TooltipTrigger>
       <TooltipContent>
         <p className="font-medium">{name}</p>
-        <p className="text-xs opacity-80">{unlocked ? description : `Locked — ${description}`}</p>
+        <p className="text-xs opacity-80">{unlocked ? description : `Locked: ${description}`}</p>
       </TooltipContent>
     </Tooltip>
   );

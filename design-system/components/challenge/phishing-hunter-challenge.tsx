@@ -418,8 +418,8 @@ export function PhishingHunterChallenge({ locale, shareUrl, isAuthenticated }: P
     const result = computePhishingHunterScore(state);
     const shareText =
       locale === "ar"
-        ? `أكملت CyberAbeer Decision Labs™ صائد التصيّد — النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
-        : `I completed CyberAbeer Decision Labs™ Phishing Hunter™ — Score: ${result.score}% | XP: ${result.xp}`;
+        ? `أكملت CyberAbeer Decision Labs™ صائد التصيّد، النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
+        : `I completed CyberAbeer Decision Labs™ Phishing Hunter™: Score: ${result.score}% | XP: ${result.xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: PHISHING_HUNTER_CHALLENGE_KEY, score: result.score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
@@ -525,7 +525,7 @@ function BriefingScreen({ locale, onAccept }: { locale: AppLocale; onAccept: () 
           {pick(COPY.caseIdLabel, locale)}: <Ltr className="ms-1">{CASE_BRIEFING.caseId}</Ltr>
         </Badge>
         <CardTitle className="font-display text-2xl">
-          {locale === "ar" ? "CyberAbeer Decision Labs™ — صائد التصيّد" : "CyberAbeer Decision Labs™ — Phishing Hunter™"}
+          {locale === "ar" ? "CyberAbeer Decision Labs™: صائد التصيّد" : "CyberAbeer Decision Labs™: Phishing Hunter™"}
         </CardTitle>
         <CardDescription>
           <Ltr>{CASE_BRIEFING.time}</Ltr>

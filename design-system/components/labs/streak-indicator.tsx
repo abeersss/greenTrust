@@ -18,7 +18,7 @@ export function StreakIndicator({ days, atRisk, className }: StreakIndicatorProp
         atRisk ? "text-text-muted" : "text-streak",
         className
       )}
-      title={atRisk ? `${days}-day streak — complete a challenge today to keep it` : `${days}-day streak`}
+      title={atRisk ? `${days}-day streak, complete a challenge today to keep it` : `${days}-day streak`}
     >
       <Flame className={cn("h-4 w-4", atRisk ? "opacity-50" : "fill-streak")} aria-hidden="true" />
       {days}

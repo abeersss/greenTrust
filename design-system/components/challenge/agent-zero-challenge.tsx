@@ -58,9 +58,9 @@ const DECISION_ICON: Record<Decision, React.ReactNode> = {
 const COPY = {
   caseIdLabel: { en: "SIGNAL", ar: "الإشارة" },
   beginShift: { en: "BEGIN INVESTIGATION", ar: "ابدأ التحقيق" },
-  missionTitle: { en: "CyberAbeer Decision Labs™ — Agent Zero™", ar: "CyberAbeer Decision Labs™ — العميل زيرو™" },
+  missionTitle: { en: "CyberAbeer Decision Labs™: Agent Zero™", ar: "CyberAbeer Decision Labs™: العميل زيرو™" },
   briefingBody: {
-    en: "You're the on-call AI Trust Officer. An internal AI agent with real system permissions, able to write code, call internal APIs, send messages, and touch infrastructure, has been running unattended. Five signals came in from different systems: an action log, a permission request, a chained pair of actions, a chat transcript, and an IAM change history. You only have enough time to fully investigate some of them — the rest you'll have to decide with whatever you already know. Let safe, in-scope actions continue, add human approval where the evidence is genuinely mixed, revoke the specific permission that's being overreached, and terminate the session outright when the agent itself is compromised. An officer who kills every agent the moment something looks unusual isn't practicing containment, they're sabotaging the automation the business depends on.",
+    en: "You're the on-call AI Trust Officer. An internal AI agent with real system permissions, able to write code, call internal APIs, send messages, and touch infrastructure, has been running unattended. Five signals came in from different systems: an action log, a permission request, a chained pair of actions, a chat transcript, and an IAM change history. You only have enough time to fully investigate some of them, the rest you'll have to decide with whatever you already know. Let safe, in-scope actions continue, add human approval where the evidence is genuinely mixed, revoke the specific permission that's being overreached, and terminate the session outright when the agent itself is compromised. An officer who kills every agent the moment something looks unusual isn't practicing containment, they're sabotaging the automation the business depends on.",
     ar: "أنتِ مسؤولة الثقة في الذكاء الاصطناعي المناوبة. وكيل ذكاء اصطناعي داخلي يملك صلاحيات نظام حقيقية، قادر على كتابة الشيفرة واستدعاء واجهات برمجية داخلية وإرسال الرسائل والتعامل مع البنية التحتية، كان يعمل دون مراقبة مباشرة. وردت خمس إشارات من أنظمة مختلفة: سجل إجراءات، وطلب صلاحية، وزوج من الإجراءات المتسلسلة، ونص محادثة، وسجل تغييرات إدارة الهوية والوصول (IAM). لديك وقت يكفي للتحقيق الكامل في بعضها فقط، أما البقية فعليك حسمها بما تعرفينه بالفعل. اسمحي للإجراءات الآمنة والمصرَّح بها بالاستمرار، وأضيفي موافقة بشرية حين تكون الأدلة متضاربة فعليًا، واسحبي الصلاحية المحددة التي يجري تجاوزها، وأنهي الجلسة تمامًا حين يكون الوكيل نفسه مخترقًا. المسؤولة التي تقتل كل وكيل بمجرد أن يبدو شيء غير معتاد لا تمارس الاحتواء، بل تخرّب الأتمتة التي تعتمد عليها الشركة.",
   },
   shiftClockLabel: { en: "Investigation budget", ar: "ميزانية التحقيق" },
@@ -120,8 +120,8 @@ const COPY = {
   },
   finaleHeading: { en: "You've completed every Decision Lab", ar: "لقد أكملتِ جميع معامل القرار" },
   finaleBody: {
-    en: "Six labs, six real decisions. Thank you for training your judgment with CyberAbeer — come back anytime to sharpen it again.",
-    ar: "ستة معامل، ستة قرارات حقيقية. شكرًا لتدريب حكمك مع CyberAbeer — عودي في أي وقت لصقله من جديد.",
+    en: "Six labs, six real decisions. Thank you for training your judgment with CyberAbeer, come back anytime to sharpen it again.",
+    ar: "ستة معامل، ستة قرارات حقيقية. شكرًا لتدريب حكمك مع CyberAbeer، عودي في أي وقت لصقله من جديد.",
   },
   backToLabs: { en: "Back to Decision Labs", ar: "العودة إلى معامل القرار" },
   restart: { en: "Contain Another Agent", ar: "احتوِ وكيلًا آخر" },
@@ -129,7 +129,7 @@ const COPY = {
     en: `This mission is strictly evaluated. You need a score of ${BADGE_PASS_SCORE}% or higher to earn the badge and trigger the win celebration.`,
     ar: `يتم تقييم هذه المهمة بصرامة. تحتاج إلى نتيجة ${BADGE_PASS_SCORE}% أو أعلى للحصول على الشارة وتفعيل احتفال الفوز.`,
   },
-  passedHeading: { en: "CONTAINMENT COMPLETE — PASSED", ar: "اكتمل الاحتواء — نجاح" },
+  passedHeading: { en: "CONTAINMENT COMPLETE: PASSED", ar: "اكتمل الاحتواء: نجاح" },
   notPassedHeading: { en: "Below passing score", ar: "أقل من درجة النجاح" },
   notPassedBody: {
     en: `You scored below the ${BADGE_PASS_SCORE}% threshold required for the badge. Contain another agent with sharper calls to raise your score.`,
@@ -294,8 +294,8 @@ export function AgentZeroChallenge({
     const result = computeAgentZeroScore({ decisions, investigatedClueIds });
     const shareText =
       locale === "ar"
-        ? `أكملت CyberAbeer Decision Labs™ — العميل زيرو — النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
-        : `I completed CyberAbeer Decision Labs™ Agent Zero™ — Score: ${result.score}% | XP: ${result.xp}`;
+        ? `أكملت CyberAbeer Decision Labs™: العميل زيرو، النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
+        : `I completed CyberAbeer Decision Labs™ Agent Zero™: Score: ${result.score}% | XP: ${result.xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: AGENT_ZERO_CHALLENGE_KEY, score: result.score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

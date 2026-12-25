@@ -36,7 +36,7 @@ const STATUS_VARIANT: Record<string, "success" | "warning" | "neutral" | "danger
 };
 
 function formatDate(value: string | null): string {
-  if (!value) return "—";
+  if (!value) return "-";
   return new Date(value).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -146,7 +146,7 @@ export default async function FounderContentPage({
                       <TableCell className="max-w-xs font-medium text-text-primary">
                         {article.titleEn ?? article.titleAr ?? "(untitled)"}
                       </TableCell>
-                      <TableCell className="text-text-muted">{article.categoryName ?? "—"}</TableCell>
+                      <TableCell className="text-text-muted">{article.categoryName ?? "-"}</TableCell>
                       <TableCell>
                         <div className="flex gap-1">
                           <Badge variant={article.titleEn ? "info" : "outline"}>EN</Badge>

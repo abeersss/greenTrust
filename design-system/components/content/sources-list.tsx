@@ -37,7 +37,7 @@ export function SourcesList({ sources, locale, title, accessedLabel }: SourcesLi
               >
                 {source.title}
               </a>
-              {source.publisher && <span className="text-text-muted"> — {source.publisher}</span>}
+              {source.publisher && <span className="text-text-muted">, {source.publisher}</span>}
               {source.publishedDate && (
                 <span className="text-text-muted">
                   {" "}
