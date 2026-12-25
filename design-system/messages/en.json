@@ -1182,6 +1182,10 @@
 "quantumCountdown": {
 "name": "Quantum Countdown",
 "description": "Explored post-quantum cryptography risk and readiness."
+},
+"aiPromptGuardian": {
+"name": "AI Prompt Guardian",
+"description": "Sent a useful AI prompt with zero secrets leaked in the AI Data Exposure Challenge."
 }
 },
 "unlock": {

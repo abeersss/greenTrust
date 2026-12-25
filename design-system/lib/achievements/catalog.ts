@@ -54,7 +54,34 @@ export const ACHIEVEMENT_CATALOG: AchievementCatalogEntry[] = [
   { number: "10", key: "cloudDefender", challengeKey: null, academy: "dataTrust", hasMedalArt: false },
   { number: "11", key: "digitalInvestigator", challengeKey: null, academy: "futureTrust", hasMedalArt: false },
   { number: "12", key: "quantumCountdown", challengeKey: null, academy: "futureTrust", hasMedalArt: false },
+  // Added 2026-12-25 for the AI Data Exposure Challenge (live since
+  // 11 Dec, migration 014, badges.key "ai_prompt_guardian"). It takes the
+  // next free number, 13, instead of renumbering 07-12, because numbers
+  // are printed on medals and must never be reassigned.
+  { number: "13", key: "aiPromptGuardian", challengeKey: "ai-data-exposure", academy: "aiTrust", hasMedalArt: true },
 ];
+
+/**
+ * Maps a live `badges.key` (database, snake_case) to its catalog `key`.
+ * Shared by the account page and the My Achievements page so both always
+ * agree on which medal a badge row unlocks. Migration 010 shipped
+ * "first_defender" for Phishing Hunter; both names are accepted.
+ */
+export const BADGE_KEY_TO_ACHIEVEMENT: Record<string, string> = {
+  first_defender: "phishingHunter",
+  phishing_hunter: "phishingHunter",
+  network_guardian: "networkGuardian",
+  soc_responder: "socNightShift",
+  data_guardian: "dataGuardian",
+  grc_strategist: "grcStrategist",
+  agent_zero: "agentZero",
+  ai_prompt_guardian: "aiPromptGuardian",
+};
+
+/** Catalog key for a `badges.key`, or the badge key itself when unmapped. */
+export function achievementKeyForBadge(badgeKey: string): string {
+  return BADGE_KEY_TO_ACHIEVEMENT[badgeKey] ?? badgeKey;
+}
 
 export function getAchievementByChallengeKey(challengeKey: string): AchievementCatalogEntry | undefined {
   return ACHIEVEMENT_CATALOG.find((entry) => entry.challengeKey === challengeKey);

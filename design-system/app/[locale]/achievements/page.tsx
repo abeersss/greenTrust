@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ACHIEVEMENT_CATALOG } from "@/lib/achievements/catalog";
+import { ACHIEVEMENT_CATALOG, achievementKeyForBadge } from "@/lib/achievements/catalog";
 import { AchievementsGrid } from "@/components/achievements/achievements-grid";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
@@ -15,16 +15,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // that private/account pages must not be indexable).
   return buildMetadata({ locale, path: "achievements", title: t("pageTitle"), description: t("pageDescription"), noIndex: true });
 }
-
-// Same DB-key ambiguity as account/page.tsx: migration 010 shipped
-// `badges.key = 'first_defender'`, and a later, never-pushed migration
-// may have renamed it to `phishing_hunter` directly against the live
-// database. Map both onto the catalog's camelCase key so a real earned
-// badge always renders gold here regardless of which name is live.
-const BADGE_KEY_TO_ACHIEVEMENT_KEY: Record<string, string> = {
-  first_defender: "phishingHunter",
-  phishing_hunter: "phishingHunter",
-};
 
 /**
  * "My Achievements" -- the collection page from the founder's
@@ -72,12 +62,12 @@ export default async function AchievementsPage({ params }: { params: Promise<{ l
     badgeRows
       .map((b) => b.badges?.key)
       .filter((key): key is string => Boolean(key))
-      .map((key) => BADGE_KEY_TO_ACHIEVEMENT_KEY[key] ?? key)
+      .map((key) => achievementKeyForBadge(key))
   );
   const awardedAtByKey = new Map(
     badgeRows
       .filter((b) => b.badges?.key)
-      .map((b) => [BADGE_KEY_TO_ACHIEVEMENT_KEY[b.badges!.key] ?? b.badges!.key, b.awarded_at])
+      .map((b) => [achievementKeyForBadge(b.badges!.key), b.awarded_at])
   );
 
   return (

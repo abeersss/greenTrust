@@ -4,7 +4,7 @@ import * as React from "react";
  * Central medal symbols, one per achievement `key`. Implemented for
  * every achievement that currently has a live challenge behind it
  * (phishingHunter, networkGuardian, socNightShift, dataGuardian,
- * grcStrategist, agentZero) -- see catalog.ts for why the remaining
+ * grcStrategist, agentZero, aiPromptGuardian) -- see catalog.ts for why the remaining
  * entries intentionally have no symbol here yet. Each symbol is drawn
  * on a 22x22 grid so it drops straight into <AchievementMedal>'s
  * centered `<g transform="translate(-11 -11)">` wrapper; stroke/fill
@@ -89,6 +89,25 @@ const SYMBOLS: Record<string, React.ReactNode> = {
       <circle cx="9.4" cy="11.1" r="0.9" fill="currentColor" />
       <circle cx="12.6" cy="11.1" r="0.9" fill="currentColor" />
       <path d="M5.6 12.3 H7.3 M14.7 12.3 H16.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  ),
+  /**
+   * AI Prompt Guardian (13): a chat prompt bubble whose middle line is a
+   * solid redaction bar, i.e. "the prompt went out with the secret
+   * blacked out". Same 22x22 grid and 1.6 stroke as the others.
+   */
+  aiPromptGuardian: (
+    <svg viewBox="0 0 22 22" width="22" height="22" fill="none">
+      <path
+        d="M3.4 2.5 H18.6 A1.9 1.9 0 0 1 20.5 4.4 V13.6 A1.9 1.9 0 0 1 18.6 15.5 H9.5 L5.2 19.6 V15.5 H3.4 A1.9 1.9 0 0 1 1.5 13.6 V4.4 A1.9 1.9 0 0 1 3.4 2.5 Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <line x1="5" y1="6.4" x2="17" y2="6.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <rect x="5" y="8.4" width="8.6" height="2.6" rx="0.6" fill="currentColor" />
+      <line x1="15.4" y1="9.7" x2="17" y2="9.7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <line x1="5" y1="13" x2="12" y2="13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   ),
 };

@@ -13,7 +13,7 @@ import type { GreenTrustDomainKey } from "@/lib/assessments/greentrust-free";
 import { AchievementMedal } from "@/components/achievements/achievement-medal";
 import { getAchievementSymbol } from "@/components/achievements/achievement-symbols";
 import { getCtfAchievementSymbol } from "@/components/achievements/ctf-symbols";
-import { ACHIEVEMENT_CATALOG } from "@/lib/achievements/catalog";
+import { ACHIEVEMENT_CATALOG, BADGE_KEY_TO_ACHIEVEMENT } from "@/lib/achievements/catalog";
 import { getCtfAchievementByBadgeKey } from "@/lib/achievements/ctf-catalog";
 import { getCtfBadgeName } from "@/lib/ctf/challenges";
 import BadgeTile from "@/components/account/badge-tile";
@@ -35,22 +35,6 @@ const BADGE_SHARE_SLUG: Record<string, string> = {
   ai_prompt_guardian: "ai-data-exposure",
 };
 
-// The `badges.key` value that shipped in migration 010 was
-// "first_defender" (Milestone 2's original name for this challenge,
-// before it was rebuilt as "Phishing Hunter"). Accepting both keys
-// here means the account page shows the real gold medal regardless of
-// which name actually made it into the live database, without
-// depending on a database rename that may or may not have happened.
-const BADGE_KEY_TO_ACHIEVEMENT: Record<string, string> = {
-  first_defender: "phishingHunter",
-  phishing_hunter: "phishingHunter",
-  network_guardian: "networkGuardian",
-  soc_responder: "socNightShift",
-  data_guardian: "dataGuardian",
-  grc_strategist: "grcStrategist",
-  agent_zero: "agentZero",
-};
-
 /**
  * Maps an ACHIEVEMENT_CATALOG entry's `challengeKey` to its live
   * `/challenge/[slug]` route, so the Academy Progress cards below can
@@ -67,6 +51,7 @@ const CHALLENGE_HREF: Record<string, string> = {
   "data-guardian": "/challenge/data-guardian",
   "grcl-innovation": "/challenge/grcl-innovation",
   "agent-zero": "/challenge/agent-zero",
+  "ai-data-exposure": "/challenge/ai-data-exposure",
 };
 
 function achievementForBadgeKey(badgeKey: string | undefined) {
@@ -197,7 +182,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   // CTF badges are a visually distinct track (see lib/achievements/ctf-catalog.ts)
   // but live in the exact same `user_badges` rows as Labs badges -- a
   // CTF flag's `badges.key` (e.g. "flag_hidden_in_plain_sight") simply
-  // doesn't match any key in BADGE_KEY_TO_ACHIEVEMENT above, so this
+  // doesn't match any key in BADGE_KEY_TO_ACHIEVEMENT (catalog.ts), so this
   // split partitions the one query result into two render lists rather
   // than requiring a second database round-trip.
   // Shown in medal-number order (01, 02, 03 ... / CTF 1, CTF 2 ...), not
