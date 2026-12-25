@@ -16,13 +16,13 @@ import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "GRCL: Innovation Under Fire | CyberAbeer Decision Labs", ar: "GRCL: الابتكار تحت الضغط | معامل قرار CyberAbeer" };
 // PHASE 8 SEO pass (2026-08-01): trimmed from ~247/216 chars to match the
-// ~160-195 char range every other lab's meta description already uses
+// ~160-195 char range the other labs used at the time
 // (first-defender 164, data-guardian 170, network-guardian 194) so Google
 // stops truncating this mid-sentence in search results -- the original
 // copy is preserved verbatim as on-page body copy in
 // grcl-innovation-challenge.tsx, only the <meta name="description"> is shorter.
 const DESCRIPTION = {
-  en: "Sit on an Innovation Review Board and defend five realistic governance decisions using Dr. Abeer Alshammari's GRCL framework. Free, no signup required to play.",
+  en: "Sit on an Innovation Review Board and defend five realistic governance decisions with Dr. Abeer Alshammari's GRCL framework. Free, no signup.",
   ar: "اجلس في مجلس مراجعة الابتكار ودافع عن خمسة قرارات حوكمة واقعية باستخدام إطار GRCL للدكتورة عبير الشمري. مجاني ولا يتطلب تسجيلاً للعب.",
 };
 

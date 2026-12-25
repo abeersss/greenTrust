@@ -16,14 +16,14 @@ import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "Agent Zero | CyberAbeer Decision Labs", ar: "العميل زيرو | معامل قرار CyberAbeer" };
 // PHASE 8 SEO pass (2026-08-01): trimmed from ~301/246 chars to match the
-// ~160-195 char range every other lab's meta description already uses
+// ~160-195 char range the other labs used at the time
 // (first-defender 164, data-guardian 170, network-guardian 194) so Google
 // stops truncating this mid-sentence in search results -- the original,
 // fuller copy is preserved verbatim as on-page body copy in
 // agent-zero-challenge.tsx, only the <meta name="description"> is shorter.
 const DESCRIPTION = {
-  en: "Contain a rogue AI agent before it escalates its own permissions. Investigate five realistic signals and decide: allow, add approval, revoke, or terminate. Free, no signup required to play.",
-  ar: "احتوِ وكيل ذكاء اصطناعي مارقًا قبل أن يصعّد صلاحياته الخاصة. افحص خمس إشارات واقعية وقرري: سماح، موافقة بشرية، سحب صلاحية، أو إنهاء الجلسة. مجاني ولا يتطلب تسجيلاً للعب.",
+  en: "Contain a rogue AI agent before it escalates its own permissions. Check five signals, then allow, add approval, revoke or terminate. Free, no signup.",
+  ar: "احتوِ وكيل ذكاء اصطناعي مارقًا قبل أن يرفع صلاحياته. افحص خمس إشارات واقعية وقرّر: سماح، أو موافقة بشرية، أو سحب صلاحية، أو إنهاء الجلسة. مجاني ودون تسجيل.",
 };
 
 export async function generateMetadata({
