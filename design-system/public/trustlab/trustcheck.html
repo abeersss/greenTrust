@@ -242,7 +242,7 @@ table.plain th, table.plain td { text-align: left; padding: 8px 10px; border-bot
     { id:"ctx_sensitive", domain:"govern", text:"Does your organization handle sensitive information (customer data, payment details, health records, employee records, etc.)?",
       help:"This helps us understand your risk exposure. It does not ask you to share the data itself." },
     { id:"gov_policy", domain:"govern", text:"Does your organization have a basic written cybersecurity policy or set of security rules for staff?",
-      help:"Even a one-page document counts — it does not need to be formal or lengthy." },
+      help:"Even a one-page document counts, it does not need to be formal or lengthy." },
     { id:"gov_admin", domain:"govern", text:"Are administrator-level account privileges limited to only the people who genuinely need them?",
       help:"Most staff should use standard accounts, not admin accounts, for daily work." },
     { id:"prot_mfa", domain:"protect", text:"Is multi-factor authentication (MFA) turned on for your important accounts (email, banking, cloud storage)?",
@@ -278,7 +278,7 @@ table.plain th, table.plain td { text-align: left; padding: 8px 10px; border-bot
     ctx_sensitive: { risk:"Handling sensitive data without confirmed safeguards raises the stakes of any security gap.", action:"Make a short list of the sensitive data you hold and where it lives (which systems, which folders).", quickWin:true, phase:1 },
     gov_policy:    { risk:"Without written rules, security practices depend on memory and vary person to person.", action:"Write a one-page security policy covering passwords, device use, and data handling. Share it with everyone.", quickWin:true, phase:4 },
     gov_admin:     { risk:"Excess admin access means more accounts that, if compromised, can do maximum damage.", action:"Review who has admin/owner access on each system and remove it from anyone who doesn't need it.", quickWin:true, phase:1 },
-    prot_mfa:      { risk:"Accounts without MFA can be taken over with a stolen or guessed password alone.", action:"Turn on MFA for email, banking, and cloud storage accounts this week — start with email.", quickWin:true, phase:1 },
+    prot_mfa:      { risk:"Accounts without MFA can be taken over with a stolen or guessed password alone.", action:"Turn on MFA for email, banking, and cloud storage accounts this week, start with email.", quickWin:true, phase:1 },
     prot_password: { risk:"Reused or weak passwords are one of the most common ways accounts get compromised.", action:"Adopt a password manager (many have free tiers) and update your most important passwords first.", quickWin:true, phase:2 },
     prot_endpoint: { risk:"Devices without endpoint protection are more vulnerable to malware and ransomware.", action:"Enable built-in protection (e.g., Microsoft Defender) or install a reputable endpoint security tool on every device.", quickWin:true, phase:1 },
     prot_patch:    { risk:"Unpatched software is a leading entry point for attackers exploiting known vulnerabilities.", action:"Turn on automatic updates for your operating systems, browsers, and key applications.", quickWin:true, phase:2 },
@@ -288,7 +288,7 @@ table.plain th, table.plain td { text-align: left; padding: 8px 10px; border-bot
     det_phishing:  { risk:"Unrecognized phishing emails are one of the most common paths to a breach.", action:"Share 3–5 real phishing examples with your team and agree on how to report suspicious messages.", quickWin:true, phase:3 },
     resp_plan:     { risk:"Without a plan, the first hours after an incident are often chaotic and costly.", action:"Write down who to call (IT support, bank, legal) and the first 3 steps to take if you suspect a breach.", quickWin:false, phase:3 },
     rec_backup:    { risk:"Without regular backups, ransomware or hardware failure can mean permanent data loss.", action:"Set up automatic, scheduled backups for your critical files (local + cloud is ideal).", quickWin:true, phase:2 },
-    rec_test:      { risk:"Untested backups sometimes fail silently — you may not learn this until you need them.", action:"Restore a sample file from your backup this month to confirm it actually works.", quickWin:false, phase:4 },
+    rec_test:      { risk:"Untested backups sometimes fail silently, you may not learn this until you need them.", action:"Restore a sample file from your backup this month to confirm it actually works.", quickWin:false, phase:4 },
     ai_confidential: { risk:"Confidential data pasted into public AI tools may be retained or used to train external models.", action:"Set a clear rule: no confidential, customer, or financial data goes into public AI chat tools.", quickWin:true, phase:4 },
     ai_review:     { risk:"Unreviewed AI outputs can contain errors, fabrications, or biased recommendations.", action:"Require a human review step before AI-generated content or decisions are finalized.", quickWin:false, phase:4 }
   };

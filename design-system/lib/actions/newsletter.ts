@@ -47,7 +47,7 @@ async function sendSubscriptionConfirmation(email: string, locale: "en" | "ar", 
     <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto; color: #1a1a1a;"${dir}>
       <p style="font-size: 15px; line-height: 1.6;">${body}</p>
       <p style="font-size: 12px; color: #888; margin-top: 24px;">
-        ${locale === "ar" ? "هذه رسالة تأكيد تلقائية ولا داعي للرد عليها. — CyberAbeer" : "This is an automated confirmation -- no need to reply. — CyberAbeer"}
+        ${locale === "ar" ? "هذه رسالة تأكيد تلقائية ولا داعي للرد عليها. CyberAbeer" : "This is an automated confirmation -- no need to reply. CyberAbeer"}
       </p>
     </div>
   `;

@@ -521,8 +521,8 @@ export function CtfChallenge({
     const title = pick(challenge!.title, locale);
     const shareText =
       locale === "ar"
-        ? `أكملت تحدي CyberAbeer CTF: ${title} — النتيجة: ${score}% | نقاط الخبرة: ${xp}`
-        : `I completed CyberAbeer CTF: ${title} — Score: ${score}% | XP: ${xp}`;
+        ? `أكملت تحدي CyberAbeer CTF: ${title}، النتيجة: ${score}% | نقاط الخبرة: ${xp}`
+        : `I completed CyberAbeer CTF: ${title}, Score: ${score}% | XP: ${xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: challenge!.challengeKey, score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

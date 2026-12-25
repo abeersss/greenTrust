@@ -45,8 +45,8 @@ const copy = {
   backToLabs: { en: "← Back to CyberAbeer Labs", ar: "← العودة إلى CyberAbeer Labs" },
   certificateProgress: { en: "flags captured toward your certificate", ar: "أعلام تم جمعها نحو شهادتك" },
   certificateReady: {
-    en: "All six flags captured — your certificate is ready.",
-    ar: "تم جمع الأعلام الستة كلها — شهادتك جاهزة.",
+    en: "All six flags captured, your certificate is ready.",
+    ar: "تم جمع الأعلام الستة كلها، شهادتك جاهزة.",
   },
   certificateCta: { en: "View certificate progress →", ar: "عرض تقدّم الشهادة ←" },
 } as const;

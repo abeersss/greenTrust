@@ -101,13 +101,13 @@ export default async function FounderAccountsPage({
                 {accounts.map((a) => (
                   <TableRow key={a.id}>
                     <TableCell className="font-medium text-text-primary">{a.email}</TableCell>
-                    <TableCell className="text-text-muted">{a.fullName ?? "—"}</TableCell>
+                    <TableCell className="text-text-muted">{a.fullName ?? "-"}</TableCell>
                     <TableCell>
                       <Badge variant={a.platformRole === "admin" ? "primary" : "neutral"}>
                         {a.platformRole ?? "member"}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-text-muted uppercase">{a.locale ?? "—"}</TableCell>
+                    <TableCell className="text-text-muted uppercase">{a.locale ?? "-"}</TableCell>
                     <TableCell className="text-text-muted">{formatDateTime(a.createdAt)}</TableCell>
                     <TableCell className="text-text-muted">{formatDateTime(a.lastSignInAt)}</TableCell>
                   </TableRow>

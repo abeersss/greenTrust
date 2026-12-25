@@ -102,7 +102,7 @@ export default async function FounderSubscribersPage({
                     <TableCell>
                       <Badge variant={s.status === "subscribed" ? "success" : "neutral"}>{s.status}</Badge>
                     </TableCell>
-                    <TableCell className="text-text-muted uppercase">{s.locale ?? "—"}</TableCell>
+                    <TableCell className="text-text-muted uppercase">{s.locale ?? "-"}</TableCell>
                     <TableCell className="text-text-muted">{formatDate(s.subscribedAt)}</TableCell>
                   </TableRow>
                 ))}

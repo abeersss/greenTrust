@@ -42,9 +42,9 @@ const DECISION_ICON: Record<Decision, React.ReactNode> = {
 const COPY = {
   caseIdLabel: { en: "CASE", ar: "القضية" },
   beginShift: { en: "CONVENE BOARD", ar: "انعقاد المجلس" },
-  missionTitle: { en: "CyberAbeer Decision Labs™ — GRCL: Innovation Under Fire™", ar: "CyberAbeer Decision Labs™ — GRCL: الابتكار تحت الضغط™" },
+  missionTitle: { en: "CyberAbeer Decision Labs™ · GRCL: Innovation Under Fire™", ar: "CyberAbeer Decision Labs™ · GRCL: الابتكار تحت الضغط™" },
   briefingBody: {
-    en: "You're the GRC officer on the company's Innovation Review Board, using Dr. Abeer Alshammari's GRCL framework: governance, risk, and compliance as one layered, connected decision, not three separate checkboxes. Five teams are pitching a fast-track, an exception, or a waiver this session. You only have enough time to fully investigate some of them — the rest you'll have to decide with whatever you already know. Approve what genuinely deserves it, condition what needs safeguards, send back what needs more work, and reject what should not proceed. A board that says no to everything isn't practicing governance, it's practicing risk-aversion.",
+    en: "You're the GRC officer on the company's Innovation Review Board, using Dr. Abeer Alshammari's GRCL framework: governance, risk, and compliance as one layered, connected decision, not three separate checkboxes. Five teams are pitching a fast-track, an exception, or a waiver this session. You only have enough time to fully investigate some of them, the rest you'll have to decide with whatever you already know. Approve what genuinely deserves it, condition what needs safeguards, send back what needs more work, and reject what should not proceed. A board that says no to everything isn't practicing governance, it's practicing risk-aversion.",
     ar: "أنتِ مسؤولة الحوكمة والمخاطر والامتثال في مجلس مراجعة الابتكار بالشركة، وتستخدمين إطار GRCL للدكتورة عبير الشمري: الحوكمة والمخاطر والامتثال كقرار واحد متكامل ومترابط، لا ثلاثة بنود منفصلة. تعرض خمسة فرق طلب تسريع أو استثناء أو تنازل عن سياسة في هذه الجلسة. لديك وقت يكفي للتحقيق الكامل في بعضها فقط، أما البقية فعليك حسمها بما تعرفينه بالفعل. وافقي على ما يستحق ذلك فعليًا، واشترطي ضوابط على ما يحتاجها، وأعيدي ما يحتاج مزيدًا من العمل، وارفضي ما لا ينبغي له أن يمضي قدمًا. المجلس الذي يرفض كل شيء لا يمارس الحوكمة، بل يمارس تجنب المخاطرة.",
   },
   shiftClockLabel: { en: "Review budget", ar: "ميزانية المراجعة" },
@@ -259,8 +259,8 @@ export function GRCLInnovationChallenge({
     const result = computeGRCLScore({ decisions, investigatedClueIds });
     const shareText =
       locale === "ar"
-        ? `أكملت CyberAbeer Decision Labs™ — GRCL: الابتكار تحت الضغط — النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
-        : `I completed CyberAbeer Decision Labs™ GRCL: Innovation Under Fire™ — Score: ${result.score}% | XP: ${result.xp}`;
+        ? `أكملت CyberAbeer Decision Labs™ · GRCL: الابتكار تحت الضغط، النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
+        : `I completed CyberAbeer Decision Labs™ GRCL: Innovation Under Fire™: Score: ${result.score}% | XP: ${result.xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: GRCL_CHALLENGE_KEY, score: result.score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

@@ -271,7 +271,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       {labsBadges.length === 0 && ctfBadges.length === 0 && attempts.length === 0 && assessments.length === 0 && (
       <Link href="/labs" className="mt-6 flex items-center gap-3 rounded-lg border border-green-500/40 bg-green-50 px-4 py-3 text-sm font-semibold text-green-800 hover:bg-green-100">
       <Award className="h-5 w-5 shrink-0" aria-hidden="true" />
-        {locale === "ar" ? "أحسنت! أنت الآن عضو في CyberAbeer — ابدأ من المعامل (Labs) للتعلم بالممارسة، أو من الأدوات المجانية ←" : "Great job joining CyberAbeer! Start with Labs to learn by doing, or explore free Tools →"}</Link>
+        {locale === "ar" ? "أحسنت! أنت الآن عضو في CyberAbeer، ابدأ من المعامل (Labs) للتعلم بالممارسة، أو من الأدوات المجانية ←" : "Great job joining CyberAbeer! Start with Labs to learn by doing, or explore free Tools →"}</Link>
       )}
 
       {ctfCertStatus.allComplete && (
@@ -284,11 +284,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           <Award className="h-5 w-5 shrink-0" aria-hidden="true" />
           {locale === "ar"
             ? ctfCertStatus.certificateReference
-              ? "شهادة إتمام CTF جاهزة — عرضها ←"
-              : "أكملت جميع تحديات CTF — احصل على شهادتك ←"
+              ? "شهادة إتمام CTF جاهزة، عرضها ←"
+              : "أكملت جميع تحديات CTF، احصل على شهادتك ←"
             : ctfCertStatus.certificateReference
-              ? "Your CTF certificate is ready — view it →"
-              : "All CTF challenges complete — claim your certificate →"}
+              ? "Your CTF certificate is ready, view it →"
+              : "All CTF challenges complete, claim your certificate →"}
         </Link>
       )}
 

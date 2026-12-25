@@ -97,8 +97,8 @@ const bookPromoCopy = {
     ar: "https://www.amazon.co.uk/dp/B0HDM96XVT",
   },
   alt: {
-    en: "Think Like a Defender: CyberAbeer's Method for Security Decision-Making — available on Amazon",
-    ar: "بعقلية المُدافع: منهج CyberAbeer لاتخاذ القرار الأمني — متوفر على أمازون",
+    en: "Think Like a Defender: CyberAbeer's Method for Security Decision-Making, available on Amazon",
+    ar: "بعقلية المُدافع: منهج CyberAbeer لاتخاذ القرار الأمني، متوفر على أمازون",
   },
 } as const;
 

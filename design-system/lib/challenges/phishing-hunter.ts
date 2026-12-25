@@ -132,8 +132,8 @@ export const CASE_EMAIL: CaseEmail = {
     dmarc: "fail",
   },
   signInLogEntry: {
-    en: "08:47 — Sign-in to layla.haddad@cyberabeer-client.com from an unfamiliar location (203.0.113.77), device not previously seen. MFA prompt approved 08:49.",
-    ar: "08:47 — تسجيل دخول إلى layla.haddad@cyberabeer-client.com من موقع غير مألوف (203.0.113.77)، وجهاز لم يُسجَّل من قبل. تمت الموافقة على طلب MFA في 08:49.",
+    en: "08:47, Sign-in to layla.haddad@cyberabeer-client.com from an unfamiliar location (203.0.113.77), device not previously seen. MFA prompt approved 08:49.",
+    ar: "08:47، تسجيل دخول إلى layla.haddad@cyberabeer-client.com من موقع غير مألوف (203.0.113.77)، وجهاز لم يُسجَّل من قبل. تمت الموافقة على طلب MFA في 08:49.",
   },
 };
 
@@ -189,8 +189,8 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
     signal: "neutral",
     label: { en: "Recipient address is correct and not spoofed", ar: "عنوان المستلم صحيح وغير منتحل" },
     detail: {
-      en: "The message was sent directly to the employee's real, correctly spelled work address — nothing unusual here.",
-      ar: "أُرسلت الرسالة مباشرة إلى عنوان العمل الحقيقي والمكتوب بشكل صحيح للموظف — لا شيء غير معتاد هنا.",
+      en: "The message was sent directly to the employee's real, correctly spelled work address, nothing unusual here.",
+      ar: "أُرسلت الرسالة مباشرة إلى عنوان العمل الحقيقي والمكتوب بشكل صحيح للموظف، لا شيء غير معتاد هنا.",
     },
     xp: 10,
   },
@@ -222,8 +222,8 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
     signal: "neutral",
     label: { en: "Link uses HTTPS with a valid certificate", ar: "الرابط يستخدم HTTPS بشهادة صالحة" },
     detail: {
-      en: "The page loads over a secure connection. HTTPS only proves the connection is encrypted, not that the destination is trustworthy — attackers get certificates too.",
-      ar: "تُحمَّل الصفحة عبر اتصال آمن. HTTPS يثبت فقط أن الاتصال مشفّر، وليس أن الوجهة موثوقة — يحصل المهاجمون على الشهادات أيضًا.",
+      en: "The page loads over a secure connection. HTTPS only proves the connection is encrypted, not that the destination is trustworthy, attackers get certificates too.",
+      ar: "تُحمَّل الصفحة عبر اتصال آمن. HTTPS يثبت فقط أن الاتصال مشفّر، وليس أن الوجهة موثوقة، يحصل المهاجمون على الشهادات أيضًا.",
     },
     xp: 10,
   },
@@ -244,8 +244,8 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
     signal: "neutral",
     label: { en: "No attachment is present in this message", ar: "لا يوجد مرفق في هذه الرسالة" },
     detail: {
-      en: "This message carries no attachment. Not every phishing email needs one — the link alone is the payload here.",
-      ar: "لا تحمل هذه الرسالة أي مرفق. ليس كل بريد تصيّد يحتاج إلى مرفق — الرابط وحده هو الحمولة هنا.",
+      en: "This message carries no attachment. Not every phishing email needs one, the link alone is the payload here.",
+      ar: "لا تحمل هذه الرسالة أي مرفق. ليس كل بريد تصيّد يحتاج إلى مرفق، الرابط وحده هو الحمولة هنا.",
     },
     xp: 5,
   },
@@ -255,8 +255,8 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
     signal: "suspicious",
     label: { en: "SPF, DKIM, and DMARC all fail", ar: "فشل SPF وDKIM وDMARC جميعًا" },
     detail: {
-      en: "None of the three authentication checks pass for this sending domain — a strong technical signal of spoofing.",
-      ar: "لا يجتاز أي من فحوصات التوثيق الثلاثة لهذا النطاق المُرسل — إشارة تقنية قوية على الانتحال.",
+      en: "None of the three authentication checks pass for this sending domain, a strong technical signal of spoofing.",
+      ar: "لا يجتاز أي من فحوصات التوثيق الثلاثة لهذا النطاق المُرسل، إشارة تقنية قوية على الانتحال.",
     },
     xp: 40,
   },
@@ -277,8 +277,8 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
     signal: "suspicious",
     label: { en: "Urgent, threatening language pressures quick action", ar: "لغة عاجلة ومهدِّدة تضغط لاتخاذ إجراء سريع" },
     detail: {
-      en: "\"Permanently disabled within 24 hours\" is designed to make the reader act before thinking — a classic social-engineering pressure tactic.",
-      ar: "\"سيتم تعطيله بشكل دائم خلال 24 ساعة\" مصمَّمة لدفع القارئ للتصرف قبل التفكير — أسلوب ضغط كلاسيكي في الهندسة الاجتماعية.",
+      en: "\"Permanently disabled within 24 hours\" is designed to make the reader act before thinking, a classic social-engineering pressure tactic.",
+      ar: "\"سيتم تعطيله بشكل دائم خلال 24 ساعة\" مصمَّمة لدفع القارئ للتصرف قبل التفكير، أسلوب ضغط كلاسيكي في الهندسة الاجتماعية.",
     },
     xp: 20,
   },
@@ -380,8 +380,8 @@ export const HINTS: HintLevel[] = [
     level: 2,
     penalty: 20,
     text: {
-      en: "Open Authentication Check. SPF, DKIM, and DMARC results — and the account's recent sign-in activity — tell you more than the employee's memory does.",
-      ar: "افتح فحص التوثيق. نتائج SPF وDKIM وDMARC — ونشاط تسجيل الدخول الأخير للحساب — تخبرك بأكثر مما يتذكره الموظف.",
+      en: "Open Authentication Check. SPF, DKIM, and DMARC results, and the account's recent sign-in activity, tell you more than the employee's memory does.",
+      ar: "افتح فحص التوثيق. نتائج SPF وDKIM وDMARC، ونشاط تسجيل الدخول الأخير للحساب، تخبرك بأكثر مما يتذكره الموظف.",
     },
   },
 ];
@@ -389,8 +389,8 @@ export const HINTS: HintLevel[] = [
 export const REVEAL_PENALTY = 40;
 
 export const REVEAL_TEXT: Bilingual = {
-  en: "This is a phishing email sent from a lookalike domain. Authentication fails across the board, and the sign-in log shows the employee's credentials were entered and the account was accessed by an attacker, who then created a persistent inbox rule. Full containment requires resetting credentials, revoking active sessions, and notifying the SOC — not just deleting the email.",
-  ar: "هذا بريد تصيّد أُرسل من نطاق مُقلِّد. يفشل التوثيق بالكامل، ويُظهر سجل تسجيل الدخول أن بيانات اعتماد الموظف قد أُدخلت وتم الوصول إلى الحساب من قِبل مهاجم أنشأ بعدها قاعدة صندوق وارد لضمان الاستمرارية. الاحتواء الكامل يتطلب إعادة تعيين بيانات الاعتماد، وإلغاء الجلسات النشطة، وإخطار مركز العمليات الأمنية (SOC) — وليس مجرد حذف البريد.",
+  en: "This is a phishing email sent from a lookalike domain. Authentication fails across the board, and the sign-in log shows the employee's credentials were entered and the account was accessed by an attacker, who then created a persistent inbox rule. Full containment requires resetting credentials, revoking active sessions, and notifying the SOC, not just deleting the email.",
+  ar: "هذا بريد تصيّد أُرسل من نطاق مُقلِّد. يفشل التوثيق بالكامل، ويُظهر سجل تسجيل الدخول أن بيانات اعتماد الموظف قد أُدخلت وتم الوصول إلى الحساب من قِبل مهاجم أنشأ بعدها قاعدة صندوق وارد لضمان الاستمرارية. الاحتواء الكامل يتطلب إعادة تعيين بيانات الاعتماد، وإلغاء الجلسات النشطة، وإخطار مركز العمليات الأمنية (SOC)، وليس مجرد حذف البريد.",
 };
 
 // ---------------------------------------------------------------------------
@@ -603,8 +603,8 @@ export function getPhishingHunterConsequenceCopy(
         ar: `تم تحديد حملة التصيّد قبل أن تتسبب في مزيد من الضرر. اكتشف تحقيقك ${result.evidenceDiscovered}/${result.totalEvidence} من الأدلة، وحدد بشكل صحيح أن الحساب مُخترق، وأدت استجابتك إلى إلغاء جلسة المهاجم قبل وقوع ضرر حقيقي.`,
       },
       keyDecision: {
-        en: "Revoking active sessions and resetting credentials together is what actually locks an attacker out after credentials are entered — quarantining the email alone would not have been enough.",
-        ar: "إلغاء الجلسات النشطة وإعادة تعيين بيانات الاعتماد معًا هو ما يُقصي المهاجم فعليًا بعد إدخال بيانات الاعتماد — عزل البريد وحده لم يكن كافيًا.",
+        en: "Revoking active sessions and resetting credentials together is what actually locks an attacker out after credentials are entered, quarantining the email alone would not have been enough.",
+        ar: "إلغاء الجلسات النشطة وإعادة تعيين بيانات الاعتماد معًا هو ما يُقصي المهاجم فعليًا بعد إدخال بيانات الاعتماد، عزل البريد وحده لم يكن كافيًا.",
       },
     };
   }
@@ -623,10 +623,10 @@ export function getPhishingHunterConsequenceCopy(
       keyDecision: {
         en: missingCritical.includes("revoke_sessions")
           ? "Without revoking active sessions, resetting the password alone does not log the attacker out of a session that is already open."
-          : "Once credentials are entered, containment needs more than deleting the email — the account itself has to be secured.",
+          : "Once credentials are entered, containment needs more than deleting the email, the account itself has to be secured.",
         ar: missingCritical.includes("revoke_sessions")
           ? "بدون إلغاء الجلسات النشطة، لا تؤدي إعادة تعيين كلمة المرور وحدها إلى إخراج المهاجم من جلسة مفتوحة بالفعل."
-          : "بمجرد إدخال بيانات الاعتماد، يتطلب الاحتواء أكثر من حذف البريد — يجب تأمين الحساب نفسه.",
+          : "بمجرد إدخال بيانات الاعتماد، يتطلب الاحتواء أكثر من حذف البريد، يجب تأمين الحساب نفسه.",
       },
     };
   }
@@ -635,12 +635,12 @@ export function getPhishingHunterConsequenceCopy(
     outcome: "breach",
     headline: { en: "BREACH UNDETECTED", ar: "اختراق لم يُكتشف" },
     body: {
-      en: "The investigation missed the true severity of this incident. The account was actually compromised — credentials were entered, the attacker signed in, and a persistent inbox rule was created — but the response did not reflect that, leaving the attacker's access in place.",
-      ar: "فوّت التحقيق الخطورة الحقيقية لهذا الحادث. تم اختراق الحساب فعليًا — أُدخلت بيانات الاعتماد، وسجّل المهاجم الدخول، وأُنشئت قاعدة صندوق وارد دائمة — لكن الاستجابة لم تعكس ذلك، مما أبقى وصول المهاجم قائمًا.",
+      en: "The investigation missed the true severity of this incident. The account was actually compromised, credentials were entered, the attacker signed in, and a persistent inbox rule was created, but the response did not reflect that, leaving the attacker's access in place.",
+      ar: "فوّت التحقيق الخطورة الحقيقية لهذا الحادث. تم اختراق الحساب فعليًا، أُدخلت بيانات الاعتماد، وسجّل المهاجم الدخول، وأُنشئت قاعدة صندوق وارد دائمة، لكن الاستجابة لم تعكس ذلك، مما أبقى وصول المهاجم قائمًا.",
     },
     keyDecision: {
-      en: "The employee's own account of \"I almost clicked\" was incomplete. The sign-in log — not the self-report — was the evidence that revealed what actually happened.",
-      ar: "رواية الموظف نفسه \"كدت أن أضغط\" كانت غير مكتملة. سجل تسجيل الدخول — وليس الرواية الذاتية — هو الدليل الذي كشف ما حدث فعليًا.",
+      en: "The employee's own account of \"I almost clicked\" was incomplete. The sign-in log, not the self-report, was the evidence that revealed what actually happened.",
+      ar: "رواية الموظف نفسه \"كدت أن أضغط\" كانت غير مكتملة. سجل تسجيل الدخول، وليس الرواية الذاتية، هو الدليل الذي كشف ما حدث فعليًا.",
     },
   };
 }
@@ -650,6 +650,6 @@ export function getPhishingHunterConsequenceCopy(
 // ---------------------------------------------------------------------------
 
 export const WHY_THIS_MATTERS: Bilingual = {
-  en: "One phishing email is rarely just one phishing email. A single set of entered credentials can become session hijacking, a persistent inbox rule that exfiltrates future mail, and a foothold for lateral movement across the organization. Investigating quickly and responding completely — not just deleting the message — is what turns a phishing report into a contained incident instead of a breach.",
-  ar: "نادرًا ما يكون بريد التصيّد الواحد مجرد بريد تصيّد واحد. مجموعة واحدة من بيانات الاعتماد المُدخَلة يمكن أن تتحول إلى اختطاف جلسة، وقاعدة صندوق وارد دائمة تُسرّب البريد المستقبلي، وموطئ قدم للتحرك الجانبي عبر المؤسسة. التحقيق السريع والاستجابة الكاملة — وليس مجرد حذف الرسالة — هو ما يحوّل بلاغًا عن تصيّد إلى حادثة مُحتواة بدلًا من اختراق.",
+  en: "One phishing email is rarely just one phishing email. A single set of entered credentials can become session hijacking, a persistent inbox rule that exfiltrates future mail, and a foothold for lateral movement across the organization. Investigating quickly and responding completely, not just deleting the message, is what turns a phishing report into a contained incident instead of a breach.",
+  ar: "نادرًا ما يكون بريد التصيّد الواحد مجرد بريد تصيّد واحد. مجموعة واحدة من بيانات الاعتماد المُدخَلة يمكن أن تتحول إلى اختطاف جلسة، وقاعدة صندوق وارد دائمة تُسرّب البريد المستقبلي، وموطئ قدم للتحرك الجانبي عبر المؤسسة. التحقيق السريع والاستجابة الكاملة، وليس مجرد حذف الرسالة، هو ما يحوّل بلاغًا عن تصيّد إلى حادثة مُحتواة بدلًا من اختراق.",
 };

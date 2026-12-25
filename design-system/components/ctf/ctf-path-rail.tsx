@@ -14,7 +14,7 @@ const copy = {
   heading: { en: "Your CTF Path", ar: "مسارك في CTF" },
   subheading: {
     en: "Six flags, one certificate. Play them in any order -- the path fills in as you go.",
-    ar: "ستة أعلام، شهادة واحدة. العب بأي ترتيب تريد — يمتلئ المسار كلما تقدمت.",
+    ar: "ستة أعلام، شهادة واحدة. العب بأي ترتيب تريد، يمتلئ المسار كلما تقدمت.",
   },
   certificateNode: { en: "Certificate", ar: "الشهادة" },
   certificateLockedHint: {

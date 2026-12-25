@@ -21,7 +21,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const name = resolveDisplayName(badgeKey, sp.name);
   const number = sp.number ?? "";
 
-  const title = locale === "ar" ? `شارة "${name}" — CyberAbeer` : `"${name}" badge — CyberAbeer`;
+  const title = locale === "ar" ? `شارة "${name}" | CyberAbeer` : `"${name}" badge | CyberAbeer`;
   const description =
     locale === "ar"
       ? "شارة تم الحصول عليها على منصة CyberAbeer للتوعية الأمنية."

@@ -41,9 +41,9 @@ const DECISION_ICON: Record<Decision, React.ReactNode> = {
 const COPY = {
   caseIdLabel: { en: "SCENARIO", ar: "السيناريو" },
   beginShift: { en: "BEGIN SHIFT", ar: "ابدأ المناوبة" },
-  missionTitle: { en: "CyberAbeer Decision Labs™ — SOC Night Shift™", ar: "CyberAbeer Decision Labs™ — مناوبة مركز العمليات الليلية™" },
+  missionTitle: { en: "CyberAbeer Decision Labs™: SOC Night Shift™", ar: "CyberAbeer Decision Labs™: مناوبة مركز العمليات الليلية™" },
   briefingBody: {
-    en: "It's 2 AM and you are the only analyst covering the security operations center. Five alerts came in over the last hour. You only have enough time in this shift to fully investigate some of them — the rest you will have to decide on with whatever you already know. Escalate the real intrusions, close the false alarms, and don't page anyone for nothing.",
+    en: "It's 2 AM and you are the only analyst covering the security operations center. Five alerts came in over the last hour. You only have enough time in this shift to fully investigate some of them, the rest you will have to decide on with whatever you already know. Escalate the real intrusions, close the false alarms, and don't page anyone for nothing.",
     ar: "الساعة الثانية فجرًا وأنت المحلل الوحيد المسؤول عن مركز العمليات الأمنية. وصلت خمسة تنبيهات خلال الساعة الماضية. لديك وقت في هذه المناوبة يكفي للتحقيق الكامل في بعضها فقط، أما البقية فعليك أن تقرر بشأنها بما تعرفه بالفعل. صعّد الاختراقات الحقيقية، أغلق الإنذارات الكاذبة، ولا تستدعِ أحدًا دون داعٍ.",
   },
   shiftClockLabel: { en: "Investigation budget", ar: "ميزانية التحقيق" },
@@ -257,8 +257,8 @@ export function SocNightShiftChallenge({
     const result = computeSocNightShiftScore({ decisions, investigatedClueIds });
     const shareText =
       locale === "ar"
-        ? `أكملت CyberAbeer Decision Labs™ مناوبة مركز العمليات الليلية — النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
-        : `I completed CyberAbeer Decision Labs™ SOC Night Shift™ — Score: ${result.score}% | XP: ${result.xp}`;
+        ? `أكملت CyberAbeer Decision Labs™ مناوبة مركز العمليات الليلية، النتيجة: ${result.score}% | نقاط الخبرة: ${result.xp}`
+        : `I completed CyberAbeer Decision Labs™ SOC Night Shift™: Score: ${result.score}% | XP: ${result.xp}`;
     trackEvent("challenge_result_shared", { locale, challengeKey: SOC_NIGHT_SHIFT_CHALLENGE_KEY, score: result.score });
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

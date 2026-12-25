@@ -69,7 +69,7 @@ export function SiteIdentityAudio({ locale }: { locale: AppLocale }) {
       <button
         type="button"
         onClick={handleToggle}
-        title="CyberAbeer site theme — created by Dr. Abeer Alshammari"
+        title="CyberAbeer site theme, created by Dr. Abeer Alshammari"
         aria-label={muted ? copy.unmute[locale] : copy.mute[locale]}
         className="fixed bottom-4 z-toast flex h-11 w-11 items-center justify-center rounded-full bg-primary text-text-on-primary shadow-lg transition-colors hover:bg-primary-hover [inset-inline-end:1rem]"
       >
