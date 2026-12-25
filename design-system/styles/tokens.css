@@ -83,7 +83,7 @@
   --font-latin-display: "Inter", "Inter Fallback", system-ui, sans-serif;
   --font-labs-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-arabic-body: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-arabic-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-arabic-display: var(--font-cairo, "Cairo"), "Tajawal", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Type scale — unitless line-heights so they scale with font-size */
@@ -353,7 +353,10 @@
   font-family: var(--font-arabic-body);
   letter-spacing: var(--tracking-arabic);
 }
-[lang="ar"] .font-display {
+/* Every Arabic title is set in Cairo, with or without .font-display.
+   Code-style headings keep their monospace font. */
+[lang="ar"] .font-display,
+[lang="ar"] :is(h1, h2, h3, h4, h5, h6):not(.font-mono) {
   font-family: var(--font-arabic-display);
 }
 [lang="ar"] {

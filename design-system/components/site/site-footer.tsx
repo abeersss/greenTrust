@@ -46,7 +46,7 @@ export async function SiteFooter({ locale }: { locale: AppLocale }) {
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 tablet:grid-cols-3 tablet:px-6">
         <div className="space-y-2">
-          <p className="font-display text-lg font-semibold text-text-primary">CyberAbeer</p>
+          <p className="font-display text-lg font-semibold text-text-primary"><span className="rtl:font-sans">CyberAbeer</span></p>
           <p className="max-w-xs text-sm text-text-secondary">{tFooter("tagline")}</p>
         </div>
 

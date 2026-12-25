@@ -171,7 +171,7 @@ export function SiteNavbar({ locale, isAuthenticated }: { locale: AppLocale; isA
 
   return (
     <Navbar
-      logo={<Link href="/">CyberAbeer</Link>}
+      logo={<Link href="/" className="rtl:font-sans">CyberAbeer</Link>}
       items={items}
       mobileMenuLabel={locale === "ar" ? "القائمة" : "Menu"}
       renderLink={(item) => {

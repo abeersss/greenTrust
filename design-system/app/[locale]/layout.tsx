@@ -38,10 +38,15 @@ const tajawal = Tajawal({
   variable: "--font-arabic-body",
   display: "swap",
 });
+// The variable is --font-cairo, not --font-arabic-display: tokens.css also
+// sets --font-arabic-display on :root, and on the live site that rule won,
+// so Arabic titles fell back to the device font. tokens.css now points to
+// this variable. Latin glyphs are loaded so words such as "SOC" inside
+// Arabic titles match the letters around them.
 const cairo = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["600", "700", "800"],
-  variable: "--font-arabic-display",
+  variable: "--font-cairo",
   display: "swap",
 });
 
