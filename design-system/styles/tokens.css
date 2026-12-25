@@ -82,8 +82,8 @@
   --font-latin-body: "Inter", "Inter Fallback", system-ui, sans-serif;
   --font-latin-display: "Inter", "Inter Fallback", system-ui, sans-serif;
   --font-labs-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-arabic-body: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-arabic-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-arabic-body: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Type scale — unitless line-heights so they scale with font-size */
@@ -355,6 +355,12 @@
 }
 [lang="ar"] .font-display {
   font-family: var(--font-arabic-display);
+}
+/* <body> carries Tailwind's font-sans (Inter), which used to override the
+   [lang="ar"] rule above, so Arabic body text fell back to the system
+   font. This selector (0,1,1) beats .font-sans (0,1,0). */
+[lang="ar"] body {
+  font-family: var(--font-arabic-body);
 }
 [lang="ar"] {
   --text-line-height-multiplier: var(--arabic-leading-boost);
