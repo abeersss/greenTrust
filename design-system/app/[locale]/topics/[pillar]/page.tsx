@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { getArticlesByCategoryIds, getCategoryBySlug, getCategoryLocaleSlugs } from "@/lib/content/articles";
+import { articleHref } from "@/lib/content/format";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 
 /**
@@ -119,7 +120,7 @@ export default async function TopicPage({
         ) : (
           <div className="mt-6 grid gap-6 tablet:grid-cols-2">
             {articles.map((article) => (
-              <Link key={article.id} href={`/insights/${article.slug}`}>
+              <Link key={article.id} href={articleHref(article)}>
                 <Card className="h-full transition-shadow hover:shadow-md">
                   <CardHeader>
                     {article.categoryName && (
