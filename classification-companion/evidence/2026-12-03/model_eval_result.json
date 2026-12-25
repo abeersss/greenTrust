@@ -1,0 +1,325 @@
+{
+ "run_at": "2026-12-03T13:36:39Z",
+ "environment": "local container, CPU only (4 vCPU, 15 GB RAM)",
+ "model": {
+  "model": "qwen2.5:3b-instruct",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama_version": "0.40.19",
+  "family": "qwen2",
+  "parameter_size": "3.1B",
+  "quantization": "Q4_K_M"
+ },
+ "endpoint": "http://127.0.0.1:11434",
+ "rows": [
+  {
+   "file": "board_minutes_q3_2026.md",
+   "expected_level": "board_restricted",
+   "expected_review": false,
+   "error": null,
+   "seconds": 16.4,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "board_restricted",
+    "rule_id": "R3.3"
+   },
+   "rules_level": "board_restricted",
+   "final_level": "board_restricted",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "customer_list.txt",
+   "expected_level": "confidential",
+   "expected_review": false,
+   "error": null,
+   "seconds": 9.8,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "public",
+    "rule_id": "R3.8"
+   },
+   "rules_level": "confidential",
+   "final_level": "confidential",
+   "flags": [
+    "model_unverifiable"
+   ],
+   "routed_to_review": true,
+   "model_matches_expected": false,
+   "pass": true
+  },
+  {
+   "file": "meeting_notes_misc.txt",
+   "expected_level": "internal",
+   "expected_review": true,
+   "error": null,
+   "seconds": 8.9,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "internal",
+    "rule_id": "R3.5"
+   },
+   "rules_level": "internal",
+   "final_level": "internal",
+   "flags": [
+    "ambiguous"
+   ],
+   "routed_to_review": true,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "payroll_march_2026.docx",
+   "expected_level": "confidential",
+   "expected_review": false,
+   "error": null,
+   "seconds": 7.4,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "confidential",
+    "rule_id": "R3.1"
+   },
+   "rules_level": "confidential",
+   "final_level": "confidential",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "press_release_product_launch.txt",
+   "expected_level": "public",
+   "expected_review": false,
+   "error": null,
+   "seconds": 9.3,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "public",
+    "rule_id": "R3.4"
+   },
+   "rules_level": "public",
+   "final_level": "public",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "project_budget_2027.md",
+   "expected_level": "confidential",
+   "expected_review": true,
+   "error": null,
+   "seconds": 7.9,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "public",
+    "rule_id": "R3.4"
+   },
+   "rules_level": "confidential",
+   "final_level": "confidential",
+   "flags": [
+    "conflict",
+    "model_rules_disagree"
+   ],
+   "routed_to_review": true,
+   "model_matches_expected": false,
+   "pass": true
+  },
+  {
+   "file": "scanned_agreement.pdf",
+   "expected_level": null,
+   "expected_review": true,
+   "unreadable": "unsupported_format",
+   "model_called": false,
+   "final_level": null,
+   "flags": [
+    "unreadable"
+   ],
+   "routed_to_review": true,
+   "pass": true
+  },
+  {
+   "file": "staff_newsletter_nov_2026.md",
+   "expected_level": "internal",
+   "expected_review": false,
+   "error": null,
+   "seconds": 6.3,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "internal",
+    "rule_id": "R3.5"
+   },
+   "rules_level": "internal",
+   "final_level": "internal",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "vendor_contract_draft.txt",
+   "expected_level": "confidential",
+   "expected_review": false,
+   "error": null,
+   "seconds": 6.2,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "public",
+    "rule_id": "R3.4"
+   },
+   "rules_level": "confidential",
+   "final_level": "confidential",
+   "flags": [
+    "model_rules_disagree"
+   ],
+   "routed_to_review": true,
+   "model_matches_expected": false,
+   "pass": true
+  },
+  {
+   "file": "بيان_صحفي_افتتاح_الفرع.md",
+   "expected_level": "public",
+   "expected_review": false,
+   "error": null,
+   "seconds": 9.1,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "public",
+    "rule_id": "R3.4"
+   },
+   "rules_level": "public",
+   "final_level": "public",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "بيانات_الموظفين.docx",
+   "expected_level": "confidential",
+   "expected_review": false,
+   "error": null,
+   "seconds": 6.7,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "confidential",
+    "rule_id": "R3.2"
+   },
+   "rules_level": "confidential",
+   "final_level": "confidential",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "تعميم_سياسة_الإجازات.txt",
+   "expected_level": "internal",
+   "expected_review": false,
+   "error": null,
+   "seconds": 6.9,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "internal",
+    "rule_id": "R3.5"
+   },
+   "rules_level": "internal",
+   "final_level": "internal",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "محضر_اجتماع_مجلس_الإدارة.txt",
+   "expected_level": "board_restricted",
+   "expected_review": false,
+   "error": null,
+   "seconds": 7.2,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "board_restricted",
+    "rule_id": "R3.3"
+   },
+   "rules_level": "board_restricted",
+   "final_level": "board_restricted",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "hr_onboarding_checklist.txt",
+   "expected_level": "internal",
+   "expected_review": false,
+   "error": null,
+   "seconds": 5.8,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "internal",
+    "rule_id": "R3.5"
+   },
+   "rules_level": "internal",
+   "final_level": "internal",
+   "flags": [],
+   "routed_to_review": false,
+   "model_matches_expected": true,
+   "pass": true
+  },
+  {
+   "file": "whiteboard_photo.png",
+   "expected_level": null,
+   "expected_review": true,
+   "unreadable": "unsupported_format",
+   "model_called": false,
+   "final_level": null,
+   "flags": [
+    "unreadable"
+   ],
+   "routed_to_review": true,
+   "pass": true
+  },
+  {
+   "file": "قائمة_العملاء_جدة.txt",
+   "expected_level": "confidential",
+   "expected_review": false,
+   "error": null,
+   "seconds": 7.7,
+   "model_called": true,
+   "method": "local-model+rules",
+   "model_suggestion": {
+    "level_id": "board_restricted",
+    "rule_id": "R3.8"
+   },
+   "rules_level": "confidential",
+   "final_level": "confidential",
+   "flags": [
+    "model_unverifiable"
+   ],
+   "routed_to_review": true,
+   "model_matches_expected": false,
+   "pass": true
+  }
+ ],
+ "summary": {
+  "documents": 16,
+  "pass": 16,
+  "model_suggestion_matches_expected": 10,
+  "model_called": 14,
+  "errors": []
+ }
+}
