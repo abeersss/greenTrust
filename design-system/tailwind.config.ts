@@ -100,8 +100,8 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-latin-body)"],
         display: ["var(--font-brand-display)"],
-        arabic: ["var(--font-arabic-body)"],
-        "arabic-display": ["var(--font-arabic-display)"],
+        arabic: ["var(--font-arabic-body, system-ui, sans-serif)"],
+        "arabic-display": ["var(--font-arabic-display, system-ui, sans-serif)"],
         mono: ["var(--font-mono)"],
       },
       fontSize: {

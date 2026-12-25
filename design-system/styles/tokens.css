@@ -82,8 +82,11 @@
   --font-latin-body: "Inter", "Inter Fallback", system-ui, sans-serif;
   --font-latin-display: "Inter", "Inter Fallback", system-ui, sans-serif;
   --font-labs-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-arabic-body: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-arabic-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  /* --font-arabic-body and --font-arabic-display are NOT set here: next/font
+     (app/[locale]/layout.tsx) sets them on <html> with the self-hosted Cairo
+     files. Defining them in :root overrode that (same specificity, this file
+     loads later) and pointed at a "Cairo" family with no font files, so
+     Arabic text fell back to the system font. Fallbacks live at each use. */
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Type scale — unitless line-heights so they scale with font-size */
@@ -350,17 +353,17 @@
    extra line-height Arabic scripts need to render comfortably.
    ================================================================= */
 [lang="ar"] {
-  font-family: var(--font-arabic-body);
+  font-family: var(--font-arabic-body, system-ui, sans-serif);
   letter-spacing: var(--tracking-arabic);
 }
 [lang="ar"] .font-display {
-  font-family: var(--font-arabic-display);
+  font-family: var(--font-arabic-display, system-ui, sans-serif);
 }
 /* <body> carries Tailwind's font-sans (Inter), which used to override the
    [lang="ar"] rule above, so Arabic body text fell back to the system
    font. This selector (0,1,1) beats .font-sans (0,1,0). */
 [lang="ar"] body {
-  font-family: var(--font-arabic-body);
+  font-family: var(--font-arabic-body, system-ui, sans-serif);
 }
 [lang="ar"] {
   --text-line-height-multiplier: var(--arabic-leading-boost);
