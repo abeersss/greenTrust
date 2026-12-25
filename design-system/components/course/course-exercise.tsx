@@ -1,15 +1,47 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, Clock, Download, FlaskConical, Medal, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Download, FlaskConical, Medal, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics/track";
 import { downloadHref } from "@/lib/downloads";
 import { readProgress, saveProgress } from "@/lib/course/progress";
-import { COURSE_PATH } from "@/lib/course/dap-course";
-import { exerciseSlug, type Exercise } from "@/lib/course/exercises";
+import { COURSE_DAYS, COURSE_PATH } from "@/lib/course/dap-course";
+import { EXERCISES, exerciseSlug, type Exercise } from "@/lib/course/exercises";
+
+/** Name of the lab an exercise uses, from the course day plan. */
+function labTitle(x: Exercise) {
+  for (const d of COURSE_DAYS) for (const l of d.labs) if (l.href === x.lab) return l.title;
+  return null;
+}
+
+/** The step that tells the trainee to open the lab: the first one that names it, else the first step. */
+function labStep(x: Exercise) {
+  const i = x.steps.findIndex((s) => /\blab\b|open .*(guardian|hunter|shift|innovation)|wireshark|مختبر/i.test(`${s.en} ${s.ar}`));
+  return i < 0 ? 0 : i;
+}
+
+/**
+ * Cells that still need an answer before the exercise counts as done.
+ * Rows with a printed label must be filled completely. Free-entry tables
+ * (every row blank) need at least half their rows complete, and no row
+ * left half-filled. Discussion notes stay optional.
+ */
+function missingCells(x: Exercise, v: Record<string, string>): string[] {
+  const filled = (k: string) => (v[k] ?? "").trim().length > 0;
+  const cellsOf = (r: (unknown | null)[], i: number) => r.flatMap((c, j) => (c ? [] : [`${i}-${j}`]));
+  const free = x.rows.every((r) => r.every((c) => !c));
+  if (!free) return x.rows.flatMap((r, i) => cellsOf(r, i).filter((k) => !filled(k)));
+  const rows = x.rows.map((r, i) => cellsOf(r, i));
+  const half = rows.flatMap((ks) => (ks.some(filled) && !ks.every(filled) ? ks.filter((k) => !filled(k)) : []));
+  const started = rows.filter((ks) => ks.some(filled)).length;
+  const need = Math.ceil(rows.length / 2);
+  // Untouched rows still needed to reach the minimum, after the started ones.
+  const extra = rows.filter((ks) => !ks.some(filled)).slice(0, Math.max(0, need - started)).flat();
+  return [...half, ...extra];
+}
 
 /**
  * One workbook exercise as a page: same goal, case material, steps,
@@ -30,6 +62,10 @@ const T = {
   pdf: { en: "Print version (PDF)", ar: "نسخة للطباعة (PDF)" },
   done: { en: "Mark as done", ar: "أنهيت التمرين" },
   isDone: { en: "Exercise done", ar: "التمرين مكتمل" },
+  next: { en: "Next exercise", ar: "التمرين التالي" },
+  backCourse: { en: "Back to the course page", ar: "العودة إلى صفحة الدورة" },
+  openLab: { en: "Open the lab", ar: "افتح المختبر" },
+  empty: { en: "Fill in the worksheet first. Empty fields left:", ar: "أكمل ورقة العمل أولاً. حقول فارغة متبقية:" },
   points: { en: "points", ar: "نقطة" },
   row: { en: "Row", ar: "الصف" },
   nokeep: { en: "This browser is not keeping your entries. Copy them before you leave the page.", ar: "لا يحفظ هذا المتصفح إجاباتك. انسخها قبل مغادرة الصفحة." },
@@ -41,18 +77,28 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
   const [v, setV] = React.useState<Record<string, string>>({});
   const [done, setDone] = React.useState(false);
   const [keeps, setKeeps] = React.useState(true);
+  const [missing, setMissing] = React.useState<number | null>(null);
+  const idx = EXERCISES.findIndex((e) => e.id === x.id);
+  const nextEx = idx >= 0 ? EXERCISES[idx + 1] : undefined;
+  const lab = x.lab ? labTitle(x) : null;
+  const labAt = labStep(x);
   React.useEffect(() => {
     try {
       const s: unknown = JSON.parse(window.localStorage.getItem(key) ?? "{}");
-      if (s && typeof s === "object") setV(s as Record<string, string>);
+      const saved = s && typeof s === "object" ? (s as Record<string, string>) : {};
+      setV(saved);
+      // An exercise marked done with an incomplete worksheet (allowed before
+      // this check existed) shows as not done until the sheet is filled.
+      setDone(Boolean(readProgress()[`done-${x.id}`]) && missingCells(x, saved).length === 0);
     } catch {
       setKeeps(false);
+      setDone(Boolean(readProgress()[`done-${x.id}`]));
     }
-    setDone(Boolean(readProgress()[`done-${x.id}`]));
   }, [key, x.id]);
   function set(cell: string, text: string) {
     const next = { ...v, [cell]: text };
     setV(next);
+    if (missing !== null) setMissing(missingCells(x, next).length || null);
     try {
       window.localStorage.setItem(key, JSON.stringify(next));
     } catch {
@@ -91,7 +137,17 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
             {x.steps.map((s, i) => (
               <li key={s.en} className="flex gap-3">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-text-on-primary" aria-hidden="true">{i + 1}</span>
-                <span className="pt-0.5">{s[locale]}</span>
+                <span className="pt-0.5">
+                  {s[locale]}
+                  {x.lab && i === labAt && (
+                    <>
+                      {" "}
+                      <Link href={x.lab} className="font-semibold text-primary underline underline-offset-4" onClick={() => trackEvent("course_lab_opened", { lab: x.lab!, day: x.day, locale })}>
+                        {lab ? `${T.openLab[locale]}: ${lab[locale]}` : T.openLab[locale]}
+                      </Link>
+                    </>
+                  )}
+                </span>
               </li>
             ))}
           </ol>
@@ -125,7 +181,7 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
                         ) : (
                           <label className="block">
                             <span className="mb-1 block text-xs font-medium text-text-muted tablet:sr-only">{col}<span className="sr-only"> · {T.row[locale]} {i + 1}</span></span>
-                            <textarea rows={wide || x.rows.length > 9 ? 1 : 2} dir="auto" maxLength={2000} value={v[`${i}-${j}`] ?? ""} onChange={(e) => set(`${i}-${j}`, e.target.value)} className={field} />
+                            <textarea data-cell={`${i}-${j}`} rows={wide || x.rows.length > 9 ? 1 : 2} dir="auto" maxLength={2000} value={v[`${i}-${j}`] ?? ""} onChange={(e) => set(`${i}-${j}`, e.target.value)} className={field} />
                           </label>
                         )}
                       </td>
@@ -146,11 +202,40 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
           <textarea rows={3} dir="auto" maxLength={4000} value={v.notes ?? ""} onChange={(e) => set("notes", e.target.value)} className={field} />
         </label>
         {done ? (
-          <p role="status" className="mt-6 flex items-center gap-2 font-semibold text-success-600"><CheckCircle2 className="h-5 w-5" aria-hidden="true" />{T.isDone[locale]}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p role="status" className="flex items-center gap-2 font-semibold text-success-600"><CheckCircle2 className="h-5 w-5" aria-hidden="true" />{T.isDone[locale]}</p>
+            <Button asChild size="lg">
+              <Link href={nextEx ? `${COURSE_PATH}/${exerciseSlug(nextEx.id)}` : COURSE_PATH}>
+                {nextEx ? `${T.next[locale]}: ${nextEx.id} ${nextEx.title[locale]}` : T.backCourse[locale]}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         ) : (
-          <Button type="button" size="lg" className="mt-6" onClick={() => { saveProgress(`done-${x.id}`, 1); setDone(true); trackEvent("course_exercise_done", { exercise: x.id, locale }); }}>
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />{T.done[locale]}
-          </Button>
+          <>
+            {missing !== null && (
+              <p role="alert" className="mt-6 text-sm font-medium text-danger-600">{T.empty[locale]} {missing}</p>
+            )}
+            <Button
+              type="button"
+              size="lg"
+              className="mt-6"
+              onClick={() => {
+                const gaps = missingCells(x, v);
+                if (gaps.length) {
+                  setMissing(gaps.length);
+                  document.querySelector<HTMLTextAreaElement>(`textarea[data-cell="${gaps[0]}"]`)?.focus();
+                  return;
+                }
+                setMissing(null);
+                saveProgress(`done-${x.id}`, 1);
+                setDone(true);
+                trackEvent("course_exercise_done", { exercise: x.id, locale });
+              }}
+            >
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />{T.done[locale]}
+            </Button>
+          </>
         )}
       </section>
     </div>
