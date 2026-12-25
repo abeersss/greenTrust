@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Space_Grotesk, Tajawal, Cairo } from "next/font/google";
+import { Inter, Space_Grotesk, Cairo } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import "@/styles/globals.css";
@@ -25,16 +25,16 @@ import { getPublishedBooks } from "@/lib/books/books";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-latin-body", display: "swap" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-labs-display", display: "swap" });
-// Arabic brand fonts (Phase 7 fix): tokens.css already names "Tajawal"
-// and "Cairo" as the Arabic body/display stacks, but until now nothing
-// actually loaded those font files, so every Arabic page silently fell
-// back to the browser's default system font. next/font self-hosts and
-// subsets these to only the Arabic glyphs actually needed, and only
-// downloads them on pages that use the font-arabic/font-arabic-display
-// Tailwind classes, so this adds no weight to English pages.
-const tajawal = Tajawal({
+// Arabic brand font: Cairo for all Arabic text (body and headings),
+// decided by Dr. Abeer on 25 Dec 2026 (replaces Tajawal for body text).
+// next/font self-hosts and subsets it to the Arabic glyphs, and only
+// downloads it on pages that use the font-arabic/font-arabic-display
+// Tailwind classes, so this adds no weight to English pages. Two
+// instances keep both CSS variables that tokens.css and Tailwind use;
+// they point at the same Cairo files.
+const cairoBody = Cairo({
   subsets: ["arabic"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-arabic-body",
   display: "swap",
 });
@@ -145,7 +145,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${inter.variable} ${spaceGrotesk.variable} ${tajawal.variable} ${cairo.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${cairoBody.variable} ${cairo.variable}`}
       suppressHydrationWarning
     >
       <body>
