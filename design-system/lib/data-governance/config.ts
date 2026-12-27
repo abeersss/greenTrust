@@ -133,7 +133,7 @@ const en: DgCopy = {
     breadcrumb: "Data Governance",
     metaTitle: "Data Governance & Information Management | CyberAbeer",
     metaDescription:
-      "Practical frameworks, interactive visualizations, and implementation guidance for data classification, data governance, data quality, and master data management.",
+      "Practical frameworks, interactive visuals and implementation guidance for data classification, data governance, data quality and master data management.",
     eyebrow: "Knowledge Center",
   },
   hero: {

@@ -28,6 +28,11 @@ const D = {
     en: "A practical five-day course for Information Systems staff: assets, risk, networks and access, incident response and continuity, with Arabic and English workbooks and hands-on labs.",
     ar: "دورة عملية من خمسة أيام لموظفي نظم المعلومات: الأصول والمخاطر والشبكات والوصول والاستجابة للحوادث والاستمرارية، مع كراسات بالعربية والإنجليزية ومختبرات عملية.",
   },
+  /** Search-result description (155 characters or less); desc stays the on-page intro. */
+  metaDesc: {
+    en: "A practical five-day course for IS staff: assets, risk, networks and access, incident response and continuity, with Arabic and English workbooks and labs.",
+    ar: "دورة عملية من خمسة أيام لموظفي نظم المعلومات: الأصول والمخاطر والشبكات والوصول والاستجابة للحوادث والاستمرارية، مع كراسات بالعربية والإنجليزية ومختبرات.",
+  },
   facts: [
     { icon: CalendarDays, t: { en: "5 days", ar: "5 أيام" } },
     { icon: Clock, t: { en: "20 training hours", ar: "20 ساعة تدريبية" } },
@@ -59,7 +64,7 @@ const D = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
-  return buildMetadata({ locale, path: PATH, title: `${COURSE_TITLE[locale]} | CyberAbeer`, description: D.desc[locale] });
+  return buildMetadata({ locale, path: PATH, title: `${COURSE_TITLE[locale]} | CyberAbeer`, description: D.metaDesc[locale] });
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ locale: string }> }) {
