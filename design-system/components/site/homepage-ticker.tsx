@@ -76,7 +76,7 @@ export function HomepageTicker({
   return (
     <div
       dir="ltr"
-      className="overflow-hidden border-b border-border bg-primary py-2 text-text-on-primary"
+      className="relative overflow-hidden border-b border-border bg-primary py-2 text-text-on-primary"
     >
       <span className="sr-only" dir={locale === "ar" ? "rtl" : "ltr"}>
         {text}
