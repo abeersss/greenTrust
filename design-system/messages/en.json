@@ -810,7 +810,7 @@
 "practiceDecisionLabsTitle": "Decision Labs",
 "practiceDecisionLabsBody": "Scenario-driven judgment labs, like GRCL: Innovation Under Fire, are in development.",
 "practiceQuickChallengesTitle": "Quick Challenges",
-"practiceQuickChallengesBody": "Play Phishing Hunter now, free, no signup required. More quick challenges are in development.",
+"practiceQuickChallengesBody": "Play Phishing Hunter now, free with a CyberAbeer account. More quick challenges are in development.",
 "practiceQuestionsTitle": "Practice Questions",
 "practiceQuestionsBody": "Original CyberAbeer scenario questions embedded in the CISSP hub, with full reasoning for every answer."
 },
@@ -988,7 +988,7 @@
 "badgeDescription": "Awarded for completing the First Defender: Spot the Phish challenge.",
 "kicker": "Free Cyber Challenge",
 "heroTitle": "First Defender: Spot the Phish",
-"heroSubtitle": "Five realistic messages just landed. Inspect each one like a real analyst would, decide what to do, and earn your first badge, free, no signup required to start.",
+"heroSubtitle": "Five realistic messages just landed. Inspect each one like a real analyst would, decide what to do, and earn your first badge, free with a CyberAbeer account.",
 "missionTitle": "Your mission",
 "missionBody": "It is your first day on the security team at Nova Retail, a fictional company built just for this challenge. Five messages arrive today: emails and one text message. Tap to inspect each one, then choose what you would actually do.",
 "startCta": "Start the challenge",

@@ -28,8 +28,8 @@ const copy = {
   },
   h1: { en: "Cybersecurity Decision Labs", ar: "معامل قرار الأمن السيبراني" },
   intro: {
-    en: "Free, browser-based simulations where you investigate real-looking evidence, make a security decision, and see the consequence play out. Each lab takes minutes, needs no signup, and covers phishing, network defense, SOC triage, data protection, governance, and AI agent security.",
-    ar: "محاكاة مجانية تعمل في المتصفح تفحص فيها أدلة واقعية وتتخذ قرارًا أمنيًا ثم تشاهد نتيجته. يستغرق كل معمل دقائق ولا يتطلب تسجيلًا، ويغطي التصيد الاحتيالي وحماية الشبكات وفرز تنبيهات مركز العمليات وحماية البيانات والحوكمة وأمن وكلاء الذكاء الاصطناعي.",
+    en: "Free, browser-based simulations where you investigate real-looking evidence, make a security decision, and see the consequence play out. Each lab takes minutes, is free with a CyberAbeer account (so your XP, badges and certificate are saved to you), and covers phishing, network defense, SOC triage, data protection, governance, and AI agent security.",
+    ar: "محاكاة مجانية تعمل في المتصفح تفحص فيها أدلة واقعية وتتخذ قرارًا أمنيًا ثم تشاهد نتيجته. يستغرق كل معمل دقائق، وهو مجاني بحساب CyberAbeer حتى تُحفظ نقاط خبرتك وشاراتك وشهادتك باسمك، ويغطي التصيد الاحتيالي وحماية الشبكات وفرز تنبيهات مركز العمليات وحماية البيانات والحوكمة وأمن وكلاء الذكاء الاصطناعي.",
   },
   goDeeper: { en: "Go deeper", ar: "تعمّق أكثر" },
   linkCtf: { en: "Hands-on CTF challenges", ar: "تحديات CTF العملية" },
