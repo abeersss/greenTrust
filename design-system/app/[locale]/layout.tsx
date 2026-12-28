@@ -32,17 +32,26 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-labs-
 // Tailwind classes, so this adds no weight to English pages. Two
 // instances keep both CSS variables that tokens.css and Tailwind use;
 // they point at the same Cairo files.
+// 2026-12-27: both instances also load Cairo's Latin glyphs, so Latin
+// words inside Arabic text ("CyberAbeer", "AI", "CTF", "SOC 2") match
+// the Arabic letters instead of falling back to Arial (the Cairo fallback
+// face is local Arial). Each subset is its own @font-face with a
+// unicode-range, so a page only downloads the Latin file when Cairo text
+// on it really contains Latin letters. preload is off: with it, every
+// page (also English ones, which never use Cairo) preloaded Cairo files.
 const cairoBody = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-arabic-body",
   display: "swap",
+  preload: false,
 });
 const cairo = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["600", "700", "800"],
   variable: "--font-arabic-display",
   display: "swap",
+  preload: false,
 });
 
 export function generateStaticParams() {
