@@ -11,6 +11,7 @@ import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { getCertificateAccountStatus } from "@/lib/actions/certificate";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
@@ -75,7 +76,7 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
           accountFullName={account.accountFullName}
         />
       ) : (
-        <LabLoginGate locale={l} next={`/${l}/challenge/ai-data-exposure`} />
+        <LabLoginGate locale={l} next={`/${l}/challenge/ai-data-exposure`} preview={LAB_GATE_PREVIEWS["ai-data-exposure"]} />
       )}
     </div>
   );

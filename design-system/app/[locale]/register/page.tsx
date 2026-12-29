@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { RegisterForm } from "@/components/forms/register-form";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
+import { safeReturnPath } from "@/lib/auth/return-path";
 
 export async function generateMetadata({
   params,
@@ -23,8 +24,18 @@ export async function generateMetadata({
   });
 }
 
-export default async function RegisterPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function RegisterPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
   const { locale } = await params;
+  const rawNext = (await searchParams).next;
+  // Same-site return path from the lab login gate (task 37); anything
+  // else is dropped. Registration itself is unchanged.
+  const next = safeReturnPath(Array.isArray(rawNext) ? rawNext[0] : rawNext);
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
 
@@ -42,7 +53,7 @@ export default async function RegisterPage({ params }: { params: Promise<{ local
           <CardDescription>{t("subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <RegisterForm locale={l} />
+          <RegisterForm locale={l} next={next} />
         </CardContent>
       </Card>
     </div>
