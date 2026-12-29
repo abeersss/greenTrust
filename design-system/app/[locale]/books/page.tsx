@@ -6,6 +6,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ImageCarousel } from "@/components/site/image-carousel";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/site/json-ld";
+import { bookListSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { getPublishedBooks } from "@/lib/books/books";
 
@@ -16,14 +19,34 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
-  const t = await getTranslations({ locale, namespace: "seo" });
+  const l = locale as AppLocale;
   return buildMetadata({
     locale,
     path: "books",
-    title: t("booksTitle"),
-    description: t("booksDescription"),
+    title: SEO.title[l],
+    description: SEO.description[l],
   });
 }
+
+/**
+ * Search title and description for /books (Maya, Search Growth,
+ * 29 Dec 2026). The old title ("Books by Dr. Abeer", 18 characters)
+ * named neither the subject nor the brand, and the descriptions were
+ * 85 (EN) and 107 (AR) characters. These say what the books cover,
+ * using only the subjects in the books table, and stay within 60 and
+ * 155 characters. Kept inline (not in messages/*.json) so this change
+ * cannot conflict with other open PRs that edit those files.
+ */
+const SEO = {
+  title: {
+    en: "Cybersecurity, GRC and AI Governance Books | CyberAbeer",
+    ar: "كتب الأمن السيبراني والحوكمة والذكاء الاصطناعي | CyberAbeer",
+  },
+  description: {
+    en: "Practical books by Dr. Abeer Alshammari on cybersecurity, GRC, data protection, AI security and governance and cyber risk for leaders. English and Arabic.",
+    ar: "كتب عملية للدكتورة عبير الشمري في الأمن السيبراني والحوكمة والمخاطر والامتثال وحماية البيانات وأمن الذكاء الاصطناعي، بالعربية والإنجليزية.",
+  },
+} as const;
 
 /**
  * Public Books page (CyberAbeer Platform). Reads only is_active rows
@@ -51,12 +74,28 @@ export default async function BooksPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
 
+  const l = locale as AppLocale;
   const t = await getTranslations({ locale, namespace: "books" });
-  const books = await getPublishedBooks(locale as AppLocale);
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const books = await getPublishedBooks(l);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 tablet:px-6">
-      <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t("kicker")}</p>
+      <JsonLd
+        data={[
+          breadcrumbSchema(l, [{ name: tNav("books"), path: "books" }]),
+          ...(books.length > 0
+            ? [
+                bookListSchema(
+                  l,
+                  books.map((b) => ({ title: b.title, description: b.description, amazonUrl: b.amazonUrl })),
+                ),
+              ]
+            : []),
+        ]}
+      />
+      <SiteBreadcrumb items={[{ label: tNav("home"), href: "/" }, { label: tNav("books") }]} />
+      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-primary">{t("kicker")}</p>
       <h1 className="mt-2 font-display text-3xl font-bold text-text-primary tablet:text-4xl">
         {t("title")}
       </h1>
