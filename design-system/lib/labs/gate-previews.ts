@@ -13,12 +13,28 @@
  */
 type L = { en: string; ar: string };
 
+/**
+ * 30 Dec 2026 (task 38): the same card now also explains the 6 CTF
+ * challenges and the Digital Asset Protection course labs. Every fact
+ * is optional so a page only shows what is true for it: CTF shows
+ * category, stages (with the code's xpReward) and the flag medal;
+ * course labs show time and format from the course data, no medal.
+ */
 export interface LabGatePreview {
-  practise: [L, L, L];
-  time: L;
-  level: "beginner" | "intermediate";
-  medal: L;
-  medalXp: number;
+  /** Replaces "What you will practise". */
+  heading?: L;
+  practise: L[];
+  time?: L;
+  level?: "beginner" | "intermediate";
+  medal?: L;
+  medalXp?: number;
+  category?: L;
+  stages?: { count: number; xpMax: number };
+  format?: L;
+  /** Replaces the default "score, XP and medal are saved" line. */
+  body?: L;
+  /** Extra line under the facts (e.g. the CTF certificate rule). */
+  footnote?: L;
 }
 
 const FEW_MINUTES: L = { en: "A few minutes", ar: "بضع دقائق" };
@@ -101,4 +117,77 @@ export const LAB_GATE_PREVIEWS: Record<string, LabGatePreview> = {
     medal: { en: "CyberAbeer AI Prompt Guardian", ar: "حارس أوامر الذكاء الاصطناعي من CyberAbeer" },
     medalXp: 50,
   },
+};
+
+/**
+ * CTF gate previews (task 38). Bullets are rewritten from each
+ * challenge's shortDescription and stage titles in lib/ctf/challenges.ts
+ * without giving away a step or the flag. Medal names = the badge names
+ * in that file (production badges flag_* have xp_bonus 50 and no
+ * badge_translations rows, read-only query 30 Dec 2026). xpMax = the
+ * challenge's xpReward; hints lower the score (server-score.ts). The
+ * certificate needs all six flag badges, each only awarded at 80%+
+ * (lib/actions/certificate.ts + BADGE_PASS_SCORE).
+ */
+const CTF_CATEGORY: Record<"web" | "forensics" | "crypto", L> = {
+  web: { en: "Web Exploitation", ar: "استغلال الويب" },
+  forensics: { en: "Forensics", ar: "التحليل الجنائي الرقمي" },
+  crypto: { en: "Cryptography", ar: "التشفير" },
+};
+
+const CTF_CERTIFICATE: L = {
+  en: "Capture all 6 flags with 80% or more on each to earn your CyberAbeer CTF certificate.",
+  ar: "التقط الأعلام الستة كلها بنتيجة ٨٠٪ أو أكثر في كل منها لتحصل على شهادة CyberAbeer CTF.",
+};
+
+function ctf(
+  category: keyof typeof CTF_CATEGORY,
+  level: "beginner" | "intermediate",
+  stages: number,
+  xpMax: number,
+  medal: L,
+  practise: [L, L, L],
+): LabGatePreview {
+  return {
+    practise,
+    category: CTF_CATEGORY[category],
+    level,
+    stages: { count: stages, xpMax },
+    medal,
+    medalXp: 50,
+    footnote: CTF_CERTIFICATE,
+  };
+}
+
+export const CTF_GATE_PREVIEWS: Record<string, LabGatePreview> = {
+  "web-hidden-in-plain-sight": ctf("web", "beginner", 2, 100, { en: "Hidden in Plain Sight", ar: "مخفي في العلن" }, [
+    { en: "Read the raw HTML of a staff login page the way an attacker does", ar: "اقرأ شيفرة HTML الخام لصفحة دخول الموظفين كما يفعل المهاجم" },
+    { en: "Spot what developers leave behind for every visitor to see", ar: "اكتشف ما يتركه المطورون ظاهراً لكل زائر" },
+    { en: "Follow the trail to a second page and capture the flag", ar: "تتبّع الأثر إلى صفحة ثانية والتقط العلم" },
+  ]),
+  "web-broken-access-control": ctf("web", "intermediate", 2, 150, { en: "Broken Access Control", ar: "تحكم وصول مكسور" }, [
+    { en: "Enumerate user IDs through a search endpoint", ar: "استكشف معرّفات المستخدمين عبر نقطة بحث" },
+    { en: "Test whether a billing API checks who owns each record", ar: "اختبر هل تتحقق واجهة الفوترة من مالك كل سجل" },
+    { en: "See why IDOR tops the OWASP API Security risks", ar: "افهم لماذا تتصدر ثغرة IDOR مخاطر OWASP API Security" },
+  ]),
+  "forensics-suspicious-log": ctf("forensics", "beginner", 2, 100, { en: "Suspicious Log", ar: "سجل مشبوه" }, [
+    { en: "Triage a log and find the one line that breaks the pattern", ar: "افرز سجلاً واعثر على السطر الوحيد الذي يخرج عن النمط" },
+    { en: "Confirm which IP address sent it", ar: "أكّد عنوان IP الذي أرسله" },
+    { en: "Decode a hidden header to recover the flag", ar: "فكّ ترميز ترويسة مخفية لاسترجاع العلم" },
+  ]),
+  "forensics-deleted-file": ctf("forensics", "intermediate", 2, 150, { en: "The Deleted File", ar: "الملف المحذوف" }, [
+    { en: "Compare three fragments recovered from a disk image", ar: "قارن ثلاثة أجزاء مسترجَعة من صورة قرص" },
+    { en: "Choose the one worth pulling, as real triage tools do", ar: "اختر الجزء الذي يستحق الاستخراج كما تفعل أدوات الفرز الحقيقية" },
+    { en: "Read a hex dump to rebuild a \"deleted\" flag", ar: "اقرأ تفريغاً ست عشرياً لإعادة بناء علم «محذوف»" },
+  ]),
+  "crypto-caesars-mistake": ctf("crypto", "beginner", 2, 100, { en: "Caesar's Mistake", ar: "خطأ قيصر" }, [
+    { en: "Use a known-plaintext crib to attack a classic cipher", ar: "استخدم نصاً معروفاً لمهاجمة شيفرة كلاسيكية" },
+    { en: "Recover the shift the sender used", ar: "استرجع الإزاحة التي استخدمها المرسل" },
+    { en: "Decode the full message and capture the flag", ar: "فك تشفير الرسالة كاملة والتقط العلم" },
+  ]),
+  "crypto-weak-key": ctf("crypto", "intermediate", 3, 150, { en: "The Weak Key", ar: "المفتاح الضعيف" }, [
+    { en: "Call out a false claim of \"encryption\"", ar: "فنّد ادعاءً كاذباً بـ«التشفير»" },
+    { en: "Find the real configuration key", ar: "اعثر على مفتاح الإعداد الحقيقي" },
+    { en: "Peel back two stacked encodings to recover the flag", ar: "أزل طبقتين متراكبتين من الترميز لاسترجاع العلم" },
+  ]),
 };

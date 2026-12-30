@@ -6,6 +6,7 @@ import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
 import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
+import { courseGatePreview } from "@/lib/labs/course-gate-preview";
 import { CourseLab } from "@/components/course/course-lab";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
@@ -52,7 +53,7 @@ export default async function CourseLabPage({ params }: { params: Params }) {
       </p>
       <h1 className="mt-1 font-display text-3xl font-bold tablet:text-4xl">{meta.title[l]}</h1>
       <p className="mt-3 max-w-3xl text-lg text-text-secondary">{meta.desc[l]}</p>
-      <div className="mt-8">{user ? exercise ? <CourseExercise exercise={exercise} locale={l} /> : <CourseLab lab={lab} locale={l} /> : <LabLoginGate locale={l} next={`/${l}${COURSE_PATH}/${lab}`} />}</div>
+      <div className="mt-8">{user ? exercise ? <CourseExercise exercise={exercise} locale={l} /> : <CourseLab lab={lab} locale={l} /> : <LabLoginGate locale={l} next={`/${l}${COURSE_PATH}/${lab}`} preview={courseGatePreview(lab)} />}</div>
       <p className="mt-10 text-sm text-text-muted">{COURSE_SAFETY[l]}</p>
       <Link href={`${COURSE_PATH}#day-${meta.day}`} className="mt-4 inline-flex items-center gap-2 font-medium text-primary hover:underline">
         {l === "ar" ? "العودة إلى مواد اليوم" : "Back to the day’s materials"}

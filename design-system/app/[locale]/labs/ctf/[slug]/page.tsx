@@ -16,6 +16,7 @@ import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
 import { ctfCover } from "@/lib/labs/covers";
+import { CTF_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 
 const copy = {
   breadcrumbCtf: { en: "CTF Challenges", ar: "تحديات CTF" },
@@ -106,7 +107,7 @@ export default async function CtfChallengePage({
         {user ? (
           <CtfChallenge challenge={toPublicCtfChallenge(challenge)} locale={l} shareUrl={shareUrl} isAuthenticated />
         ) : (
-          <LabLoginGate locale={l} next={`/${l}/labs/ctf/${slug}`} />
+          <LabLoginGate locale={l} next={`/${l}/labs/ctf/${slug}`} preview={CTF_GATE_PREVIEWS[slug]} />
         )}
       </div>
     </div>
