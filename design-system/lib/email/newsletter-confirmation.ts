@@ -8,7 +8,7 @@ import { renderBrandedEmail } from "@/lib/email/brand-layout";
  * it must look like the CyberAbeer newsletters, not a plain text note).
  * Same branded layout as founder campaigns (lib/email/brand-layout.ts):
  * wordmark, teal bar, heading, what to expect, one button to the labs,
- * Dr. Abeer's signature and an unsubscribe link in the footer.
+ * signed "CyberAbeer Team" (Dr. Abeer, 30 Dec) and an unsubscribe link.
  * Subjects are unchanged from the previous version. No em dashes.
  */
 type Bi = { en: string; ar: string };
@@ -99,6 +99,6 @@ export function newsletterConfirmationEmail(
 
   return {
     subject: c.subject[l],
-    html: renderBrandedEmail({ locale: l, heading: c.heading[l], bodyHtml, footerHtml }),
+    html: renderBrandedEmail({ locale: l, heading: c.heading[l], bodyHtml, footerHtml, signature: "team" }),
   };
 }
