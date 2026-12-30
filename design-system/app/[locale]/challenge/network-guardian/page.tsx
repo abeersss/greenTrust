@@ -10,6 +10,7 @@ import { siteUrl } from "@/lib/seo/site";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
+import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
@@ -79,7 +80,7 @@ export default async function NetworkGuardianChallengePage({
       {user ? (
         <NetworkGuardianChallenge locale={l} shareUrl={shareUrl} isAuthenticated />
       ) : (
-        <LabLoginGate locale={l} next={`/${l}/challenge/network-guardian`} />
+        <LabLoginGate locale={l} next={`/${l}/challenge/network-guardian`} preview={LAB_GATE_PREVIEWS["network-guardian"]} />
       )}
     </div>
   );

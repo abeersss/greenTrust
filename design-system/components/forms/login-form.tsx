@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link, useRouter } from "@/lib/i18n/navigation";
 import { loginUser } from "@/lib/actions/auth";
 import { trackEvent } from "@/lib/analytics/track";
+import { safeReturnPath, takeRememberedReturnPath } from "@/lib/auth/return-path";
 import type { AppLocale } from "@/lib/i18n/config";
 
 export function LoginForm({ locale }: { locale: AppLocale }) {
@@ -15,6 +16,13 @@ export function LoginForm({ locale }: { locale: AppLocale }) {
   const router = useRouter();
   const [status, setStatus] = React.useState<"idle" | "loading" | "error">("idle");
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+  // Task 37: keep a same-site ?next= when the visitor switches to
+  // "Create account", so the lab login gate's return path survives.
+  const [registerHref, setRegisterHref] = React.useState("/register");
+  React.useEffect(() => {
+    const next = safeReturnPath(new URLSearchParams(window.location.search).get("next"));
+    if (next) setRegisterHref(`/register?next=${encodeURIComponent(next)}`);
+  }, []);
 
   // Using a plain onSubmit handler (rather than React 19's <form
   // action={fn}> shorthand) is deliberate: action={fn} wraps the whole
@@ -45,8 +53,12 @@ export function LoginForm({ locale }: { locale: AppLocale }) {
         trackEvent("login_submit", { locale });
       // Allow a same-site return path (for example the FinTech training
       // page) via ?next=/path. Only plain same-origin paths are accepted.
-      const next = new URLSearchParams(window.location.search).get("next");
-      if (next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")) {
+      // Task 37: otherwise, a path remembered at sign-up (lab login gate),
+      // used once. Same safety rule for both.
+      const queryNext = safeReturnPath(new URLSearchParams(window.location.search).get("next"));
+      const remembered = takeRememberedReturnPath();
+      const next = queryNext ?? remembered;
+      if (next) {
         window.location.assign(next);
         return;
       }
@@ -94,7 +106,7 @@ export function LoginForm({ locale }: { locale: AppLocale }) {
 
       <p className="text-center text-sm text-text-secondary">
         {t("noAccount")}{" "}
-        <Link href="/register" className="text-primary hover:underline">
+        <Link href={registerHref} className="text-primary hover:underline">
           {t("registerLink")}
         </Link>
       </p>

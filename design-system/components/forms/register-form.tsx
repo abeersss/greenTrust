@@ -8,9 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
 import { registerUser } from "@/lib/actions/auth";
 import { trackEvent } from "@/lib/analytics/track";
+import { rememberReturnPath } from "@/lib/auth/return-path";
 import type { AppLocale } from "@/lib/i18n/config";
 
-export function RegisterForm({ locale }: { locale: AppLocale }) {
+export function RegisterForm({ locale, next = null }: { locale: AppLocale; next?: string | null }) {
   const t = useTranslations("auth.register");
   const [status, setStatus] = React.useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
@@ -65,6 +66,9 @@ export function RegisterForm({ locale }: { locale: AppLocale }) {
       });
 
       if (result.status === "success") {
+        // Task 37: bring the learner back to the lab they came from on
+        // their first login after confirming the email (browser only).
+        rememberReturnPath(next);
         setStatus("success");
         trackEvent("register_submit", { locale });
       } else {
@@ -82,7 +86,18 @@ export function RegisterForm({ locale }: { locale: AppLocale }) {
   }
 
   if (status === "success") {
-    return <p className="text-success-600">{t("success")}</p>;
+    return (
+      <div className="space-y-3">
+        <p className="text-success-600">{t("success")}</p>
+        {next ? (
+          <p className="text-sm text-text-secondary">
+            <Link href={`/login?next=${encodeURIComponent(next)}`} className="text-primary hover:underline">
+              {t("loginLink")}
+            </Link>
+          </p>
+        ) : null}
+      </div>
+    );
   }
 
   return (
@@ -120,7 +135,7 @@ export function RegisterForm({ locale }: { locale: AppLocale }) {
 
       <p className="text-center text-sm text-text-secondary">
         {t("haveAccount")}{" "}
-        <Link href="/login" className="text-primary hover:underline">
+        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="text-primary hover:underline">
           {t("loginLink")}
         </Link>
       </p>
