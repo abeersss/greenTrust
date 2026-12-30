@@ -40,6 +40,16 @@ const intlMiddleware = createMiddleware({
 export default async function middleware(request: NextRequest) {
   const response = intlMiddleware(request);
 
+  // 30 Dec 2026: most requests (visitors who never logged in, search
+  // engine crawlers) carry no Supabase session cookie, so there is no
+  // session to refresh. Skipping the Supabase round trip for them cuts
+  // server CPU time on almost every page view. Logged-in members still
+  // get the refresh below exactly as before.
+  const hasSession = request.cookies
+    .getAll()
+    .some(({ name }) => name.startsWith("sb-") && name.includes("auth-token"));
+  if (!hasSession) return response;
+
   const supabase = createServerClient(getSupabaseUrl(), getSupabaseAnonKey(), {
     cookies: {
       getAll() {
