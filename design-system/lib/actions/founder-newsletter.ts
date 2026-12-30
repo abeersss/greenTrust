@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { sendEmail } from "@/lib/email/send";
 import { sanitizeEmailHtml } from "@/lib/email/sanitize-html";
 import { buildUnsubscribeLinks } from "@/lib/email/unsubscribe-token";
+import { renderBrandedEmail } from "@/lib/email/brand-layout";
 import type { AppLocale } from "@/lib/i18n/config";
 import { actionError, actionSuccess, type ActionResult } from "./types";
 
@@ -340,51 +341,21 @@ function escapeHtml(value: string): string {
 
 /**
  * Branded HTML wrapper for outbound campaign emails -- CyberAbeer Batch 2
- * design pass. Uses the literal brand hex values from styles/tokens.css
- * (primary #0f4c5c/#0a323c, accent gold #c9a227) rather than CSS custom
- * properties, since email clients don't resolve var(). Table-based
- * layout for Outlook compatibility. The footer carries a per-recipient
- * unsubscribe link (placeholder replaced in deliver()).
+ * design pass. The layout itself now lives in lib/email/brand-layout.ts
+ * (30 Dec 2026) so the subscription confirmation uses the same design.
+ * The footer carries a per-recipient unsubscribe link (placeholder
+ * replaced in deliver()).
  */
 function wrapCampaignHtml(bodyHtml: string, subject: string, locale: AppLocale): string {
   const isAr = locale === "ar";
-  const dir = isAr ? "rtl" : "ltr";
-  const align = isAr ? "right" : "left";
   const unsubscribeCopy = isAr
     ? "تصلك هذه الرسالة لأنك مشترك في نشرة CyberAbeer عبر cyberabeer.com."
     : "You're receiving this because you subscribed to CyberAbeer updates at cyberabeer.com.";
   const unsubscribeLabel = isAr ? "إلغاء الاشتراك" : "Unsubscribe";
-  const signatureName = isAr ? "د. عبير الشمري" : "Dr. Abeer Alshammari";
-  const signatureTitle = isAr ? "المؤسِّسة، CyberAbeer" : "Founder, CyberAbeer";
-
-  return `
-<div dir="${dir}" style="background-color:#f7f8f9; padding:32px 16px; font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px; margin:0 auto; background:#ffffff; border-radius:12px; overflow:hidden; border:1px solid #dde1e6;">
-    <tr><td style="height:4px; background-color:#0f4c5c;"></td></tr>
-    <tr>
-      <td style="padding:32px 40px 20px 40px; text-align:${align};">
-        <span style="font-size:20px; font-weight:700; letter-spacing:-0.01em; color:#0a323c;">Cyber</span><span style="font-size:20px; font-weight:700; color:#c9a227;">Abeer</span>
-      </td>
-    </tr>
-    <tr><td style="padding:0 40px;"><hr style="border:none; border-top:1px solid #dde1e6; margin:0;" /></td></tr>
-    <tr>
-      <td style="padding:28px 40px 8px 40px; text-align:${align};">
-        <h1 style="margin:0 0 16px 0; font-size:20px; line-height:1.35; color:#1a2027; font-weight:700;">${escapeHtml(subject)}</h1>
-        <div style="font-size:15px; line-height:1.65; color:#1a2027;">
-          ${bodyHtml}
-        </div>
-        <p style="margin:24px 0 0 0; font-size:14px; color:#1a2027;">
-          ${signatureName}<br />
-          <span style="color:#71808f;">${signatureTitle}</span>
-        </p>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:20px 40px; background-color:#f7f8f9; border-top:1px solid #dde1e6; text-align:${align};">
-        <p style="margin:0; font-size:12px; line-height:1.6; color:#71808f;">${unsubscribeCopy} <a href="${UNSUBSCRIBE_PLACEHOLDER}" style="color:#0f4c5c; text-decoration:underline;">${unsubscribeLabel}</a></p>
-      </td>
-    </tr>
-  </table>
-</div>
-`;
+  return renderBrandedEmail({
+    locale,
+    heading: subject,
+    bodyHtml,
+    footerHtml: `<p style="margin:0; font-size:12px; line-height:1.6; color:#71808f;">${unsubscribeCopy} <a href="${UNSUBSCRIBE_PLACEHOLDER}" style="color:#0f4c5c; text-decoration:underline;">${unsubscribeLabel}</a></p>`,
+  });
 }
