@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import * as React from "react";
+import { fetchPublicAsset } from "@/lib/og/public-asset";
 import { stampSvgString } from "@/lib/achievements/stamp-geometry";
 
 export const runtime = "edge";
@@ -52,8 +53,8 @@ export async function GET(request: Request, context: { params: Promise<{ badgeKe
   const { searchParams } = new URL(request.url);
   if (STATIC_BADGES.has(badgeKey)) {
     const loc = searchParams.get("locale") === "ar" ? "ar" : "en";
-    const res = await fetch(new URL(`/badges/share/${badgeKey}-${loc}.png`, request.url));
-    if (res.ok) {
+    const res = await fetchPublicAsset(request, `/badges/share/${badgeKey}-${loc}.png`);
+    if (res) {
       return new Response(res.body, {
         headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" },
       });

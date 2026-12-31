@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import * as React from "react";
 import { arabicVisual } from "@/lib/og/arabic-visual";
 import { stampSvgString } from "@/lib/achievements/stamp-geometry";
+import { fetchPublicAsset } from "@/lib/og/public-asset";
 
 export const runtime = "edge";
 
@@ -26,8 +27,8 @@ function toBase64(s: string) {
 }
 
 async function asset(request: Request, path: string) {
-  const res = await fetch(new URL(path, request.url));
-  return res.ok ? res.arrayBuffer() : null;
+  const res = await fetchPublicAsset(request, path);
+  return res ? res.arrayBuffer() : null;
 }
 
 function bufToDataUrl(buf: ArrayBuffer, mime: string) {
