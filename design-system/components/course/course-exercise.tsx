@@ -24,18 +24,23 @@ function labStep(x: Exercise) {
 }
 
 /**
- * Dr. Abeer, 31 Dec 2026: filling every cell was too strict. An exercise
- * counts as done once at least MIN_ANSWERS worksheet cells have an answer
- * (or every cell, when the sheet has fewer). Discussion notes stay
- * optional. Returns how many more answers are needed (0 = ready).
+ * Dr. Abeer, 31 Dec 2026: filling every cell was too strict; every
+ * exercise needs a reasonable number of answers, never the full sheet.
+ * Rule: half the worksheet cells, at least 3 and at most MIN_ANSWERS (6).
+ * 25 sheets: 5-6 cells -> 3, 8 -> 4, 9-10 -> 5, 12+ -> 6. Discussion notes
+ * stay optional. answersNeeded returns how many more are needed (0 = ready).
  */
 const MIN_ANSWERS = 6;
+function requiredAnswers(x: Exercise): number {
+  const n = answerCells(x).length;
+  return Math.min(n, MIN_ANSWERS, Math.max(3, Math.ceil(n / 2)));
+}
 function answerCells(x: Exercise): string[] {
   return x.rows.flatMap((r, i) => r.flatMap((c, j) => (c ? [] : [`${i}-${j}`])));
 }
 function answersNeeded(x: Exercise, v: Record<string, string>): number {
   const cells = answerCells(x);
-  const need = Math.min(MIN_ANSWERS, cells.length);
+  const need = requiredAnswers(x);
   const have = cells.filter((k) => (v[k] ?? "").trim().length > 0).length;
   return Math.max(0, need - have);
 }
@@ -84,7 +89,7 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
   const nextEx = idx >= 0 ? EXERCISES[idx + 1] : undefined;
   const lab = x.lab ? labTitle(x) : null;
   const labAt = labStep(x);
-  const need = Math.min(MIN_ANSWERS, answerCells(x).length);
+  const need = requiredAnswers(x);
   React.useEffect(() => {
     try {
       const s: unknown = JSON.parse(window.localStorage.getItem(key) ?? "{}");
