@@ -13,6 +13,8 @@ import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { decisionAlignment } from "@/lib/cpe/alignment";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "Agent Zero | CyberAbeer Decision Labs", ar: "العميل زيرو | معامل قرار CyberAbeer" };
@@ -88,6 +90,7 @@ export default async function AgentZeroChallengePage({
       ) : (
         <LabLoginGate locale={l} next={`/${l}/challenge/agent-zero`} preview={LAB_GATE_PREVIEWS["agent-zero"]} />
       )}
+      <CpeAlignmentCard locale={l} alignment={decisionAlignment("agent-zero")!} className="mt-10" />
     </div>
   );
 }

@@ -13,6 +13,8 @@ import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { decisionAlignment } from "@/lib/cpe/alignment";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "GRCL: Innovation Under Fire | CyberAbeer Decision Labs", ar: "GRCL: الابتكار تحت الضغط | معامل قرار CyberAbeer" };
@@ -89,6 +91,7 @@ export default async function GRCLInnovationChallengePage({
       ) : (
         <LabLoginGate locale={l} next={`/${l}/challenge/grcl-innovation`} preview={LAB_GATE_PREVIEWS["grcl-innovation"]} />
       )}
+      <CpeAlignmentCard locale={l} alignment={decisionAlignment("grcl-innovation")!} className="mt-10" />
     </div>
   );
 }

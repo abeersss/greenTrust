@@ -8,6 +8,8 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { siteUrl } from "@/lib/seo/site";
 import CertificateShareButton from "@/components/certificate/certificate-share-button";
 import { ShieldCheck, ShieldX } from "lucide-react";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { ALL_CTF, decisionAlignment, mergeAlignment } from "@/lib/cpe/alignment";
 
 // Decorative fonts for the certificate artwork only (English name /
 // title styling). Arabic keeps the site's existing font-display
@@ -27,6 +29,10 @@ const copy = {
   reference: { en: "Reference code", ar: "رمز المرجع" },
   signature: { en: "Dr. Abeer Alshammari", ar: "د. عبير الشمري" },
   signatureTitle: { en: "Founder, CyberAbeer", ar: "المؤسِّسة، CyberAbeer" },
+  cpeBody: {
+    en: "CPE record: the holder may report the time they spent on this achievement as CPE for CISSP (ISC2, Group A), CISM or CISA (ISACA), in quarter-hour steps. This verified page is the proof. Domains practised:",
+    ar: "سجل CPE: يمكن لحامل الشهادة تسجيل الوقت الذي قضاه في هذا الإنجاز كساعات CPE لشهادة CISSP (ISC2، المجموعة A) أو CISM أو CISA (ISACA)، بخطوات ربع ساعة. هذه الصفحة الموثّقة هي الإثبات. المجالات التي تدرّب عليها:",
+  },
   verifyNote: {
     en: "Authenticated on cyberabeer.com. Visit this page directly at any time to re-verify.",
     ar: "تم التحقق عبر موقع cyberabeer.com. زر هذه الصفحة مباشرة في أي وقت لإعادة التحقق.",
@@ -261,6 +267,12 @@ export default async function CertificatePage({
             />
           )}
 
+          <CpeAlignmentCard
+            locale={l}
+            alignment={result.certificateType === "ai_data_exposure" ? decisionAlignment("ai-data-exposure")! : mergeAlignment(Object.values(ALL_CTF))}
+            body={pick(copy.cpeBody, l)}
+            className="mt-8 text-start"
+          />
           <p className="mx-auto mt-6 max-w-sm text-center text-xs text-text-muted">{pick(copy.verifyNote, l)}</p>
         </div>
       )}

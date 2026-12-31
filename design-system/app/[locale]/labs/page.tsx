@@ -178,6 +178,10 @@ export default async function LabsPage({ params }: { params: Promise<{ locale: s
           </span>
           <span className="inline-flex h-12 shrink-0 items-center justify-center rounded-control bg-[#22c7e6] px-6 font-semibold text-[#071426]">{l === "ar" ? "افتح الدورة" : "Open the course"}</span>
         </Link>
+        <p className="mt-4 text-center text-sm text-text-secondary">
+          {l === "ar" ? "كل الدورات ومعامل القرار وتحديات CTF مؤهَّلة لساعات CPE ومرتبطة بمجالات CISSP وCISM وCISA. " : "Every course, Decision Lab and CTF challenge is CPE eligible and mapped to CISSP, CISM and CISA domains. "}
+          <Link href="/cpe" className="font-medium text-primary hover:underline">{l === "ar" ? "كيف تسجّل ساعات CPE" : "How to claim CPEs"}</Link>
+        </p>
       </section>
 
       {/* Tracks: Decision Labs is the flagship and must dominate this

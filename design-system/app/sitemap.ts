@@ -59,6 +59,7 @@ const staticPaths = [
   "labs/digital-asset-protection/access-review",
   "labs/digital-asset-protection/recovery-commander",
   "labs/ctf",
+  "cpe",
   "free-tools",
   "free-tools/ai-governance-quick-check",
   "free-tools/quantum-readiness-quick-check",

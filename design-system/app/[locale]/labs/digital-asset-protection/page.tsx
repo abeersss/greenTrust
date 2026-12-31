@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { CourseDays } from "@/components/course/course-days";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { COURSE_ALIGNMENT, COURSE_HOURS } from "@/lib/cpe/alignment";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema, learningResourceSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
@@ -130,6 +132,10 @@ export default async function CoursePage({ params }: { params: Promise<{ locale:
         <CourseDays locale={l} />
         <p className="mt-6 text-sm text-text-muted">{COURSE_SAFETY[l]}</p>
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-14 tablet:px-6">
+        <CpeAlignmentCard locale={l} alignment={COURSE_ALIGNMENT} courseHours={COURSE_HOURS} />
+      </div>
 
       <section className="mx-auto max-w-6xl px-4 pb-14 tablet:px-6">
         <h2 className="font-display text-2xl font-semibold">{D.more[l]}</h2>
