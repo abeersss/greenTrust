@@ -20,6 +20,7 @@ import BadgeTile from "@/components/account/badge-tile";
 import { siteUrl } from "@/lib/seo/site";
 import { getCtfCompletionStatus } from "@/lib/actions/certificate";
 import { User, Award, ChevronRight } from "lucide-react";
+import { MyCpeRecord } from "@/components/cpe/my-cpe-record";
 /**
  * Mirrors BadgeTile's own slug map so the share URL points at the
  * live challenge page (public, real OG content) rather than the
@@ -405,6 +406,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           </div>
         </section>
       )}
+
+      <MyCpeRecord
+        locale={l}
+        attempts={attempts.filter((x) => x.status === "completed").map((x) => ({ key: x.challenges?.key ?? "", completedAt: x.completed_at }))}
+      />
 
       <section className="mt-8">
         <h2 className="font-display text-lg font-semibold text-text-primary">{tAch("academyHeading")}</h2>

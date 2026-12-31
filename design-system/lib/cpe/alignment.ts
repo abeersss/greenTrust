@@ -130,3 +130,19 @@ export function mergeAlignment(items: Omit<CpeActivity, "title" | "href" | "grou
   for (const a of items) for (const c of CERT_NAMES) a[c].forEach((d) => out[c].add(d));
   return { CISSP: [...out.CISSP].sort(), CISM: [...out.CISM].sort(), CISA: [...out.CISA].sort() };
 }
+
+/** challenges.key (attempts / sessions) -> activity, for "My CPE record" on /account. */
+const CHALLENGE_KEY_TO_DECISION: Record<string, string> = {
+  first_defender_spot_the_phish: "first-defender",
+  network_defense_build_the_shield: "network-guardian",
+  data_guardian_classify_and_protect: "data-guardian",
+  soc_alert_triage_shift_one: "soc-night-shift",
+  grcl_innovation_under_fire: "grcl-innovation",
+  agent_zero_ai_trust_officer: "agent-zero",
+  ai_data_exposure_redact_before_send: "ai-data-exposure",
+};
+export function activityForChallengeKey(key: string): CpeActivity | undefined {
+  if (Object.prototype.hasOwnProperty.call(CHALLENGE_KEY_TO_DECISION, key)) return decisionAlignment(CHALLENGE_KEY_TO_DECISION[key]!);
+  if (key.startsWith("ctf_")) return ctfAlignment(key.slice(4).replace(/_/g, "-"));
+  return undefined;
+}
