@@ -13,6 +13,8 @@ import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { decisionAlignment } from "@/lib/cpe/alignment";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 export async function generateMetadata({
@@ -82,6 +84,7 @@ export default async function FirstDefenderChallengePage({
       ) : (
         <LabLoginGate locale={l} next={`/${l}/challenge/first-defender`} preview={LAB_GATE_PREVIEWS["first-defender"]} />
       )}
+      <CpeAlignmentCard locale={l} alignment={decisionAlignment("first-defender")!} className="mt-10" />
     </div>
   );
 }

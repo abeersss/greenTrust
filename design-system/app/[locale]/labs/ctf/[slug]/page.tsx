@@ -15,6 +15,8 @@ import { pick } from "@/lib/challenges/bilingual";
 import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { ctfAlignment } from "@/lib/cpe/alignment";
 import { ctfCover } from "@/lib/labs/covers";
 import { CTF_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 
@@ -109,6 +111,7 @@ export default async function CtfChallengePage({
         ) : (
           <LabLoginGate locale={l} next={`/${l}/labs/ctf/${slug}`} preview={CTF_GATE_PREVIEWS[slug]} />
         )}
+        {ctfAlignment(slug) && <CpeAlignmentCard locale={l} alignment={ctfAlignment(slug)!} className="mt-10" />}
       </div>
     </div>
   );

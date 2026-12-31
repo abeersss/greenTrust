@@ -16,6 +16,8 @@ import { COURSE_PATH, COURSE_SAFETY, COURSE_TITLE } from "@/lib/course/dap-cours
 import { COURSE_LABS } from "@/lib/course/lab-data";
 import { findExercise } from "@/lib/course/exercises";
 import { CourseExercise } from "@/components/course/course-exercise";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { courseAlignment } from "@/lib/cpe/alignment";
 
 type Params = Promise<{ locale: string; lab: string }>;
 const find = (lab: string) => {
@@ -54,6 +56,7 @@ export default async function CourseLabPage({ params }: { params: Params }) {
       <h1 className="mt-1 font-display text-3xl font-bold tablet:text-4xl">{meta.title[l]}</h1>
       <p className="mt-3 max-w-3xl text-lg text-text-secondary">{meta.desc[l]}</p>
       <div className="mt-8">{user ? exercise ? <CourseExercise exercise={exercise} locale={l} /> : <CourseLab lab={lab} locale={l} /> : <LabLoginGate locale={l} next={`/${l}${COURSE_PATH}/${lab}`} preview={courseGatePreview(lab)} />}</div>
+      {courseAlignment(lab, meta.day) && <CpeAlignmentCard locale={l} alignment={courseAlignment(lab, meta.day)!} className="mt-10" />}
       <p className="mt-10 text-sm text-text-muted">{COURSE_SAFETY[l]}</p>
       <Link href={`${COURSE_PATH}#day-${meta.day}`} className="mt-4 inline-flex items-center gap-2 font-medium text-primary hover:underline">
         {l === "ar" ? "العودة إلى مواد اليوم" : "Back to the day’s materials"}

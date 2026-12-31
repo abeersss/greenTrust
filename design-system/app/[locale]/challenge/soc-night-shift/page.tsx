@@ -13,6 +13,8 @@ import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { decisionAlignment } from "@/lib/cpe/alignment";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = { en: "SOC Night Shift | CyberAbeer Decision Labs", ar: "مناوبة مركز العمليات الليلية | معامل قرار CyberAbeer" };
@@ -82,6 +84,7 @@ export default async function SocNightShiftChallengePage({
       ) : (
         <LabLoginGate locale={l} next={`/${l}/challenge/soc-night-shift`} preview={LAB_GATE_PREVIEWS["soc-night-shift"]} />
       )}
+      <CpeAlignmentCard locale={l} alignment={decisionAlignment("soc-night-shift")!} className="mt-10" />
     </div>
   );
 }

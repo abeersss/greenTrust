@@ -14,6 +14,8 @@ import { LabLoginGate } from "@/components/labs/lab-login-gate";
 import { LAB_GATE_PREVIEWS } from "@/lib/labs/gate-previews";
 import { LabStorageScope } from "@/components/labs/lab-storage-scope";
 import { LabCover } from "@/components/labs/lab-cover";
+import { CpeAlignmentCard } from "@/components/cpe/cpe-alignment-card";
+import { decisionAlignment } from "@/lib/cpe/alignment";
 import { DECISION_LAB_COVERS } from "@/lib/labs/covers";
 
 const TITLE = {
@@ -78,6 +80,7 @@ export default async function AiDataExposurePage({ params }: { params: Promise<{
       ) : (
         <LabLoginGate locale={l} next={`/${l}/challenge/ai-data-exposure`} preview={LAB_GATE_PREVIEWS["ai-data-exposure"]} />
       )}
+      <CpeAlignmentCard locale={l} alignment={decisionAlignment("ai-data-exposure")!} className="mt-10" />
     </div>
   );
 }
