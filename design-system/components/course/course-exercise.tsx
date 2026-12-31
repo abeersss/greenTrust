@@ -24,23 +24,20 @@ function labStep(x: Exercise) {
 }
 
 /**
- * Cells that still need an answer before the exercise counts as done.
- * Rows with a printed label must be filled completely. Free-entry tables
- * (every row blank) need at least half their rows complete, and no row
- * left half-filled. Discussion notes stay optional.
+ * Dr. Abeer, 31 Dec 2026: filling every cell was too strict. An exercise
+ * counts as done once at least MIN_ANSWERS worksheet cells have an answer
+ * (or every cell, when the sheet has fewer). Discussion notes stay
+ * optional. Returns how many more answers are needed (0 = ready).
  */
-function missingCells(x: Exercise, v: Record<string, string>): string[] {
-  const filled = (k: string) => (v[k] ?? "").trim().length > 0;
-  const cellsOf = (r: (unknown | null)[], i: number) => r.flatMap((c, j) => (c ? [] : [`${i}-${j}`]));
-  const free = x.rows.every((r) => r.every((c) => !c));
-  if (!free) return x.rows.flatMap((r, i) => cellsOf(r, i).filter((k) => !filled(k)));
-  const rows = x.rows.map((r, i) => cellsOf(r, i));
-  const half = rows.flatMap((ks) => (ks.some(filled) && !ks.every(filled) ? ks.filter((k) => !filled(k)) : []));
-  const started = rows.filter((ks) => ks.some(filled)).length;
-  const need = Math.ceil(rows.length / 2);
-  // Untouched rows still needed to reach the minimum, after the started ones.
-  const extra = rows.filter((ks) => !ks.some(filled)).slice(0, Math.max(0, need - started)).flat();
-  return [...half, ...extra];
+const MIN_ANSWERS = 6;
+function answerCells(x: Exercise): string[] {
+  return x.rows.flatMap((r, i) => r.flatMap((c, j) => (c ? [] : [`${i}-${j}`])));
+}
+function answersNeeded(x: Exercise, v: Record<string, string>): number {
+  const cells = answerCells(x);
+  const need = Math.min(MIN_ANSWERS, cells.length);
+  const have = cells.filter((k) => (v[k] ?? "").trim().length > 0).length;
+  return Math.max(0, need - have);
 }
 
 /**
@@ -65,7 +62,12 @@ const T = {
   next: { en: "Next exercise", ar: "التمرين التالي" },
   backCourse: { en: "Back to the course page", ar: "العودة إلى صفحة الدورة" },
   openLab: { en: "Open the lab", ar: "افتح المختبر" },
-  empty: { en: "Fill in the worksheet first. Empty fields left:", ar: "أكمل ورقة العمل أولاً. حقول فارغة متبقية:" },
+  guide: {
+    en: (n: number) => `Write at least ${n} answers in the worksheet before you mark the exercise as done.`,
+    ar: (n: number) => `اكتب ${n} إجابات على الأقل في ورقة العمل قبل أن تُنهي التمرين.`,
+  },
+  progress: { en: (h: number, n: number) => `${h} of ${n} answers so far.`, ar: (h: number, n: number) => `أجبت حتى الآن عن ${h} من ${n}.` },
+  more: { en: (m: number) => `Add ${m} more ${m === 1 ? "answer" : "answers"} first.`, ar: (m: number) => (m === 1 ? "أضف إجابة واحدة أخرى أولاً." : m === 2 ? "أضف إجابتين أخريين أولاً." : `أضف ${m} إجابات أخرى أولاً.`) },
   points: { en: "points", ar: "نقطة" },
   row: { en: "Row", ar: "الصف" },
   nokeep: { en: "This browser is not keeping your entries. Copy them before you leave the page.", ar: "لا يحفظ هذا المتصفح إجاباتك. انسخها قبل مغادرة الصفحة." },
@@ -82,6 +84,7 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
   const nextEx = idx >= 0 ? EXERCISES[idx + 1] : undefined;
   const lab = x.lab ? labTitle(x) : null;
   const labAt = labStep(x);
+  const need = Math.min(MIN_ANSWERS, answerCells(x).length);
   React.useEffect(() => {
     try {
       const s: unknown = JSON.parse(window.localStorage.getItem(key) ?? "{}");
@@ -89,7 +92,7 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
       setV(saved);
       // An exercise marked done with an incomplete worksheet (allowed before
       // this check existed) shows as not done until the sheet is filled.
-      setDone(Boolean(readProgress()[`done-${x.id}`]) && missingCells(x, saved).length === 0);
+      setDone(Boolean(readProgress()[`done-${x.id}`]) && answersNeeded(x, saved) === 0);
     } catch {
       setKeeps(false);
       setDone(Boolean(readProgress()[`done-${x.id}`]));
@@ -98,7 +101,7 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
   function set(cell: string, text: string) {
     const next = { ...v, [cell]: text };
     setV(next);
-    if (missing !== null) setMissing(missingCells(x, next).length || null);
+    if (missing !== null) setMissing(answersNeeded(x, next) || null);
     try {
       window.localStorage.setItem(key, JSON.stringify(next));
     } catch {
@@ -204,7 +207,7 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
         {done ? (
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <p role="status" className="flex items-center gap-2 font-semibold text-success-600"><CheckCircle2 className="h-5 w-5" aria-hidden="true" />{T.isDone[locale]}</p>
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-start">
               <Link href={nextEx ? `${COURSE_PATH}/${exerciseSlug(nextEx.id)}` : COURSE_PATH}>
                 {nextEx ? `${T.next[locale]}: ${nextEx.id} ${nextEx.title[locale]}` : T.backCourse[locale]}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -213,18 +216,22 @@ export function CourseExercise({ exercise: x, locale }: { exercise: Exercise; lo
           </div>
         ) : (
           <>
-            {missing !== null && (
-              <p role="alert" className="mt-6 text-sm font-medium text-danger-600">{T.empty[locale]} {missing}</p>
+            <p className="mt-6 text-sm text-text-secondary">
+              {T.guide[locale](need)} {T.progress[locale](need - answersNeeded(x, v), need)}
+            </p>
+            {missing !== null && missing > 0 && (
+              <p role="alert" className="mt-2 text-sm font-medium text-danger-600">{T.more[locale](missing)}</p>
             )}
             <Button
               type="button"
               size="lg"
-              className="mt-6"
+              className="mt-4"
               onClick={() => {
-                const gaps = missingCells(x, v);
-                if (gaps.length) {
-                  setMissing(gaps.length);
-                  document.querySelector<HTMLTextAreaElement>(`textarea[data-cell="${gaps[0]}"]`)?.focus();
+                const left = answersNeeded(x, v);
+                if (left > 0) {
+                  setMissing(left);
+                  const empty = answerCells(x).find((k) => !(v[k] ?? "").trim());
+                  if (empty) document.querySelector<HTMLTextAreaElement>(`textarea[data-cell="${empty}"]`)?.focus();
                   return;
                 }
                 setMissing(null);
