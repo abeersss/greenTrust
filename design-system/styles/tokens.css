@@ -79,9 +79,12 @@
   --space-32: 8rem;
 
   /* ---------- Typography ---------- */
-  --font-latin-body: "Inter", "Inter Fallback", system-ui, sans-serif;
-  --font-latin-display: "Inter", "Inter Fallback", system-ui, sans-serif;
-  --font-labs-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  /* --font-latin-body (Inter) and --font-labs-display (Space Grotesk) are
+     NOT set here either: next/font sets them on <html> with the self-hosted
+     files (class names like __Inter_xxxx). Defining them here overrode that
+     with a plain "Inter" family that has no @font-face, so English text was
+     drawn in the visitor's system font. Fallbacks live at each use. */
+  --font-latin-display: var(--font-latin-body, system-ui, sans-serif);
   /* --font-arabic-body and --font-arabic-display are NOT set here: next/font
      (app/[locale]/layout.tsx) sets them on <html> with the self-hosted Cairo
      files. Defining them in :root overrode that (same specificity, this file
@@ -260,7 +263,7 @@
 
   --radius-brand-control: 0.625rem;  /* friendlier, still restrained */
   --radius-brand-card: 1rem;
-  --font-brand-display: var(--font-labs-display);
+  --font-brand-display: var(--font-labs-display, var(--font-latin-body, system-ui, sans-serif));
 }
 
 /* =================================================================
