@@ -28,7 +28,10 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: `free-tools/downloads/${id}`,
-    title: tool.name,
+    // Brand the title when it fits: bare tool names ("Risk Register & Heat
+    // Map", 24 chars) give searchers no source. Skip when the result would
+    // pass ~60 characters and be truncated in search results.
+    title: tool.name.length + " | CyberAbeer".length <= 60 ? `${tool.name} | CyberAbeer` : tool.name,
     description: tool.description,
     ogImagePath: tool.imageUrls[0] ?? undefined,
   });

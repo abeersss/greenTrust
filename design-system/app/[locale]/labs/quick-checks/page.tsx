@@ -17,6 +17,14 @@ const copy = {
     en: "3-5 minute cybersecurity exercises: one clue, one decision, immediate feedback.",
     ar: "تمارين أمن سيبراني مدتها 3-5 دقائق: علامة واحدة، قرار واحد، وتغذية راجعة فورية.",
   },
+  metaTitle: {
+    en: "Quick Cybersecurity Checks: 3-5 Minute Exercises | CyberAbeer",
+    ar: "اختبارات أمن سيبراني سريعة: تمارين من 3 إلى 5 دقائق | CyberAbeer",
+  },
+  metaDescription: {
+    en: "Short cybersecurity exercises in English and Arabic: one scenario, one decision and instant feedback. Six quick checks, lighter than a Decision Lab.",
+    ar: "تمارين أمن سيبراني قصيرة بالعربية والإنجليزية: سيناريو واحد وعلامة واحدة وقرار واحد مع تغذية راجعة فورية. ستة اختبارات سريعة أخف من معمل القرار.",
+  },
   breadcrumb: { en: "Quick Checks", ar: "اختبارات سريعة" },
   intro: {
     en: "Quick Checks are short, single-scenario exercises for a spare few minutes, lighter than a full Decision Lab. Six are live below, pick any one and go.",
@@ -32,7 +40,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
-  return buildMetadata({ locale, path: "labs/quick-checks", title: copy.title[l], description: copy.description[l] });
+  return buildMetadata({ locale, path: "labs/quick-checks", title: copy.metaTitle[l], description: copy.metaDescription[l] });
 }
 
 /**
