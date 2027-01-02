@@ -22,7 +22,7 @@ export async function generateMetadata({
     locale,
     path: "free-tools/ai-governance-quick-check",
     title: t("title"),
-    description: t("intro"),
+    description: t("metaDescription"),
   });
 }
 

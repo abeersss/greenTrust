@@ -32,6 +32,12 @@ const DESC: B = {
   ar: "ما معنى DevSecOps، وكيف تدمج شركة البرمجيات الأمن في كل مرحلة من مراحل التطوير، وما الذي تفعله في أول 90 يومًا، والمعايير التي تتبعها، وكيف تساعدك CyberAbeer. بالعربية والإنجليزية.",
 };
 
+/** Search-result description: kept at 155 characters or less so Google does not cut it off. DESC stays the on-page intro. */
+const META_DESC: B = {
+  en: "What DevSecOps means for a software company: security in every delivery stage, the first 90 days, the standards to follow, and how CyberAbeer can help.",
+  ar: "ما معنى DevSecOps لشركات البرمجيات: الأمن في كل مرحلة من مراحل التطوير، وخطة أول 90 يومًا، والمعايير التي تتبعها، وكيف تساعدك CyberAbeer.",
+};
+
 const WHAT: B = {
   en: "DevSecOps means security is part of everyone's daily work in building software, not a final check before release. Developers, security and operations share responsibility, and most checks run automatically every time code changes. The goal is simple: find problems early, when they are cheap and quick to fix, and ship safely without slowing down.",
   ar: "يعني DevSecOps أن يكون الأمن جزءًا من العمل اليومي لكل من يبني البرمجيات، لا فحصًا أخيرًا قبل الإطلاق. يتشارك المطورون وفريق الأمن وفريق التشغيل المسؤولية، وتعمل أغلب الفحوصات تلقائيًا مع كل تغيير في الشيفرة. والهدف بسيط: اكتشاف المشكلات مبكرًا حين يكون إصلاحها أسرع وأقل كلفة، والإطلاق بأمان دون إبطاء العمل.",
@@ -163,7 +169,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
-  return buildMetadata({ locale, path: "for-organizations/devsecops", title: `${TITLE[l]} | CyberAbeer`, description: DESC[l] });
+  return buildMetadata({ locale, path: "for-organizations/devsecops", title: `${TITLE[l]} | CyberAbeer`, description: META_DESC[l] });
 }
 
 export default async function DevSecOpsPage({ params }: { params: Promise<{ locale: string }> }) {

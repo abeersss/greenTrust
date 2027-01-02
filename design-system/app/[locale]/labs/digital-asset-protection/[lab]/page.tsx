@@ -26,11 +26,40 @@ const find = (lab: string) => {
   return Object.prototype.hasOwnProperty.call(COURSE_LABS, lab) ? COURSE_LABS[lab] : undefined;
 };
 
+/**
+ * Search-result descriptions for the five indexable labs. The generated
+ * lab-data.ts desc lines are 49-80 characters, too short to explain the page
+ * in Google results; these say what the lab is and what you do (110-155 chars).
+ * Quizzes and exercises are noindex and keep their generated desc.
+ */
+const LAB_META_DESC: Record<string, Record<AppLocale, string>> = {
+  "asset-hunt": {
+    en: "Asset Hunt, a hands-on lab from the Digital Asset Protection course: find 12 hidden assets in a site-walk report and flag the ones with no owner.",
+    ar: "صيد الأصول، مختبر عملي من دورة حماية الأصول الرقمية: اعثر على 12 أصلًا مخفيًا في تقرير جولة ميدانية، وحدّد الأصول التي ليس لها مالك.",
+  },
+  "risk-board": {
+    en: "Risk Board, a hands-on lab from the Digital Asset Protection course: score eight risks and see them appear on a live 5\u00d75 heat map.",
+    ar: "لوحة المخاطر، مختبر عملي من دورة حماية الأصول الرقمية: قيّم ثمانية مخاطر وشاهدها على خريطة حرارية 5×5 حية.",
+  },
+  "traffic-detective": {
+    en: "Traffic Detective, a hands-on network lab: use display filters on 81 synthetic packets to find four problems hidden in the traffic.",
+    ar: "محقق الشبكة، مختبر عملي في تحليل حركة الشبكة: استخدم مرشحات العرض على 81 حزمة اصطناعية لاكتشاف أربع مشكلات مخفية في الحركة.",
+  },
+  "access-review": {
+    en: "Access Review, a hands-on lab on least privilege: review eight user accounts and decide whether to keep, reduce or remove each one's access.",
+    ar: "مراجعة الصلاحيات، مختبر عملي في مبدأ أقل الصلاحيات: راجع ثمانية حسابات وقرّر الإبقاء على صلاحيات كل منها أو تقليصها أو إلغاءها.",
+  },
+  "recovery-commander": {
+    en: "Recovery Commander, a hands-on continuity lab: set the restore order for seven services and watch the recovery timeline unfold.",
+    ar: "قائد التعافي، مختبر عملي في استمرارية الأعمال: حدّد ترتيب استعادة سبع خدمات، وشاهد الجدول الزمني للتعافي.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, lab } = await params;
   const meta = find(lab);
   if (!isAppLocale(locale) || !meta) notFound();
-  return buildMetadata({ locale, path: `${COURSE_PATH.slice(1)}/${lab}`, title: `${meta.title[locale]} | CyberAbeer`, description: meta.desc[locale], noIndex: /^(quiz|exercise)-/.test(lab) });
+  return buildMetadata({ locale, path: `${COURSE_PATH.slice(1)}/${lab}`, title: `${meta.title[locale]} | CyberAbeer`, description: LAB_META_DESC[lab]?.[locale] ?? meta.desc[locale], noIndex: /^(quiz|exercise)-/.test(lab) });
 }
 
 export default async function CourseLabPage({ params }: { params: Params }) {

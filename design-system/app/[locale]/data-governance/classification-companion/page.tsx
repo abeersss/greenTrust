@@ -34,7 +34,7 @@ const copy = {
   en: {
     seoTitle: "GreenTrust Classification Companion: request a demo | CyberAbeer",
     seoDescription:
-      "A bilingual data-classification companion for Microsoft 365. It turns your approved policy into rules, proposes a level for each file with the clause behind it, and leaves every decision to a person.",
+      "Bilingual data-classification companion for Microsoft 365: turns your approved policy into rules, proposes a level per file, leaves decisions to people.",
     crumbDg: "Data Governance",
     crumb: "Classification Companion",
     kicker: "New · GreenTrust AI",
@@ -81,7 +81,7 @@ const copy = {
   ar: {
     seoTitle: "رفيق تصنيف البيانات من GreenTrust: اطلب عرضًا توضيحيًا | CyberAbeer",
     seoDescription:
-      "رفيق ثنائي اللغة لتصنيف البيانات في Microsoft 365. يحوّل سياستك المعتمدة إلى قواعد، ويقترح مستوى لكل ملف مع البند الذي يستند إليه، ويترك كل قرار لشخص مسؤول.",
+      "رفيق ثنائي اللغة لتصنيف البيانات في Microsoft 365: يحوّل سياستك المعتمدة إلى قواعد، ويقترح مستوى لكل ملف مع البند الذي يستند إليه، ويترك القرار لشخص مسؤول.",
     crumbDg: "حوكمة البيانات",
     crumb: "رفيق التصنيف",
     kicker: "جديد · GreenTrust AI",
