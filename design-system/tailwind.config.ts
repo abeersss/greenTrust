@@ -98,7 +98,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-latin-body)"],
+        sans: ["var(--font-latin-body, system-ui, sans-serif)"],
         display: ["var(--font-brand-display)"],
         arabic: ["var(--font-arabic-body, system-ui, sans-serif)"],
         "arabic-display": ["var(--font-arabic-display, system-ui, sans-serif)"],
