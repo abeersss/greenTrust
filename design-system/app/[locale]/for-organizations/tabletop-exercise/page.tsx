@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { SiteBreadcrumb } from "@/components/site/site-breadcrumb";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { TabletopExercise } from "@/components/tabletop/tabletop-exercise";
 import { Badge } from "@/components/ui/badge";
@@ -98,6 +100,12 @@ export default async function TabletopExercisePage({ params }: { params: Promise
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 tablet:px-6">
       <PageViewTracker event="tool_viewed" props={{ locale: l, tool: "tabletop-exercise" }} />
+      <JsonLd
+        data={breadcrumbSchema(l, [
+          { name: tNav("forOrganizations"), path: "for-organizations" },
+          { name: C.short[l], path: "for-organizations/tabletop-exercise" },
+        ])}
+      />
       <div className="print:hidden">
         <SiteBreadcrumb
           items={[

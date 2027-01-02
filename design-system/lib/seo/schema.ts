@@ -206,3 +206,69 @@ export function articleSchema(input: ArticleSchemaInput) {
     publisher: { "@type": "Organization", "@id": organizationId, name: siteName, logo: logoObject() },
   };
 }
+
+export interface WebApplicationSchemaInput {
+  locale: AppLocale;
+  path: string;
+  name: string;
+  description: string;
+  /** schema.org applicationCategory, e.g. "SecurityApplication". */
+  category: string;
+}
+
+/**
+ * Free, browser-based tools (SiteScore). WebApplication is the
+ * schema.org type for software used in a browser; the Offer at price 0
+ * states only what the page itself says (the tool is free) and no
+ * rating, review or usage count is emitted, consistent with the rule
+ * at the top of this file.
+ */
+export function webApplicationSchema(input: WebApplicationSchemaInput) {
+  const url = `${siteUrl}/${input.locale}/${input.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: input.name,
+    description: input.description,
+    url,
+    inLanguage: input.locale,
+    applicationCategory: input.category,
+    operatingSystem: "Any (web browser)",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    provider: { "@id": organizationId },
+  };
+}
+
+export interface BookListItem {
+  title: string;
+  description: string;
+  amazonUrl: string;
+}
+
+/**
+ * The public /books page: an ItemList of Book nodes, one per active
+ * row of the books table. Each Book's url is its real Amazon listing
+ * (the page's own buy link) and its author is the founder, whose
+ * About page is a real route. No ISBN, rating or price is emitted
+ * because the books table does not store them.
+ */
+export function bookListSchema(locale: AppLocale, books: BookListItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    url: `${siteUrl}/${locale}/books`,
+    itemListElement: books.map((book, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Book",
+        name: book.title,
+        description: book.description,
+        url: book.amazonUrl,
+        inLanguage: locale,
+        author: { "@type": "Person", name: founderName, url: `${siteUrl}/${locale}/about` },
+      },
+    })),
+  };
+}

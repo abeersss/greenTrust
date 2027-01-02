@@ -6,6 +6,8 @@ import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 import { SiteScoreChecker } from "@/components/free-tools/site-score-checker";
 import { Badge } from "@/components/ui/badge";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbSchema, webApplicationSchema } from "@/lib/seo/schema";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { Mail, Lock, ShieldCheck, Globe, MessageSquareWarning, Info } from "lucide-react";
 
@@ -138,6 +140,21 @@ export default async function SiteScorePage({ params }: { params: Promise<{ loca
   return (
     <div data-brand="greentrust" className="mx-auto max-w-3xl px-4 py-12 tablet:px-6">
       <PageViewTracker event="tool_viewed" props={{ locale: l, tool: "site-score" }} />
+      <JsonLd
+        data={[
+          breadcrumbSchema(l, [
+            { name: tNav("freeTools"), path: "free-tools" },
+            { name: "SiteScore", path: "free-tools/site-score" },
+          ]),
+          webApplicationSchema({
+            locale: l,
+            path: "free-tools/site-score",
+            name: "SiteScore",
+            description: C.intro[l],
+            category: "SecurityApplication",
+          }),
+        ]}
+      />
       <SiteBreadcrumb
         items={[
           { label: tNav("home"), href: "/" },
