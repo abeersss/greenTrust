@@ -1,0 +1,7 @@
+# Tenant availability check — 2026-12-03T15:14:49Z (session 2, cloud container, environment 'greentrust-classification')
+Environment variables matching GTCC_|AZURE|MSAL|TENANT|CLIENT_|M365|GRAPH: 0 found
+Probe / collection config files in repo (probe*.json, pilot*.json, pilot/): 0 found
+Network: https://graph.microsoft.com/ -> 000 (000 = blocked by environment network policy; host not in allow-list)
+Network: https://login.microsoftonline.com/ -> 302
+Environment network secrets for Microsoft hosts: none
+Conclusion: no authorized non-production Microsoft 365 tenant, app registration, credential or grant is configured. tools/tenant_probe.py (live) and tools/pilot_scan.py (live) were NOT run.

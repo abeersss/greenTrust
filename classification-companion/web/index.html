@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenTrust Classification Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">GT</span>
+      <div>
+        <div class="title" data-i18n="app_title">GreenTrust Classification Companion</div>
+        <div class="sub" data-i18n="app_sub">Local simulation · fictional data · no labels are written to any source</div>
+      </div>
+    </div>
+    <div class="controls">
+      <span id="modeBadge" class="badge mode"></span>
+      <div id="who" class="role"><label><span data-i18n="acting_as">Acting as</span>
+        <select id="userSelect" aria-label="Demo identity"></select>
+      </label></div>
+      <button id="langToggle" class="btn ghost" type="button">العربية</button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="policy" data-i18n="tab_policy">Policy Setup</button>
+    <button class="tab" data-tab="results" data-i18n="tab_results">Classification Results</button>
+    <button class="tab" data-tab="queue" data-i18n="tab_queue">Review Queue</button>
+    <button class="tab" data-tab="audit" data-i18n="tab_audit">Audit Log</button>
+    <button class="tab" data-tab="walkthrough" data-i18n="tab_walkthrough">Demo Walkthrough</button>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <main id="main"></main>
+  <footer class="foot" data-i18n="footer">Simulation mode. Identities are fictional and selected from a list; production would use Microsoft Entra ID sign-in and server-side authorization.</footer>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

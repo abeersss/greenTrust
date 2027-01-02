@@ -1,0 +1,157 @@
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+722   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+708   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(11, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+712   connect(8, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+708   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+708   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+710   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+706   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+708   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   connect(9, {sa_family=AF_INET, sin_port=htons(33749), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+708   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+708   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+712   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+706   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
+711   --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=703, si_uid=0} ---
