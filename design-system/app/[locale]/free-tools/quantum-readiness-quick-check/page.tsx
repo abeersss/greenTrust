@@ -20,7 +20,7 @@ export async function generateMetadata({
     locale,
     path: "free-tools/quantum-readiness-quick-check",
     title: t("quantum.title"),
-    description: t("quantum.intro"),
+    description: t("quantum.metaDescription"),
   });
 }
 

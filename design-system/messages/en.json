@@ -405,6 +405,7 @@
 "quantum": {
 "title": "Quantum Readiness Quick Check",
 "intro": "Answer honestly for the most accurate result. This takes about two minutes.",
+"metaDescription": "Five quick questions on your post-quantum readiness: crypto inventory, vulnerable systems, migration plan, harvest-now-decrypt-later risk and ownership.",
 "questions": [
 {
 "prompt": "Do you maintain an inventory of cryptographic algorithms in use across your systems?",
