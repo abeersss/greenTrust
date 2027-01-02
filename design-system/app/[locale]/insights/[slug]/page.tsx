@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { clampMetaDescription } from "@/lib/seo/text";
 import { addHeadingIds } from "@/lib/content/heading-anchors";
 import { breadcrumbSchema, articleSchema } from "@/lib/seo/schema";
-import { getArticleBySlug, getArticleLocaleSlugs, getLatestIntelligenceArticles } from "@/lib/content/articles";
+import { getArticleBySlug, getArticleLocaleSlugs } from "@/lib/content/articles";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/config";
 import { SourcesList } from "@/components/content/sources-list";
 import { RelatedArticles } from "@/components/content/related-articles";
@@ -29,12 +29,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isAppLocale(locale)) notFound();
-  const article = await getArticleBySlug(locale, slug);
+  // Independent lookups run in parallel: each is a separate Supabase round
+  // trip, and awaiting them one after another was most of this route's
+  // time to first byte.
+  const [article, dgResources] = await Promise.all([
+    getArticleBySlug(locale, slug),
+    getDgResources(locale),
+  ]);
   if (!article) return {};
 
   // Old /insights address of a Data Governance guide: point search engines
   // at the canonical /data-governance page and keep this one out of the index.
-  const dgMeta = (await getDgResources(locale)).find((r) => r.slug === slug);
+  const dgMeta = dgResources.find((r) => r.slug === slug);
   if (dgMeta) {
     return buildMetadata({
       locale,
@@ -47,11 +53,13 @@ export async function generateMetadata({
 
   // Cyber Intelligence items live at /intelligence/[slug]; the /insights address
   // is a duplicate, so canonicalize to /intelligence and keep it out of the index.
-  const intelMeta = (await getLatestIntelligenceArticles(locale, 500)).find((a) => a.slug === slug);
-  if (intelMeta) {
+  // An article is intelligence content when it carries intel_severity (the
+  // same rule getLatestIntelligenceArticles uses), and getArticleBySlug
+  // already loaded that column, so no second 500-row query is needed.
+  if (article.intelSeverity) {
     return buildMetadata({
       locale,
-      path: `intelligence/${intelMeta.slug}`,
+      path: `intelligence/${article.slug}`,
       title: article.metaTitle ?? article.title,
       description: clampMetaDescription(article.metaDescription ?? article.excerpt),
       noIndex: true,
@@ -91,23 +99,26 @@ export default async function ArticlePage({
   if (!isAppLocale(locale)) notFound();
   const l = locale as AppLocale;
 
-  const article = await getArticleBySlug(l, slug);
+  const [article, dgResources, t, tNav] = await Promise.all([
+    getArticleBySlug(l, slug),
+    getDgResources(l),
+    getTranslations({ locale, namespace: "insights" }),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
   if (!article) notFound();
 
   // Data Governance guides live under /data-governance; send any old
   // /insights URL there so each guide has a single canonical address.
-  const dgMatch = (await getDgResources(l)).find((r) => r.slug === slug);
+  const dgMatch = dgResources.find((r) => r.slug === slug);
   if (dgMatch) {
     redirect(`/${l}/data-governance/${dgMatch.category}/${encodeURIComponent(dgMatch.slug)}`);
   }
 
-  const intelMatch = (await getLatestIntelligenceArticles(l, 500)).find((a) => a.slug === slug);
-  if (intelMatch) {
-    redirect(`/${l}/intelligence/${encodeURIComponent(intelMatch.slug)}`);
+  // Intelligence items (intel_severity set) are canonical at /intelligence.
+  if (article.intelSeverity) {
+    redirect(`/${l}/intelligence/${encodeURIComponent(article.slug)}`);
   }
 
-  const t = await getTranslations({ locale, namespace: "insights" });
-  const tNav = await getTranslations({ locale, namespace: "nav" });
 
   const difficultyLabels = {
     beginner: t("difficulty.beginner"),
